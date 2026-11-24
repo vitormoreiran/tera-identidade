@@ -892,3 +892,9 @@ html.lenis body {
 html {
   overflow-anchor: none;
 }
+
+/* ------------------------------------------------------------------
+   SISTEMA (etapa final): a navegação por áreas
+------------------------------------------------------------------- */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

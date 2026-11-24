@@ -1,0 +1,814 @@
+[
+ {
+  "id": "chapas",
+  "nome": "Chapas",
+  "sobre": "O nome cortado em chapas, em planos de profundidade, que se fecham no plano.",
+  "series": [
+   {
+    "nome": "Em fiadas",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_01-bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_01-bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 5.4,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_01-bradesco-sans-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_01-bradesco-sans-empilhada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_07-bradesco-sans-em-linha_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_07-bradesco-sans-em-linha_1080x1920.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1080,
+      "h": 1920,
+      "dur": 5.4,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_07-bradesco-sans-em-linha_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_07-bradesco-sans-em-linha_1920x1080.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_11-poppins-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_11-poppins-empilhada_1080x1920.jpg",
+      "titulo": "Poppins, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 5.4,
+      "n": 11
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_11-poppins-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_11-poppins-empilhada_1920x1080.jpg",
+      "titulo": "Poppins, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": 11
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_16-poppins-em-linha_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_16-poppins-em-linha_1080x1920.jpg",
+      "titulo": "Poppins, em linha",
+      "w": 1080,
+      "h": 1920,
+      "dur": 5.4,
+      "n": 16
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_16-poppins-em-linha_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_em-fiadas_16-poppins-em-linha_1920x1080.jpg",
+      "titulo": "Poppins, em linha",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": 16
+     }
+    ]
+   },
+   {
+    "nome": "Primeira série",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_02-bradesco-sans-empilhada_1080x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_02-bradesco-sans-empilhada_1080x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1080,
+      "dur": 4.8,
+      "n": 2
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_06-bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_06-bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 6.2,
+      "n": 6
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_07-bradesco-sans-em-linha_1080x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_07-bradesco-sans-em-linha_1080x1080.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1080,
+      "h": 1080,
+      "dur": 4.8,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_09-bradesco-sans-integrada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_09-bradesco-sans-integrada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, integrada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 6.2,
+      "n": 9
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_09-bradesco-sans-integrada_1080x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_09-bradesco-sans-integrada_1080x1080.jpg",
+      "titulo": "Bradesco Sans, integrada",
+      "w": 1080,
+      "h": 1080,
+      "dur": 5,
+      "n": 9
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_09-bradesco-sans-integrada_1080x1080_2.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_09-bradesco-sans-integrada_1080x1080_2.jpg",
+      "titulo": "Bradesco Sans, integrada",
+      "w": 1080,
+      "h": 1080,
+      "dur": 5,
+      "n": 9
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_10-bradesco-sans-integrada_1080x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_10-bradesco-sans-integrada_1080x1080.jpg",
+      "titulo": "Bradesco Sans, integrada",
+      "w": 1080,
+      "h": 1080,
+      "dur": 4.8,
+      "n": 10
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_10-bradesco-sans-integrada_1080x1080_2.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_10-bradesco-sans-integrada_1080x1080_2.jpg",
+      "titulo": "Bradesco Sans, integrada",
+      "w": 1080,
+      "h": 1080,
+      "dur": 4.8,
+      "n": 10
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_20-letra-do-logo-do-bradesco-empilhada_1080x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_20-letra-do-logo-do-bradesco-empilhada_1080x1080.jpg",
+      "titulo": "Letra do logo do Bradesco, empilhada",
+      "w": 1080,
+      "h": 1080,
+      "dur": 4.8,
+      "n": 20
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_27-casa-bradesco-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/chapas/tera-bradesco_chapas_primeira-serie_27-casa-bradesco-empilhada_1080x1920.jpg",
+      "titulo": "Casa Bradesco, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 6.2,
+      "n": 27
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "materia",
+  "nome": "Matéria",
+  "sobre": "Gaussian splats que nascem do escuro e convergem no nome.",
+  "series": [
+   {
+    "nome": "Refinada",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_01-bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_01-bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 6.4,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_01-bradesco-sans-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_01-bradesco-sans-empilhada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 6.4,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_07-bradesco-sans-em-linha_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_07-bradesco-sans-em-linha_1080x1920.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1080,
+      "h": 1920,
+      "dur": 6.4,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_07-bradesco-sans-em-linha_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_07-bradesco-sans-em-linha_1920x1080.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1920,
+      "h": 1080,
+      "dur": 6.4,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_11-poppins-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_11-poppins-empilhada_1080x1920.jpg",
+      "titulo": "Poppins, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 6.4,
+      "n": 11
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_11-poppins-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_11-poppins-empilhada_1920x1080.jpg",
+      "titulo": "Poppins, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 6.4,
+      "n": 11
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_16-poppins-em-linha_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_16-poppins-em-linha_1080x1920.jpg",
+      "titulo": "Poppins, em linha",
+      "w": 1080,
+      "h": 1920,
+      "dur": 6.4,
+      "n": 16
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_16-poppins-em-linha_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_refinada_16-poppins-em-linha_1920x1080.jpg",
+      "titulo": "Poppins, em linha",
+      "w": 1920,
+      "h": 1080,
+      "dur": 6.4,
+      "n": 16
+     }
+    ]
+   },
+   {
+    "nome": "Primeira série",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_primeira-serie_04-bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_primeira-serie_04-bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 4.8,
+      "n": 4
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_primeira-serie_04-bradesco-sans-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_primeira-serie_04-bradesco-sans-empilhada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 4.8,
+      "n": 4
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_primeira-serie_06-bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/materia/tera-bradesco_materia_primeira-serie_06-bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 4.1,
+      "n": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "aparecimento",
+  "nome": "Aparecimento",
+  "sobre": "Cada letra sobe da linha de base, na ordem da leitura, e assenta.",
+  "series": [
+   {
+    "nome": "Linha de base, 3,6 s",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_01-bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_01-bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 3.6,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_01-bradesco-sans-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_01-bradesco-sans-empilhada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.6,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_07-bradesco-sans-em-linha_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_07-bradesco-sans-em-linha_1080x1920.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1080,
+      "h": 1920,
+      "dur": 3.6,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_07-bradesco-sans-em-linha_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_07-bradesco-sans-em-linha_1920x1080.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.6,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_11-poppins-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_11-poppins-empilhada_1080x1920.jpg",
+      "titulo": "Poppins, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 3.6,
+      "n": 11
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_11-poppins-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_11-poppins-empilhada_1920x1080.jpg",
+      "titulo": "Poppins, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.6,
+      "n": 11
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_16-poppins-em-linha_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_16-poppins-em-linha_1080x1920.jpg",
+      "titulo": "Poppins, em linha",
+      "w": 1080,
+      "h": 1920,
+      "dur": 3.6,
+      "n": 16
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_16-poppins-em-linha_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-3-6-s_16-poppins-em-linha_1920x1080.jpg",
+      "titulo": "Poppins, em linha",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.6,
+      "n": 16
+     }
+    ]
+   },
+   {
+    "nome": "Linha de base, 5,4 s",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-5-4-s_01-bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-5-4-s_01-bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 5.4,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-5-4-s_01-bradesco-sans-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-5-4-s_01-bradesco-sans-empilhada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-5-4-s_07-bradesco-sans-em-linha_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-5-4-s_07-bradesco-sans-em-linha_1080x1920.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1080,
+      "h": 1920,
+      "dur": 5.4,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-5-4-s_07-bradesco-sans-em-linha_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_linha-de-base-5-4-s_07-bradesco-sans-em-linha_1920x1080.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": 7
+     }
+    ]
+   },
+   {
+    "nome": "Em pulso",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-pulso_01-bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-pulso_01-bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 5.4,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-pulso_01-bradesco-sans-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-pulso_01-bradesco-sans-empilhada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-pulso_07-bradesco-sans-em-linha_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-pulso_07-bradesco-sans-em-linha_1080x1920.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1080,
+      "h": 1920,
+      "dur": 5.4,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-pulso_07-bradesco-sans-em-linha_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-pulso_07-bradesco-sans-em-linha_1920x1080.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": 7
+     }
+    ]
+   },
+   {
+    "nome": "Em módulos",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-modulos_01-bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-modulos_01-bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 5.4,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-modulos_01-bradesco-sans-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-modulos_01-bradesco-sans-empilhada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": 1
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-modulos_07-bradesco-sans-em-linha_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-modulos_07-bradesco-sans-em-linha_1080x1920.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1080,
+      "h": 1920,
+      "dur": 5.4,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-modulos_07-bradesco-sans-em-linha_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_em-modulos_07-bradesco-sans-em-linha_1920x1080.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": 7
+     }
+    ]
+   },
+   {
+    "nome": "Primeira série",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_primeira-serie_03-bradesco-sans-empilhada_1080x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_primeira-serie_03-bradesco-sans-empilhada_1080x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1080,
+      "dur": 4.8,
+      "n": 3
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_primeira-serie_04-bradesco-sans-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_primeira-serie_04-bradesco-sans-empilhada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 4.8,
+      "n": 4
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_primeira-serie_07-bradesco-sans-em-linha_1080x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_primeira-serie_07-bradesco-sans-em-linha_1080x1080.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1080,
+      "h": 1080,
+      "dur": 4.8,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_primeira-serie_09-bradesco-sans-integrada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/aparecimento/tera-bradesco_aparecimento_primeira-serie_09-bradesco-sans-integrada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, integrada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 3.4,
+      "n": 9
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tipografica",
+  "nome": "Tipográfica",
+  "sobre": "Em tempos: o Téra fecha a entreletra, o bradesco abre do centro até a largura do Téra e o acento pousa.",
+  "series": [
+   {
+    "nome": "Em três tempos",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/tipografica/tera-bradesco_tipografica_em-tres-tempos_bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/tipografica/tera-bradesco_tipografica_em-tres-tempos_bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 4.6,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/tipografica/tera-bradesco_tipografica_em-tres-tempos_bradesco-sans-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/tipografica/tera-bradesco_tipografica_em-tres-tempos_bradesco-sans-empilhada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 4.6,
+      "n": null
+     }
+    ]
+   },
+   {
+    "nome": "Primeira série",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/tipografica/tera-bradesco_tipografica_primeira-serie_04-bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/tipografica/tera-bradesco_tipografica_primeira-serie_04-bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 4.8,
+      "n": 4
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/tipografica/tera-bradesco_tipografica_primeira-serie_07-bradesco-sans-em-linha_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/tipografica/tera-bradesco_tipografica_primeira-serie_07-bradesco-sans-em-linha_1080x1920.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1080,
+      "h": 1920,
+      "dur": 4.8,
+      "n": 7
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/tipografica/tera-bradesco_tipografica_primeira-serie_09-bradesco-sans-integrada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/tipografica/tera-bradesco_tipografica_primeira-serie_09-bradesco-sans-integrada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, integrada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 4.8,
+      "n": 9
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "luz",
+  "nome": "Luz",
+  "sobre": "A sala no escuro: uma luz baixa acende a parede e as letras com sombras longas e vem para a frente até o nome assentar.",
+  "series": [
+   {
+    "nome": "Série",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/luz/tera-bradesco_luz_serie_bradesco-sans-empilhada_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/luz/tera-bradesco_luz_serie_bradesco-sans-empilhada_1080x1920.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1080,
+      "h": 1920,
+      "dur": 6.2,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/luz/tera-bradesco_luz_serie_bradesco-sans-empilhada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/luz/tera-bradesco_luz_serie_bradesco-sans-empilhada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, empilhada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 6.2,
+      "n": null
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "camera",
+  "nome": "Câmera",
+  "sobre": "Cada letra num plano de profundidade: só do ponto de vista final o nome se alinha.",
+  "series": [
+   {
+    "nome": "Primeira série",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/camera/tera-bradesco_camera_primeira-serie_08-bradesco-sans-em-linha_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/camera/tera-bradesco_camera_primeira-serie_08-bradesco-sans-em-linha_1920x1080.jpg",
+      "titulo": "Bradesco Sans, em linha",
+      "w": 1920,
+      "h": 1080,
+      "dur": 4.1,
+      "n": 8
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/camera/tera-bradesco_camera_primeira-serie_09-bradesco-sans-integrada_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/camera/tera-bradesco_camera_primeira-serie_09-bradesco-sans-integrada_1920x1080.jpg",
+      "titulo": "Bradesco Sans, integrada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 4.1,
+      "n": 9
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/camera/tera-bradesco_camera_primeira-serie_09-bradesco-sans-integrada_1920x1080_2.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/camera/tera-bradesco_camera_primeira-serie_09-bradesco-sans-integrada_1920x1080_2.jpg",
+      "titulo": "Bradesco Sans, integrada",
+      "w": 1920,
+      "h": 1080,
+      "dur": 4.1,
+      "n": 9
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "primeiros",
+  "nome": "Primeiros estudos",
+  "sobre": "Os primeiros testes de movimento, feitos antes de a letra e as composições estarem definidas.",
+  "series": [
+   {
+    "nome": "Série",
+    "videos": [
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_um-nome-so-subida-vertical_empilhada-bradesco-em-caixa-alta_1080x1920.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_um-nome-so-subida-vertical_empilhada-bradesco-em-caixa-alta_1080x1920.jpg",
+      "titulo": "Um nome só, subida, vertical",
+      "w": 1080,
+      "h": 1920,
+      "dur": 3.1,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_um-nome-so-subida_em-linha-bradesco-em-caixa-alta_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_um-nome-so-subida_em-linha-bradesco-em-caixa-alta_1920x1080.jpg",
+      "titulo": "Um nome só, subida",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.1,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_sequencial-subida_em-linha-bradesco-em-caixa-alta_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_sequencial-subida_em-linha-bradesco-em-caixa-alta_1920x1080.jpg",
+      "titulo": "Sequencial, subida",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.3,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_simult-nea-mascara_em-linha-bradesco-em-caixa-alta_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_simult-nea-mascara_em-linha-bradesco-em-caixa-alta_1920x1080.jpg",
+      "titulo": "Simultânea, máscara",
+      "w": 1920,
+      "h": 1080,
+      "dur": 2.8,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_escavacao_em-linha-bradesco-em-caixa-alta_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_escavacao_em-linha-bradesco-em-caixa-alta_1920x1080.jpg",
+      "titulo": "Escavação",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.1,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_varredura_em-linha-bradesco-em-caixa-alta_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_varredura_em-linha-bradesco-em-caixa-alta_1920x1080.jpg",
+      "titulo": "Varredura",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.1,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_luz_em-linha-bradesco-em-caixa-alta_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_luz_em-linha-bradesco-em-caixa-alta_1920x1080.jpg",
+      "titulo": "Luz",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.1,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_desdobra_em-linha-bradesco-em-caixa-alta_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_desdobra_em-linha-bradesco-em-caixa-alta_1920x1080.jpg",
+      "titulo": "Desdobra",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.9,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_desdobra-em-vermelho-186_em-linha-bradesco-com-inicial-mai-scula_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_desdobra-em-vermelho-186_em-linha-bradesco-com-inicial-mai-scula_1920x1080.jpg",
+      "titulo": "Desdobra, em vermelho 186",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.9,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_um-nome-so_em-linha-bradesco-com-inicial-mai-scula_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_um-nome-so_em-linha-bradesco-com-inicial-mai-scula_1920x1080.jpg",
+      "titulo": "Um nome só",
+      "w": 1920,
+      "h": 1080,
+      "dur": 3.1,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_c-mera_empilhada-bradesco-com-inicial-mai-scula_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_c-mera_empilhada-bradesco-com-inicial-mai-scula_1920x1080.jpg",
+      "titulo": "Câmera",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_materia_empilhada-bradesco-com-inicial-mai-scula_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_materia_empilhada-bradesco-com-inicial-mai-scula_1920x1080.jpg",
+      "titulo": "Matéria",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_construcao_empilhada-bradesco-com-inicial-mai-scula_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_construcao_empilhada-bradesco-com-inicial-mai-scula_1920x1080.jpg",
+      "titulo": "Construção",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": null
+     },
+     {
+      "src": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_aparecimento_empilhada-bradesco-com-inicial-mai-scula_1920x1080.mp4",
+      "cartaz": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/estudos/arquivos/movimentos/primeiros/tera-bradesco_primeiros_serie_aparecimento_empilhada-bradesco-com-inicial-mai-scula_1920x1080.jpg",
+      "titulo": "Aparecimento",
+      "w": 1920,
+      "h": 1080,
+      "dur": 5.4,
+      "n": null
+     }
+    ]
+   }
+  ]
+ }
+]
