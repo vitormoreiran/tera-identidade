@@ -7,11 +7,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ETAPAS, rota } from "@/lib/sistema/itens";
-import { useContagens } from "./revisao";
+import { useContagens, useRevisao } from "./revisao";
 
 export function Moldura({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
   const { por, total } = useContagens();
+  const { estado, nome, trocarNome } = useRevisao();
   const i = ETAPAS.findIndex(e => caminho === rota(e));
   const atual = i >= 0 ? ETAPAS[i] : undefined;
   const ant = i > 0 ? ETAPAS[i - 1] : undefined;
@@ -32,6 +33,10 @@ export function Moldura({ children }: { children: React.ReactNode }) {
           <p className="truncate text-[15px] text-branco">{onde}</p>
         </div>
         <span className="hidden shrink-0 font-neue-montreal-mono text-[11px] text-branco/50 sm:block">{feitos} de {total.total} decididos</span>
+        <button type="button" onClick={trocarNome} title="Trocar o nome" className="hidden shrink-0 items-center gap-1.5 font-neue-montreal-mono text-[11px] text-branco/50 hover:text-branco md:flex">
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: estado === "erro" ? "#ef8a7a" : estado === "salvando" || estado === "carregando" ? "#e2b860" : "#8fd19e" }} />
+          {estado === "erro" ? "sem conexão" : estado === "salvando" ? "salvando…" : estado === "carregando" ? "carregando…" : "salvo"}{nome ? ` · ${nome}` : ""}
+        </button>
         <div className="flex shrink-0 items-center gap-1.5">
           {ant ? <Link href={rota(ant)} title={`${ant.n} ${ant.nome}`} className="rounded-full border border-white/15 px-3 py-1.5 text-[12.5px] text-branco/75 hover:border-white/45 hover:text-branco">← {ant.n}</Link>
                : <span className="rounded-full border border-white/5 px-3 py-1.5 text-[12.5px] text-branco/20">←</span>}

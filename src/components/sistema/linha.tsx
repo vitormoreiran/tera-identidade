@@ -6,7 +6,7 @@
 
 import { forwardRef, useEffect, useRef } from "react";
 import { DECISOES, ORDEM_DECISOES, type Decisao, type Item, type Video } from "@/lib/sistema/itens";
-import { useRevisao } from "./revisao";
+import { quandoCurto, useRevisao } from "./revisao";
 import { TODAS_AS_SECOES } from "./secao-sozinha";
 
 export function VideoVisivel({ src, cartaz, className = "", controles = false }: { src: string; cartaz?: string; className?: string; controles?: boolean }) {
@@ -104,6 +104,7 @@ export const Linha = forwardRef<HTMLElement, Props>(function Linha({ i, n, focad
           {validavel && (
             <div className="mt-auto flex flex-col gap-3">
               <Escolha d={r.d} aoEscolher={d => { decidir(i.id, d); if (d) aoDecidir?.(); }} />
+              {r.quem && <p className="font-neue-montreal-mono text-[10.5px] text-branco/40">{r.d ? "decidido" : "anotado"} por {r.quem} · {quandoCurto(r.quando)}</p>}
               <textarea key={`${i.id}-${r.nota ?? ""}`} defaultValue={r.nota} rows={1} data-nota={i.id}
                         placeholder="Nota (tecla N): o que ajustar, quem faz, para quando…"
                         onBlur={e => anotar(i.id, e.target.value.trim())}

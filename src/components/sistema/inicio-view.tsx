@@ -7,7 +7,7 @@ import { textoDaAta, useContagens, useRevisao } from "./revisao";
 
 export function InicioView() {
   const { por, total } = useContagens();
-  const { de, registros, limpar } = useRevisao();
+  const { de, nome, trocarNome, estado } = useRevisao();
   const [copiado, setCopiado] = useState(false);
   const feitos = total.total - total.validar;
 
@@ -74,11 +74,9 @@ export function InicioView() {
           </ul>
           <div className="flex flex-wrap gap-2 pt-1">
             <button type="button" onClick={copiar} className="rounded-full bg-branco px-4 py-2 text-[13px] text-preto hover:bg-white/85">{copiado ? "Ata copiada" : "Copiar a ata"}</button>
-            {Object.keys(registros).length > 0 && (
-              <button type="button" onClick={() => { if (confirm("Apagar todas as decisões e notas deste navegador?")) limpar(); }} className="rounded-full border border-white/20 px-4 py-2 text-[13px] hover:border-white/50">Recomeçar</button>
-            )}
+            <button type="button" onClick={trocarNome} className="rounded-full border border-white/20 px-4 py-2 text-[13px] hover:border-white/50">{nome ? `Você: ${nome}` : "Informar seu nome"}</button>
           </div>
-          <p className="text-[11.5px] leading-relaxed text-branco/40">As decisões ficam guardadas neste navegador: conduzam a reunião num computador só e copiem a ata no fim.</p>
+          <p className="text-[11.5px] leading-relaxed text-branco/40">{estado === "erro" ? "Sem conexão com o servidor: as decisões não estão sendo salvas." : "As decisões ficam salvas no site, assinadas com o nome de quem decidiu. Todo mundo vê a mesma lista."}</p>
         </div>
       </section>
     </main>
