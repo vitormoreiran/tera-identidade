@@ -1,55 +1,53 @@
 "use client";
 
-/* A revisão: as decisões tomadas na reunião, por cima dos status propostos.
-   Ficam guardadas neste navegador (localStorage) e saem como texto pelo botão
-   "Copiar decisões" do escopo. */
+/* A validação da reunião: a decisão e a nota de cada item. Ficam guardadas
+   neste navegador (localStorage) e saem como texto, para a ata, pelo botão
+   "Copiar a ata" da visão geral. */
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { AREAS, STATUS, chave, type Status } from "@/lib/sistema/dados";
+import { DECISOES, PAGINAS, todosOsItens, type Decisao, type Pagina } from "@/lib/sistema/itens";
 
-type Decisoes = Record<string, Status>;
+export type Registro = { d?: Decisao; nota?: string };
+type Registros = Record<string, Registro>;
 type Ctx = {
-  decisoes: Decisoes;
-  statusDe: (k: string, base: Status) => Status;
-  decidir: (k: string, s: Status, base: Status) => void;
+  registros: Registros;
+  de: (id: string) => Registro;
+  decidir: (id: string, d: Decisao | undefined) => void;
+  anotar: (id: string, nota: string) => void;
   limpar: () => void;
-  pronto: boolean;
 };
 
 const C = createContext<Ctx | null>(null);
-const GUARDA = "tera-sistema-revisao-v1";
+const GUARDA = "tera-etapa-final-validacao-v1";
 
 export function RevisaoProvider({ children }: { children: React.ReactNode }) {
-  const [decisoes, setDecisoes] = useState<Decisoes>({});
-  const [pronto, setPronto] = useState(false);
+  const [registros, setRegistros] = useState<Registros>({});
 
   useEffect(() => {
     try {
       const raw = localStorage.getItem(GUARDA);
       // ler o localStorage só depois de montar, para não divergir do HTML do servidor
       // eslint-disable-next-line react-hooks/set-state-in-effect
-      if (raw) setDecisoes(JSON.parse(raw));
+      if (raw) setRegistros(JSON.parse(raw));
     } catch {}
-    setPronto(true);
   }, []);
 
-  const gravar = (d: Decisoes) => {
-    try { localStorage.setItem(GUARDA, JSON.stringify(d)); } catch {}
-  };
-
-  const decidir = useCallback((k: string, s: Status, base: Status) => {
-    setDecisoes(prev => {
-      const d = { ...prev };
-      if (s === base) delete d[k]; else d[k] = s;
-      gravar(d);
-      return d;
+  const mudar = useCallback((id: string, f: (r: Registro) => Registro) => {
+    setRegistros(prev => {
+      const r = f(prev[id] ?? {});
+      const novo = { ...prev };
+      if (!r.d && !r.nota) delete novo[id]; else novo[id] = r;
+      try { localStorage.setItem(GUARDA, JSON.stringify(novo)); } catch {}
+      return novo;
     });
   }, []);
 
-  const limpar = useCallback(() => { setDecisoes({}); gravar({}); }, []);
-  const statusDe = useCallback((k: string, base: Status) => decisoes[k] ?? base, [decisoes]);
+  const decidir = useCallback((id: string, d: Decisao | undefined) => mudar(id, r => ({ ...r, d })), [mudar]);
+  const anotar = useCallback((id: string, nota: string) => mudar(id, r => ({ ...r, nota: nota || undefined })), [mudar]);
+  const limpar = useCallback(() => { setRegistros({}); try { localStorage.setItem(GUARDA, "{}"); } catch {} }, []);
+  const de = useCallback((id: string) => registros[id] ?? {}, [registros]);
 
-  const v = useMemo(() => ({ decisoes, statusDe, decidir, limpar, pronto }), [decisoes, statusDe, decidir, limpar, pronto]);
+  const v = useMemo(() => ({ registros, de, decidir, anotar, limpar }), [registros, de, decidir, anotar, limpar]);
   return <C.Provider value={v}>{children}</C.Provider>;
 }
 
@@ -59,36 +57,42 @@ export function useRevisao() {
   return c;
 }
 
-const ZERO = (): Record<Status, number> => ({ fica: 0, adaptar: 0, avaliar: 0, descarte: 0, desenvolver: 0 });
+export type Contagem = Record<Decisao | "validar", number> & { total: number };
+const ZERO = (): Contagem => ({ validar: 0, aprovado: 0, ajustar: 0, descartar: 0, desenvolver: 0, total: 0 });
 
-/* as contagens por status, já com as decisões */
-export function useContagens() {
-  const { statusDe } = useRevisao();
-  return useMemo(() => {
-    const total = ZERO();
-    const porArea: Record<string, Record<Status, number>> = {};
-    for (const a of AREAS) {
-      const c = ZERO();
-      for (const g of a.grupos) for (const p of g.pecas) c[statusDe(chave(a.id, g.nome, p.titulo), p.status)]++;
-      porArea[a.id] = c;
-      (Object.keys(c) as Status[]).forEach(s => { total[s] += c[s]; });
-    }
-    return { total, porArea };
-  }, [statusDe]);
+export function contar(p: Pagina, de: Ctx["de"]): Contagem {
+  const c = ZERO();
+  for (const i of todosOsItens(p)) { c.total++; c[de(i.id).d ?? "validar"]++; }
+  return c;
 }
 
-/* o texto das decisões, para colar na ata */
-export function textoDasDecisoes(statusDe: Ctx["statusDe"], decisoes: Decisoes) {
-  const linhas: string[] = ["# Téra · revisão da estrutura", ""];
-  for (const a of AREAS) {
-    linhas.push(`## ${a.n} ${a.nome}`);
-    for (const g of a.grupos) for (const p of g.pecas) {
-      const k = chave(a.id, g.nome, p.titulo);
-      const s = statusDe(k, p.status);
-      const mudou = k in decisoes ? ` (proposto: ${STATUS[p.status].nome})` : "";
-      linhas.push(`- [${STATUS[s].nome}] ${p.titulo} · ${p.origem}${mudou}`);
+export function useContagens() {
+  const { de } = useRevisao();
+  return useMemo(() => {
+    const por: Record<string, Contagem> = {};
+    const total = ZERO();
+    for (const p of PAGINAS) {
+      const c = contar(p, de); por[p.id] = c;
+      (Object.keys(c) as (keyof Contagem)[]).forEach(k => { total[k] += c[k]; });
     }
-    linhas.push("");
+    return { por, total };
+  }, [de]);
+}
+
+/* o texto da ata: todas as páginas, item por item, com a decisão e a nota */
+export function textoDaAta(de: Ctx["de"]) {
+  const data = new Date().toLocaleDateString("pt-BR");
+  const l: string[] = [`# Téra Bradesco · etapa final · validação de ${data}`, ""];
+  for (const p of PAGINAS) {
+    l.push(`## ${p.n ? p.n + " " : ""}${p.nome}`);
+    for (const g of p.grupos) {
+      l.push(`### ${g.nome}`);
+      for (const i of g.itens) {
+        const r = de(i.id);
+        l.push(`- [${r.d ? DECISOES[r.d].nome : "a validar"}] ${i.titulo} (${i.origem})${r.nota ? ` · ${r.nota}` : ""}`);
+      }
+    }
+    l.push("");
   }
-  return linhas.join("\n");
+  return l.join("\n");
 }

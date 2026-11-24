@@ -2,56 +2,52 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { AREAS } from "@/lib/sistema/dados";
-import { useRevisao } from "./revisao";
+import { CAPITULOS } from "@/lib/sistema/itens";
+
+const PRINCIPAL = [
+  { href: "/", nome: "Visão geral" },
+  { href: "/brand-book/a-tera", nome: "Brand book", prefixo: "/brand-book" },
+  { href: "/aplicacoes", nome: "Aplicações" },
+  { href: "/ferramentas", nome: "Laboratório" },
+  { href: "/entregaveis", nome: "Entregáveis" },
+  { href: "/acervo", nome: "Acervo" },
+];
 
 export function Nav() {
   const rota = usePathname();
-  const { decisoes } = useRevisao();
-  const n = Object.keys(decisoes).length;
-  const lista = useRef<HTMLDivElement>(null);
-
-  // mantém a área atual à vista na faixa rolável
-  useEffect(() => {
-    const el = lista.current?.querySelector<HTMLElement>("[data-atual='1']");
-    el?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [rota]);
+  const noBrandBook = rota.startsWith("/brand-book");
+  const ativo = (h: string, prefixo?: string) => (prefixo ? rota.startsWith(prefixo) : rota === h);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/8 bg-preto/90 backdrop-blur-md">
-      <div className="flex h-14 items-center gap-5 px-4 md:px-8">
-        <Link href="/" className="shrink-0" aria-label="Índice">
+    <header className="sticky top-0 z-40 border-b border-white/8 bg-preto/92 backdrop-blur-md">
+      <div className="flex h-14 items-center gap-6 px-4 md:px-8">
+        <Link href="/" className="shrink-0" aria-label="Visão geral">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/oficial/tera-bradesco_logo_horizontal_branco.svg" alt="Téra Bradesco" className="h-[18px] w-auto" />
+          <img src="/brand/oficial/tera-bradesco_logo_horizontal_branco.svg" alt="Téra Bradesco" className="h-[17px] w-auto" />
         </Link>
-        <div ref={lista} className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
-          {AREAS.map(a => {
-            const atual = rota === `/${a.id}`;
+        <nav className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto" aria-label="Seções">
+          {PRINCIPAL.map(s => (
+            <Link key={s.href} href={s.href}
+                  className={`shrink-0 rounded-full px-3.5 py-1.5 text-[13.5px] transition ${ativo(s.href, s.prefixo) ? "bg-branco text-preto" : "text-branco/60 hover:bg-white/8 hover:text-branco"}`}>
+              {s.nome}
+            </Link>
+          ))}
+        </nav>
+        <span className="hidden shrink-0 font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.12em] text-branco/35 lg:block">Etapa final · validação</span>
+      </div>
+      {noBrandBook && (
+        <div className="no-scrollbar flex h-11 items-center gap-1 overflow-x-auto border-t border-white/6 px-4 md:px-8">
+          {CAPITULOS.map(c => {
+            const a = rota === `/brand-book/${c.id}`;
             return (
-              <Link
-                key={a.id}
-                href={`/${a.id}`}
-                data-atual={atual ? "1" : "0"}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[13px] transition ${atual ? "bg-branco text-preto" : "text-branco/60 hover:bg-white/8 hover:text-branco"}`}
-              >
-                <span className={`mr-1.5 font-neue-montreal-mono text-[10px] ${atual ? "text-preto/50" : "text-branco/35"}`}>{a.n}</span>
-                {a.nome}
+              <Link key={c.id} href={`/brand-book/${c.id}`}
+                    className={`shrink-0 rounded-full px-3 py-1 text-[12.5px] transition ${a ? "bg-white/12 text-branco" : "text-branco/50 hover:text-branco"}`}>
+                <span className="mr-1.5 font-neue-montreal-mono text-[10px] text-branco/35">{c.n}</span>{c.nome}
               </Link>
             );
           })}
-          <Link href="/escopo" className="shrink-0 rounded-full px-3 py-1.5 text-[13px] text-branco/60 md:hidden">Escopo</Link>
-          <Link href="/apresentacao" className="shrink-0 rounded-full px-3 py-1.5 text-[13px] text-branco/45 md:hidden">Entregas 1 e 2</Link>
         </div>
-        <div className="hidden shrink-0 items-center gap-1 md:flex">
-          <Link href="/escopo" className={`rounded-full px-3 py-1.5 text-[13px] transition ${rota === "/escopo" ? "bg-branco text-preto" : "text-branco/60 hover:bg-white/8 hover:text-branco"}`}>
-            Escopo{n > 0 && <span className="ml-1.5 rounded-full bg-[#e2b860] px-1.5 font-neue-montreal-mono text-[10px] text-preto">{n}</span>}
-          </Link>
-          <Link href="/apresentacao" className="rounded-full px-3 py-1.5 text-[13px] text-branco/45 transition hover:bg-white/8 hover:text-branco">
-            Entregas 1 e 2
-          </Link>
-        </div>
-      </div>
+      )}
     </header>
   );
 }
