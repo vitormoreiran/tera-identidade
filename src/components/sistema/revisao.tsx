@@ -1,11 +1,10 @@
 "use client";
 
 /* A validação da reunião: a decisão e a nota de cada item. Ficam guardadas
-   neste navegador (localStorage) e saem como texto, para a ata, pelo botão
-   "Copiar a ata" da visão geral. */
+   neste navegador (localStorage) e saem como texto, para a ata. */
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { DECISOES, PAGINAS, todosOsItens, type Decisao, type Pagina } from "@/lib/sistema/itens";
+import { DECISOES, ETAPAS, PARTES, itensDe, type Decisao, type Etapa } from "@/lib/sistema/itens";
 
 export type Registro = { d?: Decisao; nota?: string };
 type Registros = Record<string, Registro>;
@@ -18,7 +17,7 @@ type Ctx = {
 };
 
 const C = createContext<Ctx | null>(null);
-const GUARDA = "tera-etapa-final-validacao-v1";
+const GUARDA = "tera-etapa-final-pente-fino-v1";
 
 export function RevisaoProvider({ children }: { children: React.ReactNode }) {
   const [registros, setRegistros] = useState<Registros>({});
@@ -60,36 +59,35 @@ export function useRevisao() {
 export type Contagem = Record<Decisao | "validar", number> & { total: number };
 const ZERO = (): Contagem => ({ validar: 0, aprovado: 0, ajustar: 0, descartar: 0, desenvolver: 0, total: 0 });
 
-export function contar(p: Pagina, de: Ctx["de"]): Contagem {
+export function contar(e: Etapa, de: Ctx["de"]): Contagem {
   const c = ZERO();
-  for (const i of todosOsItens(p)) { c.total++; c[de(i.id).d ?? "validar"]++; }
+  for (const i of itensDe(e)) { c.total++; c[de(i.id).d ?? "validar"]++; }
   return c;
 }
 
 export function useContagens() {
   const { de } = useRevisao();
-  return useMemo(() => {
-    const por: Record<string, Contagem> = {};
-    const total = ZERO();
-    for (const p of PAGINAS) {
-      const c = contar(p, de); por[p.id] = c;
-      (Object.keys(c) as (keyof Contagem)[]).forEach(k => { total[k] += c[k]; });
-    }
-    return { por, total };
-  }, [de]);
+  const por: Record<string, Contagem> = {};
+  const total = ZERO();
+  for (const e of ETAPAS) {
+    const c = contar(e, de); por[e.id] = c;
+    (Object.keys(c) as (keyof Contagem)[]).forEach(k => { total[k] += c[k]; });
+  }
+  return { por, total };
 }
 
-/* o texto da ata: todas as páginas, item por item, com a decisão e a nota */
+/* o texto da ata: etapa por etapa, item por item */
 export function textoDaAta(de: Ctx["de"]) {
   const data = new Date().toLocaleDateString("pt-BR");
-  const l: string[] = [`# Téra Bradesco · etapa final · validação de ${data}`, ""];
-  for (const p of PAGINAS) {
-    l.push(`## ${p.n ? p.n + " " : ""}${p.nome}`);
-    for (const g of p.grupos) {
-      l.push(`### ${g.nome}`);
+  const l: string[] = [`# Téra Bradesco · etapa final · pente fino de ${data}`, ""];
+  for (const e of ETAPAS) {
+    l.push(`## ${e.n} ${e.nome}`);
+    for (const g of e.grupos) {
+      if (g.parte === "referencia") continue;
+      l.push(`### ${g.nome ?? PARTES[g.parte]}`);
       for (const i of g.itens) {
         const r = de(i.id);
-        l.push(`- [${r.d ? DECISOES[r.d].nome : "a validar"}] ${i.titulo} (${i.origem})${r.nota ? ` · ${r.nota}` : ""}`);
+        l.push(`- [${r.d ? DECISOES[r.d].nome : "a validar"}] ${i.titulo}${r.nota ? ` · ${r.nota}` : ""}`);
       }
     }
     l.push("");

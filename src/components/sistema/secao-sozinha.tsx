@@ -1,9 +1,9 @@
 "use client";
 
 import { SECOES } from "@/components/deck/secoes";
-import { SECOES_OFICIAL } from "./oficial";
+import { SECOES_SISTEMA } from "./oficial";
 
-export const TODAS_AS_SECOES: Record<string, () => React.ReactNode> = { ...SECOES, ...SECOES_OFICIAL };
+export const TODAS_AS_SECOES: Record<string, () => React.ReactNode> = { ...SECOES, ...SECOES_SISTEMA };
 
 export function SecaoSozinha({ ids }: { ids: string[] }) {
   return (
