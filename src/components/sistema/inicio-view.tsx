@@ -23,15 +23,20 @@ export function InicioView() {
   return (
     <main className="px-5 pb-32 md:px-8">
       <section className="max-w-[880px] py-12 md:py-16">
-        <p className="font-neue-montreal-mono text-[12px] uppercase tracking-[0.12em] text-branco/40">Etapa final · brand book, arquivos e handoff</p>
-        <h1 className="mt-4 text-[40px] leading-[1.04] tracking-[-0.02em] md:text-[58px]">O pente fino, item por item.</h1>
-        <p className="mt-6 text-[16px] leading-relaxed text-branco/60">
-          A lista segue a ordem do contrato. Em cada etapa, sempre na mesma ordem: o que temos, em movimento,
-          o que falta, e uma referência recolhida quando ajuda. Cada item se decide — aprovado, ajustar,
-          descartar ou desenvolver — com uma nota, se precisar. O que já foi superado está no Histórico, recolhido.
+        <p className="font-neue-montreal-mono text-[12px] uppercase tracking-[0.12em] text-branco/40">Etapa final · Téra Bradesco</p>
+        <h1 className="mt-4 text-[40px] leading-[1.04] tracking-[-0.02em] md:text-[58px]">
+          A logo está aprovada.<br /><span className="text-branco/55">Agora, a marca inteira.</span>
+        </h1>
+        <p className="mt-7 text-[17px] leading-relaxed text-branco/70">
+          Da matéria à luz: tudo o que construímos nas entregas e no laboratório, na ordem em que o brand book
+          vai ser escrito — logo, tipografia, cor, grid, grafismos, imagem e as regras que seguram tudo. Em
+          movimento desde o primeiro quadro.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link href={rota(ETAPAS[0])} className="rounded-full bg-branco px-5 py-2.5 text-[14px] text-preto hover:bg-white/85">Começar pelo {ETAPAS[0].n} →</Link>
+        <p className="mt-4 text-[17px] leading-relaxed text-branco/70">
+          Cada peça pede uma decisão: aprovar, ajustar, descartar ou desenvolver. É daqui que sai a entrega final.
+        </p>
+        <div className="mt-9 flex flex-wrap items-center gap-3">
+          <Link href={rota(ETAPAS[0])} className="rounded-full bg-branco px-5 py-2.5 text-[14px] text-preto hover:bg-white/85">Começar pelo conceito →</Link>
           <span className="font-neue-montreal-mono text-[11.5px] text-branco/45">↑ ↓ passam de item · 1 a 4 decidem · Enter abre a peça · N nota</span>
         </div>
       </section>

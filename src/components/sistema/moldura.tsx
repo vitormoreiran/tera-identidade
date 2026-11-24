@@ -28,7 +28,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
         </Link>
         <div className="hidden h-8 w-px bg-white/15 md:block" />
         <div className="min-w-0 flex-1">
-          <p className="font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/40">Etapa final · pente fino</p>
+          <p className="font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/40">Etapa final · Téra Bradesco</p>
           <p className="truncate text-[15px] text-branco">{onde}</p>
         </div>
         <span className="hidden shrink-0 font-neue-montreal-mono text-[11px] text-branco/50 sm:block">{feitos} de {total.total} decididos</span>
