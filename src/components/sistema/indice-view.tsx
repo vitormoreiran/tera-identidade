@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AREAS, LAB, STATUS, capaDe } from "@/lib/sistema/dados";
+import { AREAS, LAB, STATUS, capaArea } from "@/lib/sistema/dados";
 import { useContagens } from "./revisao";
 import { Barra, COR, ORDEM, Ponto } from "./status";
 
@@ -58,12 +58,12 @@ export function IndiceView() {
 
       <section className="grid grid-cols-1 gap-x-6 gap-y-12 py-12 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {AREAS.map(a => {
-          const capa = capaDe(a);
-          const img = capa?.cartaz ?? capa?.src;
+          const capa = capaArea(a);
+          const img = capa?.src;
           const c = porArea[a.id];
           const n = ORDEM.reduce((t, s) => t + c[s], 0);
-          const fundo = capa?.fundo === "claro" ? "bg-branco" : "bg-[#141413]";
-          const conter = capa?.tipo === "vetor" || img?.endsWith(".svg") || capa?.fundo === "claro";
+          const fundo = capa?.claro ? "bg-branco" : "bg-[#141413]";
+          const conter = capa?.conter;
           return (
             <Link key={a.id} href={`/${a.id}`} className="group flex flex-col gap-4">
               <div className={`relative aspect-[4/3] overflow-hidden rounded-lg ${img ? fundo : ""} transition group-hover:ring-1 group-hover:ring-white/30`}

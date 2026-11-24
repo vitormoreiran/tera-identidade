@@ -26,6 +26,8 @@ export function RevisaoProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(GUARDA);
+      // ler o localStorage só depois de montar, para não divergir do HTML do servidor
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       if (raw) setDecisoes(JSON.parse(raw));
     } catch {}
     setPronto(true);

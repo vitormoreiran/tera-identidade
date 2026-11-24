@@ -3,7 +3,7 @@
 /* Uma peça do sistema: a mídia (imagem, vídeo, vetor, página ou vazio), o
    título, a origem, o status e a nota. Vídeos só tocam quando estão à vista. */
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { Peca, Status, Video } from "@/lib/sistema/dados";
 import { Seletor } from "./status";
 

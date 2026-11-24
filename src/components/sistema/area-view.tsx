@@ -5,6 +5,7 @@ import { useCallback, useState } from "react";
 import { AREAS, STATUS, chave, type Peca, type Status } from "@/lib/sistema/dados";
 import { useContagens, useRevisao } from "./revisao";
 import { CartaoPeca, Visor } from "./peca";
+import { BlocoFerramenta, BlocoSecao } from "./blocos";
 import { Barra, ORDEM, Ponto } from "./status";
 
 export function AreaView({ id }: { id: string }) {
@@ -56,17 +57,32 @@ export function AreaView({ id }: { id: string }) {
           .map(x => ({ ...x, s: statusDe(x.k, x.p.status) }))
           .filter(x => !filtro || x.s === filtro);
         if (!pecas.length) return null;
+        // as seções e ferramentas ocupam a largura toda; os cartões seguidos
+        // se juntam numa grade
+        type X = (typeof pecas)[number];
+        const trechos: { cartoes: boolean; itens: X[] }[] = [];
+        for (const x of pecas) {
+          const cartao = x.p.tipo !== "secao" && x.p.tipo !== "ferramenta";
+          const ultimo = trechos[trechos.length - 1];
+          if (cartao && ultimo?.cartoes) ultimo.itens.push(x);
+          else trechos.push({ cartoes: cartao, itens: [x] });
+        }
         return (
-          <section key={g.nome} className="border-b border-white/8 py-10">
-            <div className="mb-7 flex flex-col gap-1 md:flex-row md:items-baseline md:gap-6">
-              <h2 className="text-[22px] tracking-[-0.01em]">{g.nome}</h2>
+          <section key={g.nome} className="border-b border-white/8 pt-12">
+            <div className="mb-8 flex flex-col gap-1 md:flex-row md:items-baseline md:gap-6">
+              <h2 className="text-[26px] tracking-[-0.01em]">{g.nome}</h2>
               {g.sobre && <p className="max-w-[720px] text-[13.5px] text-branco/50">{g.sobre}</p>}
             </div>
-            <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-              {pecas.map(({ p, k, s }) => (
-                <CartaoPeca key={k} p={p} s={s} aoDecidir={n => decidir(k, n, p.status)} aoAbrir={setAberta} />
-              ))}
-            </div>
+            {trechos.map((t, i) => t.cartoes ? (
+              <div key={i} className="grid grid-cols-1 gap-x-6 gap-y-10 pb-12 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+                {t.itens.map(({ p, k, s }) => (
+                  <CartaoPeca key={k} p={p} s={s} aoDecidir={n => decidir(k, n, p.status)} aoAbrir={setAberta} />
+                ))}
+              </div>
+            ) : t.itens.map(({ p, k, s }) => p.tipo === "secao"
+              ? <BlocoSecao key={k} p={p} s={s} aoDecidir={n => decidir(k, n, p.status)} />
+              : <BlocoFerramenta key={k} p={p} s={s} aoDecidir={n => decidir(k, n, p.status)} />
+            ))}
           </section>
         );
       })}
