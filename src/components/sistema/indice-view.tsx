@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { AREAS, LAB, STATUS, capaArea } from "@/lib/sistema/dados";
+import { AREAS, LAB, STATUS, capaArea, type Capa } from "@/lib/sistema/dados";
+import { VideoVisivel } from "./peca";
 import { useContagens } from "./revisao";
 import { Barra, COR, ORDEM, Ponto } from "./status";
 
@@ -58,18 +59,13 @@ export function IndiceView() {
 
       <section className="grid grid-cols-1 gap-x-6 gap-y-12 py-12 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {AREAS.map(a => {
-          const capa = capaArea(a);
-          const img = capa?.src;
+          const capa = a.capa ?? capaArea(a);
           const c = porArea[a.id];
           const n = ORDEM.reduce((t, s) => t + c[s], 0);
-          const fundo = capa?.claro ? "bg-branco" : "bg-[#141413]";
-          const conter = capa?.conter;
           return (
             <Link key={a.id} href={`/${a.id}`} className="group flex flex-col gap-4">
-              <div className={`relative aspect-[4/3] overflow-hidden rounded-lg ${img ? fundo : ""} transition group-hover:ring-1 group-hover:ring-white/30`}
-                   style={img ? undefined : { background: "repeating-linear-gradient(135deg, rgba(247,247,245,.035) 0 10px, transparent 10px 20px)" }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                {img && <img src={img} alt="" loading="lazy" className={`h-full w-full ${conter ? "object-contain p-[12%]" : "object-cover"}`} />}
+              <div className={`relative aspect-[4/3] overflow-hidden rounded-lg ${capa?.claro ? "bg-branco" : "bg-[#141413]"} transition group-hover:ring-1 group-hover:ring-white/30`}>
+                <Previa capa={capa} />
                 <span className="absolute left-3 top-3 rounded-full bg-preto/80 px-2 py-0.5 font-neue-montreal-mono text-[11px] text-branco/80">{a.n}</span>
               </div>
               <div className="flex flex-col gap-2.5">
@@ -89,4 +85,22 @@ export function IndiceView() {
       </section>
     </main>
   );
+}
+
+/* a pasta do pacote final, para a prévia da área Arquivos */
+const ARVORE = ["00_leia.pdf", "01_brand-book/", "02_logo/", "03_layouts/", "04_mockups/", "05_movimento/", "06_tipografia/", "07_paleta/", "08_assets/"];
+
+function Previa({ capa }: { capa?: Capa }) {
+  if (!capa) return <div className="h-full w-full" style={{ background: "repeating-linear-gradient(135deg, rgba(247,247,245,.035) 0 10px, transparent 10px 20px)" }} />;
+  if (capa.tipo === "arvore") return (
+    <div className="flex h-full w-full flex-col justify-center gap-[3%] px-[12%] font-neue-montreal-mono text-[clamp(11px,1.15vw,15px)] text-branco/75">
+      <p className="mb-[2%] text-branco/40">tera-bradesco_entrega-final/</p>
+      {ARVORE.map((x, i) => (
+        <p key={x} className="flex gap-3"><span className="text-branco/25">{i === ARVORE.length - 1 ? "└──" : "├──"}</span>{x}</p>
+      ))}
+    </div>
+  );
+  if (capa.tipo === "video" && capa.src) return <VideoVisivel src={capa.src} className="h-full w-full object-cover" />;
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={capa.src} alt="" loading="lazy" className={`h-full w-full ${capa.conter ? "object-contain p-[12%]" : "object-cover object-top"}`} />;
 }

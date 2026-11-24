@@ -38,7 +38,11 @@ export type Area = {
   sobre: string;
   contrato: string[];   // o que o contrato pede desta área
   grupos: Grupo[];
+  capa?: Capa;          // a prévia da área no índice
 };
+/* a prévia de uma área: uma captura da própria página (public/sistema/capas),
+   um vídeo que toca no cartão, ou "arvore" (a árvore de pastas, em texto) */
+export type Capa = { src?: string; tipo?: "imagem" | "video" | "arvore"; conter?: boolean; claro?: boolean };
 
 export const STATUS: Record<Status, { nome: string; sobre: string }> = {
   fica: { nome: "Fica", sobre: "Entra como está" },
@@ -79,6 +83,7 @@ const falta = (titulo: string, nota?: string): Peca => ({ titulo, tipo: "vazio",
 export const AREAS: Area[] = [
   {
     id: "a-tera", n: "00", nome: "A Téra",
+    capa: { src: "/sistema/capas/a-tera.jpg" },
     sobre: "O que a Téra é: o conceito, da matéria à luz, o manifesto e os dois caminhos que a Entrega 2 fundiu. É a abertura do brand book.",
     contrato: ["Abertura do brand book (contexto da marca)"],
     grupos: [
@@ -101,6 +106,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "marca", n: "01", nome: "A marca",
+    capa: { src: "/sistema/capas/marca.jpg" },
     sobre: "A logo oficial de 23/11/2026: TÉRA com BRADESCO em caixa-alta, horizontal e vertical. A referência de tudo; não se redesenha. A construção vem da família do Logo 1 da Entrega 2.",
     contrato: ["Brand book · logo e versões", "Arquivos · logo em vetor (AI, EPS, SVG, PDF) e bitmap (PNG, JPG)"],
     grupos: [
@@ -127,6 +133,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "regras", n: "02", nome: "As regras",
+    capa: { src: "/sistema/capas/regras.jpg" },
     sobre: "Como a logo é usada: hierarquia, proporções, área de proteção, reduções, cor, usos corretos e incorretos, e o convívio com a Casa Bradesco e o Bradesco.",
     contrato: ["Brand book · regras de uso: hierarquia, proporções, área de proteção, reduções, usos corretos e incorretos"],
     grupos: [
@@ -144,6 +151,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "tipografia", n: "03", nome: "Tipografia",
+    capa: { src: "/sistema/capas/tipografia.jpg" },
     sobre: "As famílias apresentadas em cada caminho e a fonte criada para o Téra. A escolha da fusão ainda está aberta (F2.1).",
     contrato: ["Brand book · tipografia", "Arquivos · tipografia criada e fontes de terceiros com licenças"],
     grupos: [
@@ -163,6 +171,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "cor", n: "04", nome: "Cor",
+    capa: { src: "/sistema/capas/cor.jpg" },
     sobre: "A marca é preto e branco; a cor vem da obra em cartaz. As paletas dos dois caminhos estão aqui como foram apresentadas; a paleta da fusão e os códigos ainda se definem (F2.2).",
     contrato: ["Brand book · paleta", "Arquivos · paleta em CMYK, RGB, HEX e Pantone"],
     grupos: [
@@ -178,6 +187,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "grid", n: "05", nome: "Grid",
+    capa: { src: "/sistema/capas/grid.jpg" },
     sobre: "A sala é uma matriz de quadrados: o módulo de 48 cm, a parede de 32 × 17 e o ponto de perspectiva. Todo formato fecha em quadrados inteiros.",
     contrato: ["Brand book · grids e composição", "Arquivos · layouts editáveis"],
     grupos: [
@@ -196,6 +206,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "grafismos", n: "06", nome: "Grafismos",
+    capa: { src: "/media/capa-modulacao.gif" },
     sobre: "Os elementos gráficos próprios, tirados da sala: a grade, a diagonal, o módulo, a perspectiva.",
     contrato: ["Brand book · grafismos", "Arquivos · grafismos e ícones"],
     grupos: [
@@ -212,6 +223,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "imagem", n: "07", nome: "Imagem e KV",
+    capa: { src: "/sistema/capas/imagem.jpg" },
     sobre: "Como a imagem entra: a sala, a obra, a luz. Os moodboards dos dois caminhos e a sala em movimento. E o key visual, que ainda falta: a logo acesa na parede da sala.",
     contrato: ["Brand book · direção de imagem e KVs", "Arquivos · mockup do key visual"],
     grupos: [
@@ -232,6 +244,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "movimento", n: "08", nome: "Movimento",
+    capa: { src: LAB + "/biblioteca/arquivos/movimento/tera-bradesco_empilhada-25_chapas_16x9.mp4", tipo: "video" },
     sobre: "Como a marca entra em cena. Os três movimentos do laboratório (Chapas, Matéria, Aparecimento) ficam e passam para os vetores da logo oficial; os motions das entregas e os estudos antigos ficam aqui para a revisão.",
     contrato: ["Arquivos · mockups em vídeo (Reels/Stories)"],
     grupos: [
@@ -257,6 +270,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "aplicacoes", n: "09", nome: "Aplicações",
+    capa: { src: "/sistema/capas/aplicacoes.jpg" },
     sobre: "A marca no mundo: o painel 32K, o OOH digital, os Reels e Stories, o post 4:5, os impressos e o espaço. Os mockups das entregas estão aqui como foram apresentados.",
     contrato: ["Arquivos · mockups: key visual, painel 32K, OOH digital, Reels/Stories 9:16, post 4:5"],
     grupos: [
@@ -282,6 +296,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "laboratorio", n: "10", nome: "Laboratório",
+    capa: { src: "/sistema/capas/laboratorio.jpg" },
     sobre: "As ferramentas que fizemos ao longo das entregas, funcionando aqui dentro. Servem para produzir as peças; algumas podem ir para o cliente.",
     contrato: ["Apoio à produção (não é item do contrato)"],
     grupos: [
@@ -296,6 +311,7 @@ export const AREAS: Area[] = [
   },
   {
     id: "arquivos", n: "11", nome: "Arquivos",
+    capa: { tipo: "arvore" },
     sobre: "O pacote final, na estrutura aprovada em 24/11: oito pastas numeradas, um índice e a regra de nomes tera-bradesco_<item>_<variação>_<cor-ou-formato>.",
     contrato: ["Arquivos-fonte abertos, organizados e nomeados"],
     grupos: [
