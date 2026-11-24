@@ -24,11 +24,9 @@ export function InicioView() {
     <main className="px-5 pb-32 md:px-8">
       <section className="max-w-[880px] py-12 md:py-16">
         <p className="font-neue-montreal-mono text-[12px] uppercase tracking-[0.12em] text-branco/40">Etapa final · Téra Bradesco</p>
-        <h1 className="mt-4 text-[40px] leading-[1.04] tracking-[-0.02em] md:text-[58px]">
-          A logo está aprovada.<br /><span className="text-branco/55">Agora, a marca inteira.</span>
-        </h1>
+        <h1 className="mt-4 text-[40px] leading-[1.04] tracking-[-0.02em] md:text-[58px]">Da matéria à luz</h1>
         <p className="mt-7 text-[17px] leading-relaxed text-branco/70">
-          Da matéria à luz: tudo o que construímos nas entregas e no laboratório, na ordem em que o brand book
+          Tudo o que construímos nas entregas e no laboratório, na ordem em que o brand book
           vai ser escrito — logo, tipografia, cor, grid, grafismos, imagem e as regras que seguram tudo. Em
           movimento desde o primeiro quadro.
         </p>
