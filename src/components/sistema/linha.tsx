@@ -1,15 +1,15 @@
 "use client";
 
-/* Uma linha da lista: a prévia, o que é, a decisão e a nota. Clicar na prévia
-   (ou Enter) abre a peça inteira logo abaixo, no lugar; de novo, recolhe.
+/* Uma linha de material: a prévia, o que é e de onde veio. Clicar na prévia
+   abre a peça inteira logo abaixo, no lugar; de novo, recolhe. O que é
+   essencial (o conceito, o manifesto, a logo, a tipografia) já chega aberto.
    Ferramentas e páginas abrem em outra aba, avisado. */
 
-import { forwardRef, useEffect, useRef } from "react";
-import { DECISOES, ORDEM_DECISOES, type Decisao, type Item, type Video } from "@/lib/sistema/itens";
-import { quandoCurto, useRevisao } from "./revisao";
+import { useEffect, useRef, useState } from "react";
+import type { Item, Video } from "@/lib/sistema/itens";
 import { TODAS_AS_SECOES } from "./secao-sozinha";
 
-export function VideoVisivel({ src, cartaz, className = "", controles = false }: { src: string; cartaz?: string; className?: string; controles?: boolean }) {
+export function VideoVisivel({ src, cartaz, className = "" }: { src: string; cartaz?: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
@@ -18,10 +18,9 @@ export function VideoVisivel({ src, cartaz, className = "", controles = false }:
     io.observe(v);
     return () => io.disconnect();
   }, [src]);
-  return <video ref={ref} src={src} poster={cartaz} muted loop playsInline controls={controles} preload="none" className={className} />;
+  return <video ref={ref} src={src} poster={cartaz} muted loop playsInline preload="none" className={className} />;
 }
 
-const tipo = (i: Item) => (i.abrir ? (Object.keys(i.abrir)[0] as keyof typeof ACAO) : undefined);
 const ACAO = {
   secao: "ver inteiro, aqui",
   capitulo: "ver o capítulo inteiro, aqui",
@@ -29,103 +28,67 @@ const ACAO = {
   imagem: "ver a imagem, aqui",
   serie: "ver a série, aqui",
   ferramenta: "abrir a ferramenta em outra aba ↗",
-  pagina: "abrir a página em outra aba ↗",
+  pagina: "abrir em outra aba ↗",
 };
-const foraDaqui = (i: Item) => { const t = tipo(i); return t === "ferramenta" || t === "pagina"; };
+const tipo = (i: Item) => (i.abrir ? (Object.keys(i.abrir)[0] as keyof typeof ACAO) : undefined);
 const enderecoFora = (i: Item) => (i.abrir && "ferramenta" in i.abrir ? i.abrir.ferramenta : i.abrir && "pagina" in i.abrir ? i.abrir.pagina : undefined);
 
 function Previa({ i }: { i: Item }) {
-  if (!i.previa) return (
-    <div className="flex h-full w-full items-center justify-center"
-         style={{ background: "repeating-linear-gradient(135deg, rgba(247,247,245,.035) 0 10px, transparent 10px 20px)" }}>
-      <span className="font-neue-montreal-mono text-[11px] uppercase tracking-[0.14em] text-branco/40">a desenvolver</span>
-    </div>
-  );
+  if (!i.previa) return <div className="h-full w-full bg-[#111110]" />;
   if (i.previa.endsWith(".mp4")) return <VideoVisivel src={i.previa} className="h-full w-full object-cover" />;
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={i.previa} alt="" loading="lazy" className="h-full w-full object-cover object-top" />;
 }
 
-export function Escolha({ d, aoEscolher }: { d?: Decisao; aoEscolher: (d: Decisao | undefined) => void }) {
-  return (
-    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Decisão">
-      {ORDEM_DECISOES.map(o => {
-        const sel = d === o;
-        return (
-          <button key={o} type="button" role="radio" aria-checked={sel} title={`${DECISOES[o].sobre} (tecla ${DECISOES[o].tecla})`}
-                  onClick={e => { e.stopPropagation(); aoEscolher(sel ? undefined : o); }}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] transition ${sel ? "border-transparent text-preto" : "border-white/12 text-branco/70 hover:border-white/35 hover:text-branco"}`}
-                  style={sel ? { background: DECISOES[o].cor } : undefined}>
-            {!sel && <span className="h-1.5 w-1.5 rounded-full" style={{ background: DECISOES[o].cor }} />}
-            {DECISOES[o].nome}
-            <span className={`font-neue-montreal-mono text-[10px] ${sel ? "text-preto/50" : "text-branco/30"}`}>{DECISOES[o].tecla}</span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-type Props = { i: Item; n: string; focada: boolean; aberta: boolean; validavel: boolean; aoFocar: () => void; aoAlternar: () => void; aoDecidir?: () => void };
-
-export const Linha = forwardRef<HTMLElement, Props>(function Linha({ i, n, focada, aberta, validavel, aoFocar, aoAlternar, aoDecidir }, ref) {
-  const { de, decidir, anotar } = useRevisao();
-  const r = de(i.id);
+export function Linha({ i }: { i: Item }) {
+  const [aberta, setAberta] = useState(!!i.aberto);
   const t = tipo(i);
-  const fora = foraDaqui(i);
+  const fora = !!enderecoFora(i);
 
-  const clicarPrevia = () => {
-    aoFocar();
+  // o essencial chega aberto: só o título em cima e a peça inteira
+  if (i.aberto && aberta && !fora) return (
+    <article className="border-b border-white/8">
+      <div className="flex items-baseline gap-4 px-5 py-4 md:px-8">
+        <p className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.12em] text-branco/40">{i.origem}</p>
+        <h4 className="text-[15px] text-branco/85">{i.titulo}</h4>
+        {i.sobre && <p className="hidden text-[12.5px] text-branco/45 lg:block">{i.sobre}</p>}
+        <button type="button" onClick={() => setAberta(false)} className="ml-auto shrink-0 text-[12px] text-branco/45 hover:text-branco">recolher ↑</button>
+      </div>
+      <Inteiro i={i} />
+    </article>
+  );
+
+  const clicar = () => {
     if (fora) { const u = enderecoFora(i); if (u) window.open(u, "_blank", "noopener"); }
-    else if (t) aoAlternar();
+    else if (t) setAberta(a => !a);
   };
 
   return (
-    <article ref={ref} tabIndex={-1} onFocus={aoFocar} onClick={aoFocar} data-item={i.id}
-             className={`scroll-mt-[150px] border-b border-white/8 outline-none transition ${focada ? "bg-white/[0.035]" : ""}`}>
-      <div className="grid gap-5 px-5 py-6 md:grid-cols-[minmax(0,44%)_minmax(0,1fr)] md:px-8">
-        <button type="button" onClick={clicarPrevia} disabled={!t}
-                className={`group relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#111110] text-left ring-1 transition disabled:cursor-default ${focada ? "ring-white/40" : "ring-white/8"} ${t ? "hover:ring-white/50" : ""}`}
+    <article className="border-b border-white/8">
+      <div className="grid items-center gap-5 px-5 py-5 md:grid-cols-[minmax(0,320px)_minmax(0,1fr)] md:px-8">
+        <button type="button" onClick={clicar} disabled={!t}
+                className="group relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#111110] text-left ring-1 ring-white/8 transition hover:ring-white/45 disabled:cursor-default"
                 aria-label={t ? `${ACAO[t]}: ${i.titulo}` : i.titulo} aria-expanded={!fora && t ? aberta : undefined}>
           <Previa i={i} />
-          {t && (
-            <span className="absolute bottom-2.5 left-2.5 rounded-full bg-preto/85 px-2.5 py-1 font-neue-montreal-mono text-[10.5px] text-branco/90">
-              {aberta && !fora ? "recolher ↑" : ACAO[t]}
-            </span>
-          )}
+          {t && <span className="absolute bottom-2 left-2 rounded-full bg-preto/85 px-2.5 py-1 font-neue-montreal-mono text-[10px] text-branco/90">{aberta && !fora ? "recolher ↑" : ACAO[t]}</span>}
         </button>
-
-        <div className="flex min-w-0 flex-col gap-4">
-          <div>
-            <p className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.12em] text-branco/40">{n} · {i.origem}</p>
-            <h3 className="mt-1.5 text-[19px] leading-snug text-branco">{i.titulo}</h3>
-            {i.sobre && <p className="mt-2 max-w-[560px] text-[13.5px] leading-relaxed text-branco/55">{i.sobre}</p>}
-          </div>
-          {validavel && (
-            <div className="mt-auto flex flex-col gap-3">
-              <Escolha d={r.d} aoEscolher={d => { decidir(i.id, d); if (d) aoDecidir?.(); }} />
-              {r.quem && <p className="font-neue-montreal-mono text-[10.5px] text-branco/40">{r.d ? "decidido" : "anotado"} por {r.quem} · {quandoCurto(r.quando)}</p>}
-              <textarea key={`${i.id}-${r.nota ?? ""}`} defaultValue={r.nota} rows={1} data-nota={i.id}
-                        placeholder="Nota (tecla N): o que ajustar, quem faz, para quando…"
-                        onBlur={e => anotar(i.id, e.target.value.trim())}
-                        onKeyDown={e => { if (e.key === "Escape") (e.target as HTMLTextAreaElement).blur(); }}
-                        className="w-full resize-y rounded-lg border border-white/10 bg-transparent px-3 py-2 text-[13px] text-branco placeholder:text-branco/30 focus:border-white/35 focus:outline-none" />
-            </div>
-          )}
+        <div className="min-w-0">
+          <p className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.12em] text-branco/40">{i.origem}</p>
+          <h4 className="mt-1 text-[16px] leading-snug text-branco">{i.titulo}</h4>
+          {i.sobre && <p className="mt-1.5 max-w-[560px] text-[13px] leading-relaxed text-branco/55">{i.sobre}</p>}
         </div>
       </div>
-
       {aberta && !fora && i.abrir && (
-        <div className="border-t border-white/8 bg-preto">
+        <div className="border-t border-white/8">
           <Inteiro i={i} />
           <div className="flex justify-center py-4">
-            <button type="button" onClick={aoAlternar} className="rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-branco/70 hover:border-white/45">recolher ↑</button>
+            <button type="button" onClick={() => setAberta(false)} className="rounded-full border border-white/15 px-4 py-1.5 text-[12.5px] text-branco/70 hover:border-white/45">recolher ↑</button>
           </div>
         </div>
       )}
     </article>
   );
-});
+}
 
 function Inteiro({ i }: { i: Item }) {
   const a = i.abrir!;

@@ -1,23 +1,22 @@
 import movimentosLab from "./movimentos-lab.json";
 
-/* TÉRA · a etapa final, na ordem do contrato
-   Uma lista para decidir item por item, no pente fino. A ordem de leitura é a
-   do que o contrato pede (com o conceito na abertura). Cada etapa tem as mesmas
-   partes: o que temos, em movimento (o projeto é motion first), o que falta e,
-   quando ajuda, uma referência recolhida. Cada coisa aparece uma vez só; o que
-   já foi superado fica no Histórico, recolhido e sem validação.
-   Nada começa decidido: a decisão é da reunião. */
+/* TÉRA · a entrega final
+   O mapa da entrega: o brand book em 28 páginas, agrupadas em seções. Em cada
+   página, o que já temos (o que foi apresentado ao cliente conta como
+   aprovado; o que veio do laboratório é base) e as tarefas que faltam, cada
+   uma com o marco em que sai: Encontro 1 (seg 30/11), Encontro 2 (seg 7/12)
+   e a entrega final (sex 11/12). O andamento das tarefas fica no servidor
+   (/api/tarefas) e se acompanha na página Processo. */
 
-export type Decisao = "aprovado" | "ajustar" | "descartar" | "desenvolver";
-export type Origem = "Logo oficial" | "Entrega 1" | "Entrega 2" | "Laboratório" | "A desenvolver";
+export type Origem = "Logo oficial" | "Apresentado · Entrega 1" | "Apresentado · Entrega 2" | "Base · laboratório" | "Entrega 1" | "Entrega 2" | "Laboratório";
 export type Video = { src: string; cartaz?: string; titulo?: string };
 
-/* como o item se abre, no lugar */
+/* como o material se abre, no lugar */
 export type Abrir =
-  | { secao: string[] }              // seções da apresentação (ou do sistema), inteiras
+  | { secao: string[] }               // seções da apresentação (ou do sistema), inteiras
   | { capitulo: string; lab: string } // um capítulo do laboratório: a imagem inteira dele + o link
-  | { ferramenta: string }           // uma ferramenta: abre em outra aba
-  | { pagina: string }               // uma página deste site: abre em outra aba
+  | { ferramenta: string }            // uma ferramenta: abre em outra aba
+  | { pagina: string }                // uma página deste site: abre em outra aba
   | { video: string }
   | { imagem: string }
   | { serie: Video[] };
@@ -27,254 +26,249 @@ export type Item = {
   titulo: string;
   sobre?: string;
   origem: Origem;
-  previa?: string;                   // imagem ou .mp4
+  previa?: string;                    // imagem ou .mp4
   abrir?: Abrir;
-};
-export type Parte = "temos" | "movimento" | "falta" | "referencia";
-export type Grupo = { parte: Parte; nome?: string; sobre?: string; itens: Item[] };
-export type Etapa = { id: string; n: string; nome: string; pedido: string; sobre: string; grupos: Grupo[] };
-
-export const PARTES: Record<Parte, string> = {
-  temos: "O que temos",
-  movimento: "Em movimento",
-  falta: "O que falta",
-  referencia: "Referência",
+  aberto?: boolean;                   // já aparece inteiro, sem precisar clicar
 };
 
-export const DECISOES: Record<Decisao, { nome: string; sobre: string; cor: string; tecla: string }> = {
-  aprovado: { nome: "Aprovado", sobre: "Entra como está", cor: "#8fd19e", tecla: "1" },
-  ajustar: { nome: "Ajustar", sobre: "Entra, com ajustes", cor: "#e2b860", tecla: "2" },
-  descartar: { nome: "Descartar", sobre: "Não entra", cor: "#ef8a7a", tecla: "3" },
-  desenvolver: { nome: "Desenvolver", sobre: "Ainda não existe; é trabalho desta etapa", cor: "#8fb3ff", tecla: "4" },
+/* ------------------------------------------------------------------ */
+/* Os marcos e as tarefas                                               */
+/* ------------------------------------------------------------------ */
+export type Marco = "e1" | "e2" | "final";
+export const MARCOS: Record<Marco, { nome: string; data: string; dia: string; sobre: string }> = {
+  e1: { nome: "Encontro 1", data: "2026-11-30", dia: "seg 30/11", sobre: "A logo em movimento e os fundamentos com a logo oficial" },
+  e2: { nome: "Encontro 2", data: "2026-12-07", dia: "seg 7/12", sobre: "Os mockups animados, grafismos, imagem e o brand book em rascunho" },
+  final: { nome: "Entrega final", data: "2026-12-11", dia: "sex 11/12", sobre: "O brand book em PDF, os arquivos e o handoff" },
 };
-export const ORDEM_DECISOES: Decisao[] = ["aprovado", "ajustar", "descartar", "desenvolver"];
+export const ORDEM_MARCOS: Marco[] = ["e1", "e2", "final"];
 
+export type Estado = "fazer" | "andamento" | "pronto" | "bloqueado";
+export const ESTADOS: Record<Estado, { nome: string; cor: string }> = {
+  fazer: { nome: "A fazer", cor: "#9a9a96" },
+  andamento: { nome: "Em andamento", cor: "#e2b860" },
+  pronto: { nome: "Pronto", cor: "#8fd19e" },
+  bloqueado: { nome: "Bloqueado", cor: "#ef8a7a" },
+};
+export const ORDEM_ESTADOS: Estado[] = ["fazer", "andamento", "pronto", "bloqueado"];
+
+export type Tarefa = { id: string; titulo: string; marco: Marco; pagina?: string; sobre?: string };
+
+/* ------------------------------------------------------------------ */
+/* Os atalhos para o material                                            */
+/* ------------------------------------------------------------------ */
 export const LAB = "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app";
 const P = "/sistema/previas/";
 const C = "/sistema/capitulos/";
-const E1: Origem = "Entrega 1", E2: Origem = "Entrega 2", LB: Origem = "Laboratório", OF: Origem = "Logo oficial", NV: Origem = "A desenvolver";
+const A1: Origem = "Apresentado · Entrega 1", A2: Origem = "Apresentado · Entrega 2", BL: Origem = "Base · laboratório", OF: Origem = "Logo oficial";
 
-const sec = (id: string, titulo: string, secao: string[], origem: Origem, sobre?: string): Item =>
-  ({ id, titulo, sobre, origem, abrir: { secao }, previa: `${P}secao-${secao[0]}.jpg` });
+const sec = (id: string, titulo: string, secao: string[], origem: Origem, sobre?: string, aberto?: boolean): Item =>
+  ({ id, titulo, sobre, origem, aberto, abrir: { secao }, previa: `${P}secao-${secao[0]}.jpg` });
 const cap = (id: string, titulo: string, lab: string, sobre?: string): Item =>
-  ({ id, titulo, sobre, origem: LB, abrir: { capitulo: `${C}${id}.jpg`, lab }, previa: `${P}${id}.jpg` });
-const ferr = (id: string, titulo: string, url: string, sobre?: string): Item =>
-  ({ id, titulo, sobre, origem: LB, abrir: { ferramenta: url }, previa: `${P}${id}.jpg` });
+  ({ id, titulo, sobre, origem: BL, abrir: { capitulo: `${C}${id}.jpg`, lab }, previa: `${P}${id}.jpg` });
+const ferr = (id: string, titulo: string, url: string, sobre?: string, previa?: string): Item =>
+  ({ id, titulo, sobre, origem: BL, abrir: { ferramenta: url }, previa: previa ?? `${P}${id}.jpg` });
 const video = (id: string, titulo: string, src: string, origem: Origem, sobre?: string): Item =>
   ({ id, titulo, sobre, origem, abrir: { video: src }, previa: src });
-const falta = (id: string, titulo: string, sobre?: string): Item => ({ id, titulo, sobre, origem: NV });
 
-/* os estudos de movimento do laboratório (rodada 2), por movimento */
 type LabMov = { id: string; nome: string; sobre?: string; series: { nome: string; videos: Video[] }[] };
-const mov = (id: string): Item => {
+const mov = (id: string, origem: Origem = BL): Item => {
   const m = (movimentosLab as LabMov[]).find(x => x.id === id)!;
   const videos = m.series.flatMap(s => s.videos.map(v => ({ ...v, titulo: s.nome + (v.titulo ? " · " + v.titulo : "") })));
-  return {
-    id: `mov-${m.id}`, titulo: `${m.nome} · ${videos.length} vídeos`, origem: LB,
-    sobre: m.sobre, previa: videos[0]?.src, abrir: { serie: videos },
-  };
+  return { id: `mov-${m.id}`, titulo: `${m.nome} · ${videos.length} vídeos`, origem, sobre: m.sobre, previa: videos[0]?.src, abrir: { serie: videos } };
 };
 const MOV = LAB + "/biblioteca/arquivos/movimento/tera-bradesco_empilhada-25_";
 
-export const ETAPAS: Etapa[] = [
+/* ------------------------------------------------------------------ */
+/* O brand book: seções e páginas                                       */
+/* ------------------------------------------------------------------ */
+export type PaginaBB = { n: string; titulo: string; sobre?: string; temos?: Item[]; tarefas?: Tarefa[] };
+export type Secao = { id: string; nome: string; sobre: string; paginas: PaginaBB[] };
+
+const t = (id: string, titulo: string, marco: Marco, sobre?: string): Tarefa => ({ id, titulo, marco, sobre });
+
+export const SECOES: Secao[] = [
   {
-    id: "abertura", n: "0", nome: "Conceito e manifesto",
-    pedido: "Não está no contrato: a abertura do brand book",
-    sobre: "O conceito da identidade e o manifesto, como foram apresentados na Entrega 1. Para rediagramar e revisar para a fusão.",
-    grupos: [
-      { parte: "temos", itens: [
-        sec("conceito", "O conceito · da matéria à luz", ["conceito"], E1, "O geodo, a tese e o percurso em cinco frases."),
-        sec("manifesto", "O manifesto · uma identidade para espetáculos que ainda não existem", ["manifesto"], E1, "O texto ainda fala em dois caminhos."),
-      ]},
-      { parte: "falta", itens: [
-        falta("f-abertura", "Rediagramar o conceito e o manifesto, e revisar o texto para a fusão"),
-      ]},
+    id: "abertura", nome: "Abertura",
+    sobre: "A capa, o sumário, o conceito e o manifesto: o que a Téra é, antes da marca.",
+    paginas: [
+      { n: "1–2", titulo: "Capa e sumário", tarefas: [t("t-capa", "Diagramar a capa e o sumário", "e1")] },
+      { n: "3", titulo: "O conceito · da matéria à luz",
+        temos: [sec("conceito", "O conceito, como foi apresentado", ["conceito"], A1, undefined, true)],
+        tarefas: [t("t-conceito", "Rediagramar o conceito para o brand book", "e1")] },
+      { n: "4", titulo: "O manifesto",
+        temos: [sec("manifesto", "O manifesto, como foi apresentado", ["manifesto"], A1, undefined, true)],
+        tarefas: [t("t-manifesto", "Revisar o texto para a fusão e rediagramar", "e1")] },
     ],
   },
   {
-    id: "logo", n: "1.1", nome: "Logo e versões",
-    pedido: "Brand book · logo e versões",
-    sobre: "Só a logo aprovada em 23/11/2026: TÉRA com BRADESCO, horizontal e vertical, preta e branca. Os arquivos como foram recebidos; não se redesenha.",
-    grupos: [
-      { parte: "temos", itens: [
-        { ...sec("oficial-horizontal", "A logo oficial · horizontal", ["oficial-horizontal"], OF), sobre: "Branca sobre preto e preta sobre branco." },
-        { ...sec("oficial-vertical", "A logo oficial · vertical", ["oficial-vertical"], OF), sobre: "Branca sobre preto e preta sobre branco." },
-      ]},
-      { parte: "movimento", itens: [
-        falta("f-logo-mov", "Os três movimentos da logo, com os vetores oficiais", "Chapas, Matéria e Aparecimento, refeitos com a logo oficial. As gravações antigas estão na referência, abaixo."),
-      ]},
-      { parte: "falta", itens: [
-        falta("f-construcao", "A construção cotada e a justificativa do acento", "O acento da logo oficial tem um argumento próprio."),
-        falta("f-versoes", "As versões e o uso de cada uma"),
-      ]},
-      { parte: "referencia", nome: "Os movimentos gravados com a assinatura estudada", sobre: "Base para refazer com a oficial.", itens: [
-        video("ref-chapas", "Chapas", MOV + "chapas_16x9.mp4", LB),
-        video("ref-materia", "Matéria", MOV + "materia_16x9.mp4", LB),
-        video("ref-aparecimento", "Aparecimento", MOV + "aparecimento_16x9.mp4", LB),
-        { ...ferr("ref-assinatura", "A ferramenta Assinatura: compõe, mede e anima", "/laboratorio/#assinatura"), previa: `${P}tool-assinatura.jpg` },
-      ]},
+    id: "logo", nome: "A logo",
+    sobre: "A logo oficial de 23/11/2026, horizontal e vertical: a construção, as versões, as regras e o movimento.",
+    paginas: [
+      { n: "5", titulo: "A logo oficial",
+        temos: [
+          { ...sec("oficial-horizontal", "Horizontal · branca e preta", ["oficial-horizontal"], OF, "Os arquivos recebidos, sem alteração.", true) },
+          { ...sec("oficial-vertical", "Vertical · branca e preta", ["oficial-vertical"], OF, "Os arquivos recebidos, sem alteração.", true) },
+        ] },
+      { n: "6", titulo: "A construção e o acento", sobre: "O acento da logo oficial tem uma justificativa própria.",
+        tarefas: [t("t-construcao", "A construção cotada e a justificativa do acento", "e1")] },
+      { n: "7", titulo: "Versões e cores",
+        temos: [cap("lab-cor", "A cor da assinatura no laboratório", "/identidade/#cor")],
+        tarefas: [t("t-versoes", "As versões e as cores da logo (preto, branco, sobre imagem)", "e1")] },
+      { n: "8", titulo: "Área de proteção e reduções",
+        temos: [cap("lab-construcao", "A régua: unidade, espaço, proteção e mínimo", "/identidade/#construcao")],
+        tarefas: [t("t-protecao", "A área de proteção e as reduções com a logo oficial", "e1")] },
+      { n: "9", titulo: "A logo em movimento", sobre: "Chapas, Matéria e Aparecimento, com os vetores oficiais.",
+        temos: [
+          video("ref-chapas", "Chapas, com a assinatura estudada", MOV + "chapas_16x9.mp4", BL),
+          video("ref-materia", "Matéria, com a assinatura estudada", MOV + "materia_16x9.mp4", BL),
+          video("ref-aparecimento", "Aparecimento, com a assinatura estudada", MOV + "aparecimento_16x9.mp4", BL),
+          cap("lab-entradas", "As entradas: tempos e regras", "/movimento/#entradas"),
+        ],
+        tarefas: [
+          t("t-mov-chapas", "Chapas com os vetores oficiais", "e1"),
+          t("t-mov-materia", "Matéria com os vetores oficiais", "e1"),
+          t("t-mov-aparecimento", "Aparecimento com os vetores oficiais", "e1"),
+        ] },
+      { n: "10", titulo: "Com as outras marcas",
+        temos: [cap("lab-casa", "O convívio com a Casa Bradesco e o Bradesco", "/identidade/#casa")],
+        tarefas: [t("t-convivio", "Rever o convívio com a logo oficial", "e1")] },
+      { n: "11", titulo: "Usos corretos", tarefas: [t("t-usos-corretos", "Os usos corretos", "e1")] },
+      { n: "12", titulo: "Usos incorretos",
+        temos: [cap("lab-grid-regras", "As regras e o que não se faz", "/identidade/grid/#regras")],
+        tarefas: [t("t-usos-incorretos", "Os usos incorretos", "e1")] },
     ],
   },
   {
-    id: "tipografia", n: "1.2", nome: "Tipografia",
-    pedido: "Brand book · tipografia",
-    sobre: "A Tera-VF, a fonte criada para o Téra, e as duas famílias do sistema: Mundial e Indivisible. O que mais falta aqui é a forma de compor e os usos.",
-    grupos: [
-      { parte: "temos", itens: [
-        { id: "tera-vf", titulo: "Tera-VF · a fonte variável do Téra", origem: E2, abrir: { pagina: "/manual/lab/index.html" }, previa: `${P}e2-tera-vf.jpg`, sobre: "No Poster Lab. Falta confirmar o termo de uso para o cliente." },
-        sec("tipo-sistema", "Mundial e Indivisible · as famílias do sistema", ["tipo-sistema"], LB, "Mundial leve nos títulos e no texto; Indivisible na informação."),
-      ]},
-      { parte: "movimento", itens: [
-        mov("tipografica"),
-      ]},
-      { parte: "falta", itens: [
-        falta("f-composicao", "A composição tipográfica e os usos", "Hierarquia, escala, entrelinha, caixa-alta; como o texto convive com a logo."),
-      ]},
+    id: "tipografia", nome: "Tipografia",
+    sobre: "A Tera-VF, a fonte criada para o Téra, e as famílias do sistema, Mundial e Indivisible.",
+    paginas: [
+      { n: "13", titulo: "A Tera-VF",
+        temos: [
+          { ...sec("tera-vf", "A Tera-VF: construção, versões e a fonte inteira", ["manual"], A2, "O manual da fonte, como foi apresentado na Entrega 2.", true), previa: `${P}e2-manual.jpg` },
+          { id: "poster-lab", titulo: "Poster Lab · cartazes com a Tera-VF", origem: A2, abrir: { pagina: "/manual/lab/index.html" }, previa: `${P}e2-tera-vf.jpg` },
+        ],
+        tarefas: [t("t-tera-vf-termo", "Confirmar o termo de uso da Tera-VF para o cliente", "e1")] },
+      { n: "14", titulo: "Mundial e Indivisible",
+        temos: [sec("tipo-sistema", "As famílias do sistema", ["tipo-sistema"], BL, "Mundial leve nos títulos e no texto; Indivisible na informação.", true)],
+        tarefas: [t("t-licencas", "A lista das fontes de terceiros com as licenças", "final", "Mundial e Indivisible vêm do Adobe Fonts: o cliente precisa de licença própria.")] },
+      { n: "15", titulo: "Composição e hierarquia",
+        temos: [mov("tipografica")],
+        tarefas: [t("t-composicao", "A composição tipográfica e os usos: hierarquia, escala, convívio com a logo", "e1")] },
     ],
   },
   {
-    id: "paleta", n: "1.3", nome: "Paleta",
-    pedido: "Brand book · paleta",
-    sobre: "Tudo o que já foi proposto de cor, à vista, para alinhar a paleta revista.",
-    grupos: [
-      { parte: "temos", itens: [
-        sec("paleta-materia", "Matéria · Branco Cal, Preto Subsolo, Cimento, Terra, Corten, Ocre", ["materia-paleta"], E1),
-        sec("paleta-luz", "Luz · branco, preto e a luz em gradiente", ["luz-paleta"], E1),
-        cap("lab-cor", "A cor no laboratório", "/identidade/#cor"),
-        ferr("tool-cromatica", "Cromática · a cor de cada evento, da data e do nome", "/laboratorio/#cromatica"),
-      ]},
-      { parte: "movimento", itens: [
-        sec("capa-e2", "A luz em ressonância · capa da Entrega 2", ["capa-e2"], E2),
-        video("gradiente-capa", "O gradiente em movimento · capa", "/media/entrega2-capa.mp4", E2),
-        video("gradiente-peca", "O gradiente em movimento · peça", "/media/mockup-gradiente.mp4", E2),
-      ]},
-      { parte: "falta", itens: [
-        falta("f-paleta", "A paleta revista, com CMYK, RGB, HEX e Pantone"),
-      ]},
+    id: "paleta", nome: "Paleta",
+    sobre: "A cor da Téra: as paletas apresentadas, revistas, e os códigos.",
+    paginas: [
+      { n: "16", titulo: "A paleta",
+        temos: [
+          sec("paleta-materia", "Matéria · Branco Cal, Preto Subsolo, Cimento, Terra, Corten, Ocre", ["materia-paleta"], A1),
+          sec("paleta-luz", "Luz · branco, preto e a luz em gradiente", ["luz-paleta"], A1),
+          sec("capa-e2", "A luz em movimento · capa da Entrega 2", ["capa-e2"], A2),
+          ferr("tool-cromatica", "Cromática · a cor de cada evento", "/laboratorio/#cromatica"),
+        ],
+        tarefas: [t("t-paleta", "A paleta revista para a fusão", "e1")] },
+      { n: "17", titulo: "Os códigos", tarefas: [t("t-codigos", "CMYK, RGB, HEX e Pantone de cada cor", "e1")] },
     ],
   },
   {
-    id: "grid", n: "1.4", nome: "Grids e composição",
-    pedido: "Brand book · grids e composição",
-    sobre: "Para refazer com a logo oficial. Aqui só as regras, para testar se a nova construção as segue; as aplicações ficam de fora.",
-    grupos: [
-      { parte: "temos", nome: "As regras", itens: [
-        sec("defesa", "A matriz 1:1 e o ponto de perspectiva", ["defesa"], E2, "O módulo de 48 cm, a parede de 32 × 17, a diagonal de 45°."),
-        cap("lab-modulo", "O módulo e do módulo à peça", "/identidade/grid/#modulo"),
-        cap("lab-formatos", "O grid nos formatos: margens e campos", "/identidade/grid/#formatos"),
-        cap("lab-grid-regras", "As regras do grid e o que não se faz", "/identidade/grid/#regras"),
-      ]},
-      { parte: "movimento", itens: [
-        cap("lab-layouts", "Os layouts em movimento: tempos e entradas", "/movimento/#layouts"),
-      ]},
-      { parte: "falta", itens: [
-        falta("f-grid-teste", "Testar a construção da logo oficial nessas regras"),
-        falta("f-grid", "O grid refeito com a logo oficial"),
-      ]},
+    id: "grid", nome: "Grid e composição",
+    sobre: "A matriz da sala, o módulo e o grid nos formatos, refeitos com a logo oficial.",
+    paginas: [
+      { n: "18", titulo: "A matriz e o módulo",
+        temos: [
+          sec("defesa", "A matriz 1:1 e o ponto de perspectiva", ["defesa"], A2),
+          cap("lab-modulo", "O módulo e do módulo à peça", "/identidade/grid/#modulo"),
+        ],
+        tarefas: [t("t-grid-teste", "Testar a construção da logo oficial nas regras da matriz", "e1")] },
+      { n: "19", titulo: "O grid nos formatos",
+        temos: [cap("lab-formatos", "Margens e campos em cada formato", "/identidade/grid/#formatos")],
+        tarefas: [t("t-grid", "O grid refeito com a logo oficial", "e1")] },
+      { n: "20", titulo: "Composição e movimento nos layouts",
+        temos: [
+          cap("lab-composicoes", "As composições: evento, imagem, tipografia", "/identidade/grid/#possibilidades"),
+          cap("lab-layouts", "Os layouts em movimento", "/movimento/#layouts"),
+        ],
+        tarefas: [t("t-layouts", "As composições e o movimento nos layouts, com a logo oficial", "e2")] },
     ],
   },
   {
-    id: "grafismos", n: "1.5", nome: "Grafismos",
-    pedido: "Brand book · grafismos",
-    sobre: "Os grafismos vêm do laboratório, das aplicações já feitas e do conceito, não do moodboard. Os candidatos já existem em movimento.",
-    grupos: [
-      { parte: "movimento", nome: "Os candidatos", sobre: "Cada um com a peça de onde vem.", itens: [
-        mov("chapas"),
-        mov("materia"),
-        { ...ferr("pontos", "Pontos · a matéria em partículas", "/estudos/2/movimentos/"), previa: `${P}lab-pontos.jpg` },
-        mov("luz"),
-        mov("camera"),
-      ]},
-      { parte: "falta", itens: [
-        falta("f-grafismos", "O conjunto de grafismos e as regras de uso"),
-      ]},
+    id: "imagem", nome: "Grafismos e imagem",
+    sobre: "Os grafismos, tirados do laboratório e do conceito; a direção de imagem; o key visual.",
+    paginas: [
+      { n: "21", titulo: "Grafismos",
+        temos: [mov("chapas"), mov("materia"), ferr("pontos", "Pontos · a matéria em partículas", "/estudos/2/movimentos/", undefined, `${P}lab-pontos.jpg`), mov("luz"), mov("camera")],
+        tarefas: [t("t-grafismos", "O conjunto de grafismos e as regras de uso", "e2")] },
+      { n: "22", titulo: "Direção de imagem",
+        temos: [
+          sec("da-materia-a-luz-1", "“Da matéria à luz” · peças 1 a 5", ["v2-mockups-a"], A2),
+          sec("da-materia-a-luz-2", "“Da matéria à luz” · peças 6 a 10", ["v2-mockups-b"], A2),
+          ferr("tool-materia", "Matéria · a imagem em relevo e profundidade", "/laboratorio/#materia"),
+          sec("sala-mov", "A sala em movimento", ["sala"], A2),
+          video("orbita", "A órbita da sala (foto de Carol Cerejo)", LAB + "/comum/imagens/sala-orbita.mp4", BL),
+        ],
+        tarefas: [t("t-direcao", "A direção de imagem: o que se faz e o que não", "e2")] },
+      { n: "23", titulo: "Key visual",
+        temos: [ferr("tool-sala", "Sala · a câmera e as faces da tela", "/laboratorio/#sala")],
+        tarefas: [t("t-kv", "O key visual, em imagem e animado", "e2")] },
     ],
   },
   {
-    id: "imagem", n: "1.6", nome: "Direção de imagem e KVs",
-    pedido: "Brand book · direção de imagem e KVs",
-    sobre: "Uma área para entender antes de decidir: as peças onde a imagem já foi trabalhada. O que se avalia é o tratamento da imagem, não a logo que está nelas.",
-    grupos: [
-      { parte: "temos", itens: [
-        sec("da-materia-a-luz-1", "“Da matéria à luz” · peças 1 a 5", ["v2-mockups-a"], E2, "A sala e a matéria em relevo, com o título."),
-        sec("da-materia-a-luz-2", "“Da matéria à luz” · peças 6 a 10", ["v2-mockups-b"], E2),
-        ferr("tool-materia", "Matéria · a imagem em relevo, malha e profundidade", "/laboratorio/#materia", "A ferramenta que gera essas imagens."),
-        { id: "foto-sala", titulo: "A sala, em foto", origem: E1, previa: "/brand/capa-sala.jpg", abrir: { imagem: "/brand/capa-sala.jpg" } },
-        ferr("tool-sala", "Sala · a câmera e as faces da tela", "/laboratorio/#sala", "Para compor o KV na parede da sala."),
-      ]},
-      { parte: "movimento", itens: [
-        sec("sala-mov", "A sala em movimento", ["sala"], E2),
-        video("orbita", "A órbita da sala (foto de Carol Cerejo)", LAB + "/comum/imagens/sala-orbita.mp4", LB),
-      ]},
-      { parte: "falta", itens: [
-        falta("f-direcao", "A direção de imagem: o que se faz e o que não"),
-        falta("f-kv", "O key visual"),
-      ]},
+    id: "aplicacoes", nome: "Aplicações",
+    sobre: "Os mockups que o contrato pede, em imagem e em vídeo.",
+    paginas: [
+      { n: "24", titulo: "Painel 32K",
+        temos: [cap("lab-aplicacoes", "A Tela 1 e a sala, no laboratório", "/identidade/#aplicacoes")],
+        tarefas: [
+          t("t-32k-spec", "Receber do cliente a especificação do painel 32K", "e1"),
+          t("t-32k", "O mockup animado do painel 32K", "e2"),
+        ] },
+      { n: "25", titulo: "OOH digital", tarefas: [t("t-ooh", "O mockup animado do OOH digital", "e2")] },
+      { n: "26", titulo: "Reels e Stories 9:16", tarefas: [t("t-916", "O mockup animado 9:16", "e2")] },
+      { n: "27", titulo: "Post estático 4:5",
+        temos: [sec("mockups-logo1", "Porta, boné e gradiente (Logo 1)", ["v0-mockups"], A2)],
+        tarefas: [t("t-45", "O mockup 4:5, estático e animado", "e2")] },
     ],
   },
   {
-    id: "regras", n: "1.7", nome: "Regras de uso",
-    pedido: "Brand book · hierarquia, proporções, área de proteção, reduções, usos corretos e incorretos",
-    sobre: "A base existe no laboratório, feita para a assinatura estudada. Tudo para rever com a logo oficial.",
-    grupos: [
-      { parte: "temos", nome: "A base", itens: [
-        cap("lab-construcao", "A construção: unidade, espaço, proteção e mínimo", "/identidade/#construcao"),
-        cap("lab-casa", "Com as outras marcas: a Casa Bradesco e o Bradesco", "/identidade/#casa"),
-      ]},
-      { parte: "movimento", itens: [
-        cap("lab-entradas", "As entradas da logo: tempos e regras", "/movimento/#entradas"),
-      ]},
-      { parte: "falta", itens: [
-        falta("f-hierarquia", "Hierarquia e proporções"),
-        falta("f-protecao", "Área de proteção"),
-        falta("f-reducoes", "Reduções e tamanho mínimo"),
-        falta("f-cor-logo", "A cor da logo: preto, branco e sobre imagem"),
-        falta("f-usos-corretos", "Usos corretos"),
-        falta("f-usos-incorretos", "Usos incorretos"),
-      ]},
-    ],
-  },
-  {
-    id: "arquivos", n: "2", nome: "Arquivos-fonte",
-    pedido: "Arquivos abertos, organizados e nomeados",
-    sobre: "O pacote, na estrutura aprovada em 24/11. Cada linha depende de uma etapa do brand book.",
-    grupos: [
-      { parte: "falta", itens: [
-        falta("pk-brandbook", "O brand book em PDF, de 24 a 32 páginas"),
-        falta("pk-logo", "Logo e versões em AI, EPS, SVG e PDF, e em PNG transparente e JPG", "O exportador pelo Illustrator já existe. Depende da 1.1."),
-        falta("pk-layouts", "Layouts editáveis do sistema (AI)", "Depende da 1.4."),
-        falta("pk-kv", "Mockup · key visual"),
-        falta("pk-32k", "Mockup · painel 32K"),
-        falta("pk-ooh", "Mockup · OOH digital"),
-        falta("pk-916", "Mockup · Reels e Stories 9:16"),
-        falta("pk-45", "Mockup · peça estática social 4:5"),
-        falta("pk-tipo", "A Tera-VF e a lista das fontes de terceiros com as licenças", "Depende da 1.2."),
-        falta("pk-paleta", "A paleta com CMYK, RGB, HEX e Pantone", "Depende da 1.3."),
-        falta("pk-assets", "Grafismos, ícones, imagens e demais assets", "Depende da 1.5 e da 1.6."),
-      ]},
-      { parte: "referencia", nome: "O que já existe de aplicação e de arquivo", sobre: "Feito com as marcas anteriores; serve de base.", itens: [
-        cap("lab-aplicacoes", "Aplicações no laboratório: a Tela 1, a sala, os formatos", "/identidade/#aplicacoes"),
-        cap("lab-composicoes", "As composições: evento, imagem, tipografia", "/identidade/grid/#possibilidades"),
-        sec("mockups-logo1", "Porta, boné e gradiente (Logo 1)", ["v0-mockups"], E2),
-        ferr("lab-biblioteca", "A biblioteca do laboratório: os arquivos e a regra de nomes", "/biblioteca/"),
-      ]},
-    ],
-  },
-  {
-    id: "handoff", n: "3", nome: "Handoff",
-    pedido: "Uma chamada de até 60 minutos com o time do cliente",
-    sobre: "A chamada é sua. Daqui sai o roteiro e o índice de links.",
-    grupos: [
-      { parte: "falta", itens: [
-        falta("f-handoff", "O roteiro da chamada e o índice de links do pacote"),
-      ]},
+    id: "fechamento", nome: "Fechamento",
+    sobre: "A última página do livro e o pacote de arquivos, na estrutura aprovada em 24/11.",
+    paginas: [
+      { n: "28", titulo: "Arquivos e créditos", tarefas: [t("t-creditos", "A página de arquivos e créditos", "final")] },
     ],
   },
 ];
 
+/* as tarefas que não são de uma página: o livro inteiro e o pacote */
+export const TAREFAS_GERAIS: Tarefa[] = [
+  t("t-esqueleto", "O esqueleto do brand book: as 28 páginas com títulos e grid", "e1"),
+  t("t-rascunho", "O brand book completo em rascunho", "e2"),
+  t("t-ajustes", "Os ajustes pedidos no Encontro 2", "final"),
+  t("t-pdf", "O brand book final em PDF, para tela e para impressão", "final"),
+  t("t-pk-logo", "Pacote · logo em AI, EPS, PDF, SVG, PNG e JPG", "final", "O exportador pelo Illustrator já existe."),
+  t("t-pk-layouts", "Pacote · layouts editáveis em AI", "final"),
+  t("t-pk-mockups", "Pacote · mockups em imagem e vídeo", "final"),
+  t("t-pk-movimento", "Pacote · os movimentos em MP4", "final"),
+  t("t-pk-tipo", "Pacote · a Tera-VF e a lista de licenças", "final"),
+  t("t-pk-paleta", "Pacote · a paleta em PDF e ASE", "final"),
+  t("t-pk-assets", "Pacote · grafismos, ícones e imagens", "final"),
+  t("t-pk-leia", "Pacote · o índice (00_leia.pdf) e a regra de nomes", "final"),
+  t("t-conferencia", "Conferir o pacote com a lista do contrato", "final"),
+  t("t-handoff", "O roteiro do handoff e o índice de links", "final"),
+];
+
+export const TODAS_AS_TAREFAS: Tarefa[] = [
+  ...SECOES.flatMap(s => s.paginas.flatMap(p => (p.tarefas ?? []).map(x => ({ ...x, pagina: `p. ${p.n} · ${p.titulo}` })))),
+  ...TAREFAS_GERAIS,
+];
+export const secaoPorId = (id: string) => SECOES.find(s => s.id === id);
+export const rotaSecao = (s: Secao) => `/secao/${s.id}`;
+export const paginasDe = (s: Secao) => `p. ${s.paginas[0].n.split("–")[0]}–${s.paginas[s.paginas.length - 1].n.split("–").pop()}`;
+
 /* ------------------------------------------------------------------ */
-/* O histórico: o que veio antes, recolhido, sem validação              */
+/* O histórico: o que veio antes, recolhido                             */
 /* ------------------------------------------------------------------ */
+const E1: Origem = "Entrega 1", E2: Origem = "Entrega 2";
 export type Historico = { nome: string; itens: Item[] }[];
 export const HISTORICO: Historico = [
   { nome: "As apresentações", itens: [
@@ -307,7 +301,3 @@ export const HISTORICO: Historico = [
     { ...ferr("h-manual-lab", "O manual em folhas, para PDF", "/manual-tera-bradesco/"), previa: `${P}lab-manual.jpg` },
   ]},
 ];
-
-export const etapaPorId = (id: string) => ETAPAS.find(e => e.id === id);
-export const itensDe = (e: Etapa) => e.grupos.filter(g => g.parte !== "referencia").flatMap(g => g.itens);
-export const rota = (e: Etapa) => `/etapa/${e.id}`;

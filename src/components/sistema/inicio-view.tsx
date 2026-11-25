@@ -1,82 +1,71 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { DECISOES, ETAPAS, ORDEM_DECISOES, rota } from "@/lib/sistema/itens";
-import { textoDaAta, useContagens, useRevisao } from "./revisao";
+import { MARCOS, ORDEM_MARCOS, SECOES, paginasDe, rotaSecao } from "@/lib/sistema/itens";
+import { diasAte, useAndamento, usePorMarco } from "./revisao";
+import { Progresso } from "./tarefa";
 
 export function InicioView() {
-  const { por, total } = useContagens();
-  const { de, nome, trocarNome, estado } = useRevisao();
-  const [copiado, setCopiado] = useState(false);
-  const feitos = total.total - total.validar;
-
-  const copiar = async () => {
-    const t = textoDaAta(de);
-    try { await navigator.clipboard.writeText(t); setCopiado(true); setTimeout(() => setCopiado(false), 2000); }
-    catch {
-      const u = URL.createObjectURL(new Blob([t], { type: "text/markdown" }));
-      const l = document.createElement("a"); l.href = u; l.download = "tera-pente-fino.md"; l.click(); URL.revokeObjectURL(u);
-    }
-  };
-
+  const por = usePorMarco();
+  const { montado } = useAndamento();
   return (
     <main className="px-5 pb-32 md:px-8">
       <section className="max-w-[880px] py-12 md:py-16">
         <p className="font-neue-montreal-mono text-[12px] uppercase tracking-[0.12em] text-branco/40">Etapa final · Téra Bradesco</p>
         <h1 className="mt-4 text-[40px] leading-[1.04] tracking-[-0.02em] md:text-[58px]">Da matéria à luz</h1>
         <p className="mt-7 text-[17px] leading-relaxed text-branco/70">
-          Tudo o que construímos nas entregas e no laboratório, na ordem em que o brand book
-          vai ser escrito — logo, tipografia, cor, grid, grafismos, imagem e as regras que seguram tudo. Em
-          movimento desde o primeiro quadro.
+          A entrega final, página por página: o brand book de 28 páginas, com tudo o que já construímos nas
+          entregas e no laboratório — logo, tipografia, cor, grid, grafismos, imagem e as regras que seguram
+          tudo. Em movimento desde o primeiro quadro.
         </p>
         <p className="mt-4 text-[17px] leading-relaxed text-branco/70">
-          Cada peça pede uma decisão: aprovar, ajustar, descartar ou desenvolver. É daqui que sai a entrega final.
+          O que já foi apresentado está aprovado. O que falta está no processo, com o encontro em que sai.
         </p>
-        <div className="mt-9 flex flex-wrap items-center gap-3">
-          <Link href={rota(ETAPAS[0])} className="rounded-full bg-branco px-5 py-2.5 text-[14px] text-preto hover:bg-white/85">Começar pelo conceito →</Link>
-          <span className="font-neue-montreal-mono text-[11.5px] text-branco/45">↑ ↓ passam de item · 1 a 4 decidem · Enter abre a peça · N nota</span>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link href={rotaSecao(SECOES[0])} className="rounded-full bg-branco px-5 py-2.5 text-[14px] text-preto hover:bg-white/85">Abrir o brand book →</Link>
+          <Link href="/processo" className="rounded-full border border-white/20 px-5 py-2.5 text-[14px] hover:border-white/50">Ver o processo</Link>
         </div>
       </section>
 
-      <section className="grid gap-10 border-t border-white/10 py-10 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <ol className="divide-y divide-white/8 border-y border-white/8">
-          {ETAPAS.map(e => {
-            const c = por[e.id];
-            const pronto = c.total > 0 && c.validar === 0;
+      <section className="border-t border-white/10 py-10">
+        <h2 className="mb-5 text-[13px] uppercase tracking-[0.16em] text-branco/60">O calendário</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {ORDEM_MARCOS.map(m => {
+            const c = por[m];
+            const d = montado ? diasAte(MARCOS[m].data) : -1;
             return (
-              <li key={e.id}>
-                <Link href={rota(e)} className="grid grid-cols-[48px_minmax(0,1fr)_auto] items-baseline gap-4 px-2 py-4 transition hover:bg-white/[0.03]">
-                  <span className="font-neue-montreal-mono text-[13px] text-branco/45">{e.n}</span>
-                  <span>
-                    <span className="block text-[17px]">{e.nome}</span>
-                    <span className="block text-[12.5px] text-branco/45">{e.pedido}</span>
-                  </span>
-                  <span className={`font-neue-montreal-mono text-[12px] ${pronto ? "text-[#8fd19e]" : "text-branco/45"}`}>{pronto ? "✓ " : ""}{c.total - c.validar}/{c.total}</span>
-                </Link>
-              </li>
+              <Link key={m} href={`/processo#${m}`} className="rounded-xl border border-white/10 p-5 transition hover:border-white/30">
+                <p className="font-neue-montreal-mono text-[11px] text-branco/45">{MARCOS[m].dia}{d >= 0 ? ` · ${d === 0 ? "hoje" : `em ${d} dia${d > 1 ? "s" : ""}`}` : ""}</p>
+                <p className="mt-1 text-[20px]">{MARCOS[m].nome}</p>
+                <p className="mt-1.5 text-[13px] leading-snug text-branco/55">{MARCOS[m].sobre}</p>
+                <div className="mt-4"><Progresso c={c} /></div>
+                <p className="mt-1.5 font-neue-montreal-mono text-[11px] text-branco/50">{c.pronto} de {c.total} tarefas prontas</p>
+              </Link>
             );
           })}
-        </ol>
+        </div>
+      </section>
 
-        <div className="flex flex-col gap-4 self-start rounded-xl border border-white/10 p-5">
-          <div className="flex items-baseline justify-between">
-            <p className="text-[15px]">A decisão</p>
-            <span className="font-neue-montreal-mono text-[11px] text-branco/50">{feitos} de {total.total}</span>
-          </div>
-          <ul className="flex flex-col gap-1.5 text-[13px]">
-            <li className="flex justify-between text-branco/60"><span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full border border-white/50" />A validar</span><span>{total.validar}</span></li>
-            {ORDEM_DECISOES.map(o => (
-              <li key={o} className="flex justify-between text-branco/60">
-                <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full" style={{ background: DECISOES[o].cor }} />{DECISOES[o].nome}</span><span>{total[o]}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="flex flex-wrap gap-2 pt-1">
-            <button type="button" onClick={copiar} className="rounded-full bg-branco px-4 py-2 text-[13px] text-preto hover:bg-white/85">{copiado ? "Ata copiada" : "Copiar a ata"}</button>
-            <button type="button" onClick={trocarNome} className="rounded-full border border-white/20 px-4 py-2 text-[13px] hover:border-white/50">{nome ? `Você: ${nome}` : "Informar seu nome"}</button>
-          </div>
-          <p className="text-[11.5px] leading-relaxed text-branco/40">{estado === "erro" ? "Sem conexão com o servidor: as decisões não estão sendo salvas." : "As decisões ficam salvas no site, assinadas com o nome de quem decidiu. Todo mundo vê a mesma lista."}</p>
+      <section className="border-t border-white/10 py-10">
+        <h2 className="mb-5 text-[13px] uppercase tracking-[0.16em] text-branco/60">O brand book · 28 páginas</h2>
+        <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 xl:grid-cols-4">
+          {SECOES.map(s => (
+            <div key={s.id}>
+              <Link href={rotaSecao(s)} className="group flex items-baseline justify-between gap-3 border-b border-white/15 pb-2">
+                <span className="text-[17px] group-hover:underline group-hover:underline-offset-4">{s.nome}</span>
+                <span className="font-neue-montreal-mono text-[11px] text-branco/40">{paginasDe(s)}</span>
+              </Link>
+              <ol className="mt-2 space-y-1">
+                {s.paginas.map(p => (
+                  <li key={p.n}>
+                    <Link href={`${rotaSecao(s)}#p${p.n}`} className="flex gap-3 text-[13px] text-branco/60 hover:text-branco">
+                      <span className="w-9 shrink-0 font-neue-montreal-mono text-[11px] text-branco/35">{p.n}</span>{p.titulo}
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
         </div>
       </section>
     </main>

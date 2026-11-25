@@ -1,24 +1,33 @@
 "use client";
 
 /* A moldura do site: o cabeçalho fixo (a logo vertical, que sempre volta ao
-   início; onde se está; o andamento; anterior e próximo) e o índice lateral
-   com a ordem de leitura, que é a do contrato. */
+   início; onde se está; o próximo encontro; anterior e próximo) e o índice
+   lateral com o brand book, o processo e o histórico. */
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ETAPAS, rota } from "@/lib/sistema/itens";
-import { useContagens, useRevisao } from "./revisao";
+import { MARCOS, ORDEM_MARCOS, SECOES, paginasDe, rotaSecao } from "@/lib/sistema/itens";
+import { diasAte, useAndamento, usePorMarco } from "./revisao";
 
 export function Moldura({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
-  const { por, total } = useContagens();
-  const { estado, nome, trocarNome } = useRevisao();
-  const i = ETAPAS.findIndex(e => caminho === rota(e));
-  const atual = i >= 0 ? ETAPAS[i] : undefined;
-  const ant = i > 0 ? ETAPAS[i - 1] : undefined;
-  const prox = i >= 0 && i < ETAPAS.length - 1 ? ETAPAS[i + 1] : undefined;
-  const onde = atual ? `${atual.n} · ${atual.nome}` : caminho === "/historico" ? "Histórico" : "Início";
-  const feitos = total.total - total.validar;
+  const { conexao, nome, trocarNome, montado } = useAndamento();
+  const por = usePorMarco();
+  const i = SECOES.findIndex(s => caminho === rotaSecao(s));
+  const atual = i >= 0 ? SECOES[i] : undefined;
+  const ant = i > 0 ? SECOES[i - 1] : undefined;
+  const prox = i >= 0 && i < SECOES.length - 1 ? SECOES[i + 1] : undefined;
+  const onde = atual ? `${atual.nome} · ${paginasDe(atual)}` : caminho === "/processo" ? "O processo" : caminho === "/historico" ? "Histórico" : "Início";
+  const proximo = montado ? ORDEM_MARCOS.find(m => diasAte(MARCOS[m].data) >= 0) : ORDEM_MARCOS[0];
+  const d = montado && proximo ? diasAte(MARCOS[proximo].data) : null;
+
+  const item = (href: string, a: boolean, rotulo: React.ReactNode, lado?: React.ReactNode) => (
+    <Link key={href} href={href} aria-current={a ? "page" : undefined}
+          className={`flex items-baseline gap-3 rounded-lg px-3 py-2 transition ${a ? "bg-white/10" : "hover:bg-white/5"}`}>
+      <span className={`flex-1 text-[13.5px] leading-snug ${a ? "text-branco" : "text-branco/70"}`}>{rotulo}</span>
+      {lado && <span className="shrink-0 font-neue-montreal-mono text-[10.5px] text-branco/35">{lado}</span>}
+    </Link>
+  );
 
   return (
     <div className="min-h-screen bg-preto text-branco">
@@ -32,43 +41,32 @@ export function Moldura({ children }: { children: React.ReactNode }) {
           <p className="font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/40">Etapa final · Téra Bradesco</p>
           <p className="truncate text-[15px] text-branco">{onde}</p>
         </div>
-        <span className="hidden shrink-0 font-neue-montreal-mono text-[11px] text-branco/50 sm:block">{feitos} de {total.total} decididos</span>
-        <button type="button" onClick={trocarNome} title="Trocar o nome" className="hidden shrink-0 items-center gap-1.5 font-neue-montreal-mono text-[11px] text-branco/50 hover:text-branco md:flex">
-          <span className="h-1.5 w-1.5 rounded-full" style={{ background: estado === "erro" ? "#ef8a7a" : estado === "salvando" || estado === "carregando" ? "#e2b860" : "#8fd19e" }} />
-          {estado === "erro" ? "sem conexão" : estado === "salvando" ? "salvando…" : estado === "carregando" ? "carregando…" : "salvo"}{nome ? ` · ${nome}` : ""}
+        {proximo && (
+          <Link href={`/processo#${proximo}`} className="hidden shrink-0 text-right sm:block">
+            <span className="block font-neue-montreal-mono text-[10px] uppercase tracking-[0.12em] text-branco/40">{MARCOS[proximo].nome} · {MARCOS[proximo].dia}</span>
+            <span className="block font-neue-montreal-mono text-[11.5px] text-branco/75">{d === null ? "" : d === 0 ? "hoje · " : `em ${d} dia${d > 1 ? "s" : ""} · `}{por[proximo].pronto}/{por[proximo].total} prontas</span>
+          </Link>
+        )}
+        <button type="button" onClick={trocarNome} title="Trocar o nome" className="hidden shrink-0 items-center gap-1.5 font-neue-montreal-mono text-[11px] text-branco/50 hover:text-branco lg:flex">
+          <span className="h-1.5 w-1.5 rounded-full" style={{ background: conexao === "erro" ? "#ef8a7a" : conexao === "salvo" ? "#8fd19e" : "#e2b860" }} />
+          {conexao === "erro" ? "sem conexão" : conexao === "salvando" ? "salvando…" : conexao === "carregando" ? "carregando…" : "salvo"}{nome ? ` · ${nome}` : ""}
         </button>
         <div className="flex shrink-0 items-center gap-1.5">
-          {ant ? <Link href={rota(ant)} title={`${ant.n} ${ant.nome}`} className="rounded-full border border-white/15 px-3 py-1.5 text-[12.5px] text-branco/75 hover:border-white/45 hover:text-branco">← {ant.n}</Link>
-               : <span className="rounded-full border border-white/5 px-3 py-1.5 text-[12.5px] text-branco/20">←</span>}
-          {prox ? <Link href={rota(prox)} title={`${prox.n} ${prox.nome}`} className="rounded-full bg-branco px-3 py-1.5 text-[12.5px] text-preto hover:bg-white/85">{prox.n} →</Link>
-                : !atual ? <Link href={rota(ETAPAS[0])} className="rounded-full bg-branco px-3 py-1.5 text-[12.5px] text-preto hover:bg-white/85">Começar →</Link>
-                : <Link href="/" className="rounded-full bg-branco px-3 py-1.5 text-[12.5px] text-preto hover:bg-white/85">Fim · ata →</Link>}
+          {ant && <Link href={rotaSecao(ant)} title={ant.nome} className="rounded-full border border-white/15 px-3 py-1.5 text-[12.5px] text-branco/75 hover:border-white/45 hover:text-branco">←</Link>}
+          {prox ? <Link href={rotaSecao(prox)} title={prox.nome} className="rounded-full bg-branco px-3 py-1.5 text-[12.5px] text-preto hover:bg-white/85">{prox.nome} →</Link>
+                : !atual ? <Link href={rotaSecao(SECOES[0])} className="rounded-full bg-branco px-3 py-1.5 text-[12.5px] text-preto hover:bg-white/85">Brand book →</Link>
+                : <Link href="/processo" className="rounded-full bg-branco px-3 py-1.5 text-[12.5px] text-preto hover:bg-white/85">Processo →</Link>}
         </div>
       </header>
 
       <aside className="fixed bottom-0 left-0 top-[72px] z-30 hidden w-[264px] overflow-y-auto border-r border-white/10 bg-preto px-3 py-5 lg:block">
-        <p className="px-3 pb-3 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">A ordem do contrato</p>
-        <nav aria-label="Etapas">
-          {ETAPAS.map(e => {
-            const c = por[e.id];
-            const a = caminho === rota(e);
-            const pronto = c.total > 0 && c.validar === 0;
-            return (
-              <Link key={e.id} href={rota(e)} aria-current={a ? "page" : undefined}
-                    className={`flex items-baseline gap-3 rounded-lg px-3 py-2 transition ${a ? "bg-white/10" : "hover:bg-white/5"}`}>
-                <span className="w-7 shrink-0 font-neue-montreal-mono text-[11px] text-branco/40">{e.n}</span>
-                <span className={`flex-1 text-[13.5px] leading-snug ${a ? "text-branco" : "text-branco/70"}`}>{e.nome}</span>
-                <span className={`shrink-0 font-neue-montreal-mono text-[10.5px] ${pronto ? "text-[#8fd19e]" : "text-branco/35"}`}>
-                  {pronto ? "✓" : `${c.total - c.validar}/${c.total}`}
-                </span>
-              </Link>
-            );
-          })}
+        <nav aria-label="Navegação">
+          {item("/", caminho === "/", "Início")}
+          {item("/processo", caminho === "/processo", "O processo", proximo ? `${por[proximo].pronto}/${por[proximo].total}` : undefined)}
+          <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">O brand book</p>
+          {SECOES.map(s => item(rotaSecao(s), caminho === rotaSecao(s), s.nome, paginasDe(s)))}
           <div className="my-3 h-px bg-white/10" />
-          <Link href="/historico" className={`flex items-baseline gap-3 rounded-lg px-3 py-2 transition ${caminho === "/historico" ? "bg-white/10" : "hover:bg-white/5"}`}>
-            <span className="w-7 shrink-0 font-neue-montreal-mono text-[11px] text-branco/40">—</span>
-            <span className="flex-1 text-[13.5px] text-branco/50">Histórico (recolhido)</span>
-          </Link>
+          {item("/historico", caminho === "/historico", <span className="text-branco/50">Histórico (recolhido)</span>)}
         </nav>
       </aside>
 

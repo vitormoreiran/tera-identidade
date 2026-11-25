@@ -1,121 +1,97 @@
 "use client";
 
-/* A validação da reunião: a decisão e a nota de cada item, guardadas no
-   servidor (/api/registros), com o nome de quem decidiu e quando. Todo mundo
-   vê o mesmo; a página busca de novo a cada 20 s e quando volta ao foco.
-
-   As respostas dadas antes, quando tudo ficava só no navegador, sobem sozinhas
-   na primeira vez que a pessoa abre o site com o nome informado. */
+/* O andamento da entrega: o estado e a nota de cada tarefa, guardados no
+   servidor (/api/tarefas), com o nome de quem mudou e quando. Todo mundo vê o
+   mesmo; a página busca de novo a cada 20 s e quando volta ao foco. */
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { DECISOES, ETAPAS, PARTES, itensDe, type Decisao, type Etapa } from "@/lib/sistema/itens";
+import { ORDEM_MARCOS, TODAS_AS_TAREFAS, type Estado, type Marco, type Tarefa } from "@/lib/sistema/itens";
 
-export type Registro = { d?: Decisao; nota?: string; quem?: string; quando?: string };
+export type Registro = { s?: Estado; nota?: string; quem?: string; quando?: string };
 type Registros = Record<string, Registro>;
-export type Estado = "carregando" | "salvo" | "salvando" | "erro";
+export type Conexao = "carregando" | "salvo" | "salvando" | "erro";
 type Ctx = {
-  registros: Registros;
   de: (id: string) => Registro;
-  decidir: (id: string, d: Decisao | undefined) => void;
+  mudarEstado: (id: string, s: Estado) => void;
   anotar: (id: string, nota: string) => void;
   nome: string;
   trocarNome: () => void;
-  estado: Estado;
+  conexao: Conexao;
+  montado: boolean;           // as datas relativas ("em 5 dias") só depois de montar
 };
 
 const C = createContext<Ctx | null>(null);
-const ANTIGO = "tera-etapa-final-pente-fino-v1";     // as decisões de antes, só no navegador
 const NOME = "tera-pente-fino-nome";
 
-export function RevisaoProvider({ children }: { children: React.ReactNode }) {
+export function AndamentoProvider({ children }: { children: React.ReactNode }) {
   const [registros, setRegistros] = useState<Registros>({});
   const [nome, setNome] = useState("");
   const [pedindoNome, setPedindoNome] = useState(false);
-  const [estado, setEstado] = useState<Estado>("carregando");
+  const [conexao, setConexao] = useState<Conexao>("carregando");
+  const [montado, setMontado] = useState(false);
   const pendentes = useRef(0);
   const depoisDoNome = useRef<((n: string) => void) | null>(null);
+  const atuais = useRef<Registros>({});
+  useEffect(() => { atuais.current = registros; }, [registros]);
 
   const buscar = useCallback(async () => {
     try {
-      const r = await fetch("/api/registros", { cache: "no-store" });
+      const r = await fetch("/api/tarefas", { cache: "no-store" });
       if (!r.ok) throw new Error(String(r.status));
-      const { registros: srv } = (await r.json()) as { registros: Registros };
-      // enquanto há gravações a caminho, não atropela o que está na tela
-      if (pendentes.current === 0) { setRegistros(srv); setEstado("salvo"); }
-      return srv;
-    } catch { setEstado("erro"); return null; }
+      const { tarefas } = (await r.json()) as { tarefas: Registros };
+      if (pendentes.current === 0) { setRegistros(tarefas); setConexao("salvo"); }
+    } catch { setConexao("erro"); }
   }, []);
 
   const gravar = useCallback(async (id: string, r: Registro, quem: string) => {
-    pendentes.current++; setEstado("salvando");
+    pendentes.current++; setConexao("salvando");
     try {
-      const resp = await fetch("/api/registros", {
+      const resp = await fetch("/api/tarefas", {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, d: r.d ?? null, nota: r.nota ?? "", quem }),
+        body: JSON.stringify({ id, s: r.s ?? null, nota: r.nota ?? "", quem }),
       });
       if (!resp.ok) throw new Error(String(resp.status));
       const { registro } = (await resp.json()) as { registro: Registro };
-      setRegistros(prev => {
-        const novo = { ...prev };
-        if (!registro.d && !registro.nota) delete novo[id]; else novo[id] = registro;
-        return novo;
-      });
-      pendentes.current--; if (pendentes.current === 0) setEstado("salvo");
-      return true;
-    } catch { pendentes.current--; setEstado("erro"); return false; }
+      setRegistros(prev => ({ ...prev, [id]: registro }));
+      pendentes.current--; if (pendentes.current === 0) setConexao("salvo");
+    } catch { pendentes.current--; setConexao("erro"); }
   }, []);
 
-  // ao abrir: o nome guardado, os registros do servidor e a subida das respostas antigas
   useEffect(() => {
-    let n = "";
-    try { n = localStorage.getItem(NOME) ?? ""; } catch {}
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (n) setNome(n);
-    (async () => {
-      const srv = await buscar();
-      if (!srv) return;
-      let antigos: Registros = {};
-      try { antigos = JSON.parse(localStorage.getItem(ANTIGO) ?? "{}"); } catch {}
-      const subir = Object.entries(antigos).filter(([id, r]) => (r.d || r.nota) && !srv[id]);
-      if (!subir.length) return;
-      const enviar = async (quem: string) => {
-        const ok = await Promise.all(subir.map(([id, r]) => gravar(id, r, quem)));
-        if (ok.every(Boolean)) { try { localStorage.removeItem(ANTIGO); } catch {} }
-      };
-      if (n) enviar(n); else { depoisDoNome.current = enviar; setPedindoNome(true); }
-    })();
+    try {
+      const n = localStorage.getItem(NOME);
+      // ler o localStorage só depois de montar, para não divergir do HTML do servidor
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (n) setNome(n);
+    } catch {}
+    setMontado(true);
+    buscar();
     const t = setInterval(buscar, 20000);
     const foco = () => buscar();
     window.addEventListener("focus", foco);
     return () => { clearInterval(t); window.removeEventListener("focus", foco); };
-  }, [buscar, gravar]);
+  }, [buscar]);
 
-  // sem nome, pergunta antes de gravar
   const comNome = useCallback((f: (quem: string) => void) => {
     if (nome) f(nome);
     else { depoisDoNome.current = f; setPedindoNome(true); }
   }, [nome]);
 
-  // o estado mais recente, para quem grava depois (ex.: depois de pedir o nome)
-  const atuais = useRef<Registros>({});
-  useEffect(() => { atuais.current = registros; }, [registros]);
-
   const mudar = useCallback((id: string, f: (r: Registro) => Registro) => {
     comNome(quem => {
       const final = f(atuais.current[id] ?? {});
-      const novo = { ...atuais.current };
-      if (!final.d && !final.nota) delete novo[id]; else novo[id] = { ...final, quem };
+      const novo = { ...atuais.current, [id]: { ...final, quem } };
       atuais.current = novo;
       setRegistros(novo);
       gravar(id, final, quem);
     });
   }, [comNome, gravar]);
 
-  const decidir = useCallback((id: string, d: Decisao | undefined) => mudar(id, r => ({ d, nota: r.nota })), [mudar]);
+  const mudarEstado = useCallback((id: string, s: Estado) => mudar(id, r => ({ s, nota: r.nota })), [mudar]);
   const anotar = useCallback((id: string, nota: string) => {
-    if ((registros[id]?.nota ?? "") === nota) return;
-    mudar(id, r => ({ d: r.d, nota: nota || undefined }));
-  }, [mudar, registros]);
+    if ((atuais.current[id]?.nota ?? "") === nota) return;
+    mudar(id, r => ({ s: r.s, nota: nota || undefined }));
+  }, [mudar]);
   const de = useCallback((id: string) => registros[id] ?? {}, [registros]);
   const trocarNome = useCallback(() => setPedindoNome(true), []);
 
@@ -129,7 +105,7 @@ export function RevisaoProvider({ children }: { children: React.ReactNode }) {
     f?.(limpo);
   };
 
-  const v = useMemo(() => ({ registros, de, decidir, anotar, nome, trocarNome, estado }), [registros, de, decidir, anotar, nome, trocarNome, estado]);
+  const v = useMemo(() => ({ de, mudarEstado, anotar, nome, trocarNome, conexao, montado }), [de, mudarEstado, anotar, nome, trocarNome, conexao, montado]);
   return (
     <C.Provider value={v}>
       {children}
@@ -143,8 +119,8 @@ function PedirNome({ atual, aoConfirmar, aoCancelar }: { atual: string; aoConfir
   return (
     <div role="dialog" aria-modal="true" aria-label="Seu nome" className="fixed inset-0 z-[60] flex items-center justify-center bg-preto/80 p-5 backdrop-blur-sm">
       <form onSubmit={e => { e.preventDefault(); aoConfirmar(v); }} className="w-full max-w-[420px] rounded-xl border border-white/15 bg-[#121211] p-6">
-        <p className="text-[18px]">Quem está decidindo?</p>
-        <p className="mt-2 text-[13px] leading-relaxed text-branco/55">Cada decisão fica salva no site, assinada com o seu nome. Você só informa uma vez neste navegador.</p>
+        <p className="text-[18px]">Quem está atualizando?</p>
+        <p className="mt-2 text-[13px] leading-relaxed text-branco/55">Cada mudança fica salva no site, assinada com o seu nome. Você só informa uma vez neste navegador.</p>
         <input autoFocus value={v} onChange={e => setV(e.target.value)} placeholder="Seu nome" maxLength={60}
                className="mt-5 w-full rounded-lg border border-white/15 bg-transparent px-3 py-2.5 text-[15px] text-branco placeholder:text-branco/30 focus:border-white/45 focus:outline-none" />
         <div className="mt-5 flex justify-end gap-2">
@@ -156,51 +132,30 @@ function PedirNome({ atual, aoConfirmar, aoCancelar }: { atual: string; aoConfir
   );
 }
 
-export function useRevisao() {
+export function useAndamento() {
   const c = useContext(C);
-  if (!c) throw new Error("useRevisao fora do RevisaoProvider");
+  if (!c) throw new Error("useAndamento fora do AndamentoProvider");
   return c;
 }
 
-export type Contagem = Record<Decisao | "validar", number> & { total: number };
-const ZERO = (): Contagem => ({ validar: 0, aprovado: 0, ajustar: 0, descartar: 0, desenvolver: 0, total: 0 });
-
-export function contar(e: Etapa, de: Ctx["de"]): Contagem {
-  const c = ZERO();
-  for (const i of itensDe(e)) { c.total++; c[de(i.id).d ?? "validar"]++; }
+export type Contagem = Record<Estado, number> & { total: number };
+export const contarTarefas = (ts: Tarefa[], de: Ctx["de"]): Contagem => {
+  const c: Contagem = { fazer: 0, andamento: 0, pronto: 0, bloqueado: 0, total: 0 };
+  for (const t of ts) { c.total++; c[de(t.id).s ?? "fazer"]++; }
   return c;
-}
-
-export function useContagens() {
-  const { de } = useRevisao();
-  const por: Record<string, Contagem> = {};
-  const total = ZERO();
-  for (const e of ETAPAS) {
-    const c = contar(e, de); por[e.id] = c;
-    (Object.keys(c) as (keyof Contagem)[]).forEach(k => { total[k] += c[k]; });
-  }
-  return { por, total };
+};
+export function usePorMarco() {
+  const { de } = useAndamento();
+  return Object.fromEntries(ORDEM_MARCOS.map(m => [m, contarTarefas(TODAS_AS_TAREFAS.filter(t => t.marco === m), de)])) as Record<Marco, Contagem>;
 }
 
 export const quandoCurto = (iso?: string) =>
   iso ? new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "";
 
-/* o texto da ata: etapa por etapa, item por item, com quem decidiu */
-export function textoDaAta(de: Ctx["de"]) {
-  const data = new Date().toLocaleDateString("pt-BR");
-  const l: string[] = [`# Téra Bradesco · etapa final · decisões em ${data}`, ""];
-  for (const e of ETAPAS) {
-    l.push(`## ${e.n} ${e.nome}`);
-    for (const g of e.grupos) {
-      if (g.parte === "referencia") continue;
-      l.push(`### ${g.nome ?? PARTES[g.parte]}`);
-      for (const i of g.itens) {
-        const r = de(i.id);
-        const assinatura = r.quem ? ` — ${r.quem}, ${quandoCurto(r.quando)}` : "";
-        l.push(`- [${r.d ? DECISOES[r.d].nome : "a validar"}] ${i.titulo}${r.nota ? ` · ${r.nota}` : ""}${assinatura}`);
-      }
-    }
-    l.push("");
-  }
-  return l.join("\n");
-}
+/* quantos dias faltam até uma data (meia-noite de Brasília) */
+export const diasAte = (data: string) => {
+  const alvo = new Date(`${data}T00:00:00-03:00`).getTime();
+  const hojeEmSP = new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
+  const hoje = new Date(`${hojeEmSP}T00:00:00-03:00`).getTime();
+  return Math.round((alvo - hoje) / 86400000);
+};
