@@ -29,6 +29,7 @@ export type Item = {
   previa?: string;                    // imagem ou .mp4
   abrir?: Abrir;
   aberto?: boolean;                   // já aparece inteiro, sem precisar clicar
+  naLeitura?: boolean;                // base do laboratório que já é do sistema e entra na leitura do livro
 };
 
 /* ------------------------------------------------------------------ */
@@ -163,7 +164,7 @@ export const SECOES: Secao[] = [
         ],
         tarefas: [t("t-tera-vf-termo", "Confirmar o termo de uso da Tera-VF para o cliente", "e1")] },
       { n: "16", titulo: "Mundial e Indivisible",
-        temos: [sec("tipo-sistema", "As famílias do sistema", ["tipo-sistema"], BL, "Mundial leve nos títulos e no texto; Indivisible na informação.", true)],
+        temos: [{ ...sec("tipo-sistema", "As famílias do sistema", ["tipo-sistema"], BL, "Mundial leve nos títulos e no texto; Indivisible na informação.", true), naLeitura: true }],
         tarefas: [t("t-licencas", "A lista das fontes de terceiros com as licenças", "final", "Mundial e Indivisible vêm do Adobe Fonts: o cliente precisa de licença própria.")] },
       { n: "17", titulo: "Composição e hierarquia",
         temos: [mov("tipografica")],
