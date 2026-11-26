@@ -30,10 +30,10 @@ const Q = () => <br className="hidden md:block" />;
 const Sub = ({ children }: { children: React.ReactNode }) => <span className="underline decoration-1 underline-offset-[0.16em]">{children}</span>;
 
 export const TELAS: Record<string, () => React.ReactNode> = {
-  /* a capa: a logo oficial entrando, no movimento Chapas */
+  /* a capa: a logo oficial feita de grãos, com a câmera de cinema (Pontos · areia) */
   "1": () => (
     <Tela cheia>
-      <VideoVisivel src={`${MO}chapas-vertical_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-contain" />
+      <VideoVisivel src={`${MO}pontos-areia-vertical_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-cover" />
     </Tela>
   ),
   /* o sumário fica no PDF; na leitura, o índice é a navegação */
@@ -110,9 +110,10 @@ export const TELAS: Record<string, () => React.ReactNode> = {
   ),
   "11": () => (
     <>
-      {[["chapas", "Chapas"], ["materia", "Matéria"], ["aparecimento", "Aparecimento"]].map(([id, nome]) => (
+      {[["pontos-areia", "Pontos · areia", "object-cover"], ["pontos-convergencia", "Pontos · convergência", "object-cover"],
+        ["chapas", "Chapas", "object-contain"], ["materia", "Matéria", "object-contain"], ["aparecimento", "Aparecimento", "object-contain"]].map(([id, nome, ajuste]) => (
         <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="11" cheia>
-          <VideoVisivel src={`${MO}${id}-vertical_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-contain" />
+          <VideoVisivel src={`${MO}${id}-vertical_16x9.mp4`} className={`h-[calc(100vh-72px)] w-full ${ajuste}`} />
         </Tela>
       ))}
     </>
