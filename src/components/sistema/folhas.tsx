@@ -11,13 +11,13 @@ import { useEffect, useRef, useState } from "react";
 import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { TIERS } from "@/lib/mindmap-data";
 
-const FW = 1920, FH = 1080;
-const MX = 128;                                   // a margem lateral (a do SHELL do deck, na escala da folha)
-const UNIVERS = "var(--font-univers), 'Helvetica Neue', Arial, sans-serif";
+export const FW = 1920, FH = 1080;
+export const MX = 128;                                   // a margem lateral (a do SHELL do deck, na escala da folha)
+export const UNIVERS = "var(--font-univers), 'Helvetica Neue', Arial, sans-serif";
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
-const PRETO = "#0a0a0a", BRANCO = "#f7f7f5";
+export const PRETO = "#0a0a0a", BRANCO = "#f7f7f5";
 
-function Folha({ n, fundo = PRETO, tinta = BRANCO, children }: { n?: string; fundo?: string; tinta?: string; children: React.ReactNode }) {
+export function Folha({ n, fundo = PRETO, tinta = BRANCO, children }: { n?: string; fundo?: string; tinta?: string; children: React.ReactNode }) {
   const caixa = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(0);
   useEffect(() => {
@@ -43,10 +43,10 @@ function Folha({ n, fundo = PRETO, tinta = BRANCO, children }: { n?: string; fun
   );
 }
 
-const rotuloEstilo = (tam = 14): React.CSSProperties => ({ fontFamily: UNIVERS, fontSize: tam, letterSpacing: "0.28em", textTransform: "uppercase" });
+export const rotuloEstilo = (tam = 14): React.CSSProperties => ({ fontFamily: UNIVERS, fontSize: tam, letterSpacing: "0.28em", textTransform: "uppercase" });
 
 /* o cabeçalho de seção do deck: o número, o fio e o rótulo */
-function Cabeca({ num, kicker, tinta = BRANCO, estilo }: { num: string; kicker: string; tinta?: string; estilo?: React.CSSProperties }) {
+export function Cabeca({ num, kicker, tinta = BRANCO, estilo }: { num: string; kicker: string; tinta?: string; estilo?: React.CSSProperties }) {
   return (
     <div className="absolute flex items-center" style={{ left: MX, top: 112, gap: 22, color: tinta, ...estilo }}>
       <span style={{ fontSize: 16, opacity: 0.4 }}>{num}</span>
