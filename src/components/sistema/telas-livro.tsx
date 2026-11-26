@@ -11,6 +11,7 @@ import { VideoVisivel } from "./linha";
 import { TELAS_LOGO, TelaModulo } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
 import { TELAS_TIPO } from "./telas-tipo";
+import { TelaArquivosLogo, TelaCodigos, TelaImagemFicha, TelaMovimentoFicha } from "./telas-diretrizes";
 import { POSSIBILIDADE_PALETTE, POSSIBILIDADE_GRADIENT, LUZ_GRADIENT } from "@/components/deck/blocos";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
@@ -121,14 +122,15 @@ const BASE: Record<string, () => React.ReactNode> = {
   /* A logo */
   "7": () => (
     <>
-      <Tela rotulo="A logo oficial · horizontal" pagina="7">
+      <Tela num="01" rotulo="A logo oficial · horizontal" pagina="7">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <Revela className="w-full"><img src={`${LOGO}horizontal_branco.svg`} alt="Téra Bradesco, horizontal" className="mx-auto w-[74%] max-w-[1060px]" /></Revela>
       </Tela>
-      <Tela rotulo="A logo oficial · vertical" pagina="7" claro>
+      <Tela num="02" rotulo="A logo oficial · vertical" pagina="7" claro>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <Revela className="w-full"><img src={`${LOGO}vertical_preto.svg`} alt="Téra Bradesco, vertical" className="mx-auto w-[42%] max-w-[580px]" /></Revela>
       </Tela>
+      <TelaArquivosLogo />
     </>
   ),
   "11": () => (
@@ -139,6 +141,7 @@ const BASE: Record<string, () => React.ReactNode> = {
           <VideoVisivel src={`${MO}${id}-vertical_16x9.mp4`} className={`h-[calc(100vh-72px)] w-full ${ajuste}`} />
         </Tela>
       ))}
+      <TelaMovimentoFicha />
     </>
   ),
   /* Paleta: as cores apresentadas na Entrega 1 */
@@ -171,6 +174,8 @@ const BASE: Record<string, () => React.ReactNode> = {
       </Tela>
     </>
   ),
+
+  "19": () => <TelaCodigos />,
 
   /* Grid e composição: a matriz, nas frases da defesa (Entrega 2) */
   "20": () => (
@@ -209,6 +214,10 @@ const BASE: Record<string, () => React.ReactNode> = {
 
   /* Grafismos e imagem: a sala, como foi apresentada (sem logo) */
   "24": () => (
+    <>
+    <Afirmacao rotulo="Direção de imagem" pagina="24" base="Da Entrega 1 · o caminho da Luz">
+      O sistema não escolhe a imagem:<Q />abre lugar para ela.
+    </Afirmacao>
     <Tela rotulo="Direção de imagem · a sala" pagina="24">
       <div className="flex w-full items-center justify-center gap-3 md:gap-5">
         {["sala-03", "sala-04"].map((v, k) => (
@@ -216,6 +225,8 @@ const BASE: Record<string, () => React.ReactNode> = {
         ))}
       </div>
     </Tela>
+    <TelaImagemFicha />
+    </>
   ),
 };
 

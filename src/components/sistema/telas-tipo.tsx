@@ -120,7 +120,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           </Revela>
           <Revela atraso={600}>
             <p className="mx-auto mt-14 max-w-[640px] text-center font-univers text-[16px] font-light leading-relaxed text-branco/55 [text-wrap:balance]">
-              Uma fonte variável, de peso 100 a 900, com o acento ajustável: as versões do nome e os movimentos saem dela. Não entra em títulos nem em texto.
+              Uma fonte variável, de peso 100 a 900, com o acento ajustável: as versões do nome e os movimentos saem dela. Não entra em títulos nem em texto. No pacote, em 06_tipografia, com o termo de uso. A Mundial e a Indivisible não vão no pacote: vêm do Adobe Fonts, e a lista diz a licença de cada uma.
             </p>
           </Revela>
           <div className="mt-12 flex flex-wrap items-center justify-center gap-10">
