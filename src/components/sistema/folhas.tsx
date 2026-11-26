@@ -9,6 +9,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { SECOES, paginasDe } from "@/lib/sistema/itens";
+import { TIERS } from "@/lib/mindmap-data";
 
 const FW = 1920, FH = 1080;
 const MX = 128;                                   // a margem lateral (a do SHELL do deck, na escala da folha)
@@ -92,72 +93,154 @@ function Sumario() {
   );
 }
 
-/* p. 3 · o conceito: o geodo, como no conceito central da Entrega 1 */
-function Conceito() {
+/* p. 3 a 5 · a construção do conceito: o fluxograma da Entrega 1, evoluído.
+   A mesma sequência e os mesmos textos (lib/mindmap-data), na linguagem do
+   livro: o selo de cada estágio, os nós tipográficos (as únicas fotos são as
+   da obra, o lugar de verdade), a afirmação em caixa-alta com o trecho
+   sublinhado, a cadeia, as placas da ida e da volta e os fechos. O fio liga
+   um estágio ao outro, de uma página à seguinte, até a fusão. */
+const ESTAGIO = (no: string) => TIERS.find(t => t.stage?.no === no)!;
+const FECHO = TIERS.find(t => t.close)!.close!;
+const limpa = (t: string) => t.replace(/\s+-\s+/g, " — ");
+
+/* o texto do fluxograma: **negrito**, *itálico* e [sublinhado] */
+function Rico({ t }: { t: string }) {
+  return <>{limpa(t).split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\])/).map((p, i) =>
+    p.startsWith("**") ? <b key={i} style={{ fontWeight: 700 }}>{p.slice(2, -2)}</b>
+    : p.startsWith("*") ? <i key={i}>{p.slice(1, -1)}</i>
+    : p.startsWith("[") ? <span key={i} style={{ borderBottom: "3px solid currentColor", paddingBottom: 1 }}>{p.slice(1, -1)}</span>
+    : <span key={i}>{p}</span>)}</>;
+}
+function Selo({ no, tt }: { no: string; tt: string }) {
+  return (
+    <div className="flex items-center" style={{ gap: 18 }}>
+      <span className="flex items-center justify-center" style={{ width: 48, height: 48, border: "1.5px solid rgba(247,247,245,.7)", fontSize: 18, fontWeight: 700 }}>{no}</span>
+      <span style={{ fontSize: 17, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase" }}>{tt}</span>
+    </div>
+  );
+}
+/* um nó tipográfico: a palavra grande, a explicação embaixo */
+function NoTexto({ label, desc, tam = 64 }: { label: string; desc?: string; tam?: number }) {
+  return (
+    <div style={{ borderTop: "1px solid rgba(247,247,245,.22)", paddingTop: 18 }}>
+      <p style={{ fontSize: tam, fontWeight: 300, lineHeight: 1, letterSpacing: "-0.02em" }}>{label}</p>
+      {desc && <p style={{ marginTop: 14, fontSize: 17, lineHeight: 1.5, opacity: 0.62 }}><Rico t={desc} /></p>}
+    </div>
+  );
+}
+/* um nó com foto: só os da obra */
+function NoFoto({ label, img, desc }: { label: string; img: string; desc?: string }) {
+  return (
+    <div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={img} alt={label} style={{ width: "100%", aspectRatio: "4 / 3", objectFit: "cover" }} />
+      <p style={{ marginTop: 16, fontSize: 15, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>{label}</p>
+      {desc && <p style={{ marginTop: 8, fontSize: 16, lineHeight: 1.5, opacity: 0.62 }}><Rico t={desc} /></p>}
+    </div>
+  );
+}
+function Afirma({ t, tam = 30 }: { t: string; tam?: number }) {
+  return (
+    <p style={{ fontSize: tam, fontWeight: 700, lineHeight: 1.32, letterSpacing: "0.015em", textTransform: "uppercase", whiteSpace: "pre-line" }}>
+      <Rico t={t} />
+    </p>
+  );
+}
+/* a passagem de um estágio ao outro: o fio e a frase de transição */
+function Passa({ t }: { t: string }) {
+  return (
+    <div className="flex items-center" style={{ gap: 18, fontSize: 14, letterSpacing: "0.1em", textTransform: "uppercase", opacity: 0.5 }}>
+      <span style={{ width: 64, height: 1, background: "currentColor" }} /><span>{limpa(t)}</span><span>→</span>
+    </div>
+  );
+}
+
+/* p. 3 · o nome e a obra */
+function NomeEObra() {
+  const nome = ESTAGIO("01"), obra = ESTAGIO("02");
   return (
     <Folha n="3">
-      <Cabeca num="03" kicker="O conceito" />
-      <figure className="absolute overflow-hidden" style={{ left: "50%", top: 190, width: 1240, height: 698, transform: "translateX(-50%)" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/media/mood-materia-r0-03.jpeg" alt="O geodo: a pedra bruta por fora, o cristal que emite luz por dentro" className="h-full w-full object-cover" />
-        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(10,10,10,.1) 0%, rgba(10,10,10,.15) 50%, rgba(10,10,10,.6) 100%)" }} />
-        <figcaption className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <p style={{ fontSize: 112, fontWeight: 300, lineHeight: 1, letterSpacing: "-0.025em", textShadow: "0 2px 24px rgba(0,0,0,.55)" }}>Da matéria à luz</p>
-          <p style={{ marginTop: 28, fontSize: 32, fontWeight: 300, opacity: 0.92, textShadow: "0 2px 18px rgba(0,0,0,.6)" }}>Onde havia terra, hoje há luz.</p>
-        </figcaption>
-      </figure>
+      <Cabeca num="03" kicker="A construção do conceito" />
+      <div className="absolute grid" style={{ left: MX, right: MX, top: 210, gridTemplateColumns: "1fr 1fr", columnGap: 120 }}>
+        <div className="flex flex-col" style={{ gap: 40 }}>
+          <Selo no="01" tt={nome.stage!.tt} />
+          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 28 }}>
+            {nome.nodes.map(n => <NoTexto key={n.id} label={n.label} desc={n.desc} />)}
+          </div>
+          <Afirma t={nome.concl!} />
+        </div>
+        <div className="flex flex-col" style={{ gap: 40 }}>
+          <Selo no="02" tt={obra.stage!.tt} />
+          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 28 }}>
+            {obra.nodes.map(n => <NoFoto key={n.id} label={n.label} img={n.img} desc={n.desc} />)}
+          </div>
+          <Afirma t={obra.concl!} />
+        </div>
+      </div>
+      <div className="absolute" style={{ left: MX, bottom: 112 }}><Passa t={obra.trans!} /></div>
     </Folha>
   );
 }
 
-/* p. 4 · a tese e o percurso */
-const PERCURSO = ["Terra vira cristal.", "Cristal vira circuito.", "Circuito controla cristal.", "Cristal emite luz.", "Luz encontra o corpo."];
-function Tese() {
+/* p. 4 · a categoria e o conceito */
+function CategoriaEConceito() {
+  const cat = ESTAGIO("03"), c = ESTAGIO("04");
   return (
     <Folha n="4">
-      <Cabeca num="04" kicker="A tese" />
-      <p className="absolute" style={{ left: MX, top: 300, width: 860, fontSize: 64, fontWeight: 300, lineHeight: 1.12, letterSpacing: "-0.02em" }}>
-        A tecnologia não é o oposto da natureza. É a natureza reorganizada pela inteligência.
-      </p>
-      <ol className="absolute flex flex-col items-center" style={{ right: MX + 80, top: 250, width: 520 }}>
-        {PERCURSO.map((l, i) => (
-          <li key={l} className="flex flex-col items-center">
-            {i > 0 && <span style={{ width: 1, height: 44, background: "rgba(247,247,245,.22)" }} />}
-            <span style={{ padding: "10px 0", fontSize: 34, fontWeight: 300 }}>{l}</span>
-          </li>
-        ))}
-      </ol>
-      <div className="absolute flex items-center" style={{ left: MX, bottom: 150, gap: 28, ...rotuloEstilo(14), opacity: 0.55 }}>
-        <span>Da matéria à luz</span><span style={{ letterSpacing: 0, opacity: 0.6 }}>⇄</span><span>Da luz à matéria</span>
+      <Cabeca num="04" kicker="A construção do conceito" />
+      <div className="absolute grid" style={{ left: MX, right: MX, top: 210, gridTemplateColumns: "1fr 1fr", columnGap: 120 }}>
+        <div className="flex flex-col" style={{ gap: 40 }}>
+          <Selo no="03" tt={cat.stage!.tt} />
+          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 28 }}>
+            {cat.nodes.map(n => <NoTexto key={n.id} label={n.label} desc={n.desc} tam={42} />)}
+          </div>
+          <Afirma t={cat.concl!} />
+        </div>
+        <div className="flex flex-col" style={{ gap: 40 }}>
+          <Selo no="04" tt={c.stage!.tt} />
+          <ol className="flex flex-wrap items-center" style={{ gap: 10 }}>
+            {c.chain!.map((x, i) => (
+              <li key={x} className="flex items-center" style={{ gap: 10 }}>
+                {i > 0 && <span style={{ opacity: 0.35, fontSize: 15 }}>→</span>}
+                <span style={{ border: "1px solid rgba(247,247,245,.3)", padding: "8px 14px", fontSize: 14, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase" }}>{x}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="relative flex flex-col items-start" style={{ gap: 22, padding: "14px 0 14px 72px" }}>
+            <span className="absolute" style={{ left: 0, top: 30, bottom: 30, width: 48, border: "1.5px solid rgba(247,247,245,.5)", borderRight: "none", borderRadius: "999px 0 0 999px" }} />
+            {[c.loop!.ida, c.loop!.volta].map(x => (
+              <span key={x} style={{ background: BRANCO, color: PRETO, padding: "14px 30px", fontSize: 44, fontWeight: 700, lineHeight: 1.05, letterSpacing: "0.02em", textTransform: "uppercase" }}>{x}</span>
+            ))}
+          </div>
+          <p style={{ fontSize: 19, lineHeight: 1.6, opacity: 0.72 }}><Rico t={c.explain![1]} /></p>
+        </div>
       </div>
+      <div className="absolute" style={{ left: MX, bottom: 112 }}><Passa t={c.trans!} /></div>
     </Folha>
   );
 }
 
-/* p. 5 · o fluxograma e a fusão: os estágios da Entrega 1 e os fechos */
-const ESTAGIOS = [
-  { no: "01", tt: "O nome", tx: "Terra, Teras, Tera. O nome já diz o que o lugar é: extraordinário, enorme, nascido do chão." },
-  { no: "02", tt: "A obra", tx: "O subsolo foi escavado; os pilares ficaram de pé. A terra saiu. No lugar dela, entrou luz." },
-  { no: "03", tt: "A categoria", tx: "Espetáculo multidimensional. A categoria já é sobre mudar de estado — e sobre o ato de olhar." },
-  { no: "04", tt: "O conceito", tx: "Pedra, mineral, elemento, cristal, chip, imagem, luz. Da matéria à luz, e da luz à matéria." },
-];
-function Fluxograma() {
+/* p. 5 · a fusão: os dois caminhos da Entrega 1, juntos num sistema só (a
+   fusão da Entrega 2), e os fechos do fluxograma */
+function Fusao() {
+  const e = ESTAGIO("05");
   return (
     <Folha n="5">
       <Cabeca num="05" kicker="A construção do conceito" />
-      <div className="absolute grid" style={{ left: MX, right: MX, top: 250, gridTemplateColumns: "repeat(4, 1fr)", columnGap: 56 }}>
-        {ESTAGIOS.map(e => (
-          <div key={e.no} style={{ borderTop: "1px solid rgba(247,247,245,.22)", paddingTop: 24 }}>
-            <p style={{ ...rotuloEstilo(13), opacity: 0.5 }}>{e.no} · {e.tt}</p>
-            <p style={{ marginTop: 22, fontSize: 30, fontWeight: 300, lineHeight: 1.32, opacity: 0.88 }}>{e.tx}</p>
+      <div className="absolute" style={{ left: MX, right: MX, top: 210 }}>
+        <Selo no="05" tt="A fusão" />
+        <div className="grid items-start" style={{ marginTop: 40, gridTemplateColumns: "1fr 80px 1fr", columnGap: 24 }}>
+          <NoTexto label="Matéria" desc={e.nodes[0].desc} tam={88} />
+          <span className="text-center" style={{ marginTop: 22, fontSize: 64, fontWeight: 300, opacity: 0.55 }}>+</span>
+          <NoTexto label="Luz" desc={e.nodes[1].desc} tam={88} />
+        </div>
+        <div className="grid items-end" style={{ marginTop: 56, gridTemplateColumns: "1fr 1fr", columnGap: 104, borderTop: "1px solid rgba(247,247,245,.5)", paddingTop: 36 }}>
+          <div className="flex flex-col items-start" style={{ gap: 14 }}>
+            {FECHO.statements.map(x => (
+              <span key={x} style={{ background: BRANCO, color: PRETO, padding: "12px 24px", fontSize: 26, fontWeight: 700, lineHeight: 1.3, letterSpacing: "0.05em", textTransform: "uppercase", whiteSpace: "pre-line" }}>{x}</span>
+            ))}
           </div>
-        ))}
-      </div>
-      <div className="absolute" style={{ left: MX, right: MX, top: 610, borderTop: "1px solid rgba(247,247,245,.5)", paddingTop: 40 }}>
-        <p style={{ ...rotuloEstilo(13), opacity: 0.5 }}>A fusão</p>
-        <div className="grid" style={{ marginTop: 24, gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
-          <p style={{ fontSize: 60, fontWeight: 300, lineHeight: 1.1, letterSpacing: "-0.02em" }}>Matéria é a moldura.<br />Luz é o que a preenche.</p>
-          <p style={{ fontSize: 32, fontWeight: 300, lineHeight: 1.4, opacity: 0.8 }}>
+          <p style={{ fontSize: 34, fontWeight: 300, lineHeight: 1.3, letterSpacing: "-0.01em" }}>
             A sala é uma matriz de quadrados vista de um ponto só. A marca é essa matriz vista de frente.
           </p>
         </div>
@@ -192,9 +275,9 @@ function Manifesto() {
 export const FOLHAS: Record<string, { titulo: string; nota?: string; render: () => React.ReactNode }> = {
   capa: { titulo: "Capa", render: () => <Capa /> },
   sumario: { titulo: "Sumário", render: () => <Sumario /> },
-  conceito: { titulo: "O conceito", render: () => <Conceito /> },
-  tese: { titulo: "A tese e o percurso", render: () => <Tese /> },
-  fluxograma: { titulo: "O fluxograma e a fusão", nota: "Os quatro estágios do fluxograma da Entrega 1 e os fechos aprovados: “Matéria é a moldura. Luz é o que a preenche.” e a matriz da Entrega 2.", render: () => <Fluxograma /> },
+  nomeObra: { titulo: "O nome e a obra", render: () => <NomeEObra /> },
+  categoriaConceito: { titulo: "A categoria e o conceito", render: () => <CategoriaEConceito /> },
+  fusao: { titulo: "A fusão", nota: "Os dois caminhos da Entrega 1 num sistema só, como a fusão da Entrega 2 os definiu, com os fechos do fluxograma e a frase da matriz. Todos os textos são os aprovados.", render: () => <Fusao /> },
   manifesto: { titulo: "O manifesto", nota: "O primeiro parágrafo é o aprovado. O segundo troca “dois caminhos” pela fusão e mantém as frases aprovadas: é o único texto para validar.", render: () => <Manifesto /> },
 };
 
