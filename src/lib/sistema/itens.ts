@@ -301,3 +301,44 @@ export const HISTORICO: Historico = [
     { ...ferr("h-manual-lab", "O manual em folhas, para PDF", "/manual-tera-bradesco/"), previa: `${P}lab-manual.jpg` },
   ]},
 ];
+
+/* ------------------------------------------------------------------ */
+/* O texto de cada página do livro: o que ela diz e o que precisa       */
+/* ------------------------------------------------------------------ */
+export const TEXTO_DA_PAGINA: Record<string, string> = {
+  "1–2": "A capa, com a logo oficial, e o sumário do livro.",
+  "3": "O conceito da identidade: da matéria à luz. Aprovado na Entrega 1; entra rediagramado no formato do livro.",
+  "4": "O manifesto, aprovado na Entrega 1. O texto ganha uma revisão para falar da fusão, e não mais de dois caminhos.",
+  "5": "A logo aprovada em 23/11/2026: TÉRA com BRADESCO, horizontal e vertical, preta e branca. Os arquivos como foram recebidos, sem alteração.",
+  "6": "Como a logo é construída: o módulo, as medidas e a justificativa do acento, que é um argumento próprio da logo oficial. A página inteira está por fazer.",
+  "7": "As versões, horizontal e vertical, e as cores da logo: preto, branco e sobre imagem. A base é a cor estudada no laboratório, com a assinatura anterior.",
+  "8": "A área de proteção, as reduções e o tamanho mínimo. O método do laboratório vale; as medidas se refazem na logo oficial.",
+  "9": "A logo em movimento: Chapas, Matéria e Aparecimento. Os movimentos estão aprovados; as gravações abaixo ainda usam a assinatura estudada e serão refeitas com os vetores oficiais. É a prioridade do Encontro 1.",
+  "10": "O convívio com a Casa Bradesco e o Bradesco. O laboratório tem a base; revisar com a logo oficial.",
+  "11": "Os usos corretos da logo, em exemplos.",
+  "12": "Os usos incorretos. A base é o “o que não se faz” do laboratório.",
+  "13": "A Tera-VF, a fonte criada para o Téra, inteira: a construção, as versões e os caracteres. Aprovada na Entrega 2.",
+  "14": "As famílias do sistema: Mundial, leve, nos títulos e no texto; Indivisible na informação.",
+  "15": "Como compor: hierarquia, escala, entrelinha e o convívio do texto com a logo. Está por fazer; a referência em movimento são os estudos tipográficos.",
+  "16": "A paleta como foi apresentada: Matéria e Luz, a luz em movimento e a Cromática, que dá a cor de cada evento. Revisar para a fusão.",
+  "17": "Os códigos de cada cor: CMYK, RGB, HEX e Pantone.",
+  "18": "A matriz da sala, aprovada na Entrega 2: o módulo de 48 cm, a parede de 32 × 17 e o ponto de perspectiva. A logo oficial é testada nessas regras.",
+  "19": "O grid em cada formato, refeito com a logo oficial. A base é o grid do laboratório.",
+  "20": "A composição e o movimento nos layouts. A base está no laboratório; refazer com a logo oficial para o Encontro 2.",
+  "21": "Os grafismos, tirados do laboratório e do conceito: as chapas, a matéria em partículas, a luz, a câmera. Definir o conjunto e as regras de uso.",
+  "22": "A direção de imagem: a matéria em relevo, a sala, a luz. As peças “Da matéria à luz” mostram o tratamento de imagem apresentado na Entrega 2.",
+  "23": "O key visual: a logo acesa na parede da sala, em imagem e animado.",
+  "24": "O mockup animado do painel 32K. Depende da especificação do painel, que vem do cliente.",
+  "25": "O mockup animado do OOH digital.",
+  "26": "O mockup animado para Reels e Stories, em 9:16.",
+  "27": "A peça social 4:5, estática e animada.",
+  "28": "A página final: o pacote de arquivos e os créditos.",
+};
+
+/* a premissa da etapa, combinada em 25/11 */
+export const PREMISSA = [
+  "O que já foi apresentado ao cliente está aprovado e não se revalida.",
+  "A logo oficial de 23/11/2026 é a base de tudo e não se redesenha.",
+  "O projeto é motion first: o movimento está em todas as seções.",
+  "O foco da produção são os movimentos da logo e as animações dos mockups.",
+];

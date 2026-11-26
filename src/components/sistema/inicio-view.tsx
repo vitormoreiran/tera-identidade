@@ -23,7 +23,8 @@ export function InicioView() {
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link href={rotaSecao(SECOES[0])} className="rounded-full bg-branco px-5 py-2.5 text-[14px] text-preto hover:bg-white/85">Abrir o brand book →</Link>
-          <Link href="/processo" className="rounded-full border border-white/20 px-5 py-2.5 text-[14px] hover:border-white/50">Ver o processo</Link>
+          <Link href="/escopo" className="rounded-full border border-white/20 px-5 py-2.5 text-[14px] hover:border-white/50">O escopo inteiro</Link>
+          <Link href="/processo" className="rounded-full border border-white/20 px-5 py-2.5 text-[14px] hover:border-white/50">O processo</Link>
         </div>
       </section>
 

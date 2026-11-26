@@ -17,7 +17,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
   const atual = i >= 0 ? SECOES[i] : undefined;
   const ant = i > 0 ? SECOES[i - 1] : undefined;
   const prox = i >= 0 && i < SECOES.length - 1 ? SECOES[i + 1] : undefined;
-  const onde = atual ? `${atual.nome} · ${paginasDe(atual)}` : caminho === "/processo" ? "O processo" : caminho === "/historico" ? "Histórico" : "Início";
+  const onde = atual ? `${atual.nome} · ${paginasDe(atual)}` : caminho === "/processo" ? "O processo" : caminho === "/escopo" ? "O escopo" : caminho === "/historico" ? "Histórico" : "Início";
   const proximo = montado ? ORDEM_MARCOS.find(m => diasAte(MARCOS[m].data) >= 0) : ORDEM_MARCOS[0];
   const d = montado && proximo ? diasAte(MARCOS[proximo].data) : null;
 
@@ -62,6 +62,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
       <aside className="fixed bottom-0 left-0 top-[72px] z-30 hidden w-[264px] overflow-y-auto border-r border-white/10 bg-preto px-3 py-5 lg:block">
         <nav aria-label="Navegação">
           {item("/", caminho === "/", "Início")}
+          {item("/escopo", caminho === "/escopo", "O escopo")}
           {item("/processo", caminho === "/processo", "O processo", proximo ? `${por[proximo].pronto}/${por[proximo].total}` : undefined)}
           <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">O brand book</p>
           {SECOES.map(s => item(rotaSecao(s), caminho === rotaSecao(s), s.nome, paginasDe(s)))}
