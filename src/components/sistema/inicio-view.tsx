@@ -14,7 +14,7 @@ export function InicioView() {
         <p className="font-neue-montreal-mono text-[12px] uppercase tracking-[0.12em] text-branco/40">Etapa final · Téra Bradesco</p>
         <h1 className="mt-4 text-[40px] leading-[1.04] tracking-[-0.02em] md:text-[58px]">Da matéria à luz</h1>
         <p className="mt-7 text-[17px] leading-relaxed text-branco/70">
-          A entrega final, página por página: o brand book de 28 páginas, com tudo o que já construímos nas
+          A entrega final, página por página: o brand book de 30 páginas, com tudo o que já construímos nas
           entregas e no laboratório — logo, tipografia, cor, grid, grafismos, imagem e as regras que seguram
           tudo. Em movimento desde o primeiro quadro.
         </p>
@@ -48,7 +48,7 @@ export function InicioView() {
       </section>
 
       <section className="border-t border-white/10 py-10">
-        <h2 className="mb-5 text-[13px] uppercase tracking-[0.16em] text-branco/60">O brand book · 28 páginas</h2>
+        <h2 className="mb-5 text-[13px] uppercase tracking-[0.16em] text-branco/60">O brand book · 30 páginas</h2>
         <div className="grid gap-x-10 gap-y-8 md:grid-cols-2 xl:grid-cols-4">
           {SECOES.map(s => (
             <div key={s.id}>

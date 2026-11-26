@@ -10,16 +10,16 @@ import { MARCOS, ORDEM_MARCOS, PREMISSA, SECOES, TAREFAS_GERAIS, TEXTO_DA_PAGINA
 const aprovado = (i: Item) => i.origem.startsWith("Apresentado") || i.origem === "Logo oficial";
 
 const CONTRATO: { item: string; onde: string }[] = [
-  { item: "Brand book em PDF, de 24 a 32 páginas", onde: "as 28 páginas abaixo" },
-  { item: "Logo e versões", onde: "p. 5–9" },
-  { item: "Tipografia", onde: "p. 13–15" },
-  { item: "Paleta", onde: "p. 16–17" },
-  { item: "Grids e composição", onde: "p. 18–20" },
-  { item: "Grafismos", onde: "p. 21" },
-  { item: "Direção de imagem e KVs", onde: "p. 22–23" },
-  { item: "Regras de uso: hierarquia, proporções, proteção, reduções, usos corretos e incorretos", onde: "p. 6–12" },
+  { item: "Brand book em PDF, de 24 a 32 páginas", onde: "as 30 páginas abaixo" },
+  { item: "Logo e versões", onde: "p. 7–11" },
+  { item: "Tipografia", onde: "p. 15–17" },
+  { item: "Paleta", onde: "p. 18–19" },
+  { item: "Grids e composição", onde: "p. 20–22" },
+  { item: "Grafismos", onde: "p. 23" },
+  { item: "Direção de imagem e KVs", onde: "p. 24–25" },
+  { item: "Regras de uso: hierarquia, proporções, proteção, reduções, usos corretos e incorretos", onde: "p. 8–14" },
   { item: "Logo em vetor e bitmap; layouts editáveis; paleta com códigos; tipografia e licenças; assets", onde: "o pacote" },
-  { item: "Mockups: KV, painel 32K, OOH digital, 9:16 e 4:5, em imagem ou vídeo", onde: "p. 23–27" },
+  { item: "Mockups: KV, painel 32K, OOH digital, 9:16 e 4:5, em imagem ou vídeo", onde: "p. 25–29" },
   { item: "Handoff de até 60 minutos", onde: "depois da entrega" },
 ];
 
@@ -35,7 +35,7 @@ export function EscopoView() {
         <p className="font-neue-montreal-mono text-[12px] uppercase tracking-[0.12em] text-branco/40">O escopo</p>
         <h1 className="mt-4 text-[44px] leading-[1.02] tracking-[-0.02em] md:text-[64px]">A entrega final, inteira</h1>
         <p className="mt-6 text-[17px] leading-relaxed text-branco/70">
-          Tudo o que a entrega de 11/12 tem: o brand book de 28 páginas, o pacote de arquivos e o handoff. Para
+          Tudo o que a entrega de 11/12 tem: o brand book de 30 páginas, o pacote de arquivos e o handoff. Para
           cada página, o que já está aprovado, o que é base e o que falta produzir, com o encontro em que sai.
         </p>
       </section>
