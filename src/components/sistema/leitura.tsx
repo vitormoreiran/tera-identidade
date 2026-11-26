@@ -51,10 +51,11 @@ export function Revela({ children, atraso = 0, className = "" }: { children: Rea
 }
 
 /* uma tela: a altura da janela (menos o cabeçalho), o conteúdo no centro e o rótulo discreto */
-export function Tela({ rotulo, num, pagina, claro = false, children, cheia = false }: { rotulo?: string; num?: string; pagina?: string; claro?: boolean; children: React.ReactNode; cheia?: boolean }) {
+/* cada tela leva o nome (data-tela), que o índice lateral lista */
+export function Tela({ rotulo, nome, num, pagina, claro = false, children, cheia = false }: { rotulo?: string; nome?: string; num?: string; pagina?: string; claro?: boolean; children: React.ReactNode; cheia?: boolean }) {
   const tom = claro ? "text-preto/45" : "text-branco/40";
   return (
-    <section className={`relative flex min-h-[calc(100vh-72px)] snap-start items-center justify-center overflow-hidden ${claro ? "bg-branco text-preto" : "bg-preto text-branco"} ${cheia ? "" : "px-6 py-24 md:px-16"}`}>
+    <section data-tela={nome ?? rotulo ?? ""} className={`relative flex min-h-[calc(100vh-72px)] snap-start items-center justify-center overflow-hidden ${claro ? "bg-branco text-preto" : "bg-preto text-branco"} ${cheia ? "" : "px-6 py-24 md:px-16"}`}>
       {rotulo && (
         <div className={`absolute left-6 top-7 z-10 flex items-center gap-4 font-univers md:left-12 md:top-10 ${tom}`}>
           {num && <><span className="text-[12px]">{num}</span><span className="h-px w-10 bg-current opacity-60" /></>}
@@ -70,7 +71,7 @@ export function Tela({ rotulo, num, pagina, claro = false, children, cheia = fal
 /* a abertura de uma seção: só o nome */
 export function TelaDeSecao({ n, nome, paginas }: { n: string; nome: string; paginas: string }) {
   return (
-    <Tela>
+    <Tela nome="">
       <Revela className="text-center">
         <p className="font-univers text-[13px] tracking-[0.2em] text-branco/40">{n}</p>
         <h1 className="mt-5 font-univers text-[56px] font-light leading-none tracking-[-0.03em] md:text-[120px]">{nome}</h1>
@@ -84,7 +85,7 @@ export function TelaDeSecao({ n, nome, paginas }: { n: string; nome: string; pag
 export function Pendente({ p }: { p: PaginaBB }) {
   const m = p.tarefas?.[0]?.marco;
   return (
-    <div className="flex items-baseline gap-4 border-t border-white/8 bg-preto px-6 py-4 font-univers text-[13px] md:px-10">
+    <div data-tela={p.titulo} data-pendente="" className="flex items-baseline gap-4 border-t border-white/8 bg-preto px-6 py-4 font-univers text-[13px] md:px-10">
       <span className="w-14 shrink-0 text-branco/35">p. {p.n}</span>
       <span className="text-branco/70">{p.titulo}</span>
       <span className="ml-auto text-[11px] uppercase tracking-[0.2em] text-branco/35">em produção{m ? ` · ${MARCOS[m].nome} · ${MARCOS[m].dia}` : ""}</span>
@@ -96,7 +97,7 @@ export function Pendente({ p }: { p: PaginaBB }) {
 export function TelaDaPeca({ i, rotulo, pagina }: { i: Item; rotulo: string; pagina?: string }) {
   const a = i.abrir;
   if (a && "secao" in a) return (
-    <div className="relative snap-start">
+    <div data-tela={rotulo} className="relative snap-start">
       <p className="absolute left-6 top-7 z-10 font-univers text-[11px] uppercase tracking-[0.28em] text-branco/40 mix-blend-difference md:left-12 md:top-10">{rotulo}</p>
       {a.secao.map(id => <div key={id}>{TODAS_AS_SECOES[id]?.()}</div>)}
     </div>

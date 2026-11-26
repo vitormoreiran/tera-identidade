@@ -78,7 +78,7 @@ const Abrir = ({ href, children }: { href: string; children: React.ReactNode }) 
 const BASE: Record<string, () => React.ReactNode> = {
   /* a capa: a logo oficial feita de grãos, com a câmera de cinema (Pontos · areia) */
   "1": () => (
-    <Tela cheia>
+    <Tela nome="A capa · Pontos, areia" cheia>
       <VideoVisivel src={`${MO}pontos-areia-vertical_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-cover" />
     </Tela>
   ),
@@ -219,13 +219,13 @@ const BASE: Record<string, () => React.ReactNode> = {
   /* Paleta: as cores apresentadas na Entrega 1 */
   "18": () => (
     <>
-      <Tela cheia>
+      <Tela nome="Matéria" cheia>
         <Rotulo escuro>Matéria</Rotulo>
         <div className="grid h-[calc(100vh-72px)] w-full grid-cols-2 grid-rows-3 md:grid-cols-6 md:grid-rows-1">
           {POSSIBILIDADE_PALETTE.map((c, k) => <Cor key={c.name} k={k} nome={c.name} hex={c.hex} papel={c.role} fundo={c.hex} escuro={c.text === "text-preto"} />)}
         </div>
       </Tela>
-      <Tela cheia>
+      <Tela nome="Matéria em variação" cheia>
         <div className="flex h-[calc(100vh-72px)] w-full flex-col justify-end p-6 md:p-12" style={{ background: POSSIBILIDADE_GRADIENT }}>
           <Revela>
             <p className={`${frase} text-[40px] leading-none text-branco md:text-[84px]`}>Matéria em variação</p>
@@ -233,7 +233,7 @@ const BASE: Record<string, () => React.ReactNode> = {
           </Revela>
         </div>
       </Tela>
-      <Tela cheia>
+      <Tela nome="Luz" cheia>
         <Rotulo escuro>Luz</Rotulo>
         <div className="grid h-[calc(100vh-72px)] w-full grid-cols-[1fr_1fr_3fr]">
           <Cor k={0} nome="Branco" papel="Base" hex="#F5F4F0" fundo="#F5F4F0" escuro />

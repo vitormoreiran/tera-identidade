@@ -20,17 +20,17 @@ function SecaoCorpo({ s, k }: { s: Secao; k: number }) {
       <TelaDeSecao n={String(k + 1).padStart(2, "0")} nome={s.nome} paginas={paginasDe(s)} />
       {s.paginas.map(p => {
         const propria = TELAS[p.n];
-        if (propria) return <div key={p.n} id={`p${p.n}`}>{propria()}</div>;
+        if (propria) return <div key={p.n} id={`p${p.n}`} data-pagina={p.n}>{propria()}</div>;
         // na leitura entra o que é entrega (o apresentado, a logo oficial e o que já é do sistema);
         // a base do laboratório é material de produção e fica fora até virar entrega;
         // o que foi apresentado com uma logo anterior à oficial também fica fora
         const entregues = (p.temos ?? []).filter(i => !i.foraDaLeitura && (i.origem !== "Base · laboratório" || i.naLeitura));
         if (entregues.length > 0) return (
-          <div key={p.n} id={`p${p.n}`}>
+          <div key={p.n} id={`p${p.n}`} data-pagina={p.n}>
             {entregues.map(i => <TelaDaPeca key={i.id} i={i} rotulo={`${p.titulo} · ${i.titulo}`} pagina={p.n} />)}
           </div>
         );
-        return <div key={p.n} id={`p${p.n}`}><Pendente p={p} /></div>;
+        return <div key={p.n} id={`p${p.n}`} data-pagina={p.n}><Pendente p={p} /></div>;
       })}
     </div>
   );

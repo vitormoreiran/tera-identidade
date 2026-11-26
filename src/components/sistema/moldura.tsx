@@ -5,9 +5,11 @@
    lateral com o brand book, o processo e o histórico. */
 
 import Link from "next/link";
+import { Fragment } from "react";
 import { usePathname } from "next/navigation";
 import { MARCOS, ORDEM_MARCOS, SECOES, paginasDe, rotaSecao } from "@/lib/sistema/itens";
 import { diasAte, useAndamento, usePorMarco } from "./revisao";
+import { IndiceDaSecao, IndiceMovel, PosicaoNaSecao } from "./indice";
 
 export function Moldura({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
@@ -39,7 +41,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
         <div className="hidden h-8 w-px bg-white/15 md:block" />
         <div className="min-w-0 flex-1">
           <p className="font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/40">Etapa final · Téra Bradesco</p>
-          <p className="truncate text-[15px] text-branco">{onde}</p>
+          <p className="truncate text-[15px] text-branco">{onde}{atual && <PosicaoNaSecao s={atual} />}</p>
         </div>
         {proximo && (
           <Link href={`/processo#${proximo}`} className="hidden shrink-0 text-right sm:block">
@@ -59,19 +61,20 @@ export function Moldura({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <aside className="fixed bottom-0 left-0 top-[72px] z-30 hidden w-[264px] overflow-y-auto border-r border-white/10 bg-preto px-3 py-5 lg:block">
+      <aside data-rola className="fixed bottom-0 left-0 top-[72px] z-30 hidden w-[264px] overflow-y-auto border-r border-white/10 bg-preto px-3 py-5 lg:block">
         <nav aria-label="Navegação">
           {item("/", caminho === "/", "Início")}
           {item("/escopo", caminho === "/escopo", "O escopo")}
           {item("/processo", caminho === "/processo", "O processo", proximo ? `${por[proximo].pronto}/${por[proximo].total}` : undefined)}
           <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">O brand book</p>
-          {SECOES.map(s => item(rotaSecao(s), caminho === rotaSecao(s), s.nome, paginasDe(s)))}
+          {SECOES.map(s => <Fragment key={s.id}>{item(rotaSecao(s), atual === s, s.nome, paginasDe(s))}{atual === s && <IndiceDaSecao s={s} />}</Fragment>)}
           <div className="my-3 h-px bg-white/10" />
           {item("/historico", caminho === "/historico", <span className="text-branco/50">Histórico (recolhido)</span>)}
         </nav>
       </aside>
 
       <div className="pt-[72px] lg:pl-[264px]">{children}</div>
+      {atual && <IndiceMovel s={atual} />}
     </div>
   );
 }
