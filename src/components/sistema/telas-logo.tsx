@@ -1,0 +1,331 @@
+"use client";
+
+/* A logo oficial, medida: a construção, a área de proteção, as reduções, o
+   convívio com a Casa Bradesco e o Bradesco, os usos corretos e incorretos.
+   Os desenhos põem os arquivos recebidos, sem alteração, dentro de um SVG
+   (<image>) e desenham as cotas por cima, nas unidades do próprio arquivo.
+   As medidas foram tiradas dos caminhos pelo navegador (comum/oficial.js do
+   laboratório): o traço do Téra é 1/6 da altura dele, o módulo u.
+
+     vertical    1080 × 666 · u = 55,09 · Téra de y 117,73 a 448,25
+     horizontal  1920 × 386 · u = 47,18 · Téra de y 100,83 a 383,91      */
+
+import { Revela, Tela } from "./leitura";
+
+const LOGO = "/brand/oficial/tera-bradesco_logo_";
+const MARCAS = "/sistema/oficial/marcas/";
+const SALA = "/sistema/oficial/sala.jpg";
+const COTA = "#e5352b";
+const apoio = "font-univers text-[11px] uppercase tracking-[0.28em] md:text-[12px]";
+const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
+
+/* as medidas, nas unidades de cada arquivo */
+const VERT = { w: 1080, h: 666, u: 55.087, y0: 117.73, y1: 448.25, acento: [390.37, 0, 497.08, 83.21], bTopo: 531.44, bBase: 664.62, haste: 100.62 };
+const HORI = { w: 1920, h: 386, u: 47.18, y0: 100.83, y1: 383.91, a: 924.96, b0: 996, bTopo: 258.67, bBase: 384.37 };
+
+/* ------------------------------------------------------------ as cotas */
+const TXT = { fontFamily: "var(--font-univers), Helvetica, Arial, sans-serif", fill: "currentColor" } as const;
+function CotaV({ x, y1, y2, rotulo, lado = "d", tam = 28 }: { x: number; y1: number; y2: number; rotulo: string; lado?: "d" | "e"; tam?: number }) {
+  const t = 9, dx = lado === "d" ? 18 : -18;
+  return (
+    <g stroke={COTA} strokeWidth={2} vectorEffect="non-scaling-stroke">
+      <line x1={x} y1={y1} x2={x} y2={y2} />
+      <line x1={x - t} y1={y1} x2={x + t} y2={y1} /><line x1={x - t} y1={y2} x2={x + t} y2={y2} />
+      <text x={x + dx} y={(y1 + y2) / 2 + tam * 0.36} fontSize={tam} textAnchor={lado === "d" ? "start" : "end"} stroke="none" style={{ ...TXT, fill: COTA }}>{rotulo}</text>
+    </g>
+  );
+}
+function CotaH({ y, x1, x2, rotulo, acima = true, tam = 28 }: { y: number; x1: number; x2: number; rotulo: string; acima?: boolean; tam?: number }) {
+  const t = 9;
+  return (
+    <g stroke={COTA} strokeWidth={2}>
+      <line x1={x1} y1={y} x2={x2} y2={y} />
+      <line x1={x1} y1={y - t} x2={x1} y2={y + t} /><line x1={x2} y1={y - t} x2={x2} y2={y + t} />
+      <text x={(x1 + x2) / 2} y={acima ? y - 16 : y + 16 + tam * 0.72} fontSize={tam} textAnchor="middle" stroke="none" style={{ ...TXT, fill: COTA }}>{rotulo}</text>
+    </g>
+  );
+}
+const Guia = ({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) =>
+  <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={COTA} strokeOpacity={0.6} strokeWidth={1.5} strokeDasharray="6 6" />;
+
+/* um desenho: o arquivo oficial dentro do SVG, com folga em volta para as cotas */
+function Desenho({ versao, cor = "preto", folga, children, className = "" }: { versao: "vertical" | "horizontal"; cor?: "preto" | "branco"; folga: [number, number, number, number]; children?: React.ReactNode; className?: string }) {
+  const m = versao === "vertical" ? VERT : HORI, [t, d, b, e] = folga;
+  return (
+    <svg viewBox={`${-e} ${-t} ${m.w + e + d} ${m.h + t + b}`} className={`block h-auto w-full ${className}`} role="img" aria-label={`Téra Bradesco, ${versao}, com as medidas`}>
+      <image href={`${LOGO}${versao}_${cor}.svg`} x={0} y={0} width={m.w} height={m.h} />
+      {children}
+    </svg>
+  );
+}
+
+const Base = ({ children, claro = true }: { children: React.ReactNode; claro?: boolean }) => (
+  <Revela atraso={400}><p className={`mx-auto mt-12 max-w-[720px] text-center font-univers text-[16px] font-light leading-relaxed [text-wrap:balance] md:text-[19px] ${claro ? "text-preto/60" : "text-branco/55"}`}>{children}</p></Revela>
+);
+
+/* o módulo: a faixa do traço e a régua de 6u (usado também no Grid) */
+export function TelaModulo({ num, pagina, rotulo = "O módulo" }: { num?: string; pagina: string; rotulo?: string }) {
+  const { u, y0, y1, w } = VERT;
+  return (
+    <Tela num={num} rotulo={rotulo} pagina={pagina} claro>
+      <div className="w-full max-w-[900px]">
+        <Revela>
+          <Desenho versao="vertical" folga={[40, 40, 40, 260]} className="text-preto">
+            <rect x={0} y={y0} width={w} height={u} fill={COTA} fillOpacity={0.22} />
+            <g stroke={COTA} strokeWidth={2}>
+              <line x1={-70} y1={y0} x2={-70} y2={y1} />
+              {Array.from({ length: 7 }, (_, i) => <line key={i} x1={-88} y1={y0 + i * u} x2={-52} y2={y0 + i * u} />)}
+            </g>
+            <text x={-110} y={y0 + u / 2 + 9} fontSize={26} textAnchor="end" style={{ ...TXT, fill: COTA }}>u</text>
+            <text x={-110} y={(y0 + y1) / 2 + 9} fontSize={26} textAnchor="end" style={{ ...TXT, fill: COTA }}>6u = H</text>
+          </Desenho>
+        </Revela>
+        <Base>O traço do Téra é um sexto da altura dele: o módulo u. Tudo na logo, e nas peças, se mede nele.</Base>
+      </div>
+    </Tela>
+  );
+}
+
+/* ----------------------------------------------------------- as páginas */
+export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
+  /* 8 · a construção */
+  "8": () => {
+    const v = VERT, h = HORI;
+    return (
+      <>
+        <TelaModulo num="01" pagina="8" />
+        <Tela num="02" rotulo="As medidas · vertical" pagina="8" claro>
+          <div className="w-full max-w-[1000px]">
+            <Revela>
+              <Desenho versao="vertical" folga={[30, 250, 40, 40]} className="text-preto">
+                <CotaV x={1150} y1={0} y2={v.acento[3]} rotulo="1,5u" />
+                <CotaV x={1150} y1={v.acento[3]} y2={v.y0} rotulo="0,65u" tam={22} />
+                <CotaV x={1150} y1={v.y0} y2={v.y1} rotulo="6u" />
+                <CotaV x={1150} y1={v.y1} y2={v.bTopo} rotulo="1,5u" />
+                <CotaV x={1150} y1={v.bTopo} y2={v.bBase} rotulo="2,4u" />
+                <Guia x1={v.haste} y1={v.y1} x2={v.haste} y2={v.bBase + 20} />
+                <Guia x1={v.w} y1={v.y1} x2={v.w} y2={v.bBase + 20} />
+              </Desenho>
+            </Revela>
+            <Base>Letras de 4,3u (o T, 4,75u), a 0,65u uma da outra. O acento a 0,65u do Téra; o BRADESCO a 1,5u, da haste do T à borda do A.</Base>
+          </div>
+        </Tela>
+        <Tela num="03" rotulo="As medidas · horizontal" pagina="8" claro>
+          <div className="w-full max-w-[1200px]">
+            <Revela>
+              <Desenho versao="horizontal" folga={[40, 150, 130, 150]} className="text-preto">
+                <CotaV x={-50} y1={h.y0} y2={h.y1} rotulo="6u" lado="e" />
+                <CotaV x={1990} y1={h.bTopo} y2={h.bBase} rotulo="2,7u" />
+                <CotaH y={200} x1={h.a} x2={h.b0} rotulo="1,5u" />
+                <CotaH y={450} x1={0} x2={h.a} rotulo="19,6u" acima={false} />
+                <CotaH y={450} x1={h.b0} x2={h.w} rotulo="19,6u" acima={false} />
+                <Guia x1={-20} y1={h.y1} x2={h.w + 20} y2={h.y1} />
+              </Desenho>
+            </Revela>
+            <Base>O BRADESCO ao lado, na mesma linha de base, a 1,5u do Téra e com a mesma largura dele.</Base>
+          </div>
+        </Tela>
+        <Tela num="04" rotulo="O 1,5u" pagina="8" claro>
+          <div className="w-full max-w-[860px]">
+            <Revela>
+              <Desenho versao="vertical" folga={[30, 30, 30, 30]} className="text-preto">
+                <g fill={COTA} fillOpacity={0.28}>
+                  <rect x={v.acento[0]} y={v.acento[1]} width={v.acento[2] - v.acento[0]} height={v.acento[3] - v.acento[1]} />
+                  <rect x={357.75} y={172.98} width={534.33 - 357.75} height={255.2 - 172.98} />
+                  <rect x={357.75} y={310.45} width={534.33 - 357.75} height={393 - 310.45} />
+                  <rect x={0} y={v.y1} width={v.w} height={v.bTopo - v.y1} />
+                </g>
+              </Desenho>
+            </Revela>
+            <Base>A mesma medida, 1,5u, na altura do acento, na abertura do E e no vão até o BRADESCO.</Base>
+          </div>
+        </Tela>
+      </>
+    );
+  },
+
+  /* 9 · versões e cores: as quatro e a logo sobre a imagem */
+  "9": () => (
+    <>
+      <Tela rotulo="Versões" pagina="9" cheia>
+        <div className="grid h-[calc(100vh-72px)] w-full grid-cols-2 grid-rows-2">
+          {[["horizontal_branco", "bg-preto", "w-[64%]"], ["horizontal_preto", "bg-branco", "w-[64%]"], ["vertical_preto", "bg-branco", "w-[36%]"], ["vertical_branco", "bg-preto", "w-[36%]"]].map(([f, bg, w], k) => (
+            <div key={f} className={`flex items-center justify-center ${bg}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <Revela atraso={k * 150} className="flex w-full justify-center"><img src={`${LOGO}${f}.svg`} alt={`Téra Bradesco, ${f.replace("_", ", ")}`} className={w} /></Revela>
+            </div>
+          ))}
+        </div>
+      </Tela>
+      <Tela rotulo="Sobre a imagem" pagina="9" cheia>
+        <div className="relative flex h-[calc(100vh-72px)] w-full items-center justify-center bg-cover bg-center" style={{ backgroundImage: `url(${SALA})` }}>
+          <div className="absolute inset-0 bg-preto/45" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <Revela className="relative flex w-full justify-center"><img src={`${LOGO}vertical_branco.svg`} alt="Téra Bradesco, branca, sobre a imagem" className="w-[34%] max-w-[520px]" /></Revela>
+        </div>
+      </Tela>
+      <Tela rotulo="A cor" pagina="9">
+        <div className="mx-auto max-w-[1100px] text-center">
+          <Revela><p className={`${frase} text-[34px] leading-[1.14] md:text-[62px]`}>Preta ou branca.<br className="hidden md:block" /> A cor mora na imagem, nunca na logo.</p></Revela>
+          <Revela atraso={400}><p className={`${apoio} mt-12 text-branco/40`}>Preta sobre fundo claro · branca sobre fundo escuro e sobre a imagem, com véu</p></Revela>
+        </div>
+      </Tela>
+    </>
+  ),
+
+  /* 10 · área de proteção e reduções */
+  "10": () => {
+    const pv = 3 * VERT.u, ph = 3 * HORI.u;
+    return (
+      <>
+        <Tela num="01" rotulo="Área de proteção · vertical" pagina="10" claro>
+          <div className="w-full max-w-[820px]">
+            <Revela>
+              <Desenho versao="vertical" folga={[pv + 40, pv + 40, pv + 40, pv + 110]} className="text-preto">
+                <path d={`M${-pv} ${-pv}H${VERT.w + pv}V${VERT.h + pv}H${-pv}Z M0 0V${VERT.h}H${VERT.w}V0Z`} fill={COTA} fillOpacity={0.08} fillRule="evenodd" />
+                <rect x={-pv} y={-pv} width={VERT.w + 2 * pv} height={VERT.h + 2 * pv} fill="none" stroke={COTA} strokeWidth={2} strokeDasharray="10 8" />
+                <rect x={0} y={0} width={VERT.w} height={VERT.h} fill="none" stroke={COTA} strokeOpacity={0.5} strokeWidth={1.5} />
+                <CotaV x={-pv - 30} y1={-pv} y2={0} rotulo="3u" lado="e" />
+                <CotaH y={VERT.h + pv + 30} x1={VERT.w} x2={VERT.w + pv} rotulo="3u" acima={false} />
+              </Desenho>
+            </Revela>
+            <Base>3u em volta, o acento incluído: meia altura do Téra. Nada entra nessa área; é o mesmo vão das peças.</Base>
+          </div>
+        </Tela>
+        <Tela num="02" rotulo="Área de proteção · horizontal" pagina="10" claro>
+          <div className="w-full max-w-[1200px]">
+            <Revela>
+              <Desenho versao="horizontal" folga={[ph + 40, ph + 40, ph + 110, ph + 110]} className="text-preto">
+                <path d={`M${-ph} ${-ph}H${HORI.w + ph}V${HORI.h + ph}H${-ph}Z M0 0V${HORI.h}H${HORI.w}V0Z`} fill={COTA} fillOpacity={0.08} fillRule="evenodd" />
+                <rect x={-ph} y={-ph} width={HORI.w + 2 * ph} height={HORI.h + 2 * ph} fill="none" stroke={COTA} strokeWidth={2} strokeDasharray="10 8" />
+                <rect x={0} y={0} width={HORI.w} height={HORI.h} fill="none" stroke={COTA} strokeOpacity={0.5} strokeWidth={1.5} />
+                <CotaV x={-ph - 30} y1={-ph} y2={0} rotulo="3u" lado="e" />
+                <CotaH y={HORI.h + ph + 30} x1={HORI.w} x2={HORI.w + ph} rotulo="3u" acima={false} />
+              </Desenho>
+            </Revela>
+            <Base>Na horizontal, a mesma regra: 3u do Téra dela em volta.</Base>
+          </div>
+        </Tela>
+        <Tela num="03" rotulo="Reduções" pagina="10" claro>
+          <div className="w-full max-w-[1100px]">
+            {([["vertical", [96, 48, 24], 666 / 330.52], ["horizontal", [72, 36, 18], 386 / 283.08]] as [string, number[], number][]).map(([v, alturas, k], j) => (
+              <Revela key={v} atraso={j * 250}>
+                <div className="flex flex-wrap items-end gap-x-14 gap-y-8 border-t border-preto/10 py-10">
+                  {alturas.map((a, i) => (
+                    <div key={a}>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={`${LOGO}${v}_preto.svg`} alt={`Téra Bradesco, ${v}, com o Téra de ${a} px`} style={{ height: a * k }} className="w-auto" />
+                      <p className="mt-4 font-univers text-[11px] uppercase tracking-[0.2em] text-preto/45">Téra {a} px{i === alturas.length - 1 ? " · o mínimo" : ""}</p>
+                    </div>
+                  ))}
+                </div>
+              </Revela>
+            ))}
+            <Base>O mínimo: o Téra com 24 px na vertical e 18 px na horizontal. No impresso, 6 mm e 4,5 mm. Abaixo disso, o BRADESCO deixa de ser lido.</Base>
+          </div>
+        </Tela>
+      </>
+    );
+  },
+
+  /* 12 · com as outras marcas */
+  "12": () => {
+    const v = VERT, kC = (v.y1 - v.y0) / 276.843, wC = 693 * kC, xC = v.w + 3 * v.u;
+    const kB = v.h / 183.263, wB = 216.632 * kB, gB = 1.5 * 43.52 * kB, xB = v.w + gB;
+    return (
+      <>
+        <Tela num="01" rotulo="Com a Casa Bradesco" pagina="12" claro>
+          <div className="w-full max-w-[1300px]">
+            <Revela>
+              <svg viewBox={`-40 -60 ${xC + wC + 80} ${v.h + 120}`} className="block h-auto w-full" role="img" aria-label="Téra Bradesco ao lado da Casa Bradesco">
+                <image href={`${LOGO}vertical_preto.svg`} x={0} y={0} width={v.w} height={v.h} />
+                <image href={`${MARCAS}casa-bradesco_preto.svg`} x={xC} y={v.y0} width={wC} height={v.y1 - v.y0} />
+                <Guia x1={-20} y1={v.y0} x2={xC + wC + 20} y2={v.y0} />
+                <Guia x1={-20} y1={v.y1} x2={xC + wC + 20} y2={v.y1} />
+                <CotaH y={v.y1 + 60} x1={v.w} x2={xC} rotulo="3u" acima={false} />
+              </svg>
+            </Revela>
+            <Base>A Casa ao lado, na altura do Téra e na faixa dele, a 3u: a área de proteção da logo.</Base>
+          </div>
+        </Tela>
+        <Tela num="02" rotulo="Com o Bradesco" pagina="12" claro>
+          <div className="w-full max-w-[1200px]">
+            <Revela>
+              <svg viewBox={`-40 -40 ${xB + wB + 80} ${v.h + 140}`} className="block h-auto w-full" role="img" aria-label="Téra Bradesco ao lado do Bradesco">
+                <image href={`${LOGO}vertical_preto.svg`} x={0} y={0} width={v.w} height={v.h} />
+                <image href={`${MARCAS}bradesco_preto.svg`} x={xB} y={0} width={wB} height={v.h} />
+                <Guia x1={-20} y1={v.h} x2={xB + wB + 20} y2={v.h} />
+                <CotaH y={v.h + 50} x1={v.w} x2={xB} rotulo="1½ h" acima={false} />
+              </svg>
+            </Revela>
+            <Base>O Bradesco na mesma altura da logo, pela base, a 1½ h, a distância do brandbook do banco (p. 14).</Base>
+          </div>
+        </Tela>
+        <Tela num="03" rotulo="As três juntas, não" pagina="12">
+          <div className="mx-auto max-w-[1100px] text-center">
+            <Revela><p className={`${frase} text-[34px] leading-[1.14] md:text-[62px]`}>Com a Casa, o Bradesco não entra:<br className="hidden md:block" /> a Casa já o traz.</p></Revela>
+            <Revela atraso={400}><p className={`${apoio} mt-12 text-branco/40`}>Orientação de Naming Rights, manual da Casa Bradesco</p></Revela>
+          </div>
+        </Tela>
+      </>
+    );
+  },
+
+  /* 13 · usos corretos */
+  "13": () => (
+    <Tela rotulo="Usos corretos" pagina="13" cheia>
+      <div className="grid h-[calc(100vh-72px)] w-full grid-cols-2 grid-rows-2">
+        {([["preto", "#F7F7F5", "Preta sobre o Branco Cal", true], ["branco", "#0A0A0A", "Branca sobre o Preto Subsolo", false],
+           ["branco", "imagem", "Branca sobre a imagem, com véu", false], ["preto", "#B8B5AF", "Preta sobre o Cinza Cimento", true]] as [string, string, string, boolean][]).map(([cor, fundo, leg, claro], k) => (
+          <div key={leg} className="relative flex items-center justify-center bg-cover bg-center" style={fundo === "imagem" ? { backgroundImage: `url(${SALA})` } : { background: fundo }}>
+            {fundo === "imagem" && <div className="absolute inset-0 bg-preto/45" />}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <Revela atraso={k * 150} className="relative flex w-full justify-center"><img src={`${LOGO}vertical_${cor}.svg`} alt={leg} className="w-[34%]" /></Revela>
+            <p className={`absolute bottom-5 left-6 font-univers text-[11px] uppercase tracking-[0.22em] ${claro ? "text-preto/55" : "text-branco/60"}`}>{leg}</p>
+          </div>
+        ))}
+      </div>
+    </Tela>
+  ),
+
+  /* 14 · usos incorretos: a logo oficial, com o erro aplicado só na tela */
+  "14": () => (
+    <Tela rotulo="Usos incorretos" pagina="14" claro>
+      <div className="grid w-full max-w-[1280px] grid-cols-2 gap-3 md:grid-cols-4">
+        {ERROS.map(([leg, desenho], k) => (
+          <Revela key={leg} atraso={k * 80}>
+            <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#EDEDEA]">{desenho()}</div>
+            <p className="mt-3 flex gap-2 font-univers text-[12px] leading-snug text-preto/70"><span className="text-[#e5352b]">✕</span>{leg}</p>
+          </Revela>
+        ))}
+      </div>
+    </Tela>
+  ),
+};
+
+/* os erros: cada um é a logo oficial com uma transformação feita só na tela */
+const IMG = (estilo: React.CSSProperties = {}, cor: "preto" | "branco" = "preto", w = "56%") =>
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={`${LOGO}vertical_${cor}.svg`} alt="" aria-hidden style={{ width: w, ...estilo }} />;
+const PINTADA = (fundo: string, w = "56%") => (
+  <div aria-hidden style={{ width: w, aspectRatio: "1080 / 666", background: fundo, WebkitMaskImage: `url(${LOGO}vertical_preto.svg)`, maskImage: `url(${LOGO}vertical_preto.svg)`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" }} />
+);
+const ERROS: [string, () => React.ReactNode][] = [
+  ["Não distorcer", () => IMG({ transform: "scaleX(1.35)" }, "preto", "48%")],
+  ["Não girar", () => IMG({ transform: "rotate(-14deg)" })],
+  ["Não trocar a cor", () => PINTADA("#A54E1F")],
+  ["Não aplicar gradiente", () => PINTADA("linear-gradient(90deg, #EE2F58, #46A2B7, #FFAE0D)")],
+  ["Não aplicar sombra nem efeito", () => IMG({ filter: "drop-shadow(10px 12px 6px rgba(0,0,0,.45))" })],
+  ["Não recompor nem mudar as proporções", () => (
+    <div className="relative" style={{ width: "56%", aspectRatio: "1080 / 666" }} aria-hidden>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${LOGO}vertical_preto.svg`} alt="" className="absolute inset-0 h-full w-full" style={{ clipPath: "inset(0 0 31% 0)" }} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${LOGO}vertical_preto.svg`} alt="" className="absolute inset-0 h-full w-full" style={{ clipPath: "inset(78% 0 0 0)", transform: "translate(18%, 4%) scale(.62)", transformOrigin: "100% 100%" }} />
+    </div>
+  )],
+  ["Não usar com pouco contraste", () => <div className="flex h-full w-full items-center justify-center bg-[#B8B5AF]">{IMG({}, "branco")}</div>],
+  ["Não pôr sobre a imagem sem véu", () => (
+    <div className="flex h-full w-full items-center justify-center bg-cover" style={{ backgroundImage: `url(${SALA})`, backgroundPosition: "70% 40%" }}>{IMG({}, "preto")}</div>
+  )],
+];

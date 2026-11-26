@@ -8,6 +8,8 @@
 
 import { Revela, Tela } from "./leitura";
 import { VideoVisivel } from "./linha";
+import { TELAS_LOGO, TelaModulo } from "./telas-logo";
+import { TELAS_GRID } from "./telas-grid";
 import { MANUAL_URL, POSSIBILIDADE_PALETTE, POSSIBILIDADE_GRADIENT, LUZ_GRADIENT } from "@/components/deck/blocos";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
@@ -73,7 +75,7 @@ const Abrir = ({ href, children }: { href: string; children: React.ReactNode }) 
   <a href={href} target="_blank" rel="noreferrer" className="font-univers text-[12px] uppercase tracking-[0.24em] text-branco/55 transition-colors hover:text-branco">{children} ↗</a>
 );
 
-export const TELAS: Record<string, () => React.ReactNode> = {
+const BASE: Record<string, () => React.ReactNode> = {
   /* a capa: a logo oficial feita de grãos, com a câmera de cinema (Pontos · areia) */
   "1": () => (
     <Tela cheia>
@@ -139,18 +141,6 @@ export const TELAS: Record<string, () => React.ReactNode> = {
         <Revela className="w-full"><img src={`${LOGO}vertical_preto.svg`} alt="Téra Bradesco, vertical" className="mx-auto w-[42%] max-w-[580px]" /></Revela>
       </Tela>
     </>
-  ),
-  "9": () => (
-    <Tela rotulo="Versões" pagina="9" cheia>
-      <div className="grid h-[calc(100vh-72px)] w-full grid-cols-2 grid-rows-2">
-        {[["horizontal_branco", "bg-preto", "w-[64%]"], ["horizontal_preto", "bg-branco", "w-[64%]"], ["vertical_preto", "bg-branco", "w-[36%]"], ["vertical_branco", "bg-preto", "w-[36%]"]].map(([f, bg, w], k) => (
-          <div key={f} className={`flex items-center justify-center ${bg}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <Revela atraso={k * 150} className="flex w-full justify-center"><img src={`${LOGO}${f}.svg`} alt={`Téra Bradesco, ${f.replace("_", ", ")}`} className={w} /></Revela>
-          </div>
-        ))}
-      </div>
-    </Tela>
   ),
   "11": () => (
     <>
@@ -285,6 +275,10 @@ export const TELAS: Record<string, () => React.ReactNode> = {
       <Afirmacao num="05" rotulo="O fecho" pagina="20">
         O quadrado dá a regra.<Q />A diagonal dá a exceção.
       </Afirmacao>
+      <TelaModulo num="06" pagina="20" />
+      <Afirmacao num="07" rotulo="Do módulo à peça" pagina="20" base="Num post de 1080 px, u vale 20 px e o Téra tem 120 px · num cartaz de 1000 mm, 18,5 mm">
+        O lado menor de qualquer peça<Q />tem <Sub>54 módulos</Sub>.
+      </Afirmacao>
     </>
   ),
 
@@ -299,3 +293,6 @@ export const TELAS: Record<string, () => React.ReactNode> = {
     </Tela>
   ),
 };
+
+/* as telas de todas as páginas: as daqui, as da logo medida e as do grid */
+export const TELAS: Record<string, () => React.ReactNode> = { ...BASE, ...TELAS_LOGO, ...TELAS_GRID };
