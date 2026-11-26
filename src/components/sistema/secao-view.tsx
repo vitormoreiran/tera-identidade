@@ -6,9 +6,8 @@
    tela. O andamento (o que falta produzir) fica no Processo. */
 
 import Link from "next/link";
-import { useEffect } from "react";
 import { SECOES, paginasDe, rotaSecao, secaoPorId } from "@/lib/sistema/itens";
-import { Pendente, TelaDaPeca, TelaDeSecao } from "./leitura";
+import { Pendente, TelaDaPeca, TelaDeSecao, useEncaixe } from "./leitura";
 import { TELAS } from "./telas-livro";
 
 export function SecaoView({ id }: { id: string }) {
@@ -16,13 +15,7 @@ export function SecaoView({ id }: { id: string }) {
   const k = SECOES.indexOf(s);
   const prox = SECOES[k + 1];
 
-  // a rolagem encaixa nas telas, só nesta leitura
-  useEffect(() => {
-    const h = document.documentElement;
-    h.style.scrollSnapType = "y proximity";
-    h.style.scrollPaddingTop = "72px";
-    return () => { h.style.scrollSnapType = ""; h.style.scrollPaddingTop = ""; };
-  }, []);
+  useEncaixe();
 
   return (
     <main>

@@ -11,6 +11,26 @@ import { MARCOS, type Item, type PaginaBB } from "@/lib/sistema/itens";
 import { TODAS_AS_SECOES } from "./secao-sozinha";
 import { VideoVisivel } from "./linha";
 
+/* a rolagem encaixa nas telas, só nas páginas de leitura */
+export function useEncaixe() {
+  useEffect(() => {
+    const h = document.documentElement;
+    h.style.scrollSnapType = "y proximity";
+    h.style.scrollPaddingTop = "72px";
+    return () => { h.style.scrollSnapType = ""; h.style.scrollPaddingTop = ""; };
+  }, []);
+}
+
+/* o rótulo de tela (número, fio, nome), para cabeçalhos que não são uma tela */
+export function RotuloDeTela({ num, children }: { num?: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-4 font-univers text-branco/40">
+      {num && <><span className="text-[12px]">{num}</span><span className="h-px w-10 bg-current opacity-60" /></>}
+      <span className="text-[11px] uppercase tracking-[0.28em]">{children}</span>
+    </div>
+  );
+}
+
 /* entra quando chega à vista */
 export function Revela({ children, atraso = 0, className = "" }: { children: React.ReactNode; atraso?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);

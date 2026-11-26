@@ -12,21 +12,21 @@ export function TarefaLinha({ t, mostrarPagina = false }: { t: Tarefa; mostrarPa
   const r = de(t.id);
   const s = r.s ?? "fazer";
   return (
-    <div className="grid gap-3 border-b border-white/8 px-5 py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:px-8">
+    <div className="grid gap-3 border-b border-white/8 px-6 py-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:px-12">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="inline-flex items-center gap-1.5 font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.1em]" style={{ color: ESTADOS[s].cor }}>
+          <span className="inline-flex items-center gap-1.5 font-univers text-[10.5px] uppercase tracking-[0.18em]" style={{ color: ESTADOS[s].cor }}>
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: ESTADOS[s].cor }} />{ESTADOS[s].nome}
           </span>
-          <span className="font-neue-montreal-mono text-[10.5px] text-branco/40">{MARCOS[t.marco].nome} · {MARCOS[t.marco].dia}</span>
-          {mostrarPagina && t.pagina && <span className="font-neue-montreal-mono text-[10.5px] text-branco/40">{t.pagina}</span>}
+          <span className="font-univers text-[10.5px] uppercase tracking-[0.14em] text-branco/40">{MARCOS[t.marco].nome} · {MARCOS[t.marco].dia}</span>
+          {mostrarPagina && t.pagina && <span className="font-univers text-[10.5px] uppercase tracking-[0.14em] text-branco/40">{t.pagina}</span>}
         </div>
-        <p className={`mt-1.5 text-[15px] leading-snug ${s === "pronto" ? "text-branco/55 line-through decoration-white/25" : "text-branco"}`}>{t.titulo}</p>
+        <p className={`mt-1.5 font-univers text-[16px] font-light leading-snug ${s === "pronto" ? "text-branco/55 line-through decoration-white/25" : "text-branco"}`}>{t.titulo}</p>
         {t.sobre && <p className="mt-1 text-[12.5px] text-branco/50">{t.sobre}</p>}
         <textarea key={`${t.id}-${r.nota ?? ""}`} defaultValue={r.nota} rows={1} placeholder="Nota: o que falta, quem faz…"
                   onBlur={e => anotar(t.id, e.target.value.trim())}
                   className="mt-2 w-full max-w-[640px] resize-y rounded-lg border border-white/8 bg-transparent px-3 py-1.5 text-[12.5px] text-branco placeholder:text-branco/25 focus:border-white/35 focus:outline-none" />
-        {r.quem && <p className="mt-1 font-neue-montreal-mono text-[10px] text-branco/35">atualizado por {r.quem} · {quandoCurto(r.quando)}</p>}
+        {r.quem && <p className="mt-1 font-univers text-[10px] tracking-[0.08em] text-branco/35">atualizado por {r.quem} · {quandoCurto(r.quando)}</p>}
       </div>
       <div className="flex flex-wrap gap-1.5 md:justify-end" role="radiogroup" aria-label="Estado">
         {ORDEM_ESTADOS.map(o => {

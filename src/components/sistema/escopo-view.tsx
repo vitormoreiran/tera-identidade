@@ -1,16 +1,20 @@
 "use client";
 
-/* O escopo da entrega final, num documento só: a premissa, o calendário, o
-   brand book página por página (o que está aprovado, o que é base e o que
-   falta produzir, com o encontro em que sai), o pacote e as pendências. */
+/* O escopo da entrega final, em telas: a premissa, o contrato e onde ele se
+   cumpre, o que sai em cada data, o pacote e o que depende de outras pessoas.
+   Depois, o livro página por página, como referência: o que está aprovado e
+   o que falta produzir, com o dia. */
 
 import Link from "next/link";
 import { MARCOS, ORDEM_MARCOS, PREMISSA, SECOES, TAREFAS_GERAIS, TEXTO_DA_PAGINA, rotaSecao, type Item, type Marco } from "@/lib/sistema/itens";
+import { Revela, RotuloDeTela, Tela, useEncaixe } from "./leitura";
 
 const aprovado = (i: Item) => i.origem.startsWith("Apresentado") || i.origem === "Logo oficial";
+const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
+const rotulo = "font-univers text-[11px] uppercase tracking-[0.24em] text-branco/40";
 
 const CONTRATO: { item: string; onde: string }[] = [
-  { item: "Brand book em PDF, de 24 a 32 páginas", onde: "as 30 páginas abaixo" },
+  { item: "Brand book em PDF, de 24 a 32 páginas", onde: "30 páginas" },
   { item: "Logo e versões", onde: "p. 7–11" },
   { item: "Tipografia", onde: "p. 15–17" },
   { item: "Paleta", onde: "p. 18–19" },
@@ -18,71 +22,129 @@ const CONTRATO: { item: string; onde: string }[] = [
   { item: "Grafismos", onde: "p. 23" },
   { item: "Direção de imagem e KVs", onde: "p. 24–25" },
   { item: "Regras de uso: hierarquia, proporções, proteção, reduções, usos corretos e incorretos", onde: "p. 8–14" },
-  { item: "Logo em vetor e bitmap; layouts editáveis; paleta com códigos; tipografia e licenças; assets", onde: "o pacote" },
   { item: "Mockups: KV, painel 32K, OOH digital, 9:16 e 4:5, em imagem ou vídeo", onde: "p. 25–29" },
+  { item: "Logo em vetor e bitmap; layouts editáveis; paleta com códigos; tipografia e licenças; assets", onde: "o pacote" },
   { item: "Handoff de até 60 minutos", onde: "depois da entrega" },
 ];
 
+const maiuscula = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
+
+const DEPENDE = [
+  "A especificação do painel 32K, que vem do cliente.",
+  "O termo de uso da Tera-VF para o cliente.",
+  "A licença da Mundial e da Indivisible: vêm do Adobe Fonts, e o cliente precisa de licença própria.",
+];
+
 export function EscopoView() {
+  useEncaixe();
   const porMarco = (m: Marco) => [
     ...SECOES.flatMap(s => s.paginas.flatMap(p => (p.tarefas ?? []).filter(t => t.marco === m).map(t => ({ t, onde: `p. ${p.n}` })))),
-    ...TAREFAS_GERAIS.filter(t => t.marco === m).map(t => ({ t, onde: "" })),
+    ...TAREFAS_GERAIS.filter(t => t.marco === m && !t.id.startsWith("t-pk-")).map(t => ({ t, onde: "" })),
   ];
+  const pacote = TAREFAS_GERAIS.filter(t => t.id.startsWith("t-pk-"));
 
   return (
-    <main className="px-5 pb-32 md:px-8">
-      <section className="max-w-[880px] py-12 md:py-16">
-        <p className="font-neue-montreal-mono text-[12px] uppercase tracking-[0.12em] text-branco/40">O escopo</p>
-        <h1 className="mt-4 text-[44px] leading-[1.02] tracking-[-0.02em] md:text-[64px]">A entrega final, inteira</h1>
-        <p className="mt-6 text-[17px] leading-relaxed text-branco/70">
-          Tudo o que a entrega de 11/12 tem: o brand book de 30 páginas, o pacote de arquivos e o handoff. Para
-          cada página, o que já está aprovado, o que é base e o que falta produzir, com o encontro em que sai.
-        </p>
-      </section>
+    <main>
+      <Tela>
+        <Revela className="text-center">
+          <p className="font-univers text-[11px] uppercase tracking-[0.28em] text-branco/40">O escopo</p>
+          <h1 className={`${frase} mt-6 text-[52px] leading-[1.02] md:text-[112px]`}>A entrega final, inteira.</h1>
+          <p className="mx-auto mt-10 max-w-[620px] font-univers text-[17px] font-light leading-relaxed text-branco/55 [text-wrap:balance] md:text-[20px]">
+            O brand book de 30 páginas, o pacote de arquivos e o handoff, em 11/12.
+          </p>
+        </Revela>
+      </Tela>
 
-      <Bloco titulo="A premissa">
-        <ul className="max-w-[820px] space-y-2">
-          {PREMISSA.map(x => <li key={x} className="flex gap-3 text-[16px] leading-relaxed text-branco/85"><span className="text-branco/35">—</span>{x}</li>)}
-        </ul>
-      </Bloco>
+      <Tela num="01" rotulo="A premissa">
+        <ol className="w-full max-w-[1100px]">
+          {PREMISSA.map((x, k) => (
+            <li key={x}>
+              <Revela atraso={k * 150}>
+                <div className="grid grid-cols-[44px_1fr] items-baseline gap-4 border-t border-white/10 py-6 md:grid-cols-[64px_1fr] md:py-8">
+                  <span className="font-univers text-[12px] text-branco/35">{String(k + 1).padStart(2, "0")}</span>
+                  <p className={`${frase} text-[24px] leading-[1.2] md:text-[38px]`}>{x}</p>
+                </div>
+              </Revela>
+            </li>
+          ))}
+        </ol>
+      </Tela>
 
-      <Bloco titulo="O calendário">
-        <div className="grid gap-6 md:grid-cols-3">
-          {ORDEM_MARCOS.map(m => (
-            <div key={m}>
-              <p className="font-neue-montreal-mono text-[12px] text-branco/45">{MARCOS[m].dia}</p>
-              <p className="mt-1 text-[21px]">{MARCOS[m].nome}</p>
-              <p className="mt-1 text-[13.5px] text-branco/55">{MARCOS[m].sobre}</p>
-              <ul className="mt-3 space-y-1">
+      <Tela num="02" rotulo="O contrato e onde ele se cumpre">
+        <div className="w-full max-w-[1100px] border-b border-white/10">
+          {CONTRATO.map((c, k) => (
+            <Revela key={c.item} atraso={k * 50}>
+              <div className="grid gap-1 border-t border-white/10 py-3.5 md:grid-cols-[1fr_200px] md:gap-8">
+                <span className="font-univers text-[16px] font-light leading-snug text-branco/85 md:text-[19px]">{c.item}</span>
+                <span className="font-univers text-[11px] uppercase tracking-[0.2em] text-branco/40 md:pt-1.5 md:text-right">{c.onde}</span>
+              </div>
+            </Revela>
+          ))}
+        </div>
+      </Tela>
+
+      <Tela num="03" rotulo="O que sai em cada data">
+        <div className="grid w-full max-w-[1280px] gap-14 md:grid-cols-3 md:gap-10">
+          {ORDEM_MARCOS.map((m, k) => (
+            <Revela key={m} atraso={k * 180}>
+              <p className="font-univers text-[56px] font-light leading-none tracking-[-0.03em] md:text-[84px]">{MARCOS[m].dia.split(" ")[1]}</p>
+              <p className="mt-4 font-univers text-[20px] font-light">{MARCOS[m].nome}</p>
+              <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-5">
                 {porMarco(m).map(({ t, onde }) => (
-                  <li key={t.id} className="text-[13.5px] leading-snug text-branco/80">
-                    {onde && <span className="mr-2 font-neue-montreal-mono text-[11px] text-branco/40">{onde}</span>}{t.titulo}
+                  <li key={t.id} className="grid grid-cols-[44px_1fr] gap-2 font-univers text-[14px] font-light leading-snug text-branco/75">
+                    <span className="pt-0.5 text-[11px] text-branco/35">{onde}</span>{t.titulo}
                   </li>
                 ))}
               </ul>
-            </div>
+            </Revela>
           ))}
         </div>
-      </Bloco>
+      </Tela>
 
-      <Bloco titulo="O brand book, página por página">
-        <div className="divide-y divide-white/10 border-y border-white/10">
-          {SECOES.map(s => (
-            <div key={s.id} className="py-6">
-              <Link href={rotaSecao(s)} className="text-[22px] hover:underline hover:underline-offset-4">{s.nome} →</Link>
-              <div className="mt-3 divide-y divide-white/6">
+      <Tela num="04" rotulo="O pacote e o que depende de outras pessoas">
+        <div className="grid w-full max-w-[1280px] gap-16 md:grid-cols-2">
+          <Revela>
+            <p className={rotulo}>O pacote · {MARCOS.final.dia}</p>
+            <ul className="mt-6 border-b border-white/10">
+              {pacote.map(t => (
+                <li key={t.id} className="border-t border-white/10 py-3 font-univers text-[16px] font-light leading-snug text-branco/85 md:text-[18px]">{maiuscula(t.titulo.replace("Pacote · ", ""))}</li>
+              ))}
+            </ul>
+          </Revela>
+          <Revela atraso={250}>
+            <p className={rotulo}>Depende de outras pessoas</p>
+            <ul className="mt-6 border-b border-white/10">
+              {DEPENDE.map(x => (
+                <li key={x} className="border-t border-white/10 py-3 font-univers text-[16px] font-light leading-snug text-branco/85 md:text-[18px]">{x}</li>
+              ))}
+            </ul>
+          </Revela>
+        </div>
+      </Tela>
+
+      {/* a referência: o livro página por página */}
+      <section className="snap-start border-t border-white/10 bg-preto px-6 pb-32 pt-10 md:px-12">
+        <RotuloDeTela num="05">O brand book, página por página</RotuloDeTela>
+        <div className="mt-14">
+          {SECOES.map((s, k) => (
+            <div key={s.id} className="border-t border-white/15 py-10">
+              <Link href={rotaSecao(s)} className="group flex items-baseline gap-5">
+                <span className="font-univers text-[12px] text-branco/35">{String(k + 1).padStart(2, "0")}</span>
+                <span className="font-univers text-[28px] font-light tracking-[-0.02em] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-8 md:text-[36px]">{s.nome}</span>
+              </Link>
+              <div className="mt-6">
                 {s.paginas.map(p => {
-                  const ap = [...(p.temos ?? []), ...(p.referencia ?? [])].filter(aprovado);
-                  const base = (p.temos ?? []).filter(i => !aprovado(i));
+                  const ap = [...(p.temos ?? []), ...(p.referencia ?? [])].filter(i => aprovado(i) && !i.foraDaLeitura);
+                  const tarefas = p.tarefas ?? [];
                   return (
-                    <div key={p.n} className="grid gap-x-6 gap-y-2 py-4 md:grid-cols-[64px_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)]">
-                      <span className="font-neue-montreal-mono text-[12.5px] text-branco/45">p. {p.n}</span>
+                    <div key={p.n} className="grid gap-x-8 gap-y-3 border-t border-white/8 py-5 md:grid-cols-[56px_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+                      <span className="font-univers text-[12px] text-branco/40">p. {p.n}</span>
                       <div>
-                        <Link href={`${rotaSecao(s)}#p${p.n}`} className="text-[16px] text-branco hover:underline hover:underline-offset-4">{p.titulo}</Link>
-                        {TEXTO_DA_PAGINA[p.n] && <p className="mt-1 text-[13px] leading-relaxed text-branco/55">{TEXTO_DA_PAGINA[p.n]}</p>}
+                        <Link href={`${rotaSecao(s)}#p${p.n}`} className="font-univers text-[17px] font-light text-branco hover:underline hover:underline-offset-4">{p.titulo}</Link>
+                        {TEXTO_DA_PAGINA[p.n] && <p className="mt-1.5 font-univers text-[13.5px] font-light leading-relaxed text-branco/50">{TEXTO_DA_PAGINA[p.n]}</p>}
                       </div>
-                      <Coluna titulo="Aprovado" vazio="—" itens={ap.map(i => i.titulo)} extra={base.length ? base.map(i => `${i.titulo} (base do laboratório)`) : []} />
-                      <Coluna titulo="Para produzir" vazio="nada; entra como está" itens={(p.tarefas ?? []).map(t => `${t.titulo} · ${MARCOS[t.marco].dia}`)} />
+                      <Coluna titulo="Aprovado" itens={ap.map(i => i.titulo)} vazio="—" />
+                      <Coluna titulo="Para produzir" itens={tarefas.map(t => `${t.titulo} · ${MARCOS[t.marco].dia}`)} vazio="entra como está" />
                     </div>
                   );
                 })}
@@ -90,57 +152,18 @@ export function EscopoView() {
             </div>
           ))}
         </div>
-      </Bloco>
-
-      <Bloco titulo="O pacote e o fechamento">
-        <ul className="max-w-[820px] space-y-1.5">
-          {TAREFAS_GERAIS.map(t => (
-            <li key={t.id} className="text-[15px] leading-snug text-branco/85">
-              {t.titulo}<span className="ml-2 font-neue-montreal-mono text-[11px] text-branco/40">{MARCOS[t.marco].dia}</span>
-            </li>
-          ))}
-        </ul>
-      </Bloco>
-
-      <Bloco titulo="O contrato e onde ele se cumpre">
-        <div className="max-w-[880px] divide-y divide-white/8 border-y border-white/8">
-          {CONTRATO.map(c => (
-            <div key={c.item} className="grid gap-2 py-2.5 md:grid-cols-[minmax(0,1fr)_200px]">
-              <span className="text-[14.5px] text-branco/85">{c.item}</span>
-              <span className="font-neue-montreal-mono text-[12px] text-branco/50">{c.onde}</span>
-            </div>
-          ))}
-        </div>
-      </Bloco>
-
-      <Bloco titulo="O que depende de outras pessoas">
-        <ul className="max-w-[820px] space-y-1.5 text-[15px] text-branco/85">
-          <li>— A especificação do painel 32K, que vem do cliente.</li>
-          <li>— O termo de uso da Tera-VF para o cliente.</li>
-          <li>— A licença da Mundial e da Indivisible: vêm do Adobe Fonts, e o cliente precisa de licença própria.</li>
-        </ul>
-      </Bloco>
+      </section>
     </main>
   );
 }
 
-function Bloco({ titulo, children }: { titulo: string; children: React.ReactNode }) {
-  return (
-    <section className="border-t border-white/15 py-10">
-      <h2 className="mb-6 text-[13px] uppercase tracking-[0.16em] text-branco/60">{titulo}</h2>
-      {children}
-    </section>
-  );
-}
-
-function Coluna({ titulo, itens, extra = [], vazio }: { titulo: string; itens: string[]; extra?: string[]; vazio: string }) {
-  const todos = [...itens, ...extra];
+function Coluna({ titulo, itens, vazio }: { titulo: string; itens: string[]; vazio: string }) {
   return (
     <div>
-      <p className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.12em] text-branco/40">{titulo}</p>
-      {todos.length ? (
-        <ul className="mt-1 space-y-1">{todos.map(x => <li key={x} className="text-[13.5px] leading-snug text-branco/80">{x}</li>)}</ul>
-      ) : <p className="mt-1 text-[13.5px] text-branco/35">{vazio}</p>}
+      <p className="font-univers text-[10px] uppercase tracking-[0.22em] text-branco/35">{titulo}</p>
+      {itens.length ? (
+        <ul className="mt-1.5 space-y-1">{itens.map(x => <li key={x} className="font-univers text-[13.5px] font-light leading-snug text-branco/80">{x}</li>)}</ul>
+      ) : <p className="mt-1.5 font-univers text-[13.5px] font-light text-branco/30">{vazio}</p>}
     </div>
   );
 }

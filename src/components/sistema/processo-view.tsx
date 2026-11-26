@@ -7,7 +7,9 @@
 import { useState } from "react";
 import { ESTADOS, MARCOS, ORDEM_ESTADOS, ORDEM_MARCOS, TODAS_AS_TAREFAS, type Estado } from "@/lib/sistema/itens";
 import { contarTarefas, diasAte, useAndamento } from "./revisao";
-import { Progresso, TarefaLinha } from "./tarefa";
+import { TarefaLinha } from "./tarefa";
+import { Calendario } from "./calendario";
+import { Revela, RotuloDeTela } from "./leitura";
 
 const faltam = (n: number) => (n > 1 ? `faltam ${n} dias` : n === 1 ? "é amanhã" : n === 0 ? "é hoje" : `foi há ${-n} dia${n === -1 ? "" : "s"}`);
 
@@ -19,30 +21,18 @@ export function ProcessoView() {
 
   return (
     <main className="pb-32">
-      <section className="border-b border-white/10 px-5 py-10 md:px-8 md:py-14">
-        <p className="font-neue-montreal-mono text-[12px] tracking-[0.12em] text-branco/40">O processo</p>
-        <h1 className="mt-3 text-[40px] leading-[1.02] tracking-[-0.02em] md:text-[60px]">Até a entrega final</h1>
-        <p className="mt-4 max-w-[720px] text-[16px] leading-relaxed text-branco/60">
-          Todas as tarefas, pelo encontro em que saem. Quem avança uma tarefa muda o estado dela aqui
-          (ou na página do livro); fica registrado quem mudou e quando, e todo mundo vê o mesmo.
-        </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {ORDEM_MARCOS.map(m => {
-            const c = contarTarefas(TODAS_AS_TAREFAS.filter(t => t.marco === m), de);
-            return (
-              <a key={m} href={`#${m}`} className="rounded-xl border border-white/10 p-4 transition hover:border-white/30">
-                <p className="font-neue-montreal-mono text-[11px] text-branco/45">{MARCOS[m].dia}{quanto(MARCOS[m].data)}</p>
-                <p className="mt-1 text-[18px]">{MARCOS[m].nome}</p>
-                <p className="mt-1 text-[12.5px] leading-snug text-branco/50">{MARCOS[m].sobre}</p>
-                <div className="mt-3"><Progresso c={c} /></div>
-                <p className="mt-1.5 font-neue-montreal-mono text-[11px] text-branco/50">{c.pronto} de {c.total} prontas{c.bloqueado ? ` · ${c.bloqueado} bloqueada${c.bloqueado > 1 ? "s" : ""}` : ""}</p>
-              </a>
-            );
-          })}
-        </div>
+      <section className="border-b border-white/10 px-6 pb-20 pt-10 md:px-12">
+        <RotuloDeTela>O processo</RotuloDeTela>
+        <Revela>
+          <h1 className="mt-14 font-univers text-[48px] font-light leading-[1.02] tracking-[-0.025em] md:text-[96px]">Até a entrega final.</h1>
+          <p className="mt-6 max-w-[640px] font-univers text-[17px] font-light leading-relaxed text-branco/55 [text-wrap:balance] md:text-[19px]">
+            Todas as tarefas, pela data em que saem. Quem avança uma tarefa muda o estado dela aqui; fica registrado quem mudou e quando, e todo mundo vê o mesmo.
+          </p>
+        </Revela>
+        <div className="mt-16"><Calendario ancoras /></div>
       </section>
 
-      <div className="sticky top-[72px] z-20 flex gap-1.5 overflow-x-auto border-b border-white/10 bg-preto/95 px-5 py-3 backdrop-blur no-scrollbar md:px-8">
+      <div className="sticky top-[72px] z-20 flex gap-1.5 overflow-x-auto border-b border-white/10 bg-preto/95 px-6 py-3 backdrop-blur no-scrollbar md:px-12">
         <button type="button" onClick={() => setFiltro(null)} aria-pressed={filtro === null}
                 className={`shrink-0 rounded-full px-3 py-1.5 text-[12.5px] ${filtro === null ? "bg-branco text-preto" : "border border-white/12 text-branco/70 hover:border-white/35"}`}>
           Todas <span className="opacity-50">{total.total}</span>
@@ -60,9 +50,9 @@ export function ProcessoView() {
         if (!ts.length) return null;
         return (
           <section key={m} id={m} className="scroll-mt-[120px] border-b border-white/10">
-            <div className="flex items-baseline gap-4 border-b border-white/10 px-5 py-4 md:px-8">
-              <h2 className="text-[22px]">{MARCOS[m].nome}</h2>
-              <span className="font-neue-montreal-mono text-[12px] text-branco/45">{MARCOS[m].dia}{quanto(MARCOS[m].data)}</span>
+            <div className="flex items-baseline gap-4 border-b border-white/10 px-6 py-6 md:px-12">
+              <h2 className="font-univers text-[26px] font-light tracking-[-0.02em] md:text-[34px]">{MARCOS[m].nome}</h2>
+              <span className="font-univers text-[11px] uppercase tracking-[0.22em] text-branco/40">{MARCOS[m].dia}{quanto(MARCOS[m].data)}</span>
             </div>
             {ts.map(t => <TarefaLinha key={t.id} t={t} mostrarPagina />)}
           </section>
