@@ -31,24 +31,30 @@ export function Revela({ children, atraso = 0, className = "" }: { children: Rea
 }
 
 /* uma tela: a altura da janela (menos o cabeçalho), o conteúdo no centro e o rótulo discreto */
-export function Tela({ rotulo, claro = false, children, cheia = false }: { rotulo?: string; claro?: boolean; children: React.ReactNode; cheia?: boolean }) {
+export function Tela({ rotulo, num, pagina, claro = false, children, cheia = false }: { rotulo?: string; num?: string; pagina?: string; claro?: boolean; children: React.ReactNode; cheia?: boolean }) {
+  const tom = claro ? "text-preto/45" : "text-branco/40";
   return (
-    <section className={`relative flex min-h-[calc(100vh-72px)] snap-start items-center justify-center overflow-hidden ${claro ? "bg-branco text-preto" : "bg-preto text-branco"} ${cheia ? "" : "px-6 py-20 md:px-16"}`}>
+    <section className={`relative flex min-h-[calc(100vh-72px)] snap-start items-center justify-center overflow-hidden ${claro ? "bg-branco text-preto" : "bg-preto text-branco"} ${cheia ? "" : "px-6 py-24 md:px-16"}`}>
       {rotulo && (
-        <p className={`absolute left-6 top-6 z-10 font-univers text-[11px] uppercase tracking-[0.28em] md:left-10 md:top-8 ${claro ? "text-preto/45" : "text-branco/40"}`}>{rotulo}</p>
+        <div className={`absolute left-6 top-7 z-10 flex items-center gap-4 font-univers md:left-12 md:top-10 ${tom}`}>
+          {num && <><span className="text-[12px]">{num}</span><span className="h-px w-10 bg-current opacity-60" /></>}
+          <span className="text-[11px] uppercase tracking-[0.28em]">{rotulo}</span>
+        </div>
       )}
+      {pagina && <span className={`absolute bottom-7 right-6 z-10 font-univers text-[11px] tracking-[0.2em] md:bottom-10 md:right-12 ${tom}`}>{pagina}</span>}
       {children}
     </section>
   );
 }
 
 /* a abertura de uma seção: só o nome */
-export function TelaDeSecao({ nome, paginas }: { nome: string; paginas: string }) {
+export function TelaDeSecao({ n, nome, paginas }: { n: string; nome: string; paginas: string }) {
   return (
     <Tela>
       <Revela className="text-center">
-        <p className="font-univers text-[12px] uppercase tracking-[0.28em] text-branco/40">{paginas}</p>
-        <h1 className="mt-6 font-univers text-[56px] font-light leading-none tracking-[-0.03em] md:text-[120px]">{nome}</h1>
+        <p className="font-univers text-[13px] tracking-[0.2em] text-branco/40">{n}</p>
+        <h1 className="mt-5 font-univers text-[56px] font-light leading-none tracking-[-0.03em] md:text-[120px]">{nome}</h1>
+        <p className="mt-8 font-univers text-[11px] uppercase tracking-[0.28em] text-branco/35">{paginas}</p>
       </Revela>
     </Tela>
   );
@@ -67,21 +73,21 @@ export function Pendente({ p }: { p: PaginaBB }) {
 }
 
 /* uma peça já entregue, em tela cheia */
-export function TelaDaPeca({ i, rotulo }: { i: Item; rotulo: string }) {
+export function TelaDaPeca({ i, rotulo, pagina }: { i: Item; rotulo: string; pagina?: string }) {
   const a = i.abrir;
   if (a && "secao" in a) return (
     <div className="relative snap-start">
-      <p className="absolute left-6 top-6 z-10 font-univers text-[11px] uppercase tracking-[0.28em] text-branco/40 mix-blend-difference md:left-10 md:top-8">{rotulo}</p>
+      <p className="absolute left-6 top-7 z-10 font-univers text-[11px] uppercase tracking-[0.28em] text-branco/40 mix-blend-difference md:left-12 md:top-10">{rotulo}</p>
       {a.secao.map(id => <div key={id}>{TODAS_AS_SECOES[id]?.()}</div>)}
     </div>
   );
   if (a && "video" in a) return (
-    <Tela rotulo={rotulo}>
+    <Tela rotulo={rotulo} pagina={pagina}>
       <Revela className="w-full"><VideoVisivel src={a.video} className="mx-auto max-h-[78vh] w-full max-w-[1500px] object-contain" /></Revela>
     </Tela>
   );
   if (a && "serie" in a) return (
-    <Tela rotulo={rotulo}>
+    <Tela rotulo={rotulo} pagina={pagina}>
       <Revela className="w-full">
         <div className="mx-auto grid max-w-[1500px] grid-cols-3 gap-3 md:grid-cols-6">
           {a.serie.slice(0, 12).map(v => (
@@ -92,7 +98,7 @@ export function TelaDaPeca({ i, rotulo }: { i: Item; rotulo: string }) {
     </Tela>
   );
   if (a && "capitulo" in a) return (
-    <Tela rotulo={rotulo} claro cheia>
+    <Tela rotulo={rotulo} pagina={pagina} claro cheia>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <Revela className="w-full"><img src={a.capitulo} alt={i.titulo} className="mx-auto block w-full max-w-[1440px]" /></Revela>
     </Tela>
@@ -100,7 +106,7 @@ export function TelaDaPeca({ i, rotulo }: { i: Item; rotulo: string }) {
   const img = a && "imagem" in a ? a.imagem : i.previa;
   const fora = a && ("ferramenta" in a ? a.ferramenta : "pagina" in a ? a.pagina : undefined);
   return (
-    <Tela rotulo={rotulo}>
+    <Tela rotulo={rotulo} pagina={pagina}>
       <Revela className="flex w-full flex-col items-center gap-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {img && <img src={img} alt={i.titulo} className="max-h-[72vh] w-auto max-w-full object-contain" />}

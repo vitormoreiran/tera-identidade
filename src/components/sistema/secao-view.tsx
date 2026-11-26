@@ -26,7 +26,7 @@ export function SecaoView({ id }: { id: string }) {
 
   return (
     <main>
-      <TelaDeSecao nome={s.nome} paginas={paginasDe(s)} />
+      <TelaDeSecao n={String(k + 1).padStart(2, "0")} nome={s.nome} paginas={paginasDe(s)} />
       {s.paginas.map(p => {
         const propria = TELAS[p.n];
         if (propria) return <div key={p.n} id={`p${p.n}`}>{propria()}</div>;
@@ -35,7 +35,7 @@ export function SecaoView({ id }: { id: string }) {
         const entregues = (p.temos ?? []).filter(i => i.origem !== "Base · laboratório" || i.naLeitura);
         if (entregues.length > 0) return (
           <div key={p.n} id={`p${p.n}`}>
-            {entregues.map(i => <TelaDaPeca key={i.id} i={i} rotulo={`p. ${p.n} · ${p.titulo} · ${i.titulo}`} />)}
+            {entregues.map(i => <TelaDaPeca key={i.id} i={i} rotulo={`${p.titulo} · ${i.titulo}`} pagina={p.n} />)}
           </div>
         );
         return <div key={p.n} id={`p${p.n}`}><Pendente p={p} /></div>;
