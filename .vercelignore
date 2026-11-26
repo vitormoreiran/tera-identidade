@@ -1,3 +1,8 @@
+.chrome-*
+.claude-*
+.claude/
+docs/
+
 # Fora da publicação: arquivos de public/ que nenhuma página usa (levantado em 26/11/2026).
 # Eles continuam no repositório; só não sobem para a Vercel, para a publicação ocupar menos
 # espaço (o plano gratuito tem 10 GB para as versões publicadas). Se uma página passar a
