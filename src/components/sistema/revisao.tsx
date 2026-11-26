@@ -66,10 +66,11 @@ export function AndamentoProvider({ children }: { children: React.ReactNode }) {
     } catch {}
     setMontado(true);
     buscar();
-    const t = setInterval(buscar, 20000);
-    const foco = () => buscar();
-    window.addEventListener("focus", foco);
-    return () => { clearInterval(t); window.removeEventListener("focus", foco); };
+    // a cada minuto, só com a aba à vista; e ao voltar para ela
+    const t = setInterval(() => { if (document.visibilityState === "visible") buscar(); }, 60000);
+    const foco = () => { if (document.visibilityState === "visible") buscar(); };
+    document.addEventListener("visibilitychange", foco);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", foco); };
   }, [buscar]);
 
   const comNome = useCallback((f: (quem: string) => void) => {

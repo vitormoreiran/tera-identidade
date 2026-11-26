@@ -1,48 +1,34 @@
-import { get, list, put } from "@vercel/blob";
+import { get, put } from "@vercel/blob";
 import { TODAS_AS_TAREFAS, type Estado } from "@/lib/sistema/itens";
 
 /* O andamento das tarefas da entrega final, no Vercel Blob (store privado
-   "tera-pente-fino"). Cada mudança é um registro novo, nunca sobrescrito:
-     tarefas/<tarefa>/<data>-<aleatório>.json  →  { id, s, nota, quem, quando }
-   O estado atual é o registro mais recente; os anteriores ficam como histórico. */
+   "tera-pente-fino").
+   - tarefas/<tarefa>/<data>-<aleatório>.json  o histórico: cada mudança é um
+     registro novo, nunca sobrescrito;
+   - tarefas/estado.json  o estado atual de todas, num arquivo só.
+   Ler é uma operação simples (o estado.json), e a resposta passa pelo cache da
+   Vercel por 15 s: várias pessoas olhando a página dividem a mesma leitura.
+   Gravar acrescenta o registro ao histórico e reescreve o estado.json. O plano
+   gratuito limita as operações do Blob; por isso nada aqui lista a pasta. */
 
 export type RegistroTarefa = { id: string; s?: Estado; nota?: string; quem: string; quando: string };
+type EstadoTodo = Record<string, RegistroTarefa>;
 
 const VALIDAS = new Set(TODAS_AS_TAREFAS.map(t => t.id));
 const ESTADOS = new Set(["fazer", "andamento", "pronto", "bloqueado"]);
 // fora da produção (ex.: testes locais) os registros vão para outra pasta
 const PREFIXO = process.env.VERCEL_ENV === "production" ? "tarefas/" : "tarefas-teste/";
+const ESTADO = `${PREFIXO}estado.json`;
 
-const lidos = new Map<string, RegistroTarefa>();
-async function ler(pathname: string): Promise<RegistroTarefa | null> {
-  const ja = lidos.get(pathname);
-  if (ja) return ja;
-  const r = await get(pathname, { access: "private" });
-  if (!r) return null;
-  const reg = JSON.parse(await new Response(r.stream).text()) as RegistroTarefa;
-  lidos.set(pathname, reg);
-  return reg;
+async function lerEstado(cache: boolean): Promise<EstadoTodo> {
+  const r = await get(ESTADO, { access: "private", useCache: cache }).catch(() => null);
+  if (!r) return {};
+  try { return JSON.parse(await new Response(r.stream).text()) as EstadoTodo; } catch { return {}; }
 }
 
 export async function GET() {
-  const ultimos = new Map<string, string>();
-  let cursor: string | undefined;
-  do {
-    const r = await list({ prefix: PREFIXO, cursor, limit: 1000 });
-    for (const b of r.blobs) {
-      const id = b.pathname.slice(PREFIXO.length).split("/")[0];
-      const atual = ultimos.get(id);
-      if (!atual || b.pathname > atual) ultimos.set(id, b.pathname);
-    }
-    cursor = r.hasMore ? r.cursor : undefined;
-  } while (cursor);
-
-  const tarefas: Record<string, RegistroTarefa> = {};
-  await Promise.all([...ultimos.values()].map(async p => {
-    const reg = await ler(p);
-    if (reg && (reg.s || reg.nota)) tarefas[reg.id] = reg;
-  }));
-  return Response.json({ tarefas }, { headers: { "Cache-Control": "no-store" } });
+  const tarefas = await lerEstado(true);
+  return Response.json({ tarefas }, { headers: { "Cache-Control": "public, s-maxage=15, stale-while-revalidate=60" } });
 }
 
 export async function POST(req: Request) {
@@ -58,8 +44,11 @@ export async function POST(req: Request) {
 
   const quando = new Date().toISOString();
   const reg: RegistroTarefa = { id, s, nota, quem, quando };
-  const nome = `${PREFIXO}${id}/${quando.replace(/[:.]/g, "-")}-${Math.random().toString(36).slice(2, 8)}.json`;
-  await put(nome, JSON.stringify(reg), { access: "private", addRandomSuffix: false, contentType: "application/json" });
-  lidos.set(nome, reg);
+  // o histórico (nunca sobrescrito) e o estado atual (lido sem cache, para não perder outra gravação)
+  await put(`${PREFIXO}${id}/${quando.replace(/[:.]/g, "-")}-${Math.random().toString(36).slice(2, 8)}.json`, JSON.stringify(reg),
+    { access: "private", addRandomSuffix: false, contentType: "application/json" });
+  const estado = await lerEstado(false);
+  if (reg.s || reg.nota) estado[id] = reg; else delete estado[id];
+  await put(ESTADO, JSON.stringify(estado), { access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json" });
   return Response.json({ registro: reg });
 }
