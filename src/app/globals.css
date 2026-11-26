@@ -898,3 +898,20 @@ html {
 ------------------------------------------------------------------- */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* A Tera-VF, a fonte do Téra (a mesma do manual da Entrega 2): peso 100 a 900,
+   o acento (ACCW) e a barra do A (ABAR) */
+@font-face {
+  font-family: "Tera VF";
+  src: url("/manual/lab/assets/fonts/Tera-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@keyframes tera-peso {
+  from { font-variation-settings: "wght" 100, "ACCW" 100, "ABAR" 0; }
+  to   { font-variation-settings: "wght" 900, "ACCW" 100, "ABAR" 0; }
+}
+.tera-respira { animation: tera-peso 5s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .tera-respira { animation: none; font-variation-settings: "wght" 400; }
+}

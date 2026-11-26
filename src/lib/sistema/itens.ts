@@ -30,6 +30,7 @@ export type Item = {
   abrir?: Abrir;
   aberto?: boolean;                   // já aparece inteiro, sem precisar clicar
   naLeitura?: boolean;                // base do laboratório que já é do sistema e entra na leitura do livro
+  foraDaLeitura?: boolean;            // apresentado, mas com uma logo anterior à oficial: fica no histórico, não na leitura
 };
 
 /* ------------------------------------------------------------------ */
@@ -241,7 +242,7 @@ export const SECOES: Secao[] = [
       { n: "27", titulo: "OOH digital", tarefas: [t("t-ooh", "O mockup animado do OOH digital", "e2")] },
       { n: "28", titulo: "Reels e Stories 9:16", tarefas: [t("t-916", "O mockup animado 9:16", "e2")] },
       { n: "29", titulo: "Post estático 4:5",
-        temos: [sec("mockups-logo1", "Porta, boné e gradiente (Logo 1)", ["v0-mockups"], A2)],
+        temos: [{ ...sec("mockups-logo1", "Porta, boné e gradiente (Logo 1)", ["v0-mockups"], A2), foraDaLeitura: true }],
         tarefas: [t("t-45", "O mockup 4:5, estático e animado", "e2")] },
     ],
   },

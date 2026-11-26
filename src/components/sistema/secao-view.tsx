@@ -31,8 +31,9 @@ export function SecaoView({ id }: { id: string }) {
         const propria = TELAS[p.n];
         if (propria) return <div key={p.n} id={`p${p.n}`}>{propria()}</div>;
         // na leitura entra o que é entrega (o apresentado, a logo oficial e o que já é do sistema);
-        // a base do laboratório é material de produção e fica fora até virar entrega
-        const entregues = (p.temos ?? []).filter(i => i.origem !== "Base · laboratório" || i.naLeitura);
+        // a base do laboratório é material de produção e fica fora até virar entrega;
+        // o que foi apresentado com uma logo anterior à oficial também fica fora
+        const entregues = (p.temos ?? []).filter(i => !i.foraDaLeitura && (i.origem !== "Base · laboratório" || i.naLeitura));
         if (entregues.length > 0) return (
           <div key={p.n} id={`p${p.n}`}>
             {entregues.map(i => <TelaDaPeca key={i.id} i={i} rotulo={`${p.titulo} · ${i.titulo}`} pagina={p.n} />)}
