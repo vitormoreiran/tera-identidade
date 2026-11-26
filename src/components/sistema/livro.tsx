@@ -4,7 +4,9 @@
    foi apresentado, e um texto curto sobre o que ela diz e o que falta. Sem
    caixas de status (o andamento fica no Processo). */
 
+import { useState } from "react";
 import { MARCOS, TEXTO_DA_PAGINA, type Item, type PaginaBB } from "@/lib/sistema/itens";
+import { FOLHAS, FontesDoSistema } from "./folhas";
 import { TODAS_AS_SECOES } from "./secao-sozinha";
 import { VideoVisivel } from "./linha";
 
@@ -92,7 +94,34 @@ export function PaginaLivro({ p }: { p: PaginaBB }) {
           )}
         </div>
       </header>
+      {p.folhas && p.folhas.length > 0 && (
+        <div className="flex flex-col gap-6 px-5 pb-10 md:px-8">
+          <FontesDoSistema />
+          {p.folhas.map(f => (
+            <figure key={f} className="mx-auto w-full max-w-[1280px]">
+              {FOLHAS[f]?.render()}
+              {FOLHAS[f]?.nota && <figcaption className="mt-2 text-[12.5px] text-branco/50">{FOLHAS[f].nota}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
       {p.temos?.map(i => <Peca key={i.id} i={i} />)}
+      {p.referencia && p.referencia.length > 0 && <Referencia itens={p.referencia} />}
     </section>
+  );
+}
+
+/* como foi apresentado: recolhido, para consultar */
+function Referencia({ itens }: { itens: Item[] }) {
+  const [aberta, setAberta] = useState(false);
+  return (
+    <div className="border-t border-white/8">
+      <button type="button" onClick={() => setAberta(a => !a)} className="flex w-full items-baseline gap-3 px-5 py-4 text-left hover:bg-white/[0.03] md:px-8">
+        <span className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.12em] text-branco/40">Como foi apresentado</span>
+        <span className="text-[13px] text-branco/65">{itens.map(i => i.titulo).join(" · ")}</span>
+        <span className="ml-auto text-[12.5px] text-branco/50">{aberta ? "recolher ↑" : "ver ↓"}</span>
+      </button>
+      {aberta && itens.map(i => <Peca key={i.id} i={i} />)}
+    </div>
   );
 }

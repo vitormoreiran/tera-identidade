@@ -83,7 +83,13 @@ const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
 /* ------------------------------------------------------------------ */
 /* O brand book: seções e páginas                                       */
 /* ------------------------------------------------------------------ */
-export type PaginaBB = { n: string; titulo: string; sobre?: string; temos?: Item[]; tarefas?: Tarefa[] };
+export type PaginaBB = {
+  n: string; titulo: string; sobre?: string;
+  folhas?: string[];          // as folhas já diagramadas no formato do livro (components/sistema/folhas.tsx)
+  temos?: Item[];             // o material, inteiro
+  referencia?: Item[];        // como foi apresentado, recolhido
+  tarefas?: Tarefa[];
+};
 export type Secao = { id: string; nome: string; sobre: string; paginas: PaginaBB[] };
 
 const t = (id: string, titulo: string, marco: Marco, sobre?: string): Tarefa => ({ id, titulo, marco, sobre });
@@ -93,12 +99,17 @@ export const SECOES: Secao[] = [
     id: "abertura", nome: "Abertura",
     sobre: "A capa, o sumário, o conceito e o manifesto: o que a Téra é, antes da marca.",
     paginas: [
-      { n: "1–2", titulo: "Capa e sumário", tarefas: [t("t-capa", "Diagramar a capa e o sumário", "e1")] },
+      { n: "1–2", titulo: "Capa e sumário", folhas: ["capa", "sumario"], tarefas: [t("t-capa", "Diagramar a capa e o sumário", "e1")] },
       { n: "3", titulo: "O conceito · da matéria à luz",
-        temos: [sec("conceito", "O conceito, como foi apresentado", ["conceito"], A1, undefined, true)],
+        folhas: ["conceito"],
+        referencia: [
+          sec("fluxograma", "O fluxograma: a construção do conceito", ["mapa"], A1),
+          sec("conceito", "O conceito central", ["conceito"], A1),
+        ],
         tarefas: [t("t-conceito", "Rediagramar o conceito para o brand book", "e1")] },
       { n: "4", titulo: "O manifesto",
-        temos: [sec("manifesto", "O manifesto, como foi apresentado", ["manifesto"], A1, undefined, true)],
+        folhas: ["manifesto"],
+        referencia: [sec("manifesto", "O manifesto", ["manifesto"], A1)],
         tarefas: [t("t-manifesto", "Revisar o texto para a fusão e rediagramar", "e1")] },
     ],
   },
@@ -268,7 +279,10 @@ export const TODAS_AS_TAREFAS: Tarefa[] = [
 ];
 export const secaoPorId = (id: string) => SECOES.find(s => s.id === id);
 export const rotaSecao = (s: Secao) => `/secao/${s.id}`;
-export const paginasDe = (s: Secao) => `p. ${s.paginas[0].n.split("–")[0]}–${s.paginas[s.paginas.length - 1].n.split("–").pop()}`;
+export const paginasDe = (s: Secao) => {
+  const a = s.paginas[0].n.split("–")[0], b = s.paginas[s.paginas.length - 1].n.split("–").pop();
+  return a === b ? `p. ${a}` : `p. ${a}–${b}`;
+};
 
 /* ------------------------------------------------------------------ */
 /* O histórico: o que veio antes, recolhido                             */
@@ -314,9 +328,9 @@ export const HISTORICO: Historico = [
 /* O texto de cada página do livro: o que ela diz e o que precisa       */
 /* ------------------------------------------------------------------ */
 export const TEXTO_DA_PAGINA: Record<string, string> = {
-  "1–2": "A capa, com a logo oficial, e o sumário do livro.",
-  "3": "O conceito da identidade: da matéria à luz. Aprovado na Entrega 1; entra rediagramado no formato do livro.",
-  "4": "O manifesto, aprovado na Entrega 1. O texto ganha uma revisão para falar da fusão, e não mais de dois caminhos.",
+  "1–2": "A capa, com a logo oficial sobre a sala, e o sumário do livro. Primeira diagramação, no formato do livro (A4 deitado).",
+  "3": "O conceito da identidade, da matéria à luz: o fluxograma da Entrega 1 (o nome, a obra, a categoria, o conceito) e, no fecho, a fusão da Entrega 2. Primeira diagramação no formato do livro; como foi apresentado, logo abaixo.",
+  "4": "O manifesto, aprovado na Entrega 1, diagramado no formato do livro. O segundo parágrafo foi revisto para falar da fusão, e não mais de dois caminhos: é um rascunho para validar.",
   "5": "A logo aprovada em 23/11/2026: TÉRA com BRADESCO, horizontal e vertical, preta e branca. Os arquivos como foram recebidos, sem alteração.",
   "6": "Como a logo é construída: o módulo, as medidas e a justificativa do acento, que é um argumento próprio da logo oficial. A página inteira está por fazer.",
   "7": "As versões, horizontal e vertical, e as cores da logo: preto, branco e sobre imagem. A base é a cor estudada no laboratório, com a assinatura anterior.",

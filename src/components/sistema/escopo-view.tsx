@@ -72,7 +72,7 @@ export function EscopoView() {
               <Link href={rotaSecao(s)} className="text-[22px] hover:underline hover:underline-offset-4">{s.nome} →</Link>
               <div className="mt-3 divide-y divide-white/6">
                 {s.paginas.map(p => {
-                  const ap = (p.temos ?? []).filter(aprovado);
+                  const ap = [...(p.temos ?? []), ...(p.referencia ?? [])].filter(aprovado);
                   const base = (p.temos ?? []).filter(i => !aprovado(i));
                   return (
                     <div key={p.n} className="grid gap-x-6 gap-y-2 py-4 md:grid-cols-[64px_minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1fr)]">
