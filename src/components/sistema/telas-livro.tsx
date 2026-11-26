@@ -41,7 +41,7 @@ export const TELAS: Record<string, () => React.ReactNode> = {
   "3": () => (
     <>
       <Afirmacao num="01" rotulo="O nome" pagina="3" base="Terra · Teras · Tera">
-        O nome já diz o que o lugar é:<Q />extraordinário, enorme, <span className="whitespace-nowrap">nascido do chão.</span>
+        Terra, prodígio, escala.<Q />O nome já diz o que o lugar é.
       </Afirmacao>
       <Afirmacao num="02" rotulo="A obra" pagina="3" base="O subsolo escavado · as quatro faces de LED">
         A terra saiu.<Q />No lugar dela, <Sub>entrou luz</Sub>.
@@ -51,7 +51,7 @@ export const TELAS: Record<string, () => React.ReactNode> = {
   "4": () => (
     <>
       <Afirmacao num="03" rotulo="A categoria" pagina="4" base="Espetáculo · multidimensional">
-        A categoria já é sobre <Sub>mudar de estado</Sub>,<Q />e sobre o ato de olhar.
+        Espetáculo é o ato de olhar.<Q />Multidimensional é poder <Sub>mudar de estado</Sub>.
       </Afirmacao>
       <Tela num="04" rotulo="O conceito" pagina="4">
         <div className="text-center">
@@ -76,7 +76,7 @@ export const TELAS: Record<string, () => React.ReactNode> = {
         <Revela atraso={400}>
           <div className="mt-16 grid max-w-[1000px] gap-10 font-univers text-[18px] font-light leading-[1.6] text-preto/72 md:grid-cols-2 md:text-[21px]">
             <p>Téra nasce para receber artistas, linguagens e obras de diferentes naturezas. Por isso, sua identidade não define uma estética fechada: estabelece um sistema reconhecível, capaz de se transformar a cada espetáculo.</p>
-            <p>Esse sistema junta as duas palavras do conceito. A matéria vem da arquitetura: as grades da sala, os painéis de LED, a terra que ficou nos pilares. A luz vem do que acontece dentro dela: a obra que muda a cada espetáculo.</p>
+            <p>Esse sistema junta as duas palavras do conceito. A matéria vem da arquitetura: as grades da sala, os painéis de LED, a terra que ficou nos pilares. Ela dá a forma. A luz vem da obra que muda a cada espetáculo, e dá a cor.</p>
           </div>
         </Revela>
       </div>
