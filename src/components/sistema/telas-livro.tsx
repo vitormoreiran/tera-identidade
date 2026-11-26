@@ -10,7 +10,8 @@ import { Revela, Tela } from "./leitura";
 import { VideoVisivel } from "./linha";
 import { TELAS_LOGO, TelaModulo } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
-import { MANUAL_URL, POSSIBILIDADE_PALETTE, POSSIBILIDADE_GRADIENT, LUZ_GRADIENT } from "@/components/deck/blocos";
+import { TELAS_TIPO } from "./telas-tipo";
+import { POSSIBILIDADE_PALETTE, POSSIBILIDADE_GRADIENT, LUZ_GRADIENT } from "@/components/deck/blocos";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
@@ -33,15 +34,6 @@ function Afirmacao({ num, rotulo, pagina, children, base }: { num?: string; rotu
 const Q = () => <br className="hidden md:block" />;
 const Sub = ({ children }: { children: React.ReactNode }) => <span className="underline decoration-1 underline-offset-[0.16em]">{children}</span>;
 
-/* a Tera-VF: a família e os eixos */
-const TERA = { fontFamily: '"Tera VF"' } as const;
-const eixo = (wght: number, accw = 100, abar = 0): React.CSSProperties => ({ ...TERA, fontVariationSettings: `"wght" ${wght}, "ACCW" ${accw}, "ABAR" ${abar}` });
-const KIT = "https://use.typekit.net/zwi6dkh.css";   // Mundial e Indivisible, o kit do laboratório
-const MUNDIAL = '"mundial", system-ui, sans-serif', INDIVISIBLE = '"indivisible", system-ui, sans-serif';
-const EIXOS: [string, string, [React.CSSProperties, string][]][] = [
-  ["Peso", "TÉRA", [100, 250, 400].map(w => [eixo(w), String(w)])],
-  ["Acento", "ÉÁ", [50, 125, 200].map(a => [eixo(200, a), String(a)])],
-];
 
 /* uma coluna de cor: o campo inteiro, o nome e o código embaixo */
 function Cor({ nome, hex, fundo, escuro, papel, k }: { nome: string; hex?: string; fundo: string; escuro: boolean; papel?: string; k: number }) {
@@ -71,9 +63,6 @@ function Grade({ c, l }: { c: number; l: number }) {
   );
 }
 
-const Abrir = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noreferrer" className="font-univers text-[12px] uppercase tracking-[0.24em] text-branco/55 transition-colors hover:text-branco">{children} ↗</a>
-);
 
 const BASE: Record<string, () => React.ReactNode> = {
   /* a capa: a logo oficial feita de grãos, com a câmera de cinema (Pontos · areia) */
@@ -152,70 +141,6 @@ const BASE: Record<string, () => React.ReactNode> = {
       ))}
     </>
   ),
-  /* Tipografia */
-  "15": () => (
-    <>
-      <Tela num="01" rotulo="A Tera-VF" pagina="15">
-        <div className="text-center">
-          <p className="tera-respira text-[30vw] leading-[0.9] md:text-[24vw]" style={TERA}>TÉRA</p>
-          <Revela atraso={300}><p className={`${apoio} mt-10`}>A fonte do Téra · peso e acento variáveis</p></Revela>
-        </div>
-      </Tela>
-      <Tela num="02" rotulo="Os caracteres" pagina="15" claro>
-        <div className="w-full max-w-[1280px] text-center">
-          <Revela><p className="text-[15vw] leading-none tracking-[0.04em] md:text-[11vw]" style={eixo(250)}>AÁÀ EÉÈ R T</p></Revela>
-          <Revela atraso={400}><p className="mt-12 font-univers text-[11px] uppercase tracking-[0.28em] text-preto/45 md:text-[12px]">O nome inteiro, com e sem acento</p></Revela>
-        </div>
-      </Tela>
-      <Tela num="03" rotulo="Os eixos" pagina="15">
-        <div className="grid w-full max-w-[1280px] gap-12 md:gap-16">
-          {EIXOS.map(([nome, txt, vs], k) => (
-            <Revela key={nome} atraso={k * 200}>
-              <div className="grid grid-cols-[1fr_3fr] items-end gap-6 border-t border-white/12 pt-5">
-                <p className={apoio}>{nome}</p>
-                <div className="grid grid-cols-3 gap-6">
-                  {vs.map(([st, v]) => (
-                    <div key={v}>
-                      <p className="text-[11vw] leading-none md:text-[6vw]" style={st}>{txt}</p>
-                      <p className="mt-3 font-univers text-[11px] tracking-[0.2em] text-branco/35">{v}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </Revela>
-          ))}
-        </div>
-      </Tela>
-      <div className="flex flex-wrap items-center justify-center gap-10 border-t border-white/8 bg-preto px-6 py-10">
-        <Abrir href={MANUAL_URL}>O manual da Tera-VF</Abrir>
-        <Abrir href="/manual/lab/index.html">Poster Lab</Abrir>
-      </div>
-    </>
-  ),
-  "16": () => (
-    <>
-      <link rel="stylesheet" href={KIT} />
-      <Tela num="04" rotulo="Mundial · títulos e texto" pagina="16">
-        <div className="w-full max-w-[1180px]">
-          <Revela><p className="text-[22vw] leading-[0.9] md:text-[12vw]" style={{ fontFamily: MUNDIAL, fontWeight: 300 }}>Mundial</p></Revela>
-          <Revela atraso={400}>
-            <p className="mt-12 max-w-[820px] text-[26px] leading-[1.2] text-branco/80 [text-wrap:balance] md:text-[40px]" style={{ fontFamily: MUNDIAL, fontWeight: 300 }}>Uma identidade para espetáculos que ainda não existem.</p>
-            <p className={`${apoio} mt-10`}>Leve e regular</p>
-          </Revela>
-        </div>
-      </Tela>
-      <Tela num="05" rotulo="Indivisible · informação" pagina="16" claro>
-        <div className="w-full max-w-[1180px]">
-          <Revela><p className="text-[19vw] leading-[0.9] md:text-[10.5vw]" style={{ fontFamily: INDIVISIBLE, fontWeight: 400 }}>Indivisible</p></Revela>
-          <Revela atraso={400}>
-            <p className="mt-12 text-[20px] uppercase tracking-[0.06em] text-preto/80 md:text-[30px]" style={{ fontFamily: INDIVISIBLE, fontWeight: 600 }}>Espetáculo · 27.06.2027 · 18:35 · 240 min</p>
-            <p className="mt-10 font-univers text-[11px] uppercase tracking-[0.28em] text-preto/45 md:text-[12px]">Datas, horas, legendas · regular e semibold</p>
-          </Revela>
-        </div>
-      </Tela>
-    </>
-  ),
-
   /* Paleta: as cores apresentadas na Entrega 1 */
   "18": () => (
     <>
@@ -295,4 +220,4 @@ const BASE: Record<string, () => React.ReactNode> = {
 };
 
 /* as telas de todas as páginas: as daqui, as da logo medida e as do grid */
-export const TELAS: Record<string, () => React.ReactNode> = { ...BASE, ...TELAS_LOGO, ...TELAS_GRID };
+export const TELAS: Record<string, () => React.ReactNode> = { ...BASE, ...TELAS_LOGO, ...TELAS_TIPO, ...TELAS_GRID };
