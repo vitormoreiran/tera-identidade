@@ -15,5 +15,5 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function Page({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!SECOES.some(s => s.id === id)) notFound();
-  return <SecaoView id={id} />;
+  return <SecaoView key={id} id={id} />;
 }
