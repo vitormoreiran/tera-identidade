@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { MARCOS, ORDEM_MARCOS, SECOES, paginasDe, rotaSecao } from "@/lib/sistema/itens";
 import { diasAte, useAndamento, usePorMarco } from "./revisao";
 import { IndiceDaSecao, IndiceMovel, PosicaoNaSecao } from "./indice";
+import { LABORATORIO } from "@/lib/sistema/laboratorio";
 
 export function Moldura({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
@@ -68,6 +69,14 @@ export function Moldura({ children }: { children: React.ReactNode }) {
           {item("/processo", caminho === "/processo", "O processo", proximo ? `${por[proximo].pronto}/${por[proximo].total}` : undefined)}
           <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">O brand book</p>
           {SECOES.map(s => <Fragment key={s.id}>{item(rotaSecao(s), atual === s, s.nome, paginasDe(s))}{atual === s && <IndiceDaSecao s={s} />}</Fragment>)}
+          <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">O laboratório</p>
+          {LABORATORIO.map(f => (
+            <a key={f.href} href={f.href} target="_blank" rel="noreferrer" title={f.sobre}
+               className="flex items-baseline gap-3 rounded-lg px-3 py-2 transition hover:bg-white/5">
+              <span className="flex-1 text-[13.5px] leading-snug text-branco/70">{f.nome}</span>
+              <span className="shrink-0 text-[11px] text-branco/35">↗</span>
+            </a>
+          ))}
           <div className="my-3 h-px bg-white/10" />
           {item("/historico", caminho === "/historico", <span className="text-branco/50">Histórico (recolhido)</span>)}
         </nav>

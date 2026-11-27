@@ -8,6 +8,7 @@ import { SECOES, paginasDe, rotaSecao } from "@/lib/sistema/itens";
 import { Revela, Tela, useEncaixe } from "./leitura";
 import { VideoVisivel } from "./linha";
 import { Calendario } from "./calendario";
+import { LABORATORIO } from "@/lib/sistema/laboratorio";
 
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
@@ -54,6 +55,30 @@ export function InicioView() {
             </li>
           ))}
         </ol>
+      </Tela>
+
+      <Tela num="04" rotulo="O laboratório">
+        <div className="w-full max-w-[1100px]">
+          <Revela>
+            <p className="mb-10 max-w-[640px] font-univers text-[17px] font-light leading-relaxed text-branco/60 [text-wrap:balance] md:text-[19px]">
+              Onde a identidade é construída: as ferramentas, os movimentos, o grid das peças e os arquivos. Abre em outra aba.
+            </p>
+          </Revela>
+          <ol className="border-b border-white/10">
+            {LABORATORIO.map((f, k) => (
+              <li key={f.href}>
+                <Revela atraso={k * 60}>
+                  <a href={f.href} target="_blank" rel="noreferrer" className="group grid grid-cols-[44px_1fr_auto] items-baseline gap-4 border-t border-white/10 py-3 md:grid-cols-[64px_minmax(0,0.9fr)_minmax(0,1.4fr)_auto]">
+                    <span className="font-univers text-[12px] text-branco/35">{String(k + 1).padStart(2, "0")}</span>
+                    <span className="font-univers text-[22px] font-light leading-tight tracking-[-0.02em] text-branco/80 transition-colors group-hover:text-branco md:text-[30px]">{f.nome}</span>
+                    <span className="col-span-2 col-start-2 font-univers text-[14px] font-light leading-snug text-branco/50 md:col-span-1 md:col-start-auto">{f.sobre}</span>
+                    <span className="row-start-1 col-start-3 font-univers text-[13px] text-branco/40 group-hover:text-branco md:col-start-4">↗</span>
+                  </a>
+                </Revela>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Tela>
     </main>
   );
