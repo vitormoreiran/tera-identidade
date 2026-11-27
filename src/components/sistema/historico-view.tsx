@@ -12,11 +12,12 @@ export function HistoricoView() {
   return (
     <main className="pb-32">
       <section className="border-b border-white/10 px-5 py-10 md:px-8 md:py-14">
-        <p className="font-neue-montreal-mono text-[12px] tracking-[0.12em] text-branco/40">Fora do brand book</p>
-        <h1 className="mt-3 text-[40px] leading-[1.02] tracking-[-0.02em] md:text-[60px]">Histórico</h1>
-        <p className="mt-4 max-w-[720px] text-[16px] leading-relaxed text-branco/60">
-          As apresentações das Entregas 1 e 2, os testes de logo e as assinaturas estudadas, recolhidos,
-          para procurar se fizer falta.
+        <p className="font-univers text-[11px] uppercase tracking-[0.28em] text-branco/40">3 · O arquivo · fora do brand book</p>
+        <h1 className="mt-6 font-univers text-[44px] font-light leading-[1.02] tracking-[-0.025em] md:text-[72px]">Antes da logo oficial</h1>
+        <p className="mt-6 max-w-[720px] font-univers text-[17px] font-light leading-relaxed text-branco/60">
+          Tudo o que veio antes de 23/11/2026, quando chegou a logo oficial: as apresentações das Entregas 1 e 2,
+          os testes de logo e as assinaturas estudadas. Está superado e guardado sem alteração, para consulta;
+          não entra no brand book nem no pacote. No disco, o mesmo material está em ENTREGA/_arquivo.
         </p>
       </section>
       {HISTORICO.map(g => (

@@ -33,6 +33,9 @@ export function InicioView() {
             <Link href={rotaSecao(SECOES[0])} className="mt-12 inline-block font-univers text-[13px] uppercase tracking-[0.24em] text-branco/70 underline decoration-white/25 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white">
               Abrir o brand book →
             </Link>
+            <Link href="/encontro" className="ml-10 mt-12 inline-block font-univers text-[13px] uppercase tracking-[0.24em] text-branco/50 underline decoration-white/15 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white">
+              A pauta do Encontro 1 →
+            </Link>
           </Revela>
         </div>
       </Tela>

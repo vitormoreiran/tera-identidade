@@ -20,7 +20,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
   const atual = i >= 0 ? SECOES[i] : undefined;
   const ant = i > 0 ? SECOES[i - 1] : undefined;
   const prox = i >= 0 && i < SECOES.length - 1 ? SECOES[i + 1] : undefined;
-  const onde = atual ? `${atual.nome} · ${paginasDe(atual)}` : caminho === "/processo" ? "O processo" : caminho === "/escopo" ? "O escopo" : caminho === "/historico" ? "Histórico" : "Início";
+  const onde = atual ? `${atual.nome} · ${paginasDe(atual)}` : caminho === "/processo" ? "O processo" : caminho === "/escopo" ? "O escopo" : caminho === "/historico" ? "O arquivo" : caminho === "/encontro" ? "A pauta do Encontro 1" : "Início";
   const proximo = montado ? ORDEM_MARCOS.find(m => diasAte(MARCOS[m].data) >= 0) : ORDEM_MARCOS[0];
   const d = montado && proximo ? diasAte(MARCOS[proximo].data) : null;
 
@@ -65,11 +65,10 @@ export function Moldura({ children }: { children: React.ReactNode }) {
       <aside data-rola className="fixed bottom-0 left-0 top-[72px] z-30 hidden w-[264px] overflow-y-auto border-r border-white/10 bg-preto px-3 py-5 lg:block">
         <nav aria-label="Navegação">
           {item("/", caminho === "/", "Início")}
-          {item("/escopo", caminho === "/escopo", "O escopo")}
-          {item("/processo", caminho === "/processo", "O processo", proximo ? `${por[proximo].pronto}/${por[proximo].total}` : undefined)}
-          <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">O brand book</p>
+          {item("/encontro", caminho === "/encontro", "A pauta do Encontro 1", MARCOS.e1.dia)}
+          <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">1 · O brand book</p>
           {SECOES.map(s => <Fragment key={s.id}>{item(rotaSecao(s), atual === s, s.nome, paginasDe(s))}{atual === s && <IndiceDaSecao s={s} />}</Fragment>)}
-          <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">O laboratório</p>
+          <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">2 · O laboratório</p>
           {LABORATORIO.map(f => (
             <a key={f.href} href={f.href} target="_blank" rel="noreferrer" title={f.sobre}
                className="flex items-baseline gap-3 rounded-lg px-3 py-2 transition hover:bg-white/5">
@@ -77,8 +76,12 @@ export function Moldura({ children }: { children: React.ReactNode }) {
               <span className="shrink-0 text-[11px] text-branco/35">↗</span>
             </a>
           ))}
+          <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">3 · O arquivo</p>
+          {item("/historico", caminho === "/historico", <span className="text-branco/60">Antes da logo oficial</span>, "até 23/11")}
           <div className="my-3 h-px bg-white/10" />
-          {item("/historico", caminho === "/historico", <span className="text-branco/50">Histórico (recolhido)</span>)}
+          <p className="px-3 pb-2 pt-5 font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/35">Para a equipe</p>
+          {item("/escopo", caminho === "/escopo", "O escopo")}
+          {item("/processo", caminho === "/processo", "O processo", proximo ? `${por[proximo].pronto}/${por[proximo].total}` : undefined)}
         </nav>
       </aside>
 
