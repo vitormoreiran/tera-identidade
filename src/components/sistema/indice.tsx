@@ -1,10 +1,10 @@
 "use client";
 
-/* O índice da seção aberta: todas as páginas e, dentro de cada uma, as
-   telas, lidas da própria leitura (cada tela tem data-tela, cada página
-   data-pagina). Marca a tela que está no meio da janela e leva a qualquer
-   uma com um clique. No índice lateral (telas largas) e num painel que abre
-   pelo botão "Índice" (telas estreitas). */
+/* O índice da seção aberta: as páginas dela, pelo nome, lidas da própria
+   leitura (cada tela tem data-tela, cada página data-pagina). A página que
+   está no meio da janela fica acesa; um clique leva a ela. No índice
+   lateral (telas largas) e num painel que abre pelo botão "Índice" (telas
+   estreitas). */
 
 import { useEffect, useRef, useState } from "react";
 import type { Secao } from "@/lib/sistema/itens";
@@ -72,53 +72,41 @@ export function IndiceDaSecao({ s, aoIr }: { s: Secao; aoIr?: () => void }) {
 
   if (!telas.length) return null;
   const vai = (el: Element) => { ir(el); aoIr?.(); };
+  // só as páginas, pelo nome; a que está na janela fica acesa, as que faltam ficam apagadas
   return (
-    <ol ref={lista} className="mb-2 mt-1 border-l border-white/10 pl-3 font-univers">
+    <ol ref={lista} className="mb-3 mt-1 pl-3 font-univers">
       {s.paginas.map(p => {
         const desta = telas.map((t, i) => ({ ...t, i })).filter(t => t.pagina === p.n);
         if (!desta.length) return null;
         const pendente = desta.every(t => t.pendente);
         const ativaAqui = desta.some(t => t.i === ativa);
         return (
-          <li key={p.n} className="py-1">
-            <button type="button" aria-current={ativaAqui && desta.length === 1} onClick={() => vai(desta[0].el)}
-                    className={`flex w-full items-baseline gap-2 rounded px-1.5 py-0.5 text-left ${ativaAqui ? "text-branco" : pendente ? "text-branco/35" : "text-branco/65 hover:text-branco"} ${ativaAqui && desta.length === 1 ? "bg-white/10" : ""}`}>
-              <span className="w-5 shrink-0 text-[10.5px] text-branco/35">{p.n}</span>
-              <span className="text-[12.5px] leading-snug">{p.titulo}{pendente && <span className="ml-1.5 text-[10px] uppercase tracking-[0.14em] text-branco/30">em produção</span>}</span>
+          <li key={p.n}>
+            <button type="button" aria-current={ativaAqui} onClick={() => vai(desta[0].el)}
+                    className={`w-full px-3 py-[3px] text-left text-[13px] leading-snug transition-colors ${ativaAqui ? "text-branco" : pendente ? "text-branco/25 hover:text-branco/60" : "text-branco/45 hover:text-branco"}`}>
+              {nomeDaPagina(p.titulo)}
             </button>
-            {!pendente && desta.length > 1 && (
-              <ol className="ml-[26px] mt-0.5">
-                {desta.map(t => (
-                  <li key={t.i}>
-                    <button type="button" aria-current={t.i === ativa} onClick={() => vai(t.el)}
-                            className={`relative w-full rounded px-1.5 py-[3px] text-left text-[11.5px] leading-snug transition-colors ${t.i === ativa ? "bg-white/10 text-branco" : "text-branco/45 hover:text-branco"}`}>
-                      {limpar(t.nome, p.titulo)}
-                    </button>
-                  </li>
-                ))}
-              </ol>
-            )}
           </li>
         );
       })}
     </ol>
   );
 }
-// o nome da tela sem repetir o título da página
-const limpar = (nome: string, pagina: string) => {
-  const sem = nome.startsWith(pagina + " · ") ? nome.slice(pagina.length + 3) : nome;
-  return sem.charAt(0).toUpperCase() + sem.slice(1);
+// o nome da página sem o assunto repetido ("O conceito · a fusão" → "A fusão")
+const nomeDaPagina = (t: string) => {
+  const n = t.includes(" · ") ? t.split(" · ").pop()! : t;
+  return n.charAt(0).toUpperCase() + n.slice(1);
 };
 
-/* telas estreitas: o botão "Índice", com a posição, e o painel */
+/* telas estreitas: o botão "Índice" e o painel */
 export function IndiceMovel({ s }: { s: Secao }) {
   const [aberto, setAberto] = useState(false);
-  const { telas, ativa } = useTelas(s);
+  const { telas } = useTelas(s);
   if (!telas.length) return null;
   return (
     <>
-      <button type="button" onClick={() => setAberto(true)} className="fixed bottom-5 left-5 z-40 rounded-full border border-white/20 bg-preto/90 px-4 py-2 font-univers text-[12px] uppercase tracking-[0.18em] text-branco/80 backdrop-blur lg:hidden">
-        Índice · {Math.max(ativa + 1, 1)}/{telas.length}
+      <button type="button" onClick={() => setAberto(true)} className="fixed bottom-5 left-5 z-40 rounded-full border border-white/20 bg-preto/90 px-4 py-2 font-univers text-[13px] text-branco/80 backdrop-blur lg:hidden">
+        Índice
       </button>
       {aberto && (
         <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label={`Índice de ${s.nome}`}>
@@ -134,11 +122,4 @@ export function IndiceMovel({ s }: { s: Secao }) {
       )}
     </>
   );
-}
-
-/* a posição na seção, para o cabeçalho */
-export function PosicaoNaSecao({ s }: { s: Secao }) {
-  const { telas, ativa } = useTelas(s);
-  if (!telas.length || ativa < 0) return null;
-  return <span className="ml-2 font-univers text-[11px] tracking-[0.14em] text-branco/40">{ativa + 1} / {telas.length}</span>;
 }

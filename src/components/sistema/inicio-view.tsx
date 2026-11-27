@@ -37,6 +37,11 @@ export function InicioView() {
               A pauta do Encontro 1 →
             </Link>
           </Revela>
+          <Revela atraso={900}>
+            <p className="mt-14 font-univers text-[13px] text-branco/40">
+              Para a equipe: <Link href="/escopo" className="underline decoration-white/20 underline-offset-4 hover:text-branco">o escopo</Link> · <Link href="/processo" className="underline decoration-white/20 underline-offset-4 hover:text-branco">o processo</Link>
+            </p>
+          </Revela>
         </div>
       </Tela>
 
