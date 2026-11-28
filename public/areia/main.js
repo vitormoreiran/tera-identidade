@@ -13,6 +13,7 @@ import { SandField } from './sand.js?v=31';
 import { PALETTES, buildLut, packRGB, hexToRgb, lutIndex } from './palette.js?v=31';
 import { fromSearch, toSearch, DEFAULTS } from './params.js?v=31';
 import { Panel } from './panel.js?v=31';
+import { PALCO, ouvirPalco } from './palco.js?v=1';
 
 const forma = shapeFromSearch();
 
@@ -34,6 +35,9 @@ const DOUBLE_TAP_PX = 24;
 const MAX_EMITTERS = 8;
 const URL_DEBOUNCE_MS = 400;
 const REC_MIMES = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+/* Aqui não há reciclagem como na GPU: cheia, a areia assenta e para. No palco
+   ela precisa seguir viva, então depois de um respiro cheia o ciclo recomeça. */
+const PALCO_CHEIO_MS = 6000;
 
 const INK = { subsolo: '#0A0908', cal: '#F2EFE9', vao: '#171219' };
 
@@ -321,7 +325,32 @@ function frame(now) {
   stats.simMs += t1 - t0;
   stats.drawMs += performance.now() - t1;
   stats.frames++;
+  if (PALCO) cicloPalco(now);
   if (++frameNo % 10 === 0) updateHud();
+}
+
+let cheioDesde = 0;
+function cicloPalco(now) {
+  if (state.fill) {
+    cheioDesde = 0;
+    return;
+  }
+  // vazio sem despejo: o resize do iframe refez a grade — volta a encher já
+  if (field.count === 0) {
+    recomecarPalco();
+    return;
+  }
+  if (!cheioDesde) cheioDesde = now;
+  else if (now - cheioDesde > PALCO_CHEIO_MS) {
+    cheioDesde = 0;
+    recomecarPalco();
+  }
+}
+
+/** Esvazia e volta a encher — o recomeço do palco. */
+function recomecarPalco() {
+  resetScene();
+  toggleFill();
 }
 
 function updateHud() {
@@ -463,6 +492,7 @@ function syncUrl() {
       // o logo vazio — a opção existia mas parecia não funcionar
       encher: query.has('encher') || undefined,
       chovendo: state.raining || undefined,
+      palco: PALCO || undefined,
     });
     history.replaceState(null, '', q ? `?${q}` : location.pathname);
   }, URL_DEBOUNCE_MS);
@@ -498,7 +528,8 @@ function wireUi() {
   on('gravar', toggleRecord);
   on('ajustes', () => panel.toggle());
 
-  document.addEventListener('keydown', (e) => {
+  // no palco o teclado é da página-mãe: espaço rola, não pausa
+  if (!PALCO) document.addEventListener('keydown', (e) => {
     const onField = e.target instanceof Element && e.target.matches('input, button');
     if (e.metaKey || e.ctrlKey || e.altKey || onField) return;
     const fn = KEYS[e.key.toLowerCase()];
@@ -552,8 +583,17 @@ async function init() {
   setPalette(state.palette);
   setRain(state.raining);
   panel.sync();
-  if (query.has('encher')) toggleFill();
+  // no palco o logo enche sozinho, como na versão GPU
+  if (query.has('encher') || PALCO) toggleFill();
   requestAnimationFrame(frame);
+  ouvirPalco({
+    versao: '2d',
+    forma,
+    paletas: PALETTES,
+    paleta: () => state.palette,
+    setPaleta: setPalette,
+    recomecar: recomecarPalco,
+  });
   // handle de diagnóstico (console): grade, estado, métricas e avanço síncrono
   window.__areia = {
     get field() { return field; },

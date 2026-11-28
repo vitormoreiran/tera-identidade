@@ -5,17 +5,14 @@
    no Encontro 2 e na entrega final. Cada item leva à tela do livro. */
 
 import Link from "next/link";
-import { MARCOS, SECOES, rotaSecao } from "@/lib/sistema/itens";
+import { MARCOS } from "@/lib/sistema/itens";
+import { lugarNoManual } from "@/lib/sistema/manual";
 import { Revela, Tela, useEncaixe } from "./leitura";
 
 type Ponto = { o: string; p: string; nota?: string };
 
-/* a página do livro → o endereço da tela (a seção e a âncora da página) */
-const ondeFica = (p: string) => {
-  const n = p.split(/[–,]/)[0].trim();
-  const s = SECOES.find(x => x.paginas.some(pg => pg.n === n));
-  return s ? `${rotaSecao(s)}#p${n}` : "/";
-};
+/* a página do livro → onde ela está no manual (a área e a âncora da página) */
+const ondeFica = (p: string) => lugarNoManual(p.split(/[–,]/)[0].trim());
 
 const DECIDIDO: Ponto[] = [
   { o: "A logo oficial, horizontal e vertical, preta e branca", p: "7", nota: "recebida em 23/11/2026" },

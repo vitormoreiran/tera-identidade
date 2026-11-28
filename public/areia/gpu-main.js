@@ -18,9 +18,10 @@ import {
 } from './wordmark.js?v=32';
 import { PALETTES, buildLut } from './palette.js?v=31';
 import { SandGPU, WALL, EMPTY } from './gpu/sand-gpu.js?v=31';
-import { OrbitCamera } from './gpu/camera.js?v=31';
+import { OrbitCamera } from './gpu/camera.js?v=32';
 import { fromSearch, toSearch } from './params.js?v=31';
 import { Panel } from './panel.js?v=31';
+import { PALCO, ouvirPalco, distanciaPalco } from './palco.js?v=1';
 
 /* Perfis de custo. A versão anterior enchia 13,5 milhões de grãos e desenhava
    TODOS a cada quadro — numa tela de 1,2 milhão de pixels, isso é ~11 grãos por
@@ -36,6 +37,7 @@ const FPS_ALVO = 60;                        // desenha na cadência da tela, at�
 const PASSOS_POR_SEGUNDO = 60;              // física em passo FIXO, independente do desenho
 const MAX_PASSOS = 3;                       // teto de recuperação num quadro atrasado
 const FIT = { marginX: 0.05, marginY: 0.1, yBias: 0.5 };
+const FOV = 42;
 const CLEAR = [0.039, 0.035, 0.031, 1];
 const DRIFT_PER_SECOND = 1 / 26;      // a 1× de deriva, um ciclo de paleta a cada 26 s
 /* Vazão. A versão anterior soltava 90 mil grãos por passo — 144 mil por quadro,
@@ -71,6 +73,7 @@ let cam = null;
 let panel = null;
 let dims = null;
 let capacity = 0;
+let distanciaBase = 0;      // a da câmera de partida, calibrada para 16:9
 
 const press = (id, on) => document.getElementById(id)?.setAttribute('aria-pressed', String(on));
 const packPos = (x, y, z) => (x | (y << 11) | (z << 21)) >>> 0;
@@ -229,7 +232,12 @@ function tick(dt) {
   sim.anim.zSpread = values.profundidade / 1000;
   sim.cut = (values.corte / 100) * dims.nz;
   cam.autoRotate = values.orbita;
-  const vp = cam.update(canvas.width / canvas.height, dt, dims.nx * 0.05, dims.nx * 8);
+  const aspect = canvas.width / canvas.height;
+  // no palco a distância segue a proporção real do iframe: em pé, a câmera
+  // calibrada para 16:9 cortaria os lados do logo. Nunca mais perto que a de
+  // partida — de perto, o vaivém da órbita deforma a perspectiva
+  if (PALCO) cam.distance = Math.max(distanciaBase, distanciaPalco(dims.nx, dims.ny, aspect, FOV));
+  const vp = cam.update(aspect, dt, dims.nx * 0.05, dims.nx * 8);
   sim.render(vp, { x: dims.nx / 2, y: dims.ny * 0.5, z: dims.nz / 2 }, CLEAR);
   perf.passos += passos;
   return [t1 - t0, performance.now() - t1];
@@ -350,6 +358,7 @@ function syncUrl() {
       q: perfilNome === 'medio' ? undefined : perfilNome,
       semdescritor: (!state.descritor && DESCRITOR_PADRAO) || undefined,
       descritor: (state.descritor && !DESCRITOR_PADRAO) || undefined,
+      palco: PALCO || undefined,
     });
     history.replaceState(null, '', q ? `?${q}` : location.pathname);
   }, 400);
@@ -387,6 +396,9 @@ function wireUi() {
   on('png', savePng);
   on('descritor-btn', () => setDescritor(!state.descritor));
   on('ajustes', () => panel.toggle());
+  window.addEventListener('resize', resize);
+  // no palco o teclado é da página-mãe: espaço rola, não pausa
+  if (PALCO) return;
   document.addEventListener('keydown', (e) => {
     const noCampo = e.target instanceof Element && e.target.matches('input, button');
     if (e.metaKey || e.ctrlKey || e.altKey || noCampo) return;
@@ -395,7 +407,6 @@ function wireUi() {
     e.preventDefault();
     fn();
   });
-  window.addEventListener('resize', resize);
 }
 
 /* Esta versão é a porta de entrada do site, e WebGPU só existe em Chrome e Edge
@@ -439,7 +450,8 @@ async function init() {
     // enquadra pela largura OU pela altura (em 16:9), a que pedir mais recuo:
     // na grade 16:9 de sempre dá o mesmo nx × 1,05 de antes
     const vao = Math.max(dims.nx, (dims.ny * 16) / 9);
-    cam = new OrbitCamera(canvas, { target: [0, 0, 0], distance: vao * 1.05, fov: 42 });
+    distanciaBase = vao * 1.05;
+    cam = new OrbitCamera(canvas, { target: [0, 0, 0], distance: distanciaBase, fov: FOV, zoom: !PALCO });
 
     panel = new Panel(values, syncUrl, 'gpu');
     wireUi();
@@ -449,6 +461,14 @@ async function init() {
     panel.sync();
     resize();
     requestAnimationFrame(frame);
+    ouvirPalco({
+      versao: 'gpu',
+      forma,
+      paletas: PALETTES,
+      paleta: () => state.palette,
+      setPaleta: setPalette,
+      recomecar: restart,
+    });
 
     window.__areiaGPU = {
       sim, cam, state, dims, perf, values, panel, capacity,
@@ -469,6 +489,13 @@ async function init() {
       info: { ...sim.adapterInfo, budgetMB: (budget / 1048576) | 0, celulas: dims.nx * dims.ny * dims.nz },
     };
   } catch (err) {
+    // no palco não há onde mostrar o erro: o iframe vira a versão WebGL, com
+    // os mesmos parâmetros (inclusive o próprio ?palco)
+    if (PALCO) {
+      console.warn(`[areia] palco: ${err.message} — abrindo a versão WebGL`);
+      location.replace(`3d.html${location.search}`);
+      return;
+    }
     fail(err.message);
     throw err;
   }

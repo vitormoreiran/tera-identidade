@@ -15,6 +15,7 @@ import { Scene3D } from './scene3d.js?v=32';
 import { PALETTES, buildLut, lutIndex } from './palette.js?v=31';
 import { fromSearch, toSearch } from './params.js?v=31';
 import { Panel } from './panel.js?v=31';
+import { PALCO, ouvirPalco, distanciaPalco } from './palco.js?v=1';
 
 const forma = shapeFromSearch();
 /* O descritor era o texto do lockup do wordmark anterior. A logo oficial já é
@@ -38,6 +39,11 @@ const RAIN_GAIN = 0.06;         // grãos por passo = bocas × chuva% × isto
 const DRIFT_PER_GRAIN = 1 / 110000; // ~6 estratos no logo cheio
 const URL_DEBOUNCE_MS = 400;
 const REC_MIMES = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+/* Esta versão não recicla areia como a GPU: cheia, a rocha para. No palco ela
+   precisa seguir viva, então depois de um respiro cheia o despejo recomeça. */
+const PALCO_CHEIO_MS = 6000;
+const PALCO_FOLGA = 1.15;       // o alvo da câmera fica a 0,45 da altura: um pouco mais de ar
+const PALCO_VAIVEM = 0.42;      // ±24° em torno da partida, como na GPU
 
 // sRGB → linear: as cores da marca são sRGB, o Three trabalha em linear
 const TO_LINEAR = new Float32Array(256);
@@ -260,9 +266,73 @@ function frame(now) {
     syncClouds();
   }
 
+  if (PALCO) {
+    cicloPalco(now);
+    vaivemPalco(dt);
+  }
   scene.render();
   stats.frames++;
   if (++frameNo % 10 === 0) updateHud();
+}
+
+let cheioDesde = 0;
+function cicloPalco(now) {
+  if (state.fase !== 'cheio' || state.paused) {
+    cheioDesde = 0;
+    return;
+  }
+  if (!cheioDesde) cheioDesde = now;
+  else if (now - cheioDesde > PALCO_CHEIO_MS) {
+    cheioDesde = 0;
+    startFill();
+  }
+}
+
+/** No palco a câmera recua o quanto a proporção do iframe pedir, na mesma
+    direção de partida. A câmera normal foi calibrada para 16:9 e, numa tela em
+    pé, cortava os lados do logo. Névoa e plano distante andam junto, senão a
+    câmera recuada enxergaria o logo já apagado pela névoa. */
+/* O autoRotate do OrbitControls dá a volta inteira, e o logo passa metade do
+   tempo de costas — espelhado. No brand book isso não pode aparecer: no palco
+   a órbita vira o vaivém da versão GPU. Gira só a diferença de cada quadro,
+   então o arrasto do usuário continua somando por cima. */
+let vaivemFase = 0;
+let vaivemAplicado = 0;
+function vaivemPalco(dt) {
+  if (state.paused || values.orbita <= 0) return;
+  vaivemFase += dt * values.orbita * 0.45;
+  const alvo = Math.sin(vaivemFase) * PALCO_VAIVEM;
+  const a = alvo - vaivemAplicado;
+  vaivemAplicado = alvo;
+  const { camera, controls } = scene;
+  const x = camera.position.x - controls.target.x;
+  const z = camera.position.z - controls.target.z;
+  camera.position.x = controls.target.x + x * Math.cos(a) + z * Math.sin(a);
+  camera.position.z = controls.target.z - x * Math.sin(a) + z * Math.cos(a);
+}
+
+let distanciaBase = 0;
+let nevoaBase = null;
+function enquadrarPalco() {
+  const { camera, controls } = scene;
+  const { fog } = scene.scene;
+  // a primeira chamada vem antes de qualquer update: é a câmera de partida, e
+  // o palco nunca chega mais perto que ela (no 16:9 a cena fica igual à do lab)
+  if (!distanciaBase) {
+    distanciaBase = camera.position.distanceTo(controls.target);
+    nevoaBase = { near: fog.near / distanciaBase, far: fog.far / distanciaBase };
+  }
+  const d = Math.max(distanciaBase,
+    distanciaPalco(GRID.nx, GRID.ny, camera.aspect, camera.fov, PALCO_FOLGA));
+  const dir = camera.position.clone().sub(controls.target).setLength(d);
+  camera.position.copy(controls.target).add(dir);
+  // o OrbitControls prende o raio entre min e max a cada update
+  controls.maxDistance = Math.max(controls.maxDistance, d * 1.5);
+  camera.far = Math.max(camera.far, d * 6);
+  camera.updateProjectionMatrix();
+  // a mesma razão névoa/distância da câmera de partida
+  fog.near = d * nevoaBase.near;
+  fog.far = d * nevoaBase.far;
 }
 
 function syncClouds() {
@@ -406,6 +476,7 @@ function syncUrl() {
       caixa: state.box || undefined,
       semdescritor: (!state.descritor && DESCRITOR_PADRAO) || undefined,
       descritor: (state.descritor && !DESCRITOR_PADRAO) || undefined,
+      palco: PALCO || undefined,
     });
     history.replaceState(null, '', q ? `?${q}` : location.pathname);
   }, URL_DEBOUNCE_MS);
@@ -441,7 +512,8 @@ function wireUi() {
   on('gravar', toggleRecord);
   on('ajustes', () => panel.toggle());
 
-  document.addEventListener('keydown', (e) => {
+  // no palco o teclado é da página-mãe: espaço rola, não pausa
+  if (!PALCO) document.addEventListener('keydown', (e) => {
     const onField = e.target instanceof Element && e.target.matches('input, button');
     if (e.metaKey || e.ctrlKey || e.altKey || onField) return;
     const fn = KEYS[e.key.toLowerCase()];
@@ -450,7 +522,10 @@ function wireUi() {
     fn();
   });
 
-  const resize = () => scene.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1);
+  const resize = () => {
+    scene.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1);
+    if (PALCO) enquadrarPalco();
+  };
   window.addEventListener('resize', resize);
   resize();
 }
@@ -466,6 +541,11 @@ async function init() {
   scene = new Scene3D(canvas, { ...GRID, maxSettled: MAX_SETTLED, maxFlying: MAX_FLYING });
   scene.setClip(values.corte / 100);
   scene.setAutoRotate(values.orbita);
+  if (PALCO) {
+    // no palco a roda é da página-mãe: sem zoom, o OrbitControls nem a captura
+    scene.controls.enableZoom = false;
+    scene.setAutoRotate(0);     // a órbita vira vaivém (vaivemPalco)
+  }
 
   panel = new Panel(values, onParam, '3d');
   wireUi();
@@ -475,8 +555,17 @@ async function init() {
   setDescritor(state.descritor);
   panel.sync();
   state.pos = (values.semente % 97) / 97;
-  if (query.has('encher')) startFill();
+  // no palco o logo enche sozinho, como na versão GPU
+  if (query.has('encher') || PALCO) startFill();
   requestAnimationFrame(frame);
+  ouvirPalco({
+    versao: 'webgl',
+    forma,
+    paletas: PALETTES,
+    paleta: () => state.palette,
+    setPaleta: setPalette,
+    recomecar: startFill,
+  });
 
   window.__areia3d = {
     get volume() { return volume; },

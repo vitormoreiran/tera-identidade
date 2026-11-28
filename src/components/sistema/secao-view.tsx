@@ -10,29 +10,29 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { SECOES, paginasDe, type Secao } from "@/lib/sistema/itens";
+import { SECOES, paginasDe, type PaginaBB, type Secao } from "@/lib/sistema/itens";
 import { Pendente, TelaDaPeca, TelaDeSecao, useEncaixe } from "./leitura";
 import { TELAS } from "./telas-livro";
 import { lugarDoLivro, rolarAte } from "./lugar";
+
+/* o conteúdo de uma página do livro: as telas próprias dela, ou as peças
+   entregues, ou a linha de "em produção" (usado também pelo manual, /marca) */
+export function ConteudoDaPagina({ p }: { p: PaginaBB }) {
+  const propria = TELAS[p.n];
+  if (propria) return <>{propria()}</>;
+  // na leitura entra o que é entrega (o apresentado, a logo oficial e o que já é do sistema);
+  // a base do laboratório é material de produção e fica fora até virar entrega;
+  // o que foi apresentado com uma logo anterior à oficial também fica fora
+  const entregues = (p.temos ?? []).filter(i => !i.foraDaLeitura && (i.origem !== "Base · laboratório" || i.naLeitura));
+  if (entregues.length > 0) return <>{entregues.map(i => <TelaDaPeca key={i.id} i={i} rotulo={`${p.titulo} · ${i.titulo}`} pagina={p.n} />)}</>;
+  return <Pendente p={p} />;
+}
 
 function SecaoCorpo({ s, k }: { s: Secao; k: number }) {
   return (
     <div data-secao={s.id}>
       <TelaDeSecao n={String(k + 1).padStart(2, "0")} nome={s.nome} paginas={paginasDe(s)} />
-      {s.paginas.map(p => {
-        const propria = TELAS[p.n];
-        if (propria) return <div key={p.n} id={`p${p.n}`} data-pagina={p.n}>{propria()}</div>;
-        // na leitura entra o que é entrega (o apresentado, a logo oficial e o que já é do sistema);
-        // a base do laboratório é material de produção e fica fora até virar entrega;
-        // o que foi apresentado com uma logo anterior à oficial também fica fora
-        const entregues = (p.temos ?? []).filter(i => !i.foraDaLeitura && (i.origem !== "Base · laboratório" || i.naLeitura));
-        if (entregues.length > 0) return (
-          <div key={p.n} id={`p${p.n}`} data-pagina={p.n}>
-            {entregues.map(i => <TelaDaPeca key={i.id} i={i} rotulo={`${p.titulo} · ${i.titulo}`} pagina={p.n} />)}
-          </div>
-        );
-        return <div key={p.n} id={`p${p.n}`} data-pagina={p.n}><Pendente p={p} /></div>;
-      })}
+      {s.paginas.map(p => <div key={p.n} id={`p${p.n}`} data-pagina={p.n}><ConteudoDaPagina p={p} /></div>)}
     </div>
   );
 }

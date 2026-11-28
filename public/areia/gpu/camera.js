@@ -61,7 +61,8 @@ export function multiply(out, a, b) {
 }
 
 export class OrbitCamera {
-  constructor(canvas, { target, distance, fov = 42 }) {
+  /** `zoom: false` não escuta a roda — no palco ela é da página-mãe. */
+  constructor(canvas, { target, distance, fov = 42, zoom = true }) {
     this.canvas = canvas;
     this.target = target;
     this.distance = distance;
@@ -77,10 +78,10 @@ export class OrbitCamera {
     this.proj = new Float32Array(16);
     this.viewProj = new Float32Array(16);
     this.eye = [0, 0, 0];
-    this.wire(canvas);
+    this.wire(canvas, zoom);
   }
 
-  wire(canvas) {
+  wire(canvas, zoom) {
     const drag = { active: false, x: 0, y: 0 };
     canvas.addEventListener('pointerdown', (e) => {
       drag.active = true;
@@ -102,6 +103,7 @@ export class OrbitCamera {
     const stop = (e) => { drag.active = false; canvas.releasePointerCapture?.(e.pointerId); };
     canvas.addEventListener('pointerup', stop);
     canvas.addEventListener('pointercancel', stop);
+    if (!zoom) return;
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault();
       this.distance *= e.deltaY > 0 ? 1.08 : 1 / 1.08;

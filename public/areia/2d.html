@@ -6,6 +6,9 @@
 <title>TÉRA — Lab 02 · Areia (2D)</title>
 <meta name="description" content="O wordmark Téra como areia interativa: grãos de 1 pixel com vento, talude e erosão, que caem e assentam em estratos dentro dos vãos das letras.">
 <link rel="icon" href="favicon.png">
+<!-- ?palco: só a areia, para o iframe do brand book. A classe entra antes do
+     primeiro quadro para a interface não piscar; o resto mora em palco.js -->
+<script>if (new URLSearchParams(location.search).has('palco')) document.documentElement.classList.add('palco');</script>
 <style>
 /* Lab 02 · Areia. O logo é matéria: areia de 1 px com física, à la This is Sand.
    Duas leituras — Vão (a areia só existe dentro das letras) e Duna (o logo é parede). */
@@ -247,6 +250,15 @@ button:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) {
   button, .hint, .ctl input[type="range"]::-webkit-slider-thumb { transition: none; }
 }
+
+/* ---- palco (?palco): só a areia, embutida no brand book ---- */
+
+.palco .bar, .palco .hint, .palco .descritor, .palco .painel, .palco .erro { display: none !important; }
+/* a página-mãe precisa continuar rolando por cima do iframe */
+.palco, .palco body { overscroll-behavior: auto; }
+/* toque vertical rola a mãe; o horizontal ainda gira/despeja. O !important
+   vence o touch-action que o OrbitControls escreve inline no canvas */
+.palco #areia { touch-action: pan-y !important; }
 </style>
 </head>
 <body>
@@ -302,6 +314,6 @@ button:active { transform: translateY(1px); }
   </nav>
 </main>
 
-<script type="module" src="main.js?v=32"></script>
+<script type="module" src="main.js?v=33"></script>
 </body>
 </html>
