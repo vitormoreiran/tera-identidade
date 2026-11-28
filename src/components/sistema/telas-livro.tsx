@@ -8,6 +8,7 @@
 
 import { Revela, Tela } from "./leitura";
 import { VideoVisivel } from "./linha";
+import { FerramentaMotion } from "./motion-da-logo";
 import { TELAS_LOGO, TelaModulo } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
 import { TELAS_TIPO } from "./telas-tipo";
@@ -135,6 +136,9 @@ const BASE: Record<string, () => React.ReactNode> = {
   ),
   "11": () => (
     <>
+      <Tela rotulo="A logo em movimento · o motion da logo" pagina="11">
+        <div className="w-full max-w-[1400px]"><FerramentaMotion /></div>
+      </Tela>
       {[["pontos-areia", "Pontos · areia", "object-cover"], ["pontos-convergencia", "Pontos · convergência", "object-cover"],
         ["chapas", "Chapas", "object-contain"], ["materia", "Matéria", "object-contain"], ["aparecimento", "Aparecimento", "object-contain"]].map(([id, nome, ajuste]) => (
         <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="11" cheia>

@@ -96,7 +96,6 @@ export function Moldura({ children }: { children: React.ReactNode }) {
           {vao}
           {SECOES.map(s => <Fragment key={s.id}>{item(rotaSecao(s), atual === s, CURTO[s.id] ?? s.nome)}{atual === s && <IndiceDaSecao s={s} />}</Fragment>)}
           {vao}
-          <a href="/inicio/" target="_blank" rel="noreferrer" className="block px-3 py-[5px] font-univers text-[15px] leading-snug text-branco/55 transition-colors hover:text-branco">Laboratório ↗</a>
           {item("/historico", caminho === "/historico", "Arquivo")}
         </nav>
       </aside>

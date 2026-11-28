@@ -25,16 +25,6 @@ const nextConfig: NextConfig = {
   // isso o Next a tiraria, e os caminhos relativos delas quebrariam
   skipTrailingSlashRedirect: true,
 
-  // o livro em telas (/secao) deu lugar ao manual (/marca): os endereços
-  // antigos levam à área certa (a âncora #pN segue junto, pelo navegador)
-  async redirects() {
-    const para: Record<string, string> = {
-      abertura: "/", logo: "/marca/identidade", tipografia: "/marca/sistema", paleta: "/marca/sistema",
-      grid: "/marca/sistema", imagem: "/marca/sistema", aplicacoes: "/marca/aplicacoes", fechamento: "/marca/biblioteca",
-    };
-    return Object.entries(para).map(([id, destino]) => ({ source: `/secao/${id}`, destination: destino, permanent: false }));
-  },
-
   async rewrites() {
     return {
       beforeFiles: [],

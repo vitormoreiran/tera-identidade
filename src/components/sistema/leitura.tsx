@@ -6,7 +6,7 @@
    suave (respeitando "reduzir movimento"). A rolagem é livre: nada encaixa.
    As páginas que ainda não existem são uma linha fina, não uma tela vazia. */
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MARCOS, type Item, type PaginaBB } from "@/lib/sistema/itens";
 import { TODAS_AS_SECOES } from "./secao-sozinha";
 import { VideoVisivel } from "./linha";
@@ -50,22 +50,10 @@ export function Revela({ children, atraso = 0, className = "" }: { children: Rea
   );
 }
 
-/* No manual (/marca), as mesmas telas viram blocos de capítulo: sem a altura
-   da janela, com o rótulo em cima e o número da página fora. O conteúdo, as
-   medidas e os desenhos são os mesmos. */
-export const ModoManual = createContext(false);
-
 /* uma tela: a altura da janela (menos o cabeçalho), o conteúdo no centro e o rótulo discreto */
 /* cada tela leva o nome (data-tela), que o índice lateral lista */
 export function Tela({ rotulo, nome, num, pagina, claro = false, children, cheia = false }: { rotulo?: string; nome?: string; num?: string; pagina?: string; claro?: boolean; children: React.ReactNode; cheia?: boolean }) {
   const tom = claro ? "text-preto/45" : "text-branco/40";
-  const manual = useContext(ModoManual);
-  if (manual) return (
-    <figure data-tela={nome ?? rotulo ?? ""} className={`relative overflow-hidden ${claro ? "bg-[#f4f3f0] text-preto" : "bg-[#0d0d0c] text-branco"}`}>
-      {rotulo && <figcaption className={`px-5 pt-5 font-univers text-[11px] uppercase tracking-[0.22em] md:px-8 md:pt-7 ${tom}`}>{rotulo}</figcaption>}
-      <div className={`flex items-center justify-center ${cheia ? "" : "px-5 pb-12 pt-8 md:px-12 md:pb-16 md:pt-10"}`}>{children}</div>
-    </figure>
-  );
   return (
     <section data-tela={nome ?? rotulo ?? ""} className={`relative flex min-h-[calc(100vh-72px)] snap-start items-center justify-center overflow-hidden ${claro ? "bg-branco text-preto" : "bg-preto text-branco"} ${cheia ? "" : "px-6 py-24 md:px-16"}`}>
       {rotulo && (
