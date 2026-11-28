@@ -14,8 +14,8 @@
 
 import {
   loadWordmark, fitWordmark, rasterizeWordmark,
-  shapeFromSearch, wireShapeButtons, DEFAULT_SHAPE,
-} from './wordmark.js?v=31';
+  shapeFromSearch, shapeToSearch, wireShapeButtons, gridFor, SHAPES,
+} from './wordmark.js?v=32';
 import { PALETTES, buildLut } from './palette.js?v=31';
 import { SandGPU, WALL, EMPTY } from './gpu/sand-gpu.js?v=31';
 import { OrbitCamera } from './gpu/camera.js?v=31';
@@ -51,11 +51,16 @@ const values = fromSearch(location.search);
 const perfilNome = PERFIS[query.get('q')] ? query.get('q') : 'medio';
 const TARGET = PERFIS[perfilNome];
 const forma = shapeFromSearch();
+/* O descritor era o texto do lockup do wordmark anterior. A logo oficial já é
+   um lockup fechado (TÉRA + Bradesco): somar texto a ela seria compor um
+   lockup que não foi aprovado. Então, com a oficial, ele nasce desligado —
+   D ou ?descritor ainda o mostram. */
+const DESCRITOR_PADRAO = !SHAPES[forma].oficial;
 
 const state = {
   palette: PALETTES[query.get('paleta')] ? query.get('paleta') : 'plasma',
   paused: false,
-  descritor: !query.has('semdescritor'),
+  descritor: query.has('semdescritor') ? false : query.has('descritor') || DESCRITOR_PADRAO,
   running: true,
   lutPos: Math.random(),
   simTime: 0,
@@ -341,9 +346,10 @@ function syncUrl() {
     // reescrita apagava a escolha 400 ms depois de o lab abrir
     const q = toSearch(values, {
       paleta: state.palette === 'plasma' ? undefined : state.palette,
-      forma: forma === DEFAULT_SHAPE ? undefined : forma,
+      ...shapeToSearch(forma),
       q: perfilNome === 'medio' ? undefined : perfilNome,
-      semdescritor: state.descritor ? undefined : true,
+      semdescritor: (!state.descritor && DESCRITOR_PADRAO) || undefined,
+      descritor: (state.descritor && !DESCRITOR_PADRAO) || undefined,
     });
     history.replaceState(null, '', q ? `?${q}` : location.pathname);
   }, 400);
@@ -415,8 +421,11 @@ async function init() {
     if (!probe) throw new Error('WebGPU indisponível — use Chrome ou Edge recentes');
     // a profundidade é o que sobra do limite de buffer do adaptador
     const budget = Math.min(probe.limits.maxStorageBufferBindingSize, probe.limits.maxBufferSize);
-    const nz = Math.max(16, Math.min(TARGET.nz, Math.floor(budget / 4 / (TARGET.nx * TARGET.ny))));
-    dims = { nx: TARGET.nx, ny: TARGET.ny, nz };
+    // a logo oficial ganha uma grade no formato dela, com as mesmas células do
+    // perfil; o teto de ny vem do empacotamento de posição (10 bits de y)
+    const plano = gridFor(wordmark, TARGET, FIT, { maxNx: 2047, maxNy: 1023 });
+    const nz = Math.max(16, Math.min(TARGET.nz, Math.floor(budget / 4 / (plano.nx * plano.ny))));
+    dims = { nx: plano.nx, ny: plano.ny, nz };
 
     const mask = buildMask(wordmark, dims);
     const { grid, open } = buildGrid(mask, dims);
@@ -427,7 +436,10 @@ async function init() {
     const teto = Math.min(Math.floor(open * 1.04), 40e6);
     sim = await SandGPU.create(canvas, dims, teto, mouths, buildLut(PALETTES[state.palette].stops));
     sim.uploadWalls(grid);
-    cam = new OrbitCamera(canvas, { target: [0, 0, 0], distance: dims.nx * 1.05, fov: 42 });
+    // enquadra pela largura OU pela altura (em 16:9), a que pedir mais recuo:
+    // na grade 16:9 de sempre dá o mesmo nx × 1,05 de antes
+    const vao = Math.max(dims.nx, (dims.ny * 16) / 9);
+    cam = new OrbitCamera(canvas, { target: [0, 0, 0], distance: vao * 1.05, fov: 42 });
 
     panel = new Panel(values, syncUrl, 'gpu');
     wireUi();

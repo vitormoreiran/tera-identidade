@@ -1,6 +1,16 @@
-/* Lab 02 · Areia — o wordmark como máscara da grade de simulação.
+/* Lab 02 · Areia — o logo como máscara da grade de simulação.
 
-   Três formas, e elas não vêm da mesma matéria:
+   Desde 23/11/2026 o padrão é a LOGO OFICIAL (public/brand/oficial), em duas
+   versões, vertical e horizontal. Ela entra como veio: os <path> do SVG
+   recebido, preenchidos com a mesma regra do SVG, sem redesenho, sem traço por
+   cima e sem reconstrução. A areia enche as letras cheias — o TÉRA, o acento
+   e o Bradesco.
+
+   URL: ?logo=vertical (padrão) · ?logo=horizontal · ?logo=anterior.
+   O "anterior" é o wordmark curvo da Entrega 1 (agosto), que segue aqui como
+   arquivo; dentro dele, ?forma= escolhe entre as três formas daquela época.
+
+   As formas anteriores não vêm da mesma matéria:
 
    · CLIENTE é o arquivo original que o cliente mandou — e ele mandou um PNG,
      não um vetor. Reconstruir aquele desenho em arcos dá o gesto certo mas não
@@ -18,6 +28,30 @@
 /** Registro das formas. Cada uma tenta o caminho do projeto e depois a cópia
     local, que é a que viaja no deploy da pasta areia/. */
 export const SHAPES = {
+  vertical: {
+    label: 'Vertical',
+    hint: 'A logo oficial, versão vertical (23/11/2026)',
+    kind: 'oficial',
+    oficial: true,
+    urls: [
+      '../brand/oficial/tera-bradesco_logo_vertical_branco.svg',
+      'logo/tera-bradesco_logo_vertical_branco.svg',
+    ],
+    // largura da haste do T, lida no próprio SVG (100,618 → 160,955): é a
+    // "espessura" que o lab 2D usa para dimensionar o jato
+    traco: 60.34,
+  },
+  horizontal: {
+    label: 'Horizontal',
+    hint: 'A logo oficial, versão horizontal (23/11/2026)',
+    kind: 'oficial',
+    oficial: true,
+    urls: [
+      '../brand/oficial/tera-bradesco_logo_horizontal_branco.svg',
+      'logo/tera-bradesco_logo_horizontal_branco.svg',
+    ],
+    traco: 51.68,                // haste do T: 86,174 → 137,849
+  },
   cliente: {
     label: 'Cliente',
     hint: 'O original que o cliente mandou, com o "e" invertido',
@@ -45,31 +79,80 @@ export const SHAPES = {
   },
 };
 
-export const DEFAULT_SHAPE = 'evoluido';
+export const DEFAULT_SHAPE = 'vertical';
+/** A forma que o ?logo=anterior abre quando não vem ?forma= junto. */
+export const ANTERIOR_PADRAO = 'evoluido';
 
-/** Nome de forma válido a partir da URL (?forma=), com queda para o padrão. */
+/** Nome de forma válido a partir da URL, com queda para o padrão.
+
+    ?logo= manda: vertical, horizontal ou anterior (+ ?forma= opcional).
+    Sem ?logo=, um ?forma= de link antigo ainda abre a forma que pedia — esses
+    links são de antes da logo oficial e continuam valendo. Sem nada, vertical. */
 export function shapeFromSearch(search = location.search) {
-  const nome = new URLSearchParams(search).get('forma');
-  return SHAPES[nome] ? nome : DEFAULT_SHAPE;
+  const q = new URLSearchParams(search);
+  const logo = q.get('logo');
+  const forma = q.get('forma');
+  const anterior = SHAPES[forma] && !SHAPES[forma].oficial ? forma : ANTERIOR_PADRAO;
+  if (logo === 'anterior') return anterior;
+  if (SHAPES[logo]?.oficial) return logo;
+  if (SHAPES[forma]) return forma;
+  return DEFAULT_SHAPE;
+}
+
+/** A forma escrita de volta na URL (para o syncUrl dos três labs).
+    O padrão some da URL; o resto sai como ?logo= e, no anterior, ?forma=. */
+export function shapeToSearch(forma) {
+  if (forma === DEFAULT_SHAPE || !SHAPES[forma]) return {};
+  if (SHAPES[forma].oficial) return { logo: forma };
+  return { logo: 'anterior', forma: forma === ANTERIOR_PADRAO ? undefined : forma };
 }
 
 /** Liga os botões [data-forma] dos três labs.
 
     Trocar a forma refaz a máscara, a grade de paredes e a lista de bocas — em
-    quantidades diferentes a cada desenho. Recarregar com ?forma= é o caminho
+    quantidades diferentes a cada desenho. Recarregar com ?logo= é o caminho
     honesto: é o que os botões de perfil já fazem, e de quebra deixa cada forma
-    com link próprio. */
+    com link próprio.
+
+    O botão data-forma="anterior" acende para qualquer das formas antigas, e o
+    grupo [data-anterior] (Cliente · Evoluído · Versal) só aparece com elas. */
 export function wireShapeButtons(atual = shapeFromSearch()) {
+  const ehAnterior = !SHAPES[atual]?.oficial;
+  document.querySelectorAll('[data-anterior]').forEach((g) => { g.hidden = !ehAnterior; });
   document.querySelectorAll('[data-forma]').forEach((b) => {
-    b.setAttribute('aria-pressed', String(b.dataset.forma === atual));
-    b.title = SHAPES[b.dataset.forma]?.hint ?? '';
+    const alvo = b.dataset.forma === 'anterior' ? ANTERIOR_PADRAO : b.dataset.forma;
+    const aceso = b.dataset.forma === 'anterior' ? ehAnterior : b.dataset.forma === atual;
+    b.setAttribute('aria-pressed', String(aceso));
+    b.title = b.dataset.forma === 'anterior'
+      ? 'O wordmark curvo da Entrega 1 (agosto), anterior à logo oficial'
+      : SHAPES[alvo]?.hint ?? '';
     b.addEventListener('click', () => {
-      if (b.dataset.forma === atual) return;
+      if (aceso) return;
       const q = new URLSearchParams(location.search);
-      q.set('forma', b.dataset.forma);
+      q.delete('logo');
+      q.delete('forma');
+      for (const [k, v] of Object.entries(shapeToSearch(alvo))) if (v) q.set(k, v);
       location.search = q.toString();
     });
   });
+}
+
+/** Grade com o formato do logo, para os labs 3D.
+
+    A grade antiga (2,1:1 no WebGL, 16:9 na GPU) foi feita para o wordmark
+    curvo. A vertical oficial é bem mais alta que ele: na mesma caixa ficaria
+    pequena, com metade da grade vazia dos lados. Então, para a logo oficial, a
+    grade troca de formato e guarda o MESMO número de células — custo igual, e o
+    logo ocupa a caixa com as margens do fit. As formas anteriores ficam com a
+    grade de sempre. `maxNy` respeita o empacotamento de posição da GPU. */
+export function gridFor(wm, base, { marginX, marginY }, { maxNx = Infinity, maxNy = Infinity } = {}) {
+  if (!SHAPES[wm.shape]?.oficial) return { ...base };
+  const [, , vw, vh] = wm.viewBox;
+  const aspect = (vw / (1 - 2 * marginX)) / (vh / (1 - 2 * marginY));
+  const cells = base.nx * base.ny;
+  const ny = Math.min(maxNy, Math.round(Math.sqrt(cells / aspect)));
+  const nx = Math.min(maxNx, Math.round(cells / ny));
+  return { ...base, nx, ny };
 }
 
 // Cópia do wordmark evoluído — só entra se o fetch falhar (ex.: abrir via file://).
@@ -106,6 +189,40 @@ async function loadVector(urls) {
         viewBox: svg.getAttribute('viewBox').trim().split(/[\s,]+/).map(Number),
         strokeWidth: Number(path.getAttribute('stroke-width')) || FALLBACK.strokeWidth,
         d: path.getAttribute('d'),
+      };
+    } catch {
+      // tenta o próximo caminho
+    }
+  }
+  return null;
+}
+
+/** Lê o SVG da logo oficial: viewBox e TODOS os <path>, como vieram.
+
+    Nada é recalculado: cada `d` vira um Path2D e é preenchido com a regra
+    nonzero, que é a do SVG (os arquivos não declaram fill-rule). Os furos do
+    A, do R e do Bradesco saem do próprio sentido dos contornos, como no
+    arquivo. A cor do arquivo não importa: a máscara é feita pelo preenchimento.
+
+    O viewBox do arquivo já é justo na tinta (o acento toca o topo, o Bradesco
+    toca a base), então a área de proteção entra aqui, na mesma fração das
+    outras formas — é ela que dá o respiro dentro da caixa de areia. */
+async function loadOficial(entry) {
+  for (const url of entry.urls) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const doc = new DOMParser().parseFromString(await res.text(), 'image/svg+xml');
+      const svg = doc.querySelector('svg');
+      const paths = [...doc.querySelectorAll('path')].map((p) => p.getAttribute('d')).filter(Boolean);
+      if (!svg || !paths.length) throw new Error('SVG sem <path>');
+      const [vx, vy, vw, vh] = svg.getAttribute('viewBox').trim().split(/[\s,]+/).map(Number);
+      const pad = CLEARSPACE * vw;
+      return {
+        kind: 'oficial',
+        paths,
+        viewBox: [vx - pad, vy - pad, vw + 2 * pad, vh + 2 * pad],
+        strokeWidth: entry.traco,
       };
     } catch {
       // tenta o próximo caminho
@@ -229,12 +346,15 @@ export async function loadWordmark(shape = DEFAULT_SHAPE) {
   const nome = SHAPES[shape] ? shape : DEFAULT_SHAPE;
   const entry = SHAPES[nome];
   let wm = null;
-  if (entry.kind === 'texto') wm = await loadTexto(entry);
+  if (entry.kind === 'oficial') wm = await loadOficial(entry);
+  else if (entry.kind === 'texto') wm = await loadTexto(entry);
   else if (entry.kind === 'raster') wm = await loadRaster(entry.urls);
   else wm = await loadVector(entry.urls);
   if (wm) return { ...wm, shape: nome };
-  console.warn(`[areia] forma "${nome}": usando cópia embutida`);
-  return { ...FALLBACK, shape: DEFAULT_SHAPE };
+  // a logo oficial não tem cópia embutida de propósito: embutir os paths aqui
+  // seria uma segunda fonte da logo, fora de brand/oficial
+  console.warn(`[areia] forma "${nome}": arquivo não carregou, usando o wordmark anterior embutido`);
+  return { ...FALLBACK, shape: ANTERIOR_PADRAO };
 }
 
 /** Encaixa o viewBox do wordmark numa grade w×h (pixels de simulação).
@@ -258,7 +378,11 @@ export function rasterizeWordmark(wm, w, h, fit) {
   cv.height = h;
   const ctx = cv.getContext('2d', { willReadFrequently: true });
   ctx.setTransform(fit.scale, 0, 0, fit.scale, fit.tx, fit.ty);
-  if (wm.kind === 'texto') {
+  if (wm.kind === 'oficial') {
+    // os paths do arquivo, preenchidos como no SVG — a logo não é redesenhada
+    ctx.fillStyle = '#fff';
+    for (const d of wm.paths) ctx.fill(new Path2D(d), 'nonzero');
+  } else if (wm.kind === 'texto') {
     // letra CHEIA, não contorno: é o que a Helvetica é, e enche de areia
     ctx.font = wm.fonte;
     ctx.fillStyle = '#fff';

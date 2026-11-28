@@ -104,6 +104,7 @@ body {
 .versoes a[aria-current="page"] { color: var(--biolum); border-bottom-color: currentColor; }
 
 .group { display: flex; gap: 2px; }
+.group[hidden] { display: none; }   /* o display: flex venceria o hidden */
 .group + .group { margin-left: clamp(6px, 1.6vw, 22px); }
 .bar__controls { display: flex; flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
 
@@ -271,7 +272,7 @@ button:active { transform: translateY(1px); }
 <main class="lab">
   <canvas id="areia" aria-label="Wordmark Téra em areia 3D. Arraste para orbitar a rocha."></canvas>
 
-  <p class="descritor mono" id="descritor">Espetáculos multidimensionais</p>
+  <p class="descritor descritor--off mono" id="descritor">Espetáculos multidimensionais</p>
 
   <p class="hint mono" id="hint">
     arraste para girar em qualquer direção &nbsp;·&nbsp; role para aproximar<br>
@@ -285,9 +286,14 @@ button:active { transform: translateY(1px); }
 
   <nav class="bar bar--bottom mono" aria-label="Controles">
     <div class="bar__controls">
-      <div class="group" role="group" aria-label="Forma">
+      <div class="group" role="group" aria-label="Logo">
+        <button type="button" data-forma="vertical" aria-pressed="true">Vertical</button>
+        <button type="button" data-forma="horizontal" aria-pressed="false">Horizontal</button>
+        <button type="button" data-forma="anterior" aria-pressed="false">Anterior</button>
+      </div>
+      <div class="group" role="group" aria-label="Forma anterior" data-anterior hidden>
         <button type="button" data-forma="cliente" aria-pressed="false">Cliente</button>
-        <button type="button" data-forma="evoluido" aria-pressed="true">Evoluído</button>
+        <button type="button" data-forma="evoluido" aria-pressed="false">Evoluído</button>
         <button type="button" data-forma="versal" aria-pressed="false">Versal</button>
       </div>
       <div class="group" role="group" aria-label="Paleta">
@@ -317,6 +323,6 @@ button:active { transform: translateY(1px); }
 <script type="importmap">
 { "imports": { "three": "./vendor/three.module.js" } }
 </script>
-<script type="module" src="main3d.js?v=31"></script>
+<script type="module" src="main3d.js?v=32"></script>
 </body>
 </html>

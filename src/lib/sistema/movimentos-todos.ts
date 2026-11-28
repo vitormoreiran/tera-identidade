@@ -5,11 +5,11 @@
    sem as referências baixadas (Pinterest, Cosmos, Instagram, os moodboards).
    O que não estava publicado foi copiado ou convertido (H.264, até 1280 px,
    sem som; os longos, nos primeiros 30 s) para public/media/todos.
-   Gerado pelo inventario.py e pelo catalogo.py (fora do repositório). */
+   Gerado pelo inventario.py e pelo catalogo.py (em scripts/movimentos). */
 
 import catalogo from "./movimentos-catalogo.json";
 
-export type Peca = { id: string; rodada: string; serie: string; titulo: string; src: string; w?: number | null; h?: number | null; data: string; arquivo: string; copias: number };
+export type Peca = { id: string; rodada: string; serie: string; titulo: string; src: string; w?: number | null; h?: number | null; data: string; arquivo: string; copias: number; logo?: boolean };
 export type Serie = { nome: string; pecas: Peca[] };
 export type Rodada = { id: string; nome: string; quando: string; sobre: string; series: Serie[]; ao_vivo?: { titulo: string; href: string } };
 
@@ -27,7 +27,13 @@ const META: Omit<Rodada, "series">[] = [
     ao_vivo: { titulo: "Os Pontos ao vivo, no laboratório", href: "/estudos/2/movimentos/" } },
 ];
 
-const PECAS = catalogo as Peca[];
+/* o que é a logo em movimento (o nome Téra), e não aplicação, sala, peça ou
+   imagem de apoio: as rodadas da assinatura inteiras e, nas Entregas 1 e 2,
+   os arquivos do nome (os filmes da logo, os renders tera-*, o acento) */
+const RODADAS_DA_LOGO = new Set(["opcoes", "estudos", "rodada-final", "poppins", "oficial"]);
+const DO_NOME = /(t[eé]ra|logo|filme|acento|closed|motion|engrossa|linha|corte|respira|casa-a-casa|preenchimento|levanta|perspectiva|pre-comp|capa)/i;
+const NAO_E = /(sala|espetaculo|evento|aplic|cromatica|manual|gravando|sequ|^232\.mp4|exemplo|mod-|dobra|quebra|continuidade|app-1|comp-1|caminho|prismas)/i;
+const PECAS = (catalogo as Peca[]).map(p => ({ ...p, logo: RODADAS_DA_LOGO.has(p.rodada) || (DO_NOME.test(p.arquivo) && !NAO_E.test(p.arquivo)) }));
 
 export const RODADAS: Rodada[] = META.map(m => {
   const minhas = PECAS.filter(p => p.rodada === m.id);

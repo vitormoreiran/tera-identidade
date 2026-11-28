@@ -12,6 +12,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RODADAS, TODAS_AS_PECAS, type Peca } from "@/lib/sistema/movimentos-todos";
+import { FERRAMENTAS, type Ferramenta } from "@/lib/sistema/ferramentas-movimento";
 import { useAndamento } from "./revisao";
 
 type Escolha = { v: "fica" | "sai"; quem: string; quando: string };
@@ -111,24 +112,84 @@ function Tile({ p, e, aoEscolher }: { p: Peca; e?: Escolha; aoEscolher: (v: "fic
   );
 }
 
+/* uma ferramenta: o que faz, os movimentos que tem, e ela mesma, ao vivo,
+   aqui (carrega só quando se pede: várias delas usam a placa de vídeo) */
+function CartaoFerramenta({ f, n }: { f: Ferramenta; n: number }) {
+  const [aberta, setAberta] = useState(false);
+  return (
+    <article className="border-t border-white/10 py-8">
+      <div className="grid gap-6 md:grid-cols-[48px_minmax(0,1fr)_auto] md:items-baseline">
+        <span className="font-univers text-[12px] text-branco/35">{String(n).padStart(2, "0")}</span>
+        <div>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+            <h3 className="font-univers text-[24px] font-light leading-tight tracking-[-0.015em] md:text-[30px]">{f.nome}</h3>
+            <span className={`rounded-full border px-2.5 py-0.5 font-univers text-[11px] ${f.estado === "oficial" ? "border-[#8fd19e]/60 text-[#8fd19e]" : "border-[#e2b860]/60 text-[#e2b860]"}`}>
+              {f.estado === "oficial" ? "com a logo oficial" : "sendo levada para a logo oficial"}
+            </span>
+            {f.mp4 && <span className="font-univers text-[11px] text-branco/40">grava MP4</span>}
+          </div>
+          <p className="mt-3 max-w-[760px] font-univers text-[15px] font-light leading-relaxed text-branco/60 md:text-[16px]">{f.faz}</p>
+          {f.nota && <p className="mt-2 max-w-[760px] font-univers text-[13.5px] leading-relaxed text-[#e2b860]/85">{f.nota}</p>}
+          <ul className="mt-4 flex flex-wrap gap-1.5">
+            {f.movimentos.map(m => <li key={m} className="rounded-full border border-white/12 px-2.5 py-0.5 font-univers text-[12px] text-branco/70">{m}</li>)}
+          </ul>
+        </div>
+        <div className="flex gap-2 md:justify-end">
+          <button type="button" onClick={() => setAberta(a => !a)} className="rounded-full border border-white/25 px-4 py-1.5 font-univers text-[13px] text-branco/80 hover:border-white/60 hover:text-branco">
+            {aberta ? "Fechar" : "Ver aqui"}
+          </button>
+          <a href={f.href} target="_blank" rel="noreferrer" className="rounded-full bg-branco px-4 py-1.5 font-univers text-[13px] text-preto hover:bg-white/85">Abrir ↗</a>
+        </div>
+      </div>
+      {aberta && (
+        <div className="mt-6 overflow-hidden border border-white/10 bg-black md:ml-[72px]">
+          <iframe src={f.href} title={f.nome} className="block h-[78vh] w-full" allow="fullscreen; clipboard-write" />
+        </div>
+      )}
+    </article>
+  );
+}
+
 export function MovimentosView() {
   const { escolhas, escolher, estado } = useEscolhas();
   const [filtro, setFiltro] = useState<Filtro>("todas");
+  const [soLogo, setSoLogo] = useState(true);
   const total = TODAS_AS_PECAS.length;
   const fica = TODAS_AS_PECAS.filter(p => escolhas[p.id]?.v === "fica").length;
   const sai = TODAS_AS_PECAS.filter(p => escolhas[p.id]?.v === "sai").length;
-  const passa = (p: Peca) => filtro === "todas" || (filtro === "sem" ? !escolhas[p.id] : escolhas[p.id]?.v === filtro);
+  const passa = (p: Peca) => (!soLogo || p.logo) && (filtro === "todas" || (filtro === "sem" ? !escolhas[p.id] : escolhas[p.id]?.v === filtro));
+  const daLogo = TODAS_AS_PECAS.filter(p => p.logo).length;
   const FILTROS: [Filtro, string][] = [["todas", `Todas · ${total}`], ["sem", `Sem escolha · ${total - fica - sai}`], ["fica", `Ficam · ${fica}`], ["sai", `Saem · ${sai}`]];
 
   return (
     <main className="pb-32">
       <section className="border-b border-white/10 px-5 py-10 md:px-10 md:py-16">
         <p className="font-univers text-[11px] uppercase tracking-[0.28em] text-branco/40">Fora do brand book · da Entrega 1 à logo oficial</p>
-        <h1 className="mt-6 font-univers text-[44px] font-light leading-[1.02] tracking-[-0.025em] md:text-[80px]">Os movimentos</h1>
-        <p className="mt-6 max-w-[780px] font-univers text-[17px] font-light leading-relaxed text-branco/60 md:text-[19px]">
-          Tudo o que fizemos em movimento, junto: {total} peças em {RODADAS.length} rodadas, na ordem em que foram feitas, cada uma uma vez só.
-          Em cada peça, fica ou sai; a escolha fica gravada com o nome de quem escolheu, e todos veem a mesma.
+        <h1 className="mt-6 font-univers text-[44px] font-light leading-[1.02] tracking-[-0.025em] md:text-[80px]">A logo em movimento</h1>
+        <p className="mt-6 max-w-[800px] font-univers text-[17px] font-light leading-relaxed text-branco/60 md:text-[19px]">
+          O que desenvolvemos para o nome se mover: primeiro as ferramentas, que fazem o movimento ao vivo com a logo oficial;
+          depois tudo o que já saiu delas em vídeo, {total} peças em {RODADAS.length} rodadas, cada uma uma vez só, com fica ou sai em cada uma.
         </p>
+        <nav className="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-univers text-[13px] uppercase tracking-[0.2em] text-branco/60">
+          <a href="#ferramentas" className="underline decoration-white/20 underline-offset-[8px] hover:text-branco">As ferramentas · {FERRAMENTAS.length}</a>
+          <a href="#videos" className="underline decoration-white/20 underline-offset-[8px] hover:text-branco">Os vídeos · {total}</a>
+        </nav>
+      </section>
+
+      <section id="ferramentas" className="scroll-mt-[72px] border-b border-white/10 px-5 py-14 md:px-10 md:py-20">
+        <p className="font-univers text-[12px] text-branco/40">As ferramentas</p>
+        <h2 className="mt-3 max-w-[900px] font-univers text-[34px] font-light leading-tight tracking-[-0.02em] md:text-[52px]">O movimento ao vivo, não só o MP4</h2>
+        <p className="mt-4 max-w-[800px] font-univers text-[16px] font-light leading-relaxed text-branco/55 md:text-[18px]">
+          Cada uma abre aqui ou em outra aba. As que gravam MP4 fazem o vídeo no próprio navegador, em qualquer formato.
+        </p>
+        <div className="mt-12">
+          {FERRAMENTAS.map((f, k) => <CartaoFerramenta key={f.id} f={f} n={k + 1} />)}
+        </div>
+      </section>
+
+      <section id="videos" className="scroll-mt-[72px] px-5 pb-4 pt-14 md:px-10 md:pt-20">
+        <p className="font-univers text-[12px] text-branco/40">Os vídeos</p>
+        <h2 className="mt-3 font-univers text-[34px] font-light leading-tight tracking-[-0.02em] md:text-[52px]">Tudo o que saiu, rodada por rodada</h2>
         <ol className="mt-10 grid max-w-[960px] gap-x-10 border-t border-white/10 md:grid-cols-2">
           {RODADAS.map((r, k) => (
             <li key={r.id} className="border-b border-white/10">
@@ -144,6 +205,10 @@ export function MovimentosView() {
 
       {/* as contas e o filtro, sempre à vista */}
       <div className="sticky top-[72px] z-20 flex flex-wrap items-center gap-2 border-b border-white/10 bg-preto/95 px-5 py-3 backdrop-blur md:px-10">
+        <button type="button" onClick={() => setSoLogo(v => !v)} aria-pressed={soLogo}
+                className={`mr-2 rounded-full border px-3 py-1 font-univers text-[12.5px] ${soLogo ? "border-[#8fd19e] bg-[#8fd19e] text-preto" : "border-white/20 text-branco/70 hover:border-white/50"}`}>
+          {soLogo ? `Só a logo · ${daLogo}` : `Tudo · ${total}`}
+        </button>
         {FILTROS.map(([f, r]) => (
           <button key={f} type="button" onClick={() => setFiltro(f)} aria-pressed={filtro === f}
                   className={`rounded-full border px-3 py-1 font-univers text-[12.5px] ${filtro === f ? "border-branco bg-branco text-preto" : "border-white/20 text-branco/70 hover:border-white/50"}`}>{r}</button>

@@ -8,17 +8,25 @@
 
 import {
   loadWordmark, fitWordmark, rasterizeWordmark,
-  shapeFromSearch, wireShapeButtons, DEFAULT_SHAPE,
-} from './wordmark.js?v=31';
+  shapeFromSearch, shapeToSearch, wireShapeButtons, gridFor, SHAPES,
+} from './wordmark.js?v=32';
 import { SandVolume } from './sand3d.js?v=31';
-import { Scene3D } from './scene3d.js?v=31';
+import { Scene3D } from './scene3d.js?v=32';
 import { PALETTES, buildLut, lutIndex } from './palette.js?v=31';
 import { fromSearch, toSearch } from './params.js?v=31';
 import { Panel } from './panel.js?v=31';
 
 const forma = shapeFromSearch();
+/* O descritor era o texto do lockup do wordmark anterior. A logo oficial já é
+   um lockup fechado (TÉRA + Bradesco): somar texto a ela seria compor um
+   lockup que não foi aprovado. Então, com a oficial, ele nasce desligado —
+   D ou ?descritor ainda o mostram. */
+const DESCRITOR_PADRAO = !SHAPES[forma].oficial;
 
-const GRID = { nx: 384, ny: 184, nz: 28 };   // a caixa abraça o wordmark de perto
+// a caixa abraça o wordmark anterior de perto; para a logo oficial, gridFor
+// troca o formato (mesmo número de células) e GRID é reescrita no init
+const GRID_BASE = { nx: 384, ny: 184, nz: 28 };
+let GRID = { ...GRID_BASE };
 const MAX_SETTLED = 620000;     // teto da areia dentro do logo
 const MAX_FLYING = 120000;
 const STEP_HZ = 60;             // passos por segundo a 1×
@@ -48,7 +56,7 @@ const state = {
   raining: query.has('chovendo'),
   paused: false,
   box: query.has('caixa'),      // o volume aparece limpo; a caixa é opcional
-  descritor: !query.has('semdescritor'),
+  descritor: query.has('semdescritor') ? false : query.has('descritor') || DESCRITOR_PADRAO,
   fase: 'parado',               // parado | enchendo | cheio
   fill: null,
   slow: false,
@@ -390,13 +398,14 @@ function syncUrl() {
     // a forma é lida na carga: sem ela aqui, esta reescrita apagaria a escolha
     const q = toSearch(values, {
       paleta: state.palette === 'plasma' ? undefined : state.palette,
-      forma: forma === DEFAULT_SHAPE ? undefined : forma,
+      ...shapeToSearch(forma),
       // sem isto a reescrita apaga o `encher`, e trocar de forma recarregava
       // o logo vazio — a opção existia mas parecia não funcionar
       encher: query.has('encher') || undefined,
       chovendo: state.raining || undefined,
       caixa: state.box || undefined,
-      semdescritor: state.descritor ? undefined : true,
+      semdescritor: (!state.descritor && DESCRITOR_PADRAO) || undefined,
+      descritor: (state.descritor && !DESCRITOR_PADRAO) || undefined,
     });
     history.replaceState(null, '', q ? `?${q}` : location.pathname);
   }, URL_DEBOUNCE_MS);
@@ -448,6 +457,7 @@ function wireUi() {
 
 async function init() {
   const wordmark = await loadWordmark(forma);
+  GRID = gridFor(wordmark, GRID_BASE, FIT);
   const mask = buildMask(wordmark);
   sources = buildSources(mask);
   volume = new SandVolume(GRID.nx, GRID.ny, GRID.nz, MAX_SETTLED, MAX_FLYING);

@@ -7,8 +7,8 @@
 
 import {
   loadWordmark, fitWordmark, rasterizeWordmark, columnRunTops,
-  shapeFromSearch, wireShapeButtons, DEFAULT_SHAPE,
-} from './wordmark.js?v=31';
+  shapeFromSearch, shapeToSearch, wireShapeButtons,
+} from './wordmark.js?v=32';
 import { SandField } from './sand.js?v=31';
 import { PALETTES, buildLut, packRGB, hexToRgb, lutIndex } from './palette.js?v=31';
 import { fromSearch, toSearch, DEFAULTS } from './params.js?v=31';
@@ -458,7 +458,7 @@ function syncUrl() {
     const q = toSearch(values, {
       modo: state.mode === 'duna' ? 'duna' : undefined,
       paleta: state.palette === 'plasma' ? undefined : state.palette,
-      forma: forma === DEFAULT_SHAPE ? undefined : forma,
+      ...shapeToSearch(forma),
       // sem isto a reescrita apaga o `encher`, e trocar de forma recarregava
       // o logo vazio — a opção existia mas parecia não funcionar
       encher: query.has('encher') || undefined,

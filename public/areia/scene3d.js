@@ -18,6 +18,12 @@ const GRAIN_PX = 1;             // um grão = um pixel de tela, perto ou longe
 export class Scene3D {
   constructor(canvas, { nx, ny, nz, maxSettled, maxFlying }) {
     this.dims = { nx, ny, nz };
+    /* Vão da câmera: a largura que a cena precisa enquadrar. Na grade de
+       sempre (384 × 184) é o próprio nx; na grade mais alta da logo oficial
+       vertical, a altura em 16:9 passa a mandar, senão a câmera chegaria perto
+       demais e cortaria o topo. */
+    const vao = Math.max(nx, ny * (16 / 9));
+    this.vao = vao;
     this.renderer = new THREE.WebGLRenderer({
       canvas, antialias: true, alpha: false, preserveDrawingBuffer: true,
     });
@@ -25,16 +31,16 @@ export class Scene3D {
     this.renderer.localClippingEnabled = true;
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.Fog(INK.subsolo, nx * 1.5, nx * 3.6);
+    this.scene.fog = new THREE.Fog(INK.subsolo, vao * 1.5, vao * 3.6);
 
-    this.camera = new THREE.PerspectiveCamera(42, 1, 1, nx * 8);
+    this.camera = new THREE.PerspectiveCamera(42, 1, 1, vao * 8);
     this.setCameraStart();
 
     this.controls = new OrbitControls(this.camera, canvas);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.06;
-    this.controls.minDistance = nx * 0.3;
-    this.controls.maxDistance = nx * 4;
+    this.controls.minDistance = vao * 0.3;
+    this.controls.maxDistance = vao * 4;
     // sem trava de polo: o volume gira em qualquer direção, inclusive de cabeça para baixo
     this.controls.minPolarAngle = 0;
     this.controls.maxPolarAngle = Math.PI;
@@ -52,8 +58,9 @@ export class Scene3D {
 
   /** Começa de frente para o wordmark, levemente de lado — a leitura vem primeiro. */
   setCameraStart() {
-    const { nx, ny } = this.dims;
-    this.camera.position.set(nx * 0.42, ny * 0.62, nx * 1.15);
+    const { ny } = this.dims;
+    const { vao } = this;
+    this.camera.position.set(vao * 0.42, ny * 0.62, vao * 1.15);
   }
 
   addLights() {
