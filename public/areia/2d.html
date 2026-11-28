@@ -9,7 +9,10 @@
 <!-- ?palco: só a areia, para o iframe do brand book. A classe entra antes do
      primeiro quadro para a interface não piscar; o resto mora em palco.js -->
 <script>if (new URLSearchParams(location.search).has('palco')) document.documentElement.classList.add('palco');</script>
+<script>if (window.top !== window.self) document.documentElement.classList.add("em-painel");</script>
 <style>
+/* dentro do brand book só a logo oficial (23/11): a forma anterior sai */
+html.em-painel [data-forma="anterior"],html.em-painel [data-anterior]{display:none !important}
 /* Lab 02 · Areia. O logo é matéria: areia de 1 px com física, à la This is Sand.
    Duas leituras — Vão (a areia só existe dentro das letras) e Duna (o logo é parede). */
 

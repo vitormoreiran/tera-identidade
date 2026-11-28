@@ -9,7 +9,10 @@
 <!-- ?palco: só a areia, para o iframe do brand book. A classe entra antes do
      primeiro quadro para a interface não piscar; o resto mora em palco.js -->
 <script>if (new URLSearchParams(location.search).has('palco')) document.documentElement.classList.add('palco');</script>
+<script>if (window.top !== window.self) document.documentElement.classList.add("em-painel");</script>
 <style>
+/* dentro do brand book só a logo oficial (23/11): a forma anterior sai */
+html.em-painel [data-forma="anterior"],html.em-painel [data-anterior]{display:none !important}
 /* Lab 02 · Areia 3D. Dois planos de terra: o de cima tem o TÉRA vazado e escoa,
    o de baixo recebe. A pilha vira rocha — cada estrato é um instante do despejo. */
 
