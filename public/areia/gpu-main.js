@@ -295,7 +295,8 @@ function updateHud() {
 }
 
 function resize() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // no palco, numa janela grande (a gravação, no tamanho do vídeo), um pixel é um pixel
+  const dpr = PALCO && window.innerWidth >= 1000 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
   const w = Math.round(window.innerWidth * dpr);
   const h = Math.round(window.innerHeight * dpr);
   if (canvas.width === w && canvas.height === h) return;

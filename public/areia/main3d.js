@@ -523,7 +523,8 @@ function wireUi() {
   });
 
   const resize = () => {
-    scene.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio || 1);
+    // no palco, numa janela grande (a gravação, no tamanho do vídeo), um pixel é um pixel
+    scene.resize(window.innerWidth, window.innerHeight, PALCO && window.innerWidth >= 1000 ? 1 : window.devicePixelRatio || 1);
     if (PALCO) enquadrarPalco();
   };
   window.addEventListener('resize', resize);

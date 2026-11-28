@@ -5,7 +5,8 @@ import type { NextConfig } from "next";
    /laboratorio/, /comum/…). Como o laboratório usa caminhos absolutos, tudo
    funciona sem mexer nele. O manual em folhas do laboratório fica em
    /manual-tera-bradesco/, porque /manual/ já é o manual da Entrega 2. */
-const LAB = "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app";
+// LAB_URL aponta para um laboratório local nos testes (ex.: http://localhost:8766)
+const LAB = process.env.LAB_URL ?? "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app";
 const PASTAS_DO_LAB = [
   "identidade", "movimento", "laboratorio", "biblioteca", "estudos", "assinatura",
   "cromatica", "sala", "comum", "webapp", "profundidade-splat", "motor-da-marca",
