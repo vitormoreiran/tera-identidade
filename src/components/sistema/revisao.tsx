@@ -16,6 +16,7 @@ type Ctx = {
   anotar: (id: string, nota: string) => void;
   nome: string;
   trocarNome: () => void;
+  comNome: (f: (quem: string) => void) => void;   // pede o nome antes, se ainda não há
   conexao: Conexao;
   montado: boolean;           // as datas relativas ("em 5 dias") só depois de montar
 };
@@ -106,7 +107,7 @@ export function AndamentoProvider({ children }: { children: React.ReactNode }) {
     f?.(limpo);
   };
 
-  const v = useMemo(() => ({ de, mudarEstado, anotar, nome, trocarNome, conexao, montado }), [de, mudarEstado, anotar, nome, trocarNome, conexao, montado]);
+  const v = useMemo(() => ({ de, mudarEstado, anotar, nome, trocarNome, comNome, conexao, montado }), [de, mudarEstado, anotar, nome, trocarNome, comNome, conexao, montado]);
   return (
     <C.Provider value={v}>
       {children}
