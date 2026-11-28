@@ -1,56 +1,33 @@
 "use client";
 
-/* O início, em telas: a entrada (a logo oficial em movimento, uma vez, que
-   assenta na logo em 3D, navegável, com os caminhos), o que é a entrega, o calendário e o
-   livro, seção por seção. Uma coisa por tela. */
+/* O início, em telas: a entrada (a assinatura em pontos, ao vivo e
+   navegável, com os caminhos), o que é a entrega, o calendário e o livro,
+   seção por seção. Uma coisa por tela. */
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import { SECOES, paginasDe, rotaSecao } from "@/lib/sistema/itens";
 import { Revela, Tela, useEncaixe } from "./leitura";
 import { Calendario } from "./calendario";
-import { Logo3D } from "./logo-3d";
+import { AssinaturaViva } from "./assinatura-viva";
 import { LABORATORIO } from "@/lib/sistema/laboratorio";
 
-const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
 const caminho = "font-univers text-[13px] uppercase tracking-[0.24em] text-branco/60 underline decoration-white/20 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white";
 
-/* a entrada: os pontos convergem na logo uma vez, inteiros na tela; ao fim, a
-   logo fica no lugar em 3D, para girar, com os caminhos embaixo. Um clique, a roda ou uma tecla
-   pulam a entrada; na mesma visita, voltar ao início já cai na logo. */
+/* a entrada: a assinatura em pontos acontecendo ao vivo, como no laboratório,
+   e depois parada para girar; os caminhos embaixo, desde o começo */
 function Entrada() {
-  const [pronta, setPronta] = useState(false);
-  const video = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    let visto = false;
-    try { visto = sessionStorage.getItem("tera-entrada") === "1"; } catch {}
-    const fim = () => { setPronta(true); try { sessionStorage.setItem("tera-entrada", "1"); } catch {} };
-    if (visto || matchMedia("(prefers-reduced-motion: reduce)").matches) { const q = requestAnimationFrame(fim); return () => cancelAnimationFrame(q); }
-    const v = video.current;
-    v?.play().catch(fim);
-    const eventos = ["wheel", "keydown", "touchstart"] as const;
-    eventos.forEach(e => window.addEventListener(e, fim, { once: true, passive: true }));
-    const t = setTimeout(fim, 8000);       // se o vídeo não vier, a logo vem assim mesmo
-    v?.addEventListener("ended", fim);
-    v?.addEventListener("error", fim);
-    return () => { clearTimeout(t); eventos.forEach(e => window.removeEventListener(e, fim)); v?.removeEventListener("ended", fim); v?.removeEventListener("error", fim); };
-  }, []);
   return (
     <Tela cheia>
-      <div className="relative flex h-[calc(100vh-72px)] w-full items-center justify-center" onClick={() => setPronta(true)}>
-        <video ref={video} src={`${MO}pontos-convergencia-vertical_16x9.mp4`} muted playsInline preload="auto"
-               className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-[900ms] ${pronta ? "pointer-events-none opacity-0" : "opacity-100"}`} />
-        <div className={`relative flex w-full flex-col items-center transition-opacity delay-200 duration-[1200ms] ease-out ${pronta ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-          <Logo3D className="h-[min(58vh,620px)] w-full max-w-[1200px]" />
-          <p className="mt-1 font-univers text-[11px] uppercase tracking-[0.24em] text-branco/30">arraste para girar</p>
-          <nav aria-label="Caminhos" className="mt-12 flex flex-wrap items-baseline justify-center gap-x-10 gap-y-5">
-            <Link href={rotaSecao(SECOES[0])} className={caminho}>Brand book →</Link>
-            <Link href="/encontro" className={caminho}>Encontro 1 →</Link>
-            <a href="/inicio/" target="_blank" rel="noreferrer" className={caminho}>Laboratório ↗</a>
-          </nav>
-        </div>
+      <div className="flex h-[calc(100vh-72px)] w-full flex-col items-center justify-center bg-black">
+        <AssinaturaViva className="h-[min(64vh,700px)] w-full" />
+        <p className="mt-1 px-6 text-center font-univers text-[11px] uppercase tracking-[0.24em] text-branco/30">arraste para girar<span className="hidden md:inline"> · dois cliques, de novo</span></p>
+        <nav aria-label="Caminhos" className="mt-10 flex flex-wrap items-baseline justify-center gap-x-10 gap-y-5">
+          <Link href={rotaSecao(SECOES[0])} className={caminho}>Brand book →</Link>
+          <Link href="/encontro" className={caminho}>Encontro 1 →</Link>
+          <a href="/inicio/" target="_blank" rel="noreferrer" className={caminho}>Laboratório ↗</a>
+        </nav>
       </div>
     </Tela>
   );
