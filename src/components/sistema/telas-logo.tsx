@@ -152,7 +152,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
           {[["horizontal_branco", "bg-preto", "w-[64%]"], ["horizontal_preto", "bg-branco", "w-[64%]"], ["vertical_preto", "bg-branco", "w-[36%]"], ["vertical_branco", "bg-preto", "w-[36%]"]].map(([f, bg, w], k) => (
             <div key={f} className={`flex items-center justify-center ${bg}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <Revela atraso={k * 150} className="flex w-full justify-center"><img src={`${LOGO}${f}.svg`} alt={`Téra Bradesco, ${f.replace("_", ", ")}`} className={w} /></Revela>
+              <Revela atraso={k * 150} className="flex w-full justify-center"><img loading="lazy" src={`${LOGO}${f}.svg`} alt={`Téra Bradesco, ${f.replace("_", ", ")}`} className={w} /></Revela>
             </div>
           ))}
         </div>
@@ -161,7 +161,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
         <div className="relative flex h-[calc(100vh-72px)] w-full items-center justify-center bg-cover bg-center" style={{ backgroundImage: `url(${SALA})` }}>
           <div className="absolute inset-0 bg-preto/45" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <Revela className="relative flex w-full justify-center"><img src={`${LOGO}vertical_branco.svg`} alt="Téra Bradesco, branca, sobre a imagem" className="w-[34%] max-w-[520px]" /></Revela>
+          <Revela className="relative flex w-full justify-center"><img loading="lazy" src={`${LOGO}vertical_branco.svg`} alt="Téra Bradesco, branca, sobre a imagem" className="w-[34%] max-w-[520px]" /></Revela>
         </div>
       </Tela>
       <Tela rotulo="A cor" pagina="9">
@@ -214,7 +214,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
                   {alturas.map((a, i) => (
                     <div key={a}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`${LOGO}${v}_preto.svg`} alt={`Téra Bradesco, ${v}, com o Téra de ${a} px`} style={{ height: a * k }} className="w-auto" />
+                      <img loading="lazy" src={`${LOGO}${v}_preto.svg`} alt={`Téra Bradesco, ${v}, com o Téra de ${a} px`} style={{ height: a * k }} className="w-auto" />
                       <p className="mt-4 font-univers text-[11px] uppercase tracking-[0.2em] text-preto/45">Téra {a} px{i === alturas.length - 1 ? " · o mínimo" : ""}</p>
                     </div>
                   ))}
@@ -280,7 +280,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
           <div key={leg} className="relative flex items-center justify-center bg-cover bg-center" style={fundo === "imagem" ? { backgroundImage: `url(${SALA})` } : { background: fundo }}>
             {fundo === "imagem" && <div className="absolute inset-0 bg-preto/45" />}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <Revela atraso={k * 150} className="relative flex w-full justify-center"><img src={`${LOGO}vertical_${cor}.svg`} alt={leg} className="w-[34%]" /></Revela>
+            <Revela atraso={k * 150} className="relative flex w-full justify-center"><img loading="lazy" src={`${LOGO}vertical_${cor}.svg`} alt={leg} className="w-[34%]" /></Revela>
             <p className={`absolute bottom-5 left-6 font-univers text-[11px] uppercase tracking-[0.22em] ${claro ? "text-preto/55" : "text-branco/60"}`}>{leg}</p>
           </div>
         ))}
@@ -306,7 +306,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
 /* os erros: cada um é a logo oficial com uma transformação feita só na tela */
 const IMG = (estilo: React.CSSProperties = {}, cor: "preto" | "branco" = "preto", w = "56%") =>
   // eslint-disable-next-line @next/next/no-img-element
-  <img src={`${LOGO}vertical_${cor}.svg`} alt="" aria-hidden style={{ width: w, ...estilo }} />;
+  <img loading="lazy" src={`${LOGO}vertical_${cor}.svg`} alt="" aria-hidden style={{ width: w, ...estilo }} />;
 const PINTADA = (fundo: string, w = "56%") => (
   <div aria-hidden style={{ width: w, aspectRatio: "1080 / 666", background: fundo, WebkitMaskImage: `url(${LOGO}vertical_preto.svg)`, maskImage: `url(${LOGO}vertical_preto.svg)`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" }} />
 );
@@ -319,9 +319,9 @@ const ERROS: [string, () => React.ReactNode][] = [
   ["Não recompor nem mudar as proporções", () => (
     <div className="relative" style={{ width: "56%", aspectRatio: "1080 / 666" }} aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${LOGO}vertical_preto.svg`} alt="" className="absolute inset-0 h-full w-full" style={{ clipPath: "inset(0 0 31% 0)" }} />
+      <img loading="lazy" src={`${LOGO}vertical_preto.svg`} alt="" className="absolute inset-0 h-full w-full" style={{ clipPath: "inset(0 0 31% 0)" }} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${LOGO}vertical_preto.svg`} alt="" className="absolute inset-0 h-full w-full" style={{ clipPath: "inset(78% 0 0 0)", transform: "translate(18%, 4%) scale(.62)", transformOrigin: "100% 100%" }} />
+      <img loading="lazy" src={`${LOGO}vertical_preto.svg`} alt="" className="absolute inset-0 h-full w-full" style={{ clipPath: "inset(78% 0 0 0)", transform: "translate(18%, 4%) scale(.62)", transformOrigin: "100% 100%" }} />
     </div>
   )],
   ["Não usar com pouco contraste", () => <div className="flex h-full w-full items-center justify-center bg-[#B8B5AF]">{IMG({}, "branco")}</div>],

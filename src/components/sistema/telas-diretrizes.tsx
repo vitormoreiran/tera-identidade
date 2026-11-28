@@ -38,7 +38,7 @@ export function TelaArquivosLogo() {
               ["horizontal", "A horizontal", "Onde a altura é pouca: faixas, rodapés, régua de créditos, papelaria, assinatura de e-mail."]].map(([v, n, s]) => (
               <div key={v} className="grid grid-cols-[120px_1fr] items-center gap-6 border-t border-white/12 pt-6">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/brand/oficial/tera-bradesco_logo_${v}_branco.svg`} alt={`Téra Bradesco, ${v}`} className="w-full" />
+                <img loading="lazy" src={`/brand/oficial/tera-bradesco_logo_${v}_branco.svg`} alt={`Téra Bradesco, ${v}`} className="w-full" />
                 <div><p className="font-univers text-[18px] font-light">{n}</p><p className="mt-1 font-univers text-[14px] font-light leading-relaxed text-branco/55">{s}</p></div>
               </div>
             ))}

@@ -55,6 +55,30 @@ export function useTelas(s?: Secao) {
   return { telas, ativa };
 }
 
+/* onde se está no livro: a seção e a página que já passaram de 40% da janela */
+export function useLugar(caminho: string) {
+  const [lugar, setLugar] = useState<{ secao?: string; pagina?: string }>({});
+  useEffect(() => {
+    let quadro = 0;
+    const medir = () => {
+      cancelAnimationFrame(quadro);
+      quadro = requestAnimationFrame(() => {
+        const meio = 72 + (window.innerHeight - 72) * 0.4;
+        let secao: string | undefined, pagina: string | undefined;
+        document.querySelectorAll<HTMLElement>("[data-secao]").forEach(el => { if (el.getBoundingClientRect().top <= meio) secao = el.dataset.secao; });
+        if (secao) document.querySelectorAll<HTMLElement>(`[data-secao="${secao}"] [data-pagina]`).forEach(el => { if (el.getBoundingClientRect().top <= meio) pagina = el.dataset.pagina; });
+        setLugar(l => (l.secao === secao && l.pagina === pagina ? l : { secao, pagina }));
+      });
+    };
+    medir();
+    const t = setTimeout(medir, 600);
+    window.addEventListener("scroll", medir, { passive: true });
+    window.addEventListener("resize", medir);
+    return () => { clearTimeout(t); window.removeEventListener("scroll", medir); window.removeEventListener("resize", medir); cancelAnimationFrame(quadro); };
+  }, [caminho]);
+  return lugar;
+}
+
 const ir = (el: Element) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72, behavior: "smooth" });
 
 export function IndiceDaSecao({ s, aoIr }: { s: Secao; aoIr?: () => void }) {
@@ -93,7 +117,7 @@ export function IndiceDaSecao({ s, aoIr }: { s: Secao; aoIr?: () => void }) {
   );
 }
 // o nome da página sem o assunto repetido ("O conceito · a fusão" → "A fusão")
-const nomeDaPagina = (t: string) => {
+export const nomeDaPagina = (t: string) => {
   const n = t.includes(" · ") ? t.split(" · ").pop()! : t;
   return n.charAt(0).toUpperCase() + n.slice(1);
 };

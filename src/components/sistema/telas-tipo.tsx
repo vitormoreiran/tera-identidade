@@ -51,7 +51,7 @@ const PAPEIS: { nome: string; papel: string; uso: string; amostra: React.ReactNo
 const NIVEIS: { n: string; nome: string; medida: string; regra: string; amostra: React.ReactNode }[] = [
   { n: "1", nome: "A logo", medida: "Téra de 6u · 12u", regra: "Na peça com informação, o Téra tem 6u; quando a logo é a peça, 12u. Sempre com 3u livres em volta.",
     // eslint-disable-next-line @next/next/no-img-element
-    amostra: <img src={`${LOGO}vertical_preto.svg`} alt="Téra Bradesco" style={{ height: "calc(6 * var(--u) * 666 / 330.52)" }} className="w-auto" /> },
+    amostra: <img loading="lazy" src={`${LOGO}vertical_preto.svg`} alt="Téra Bradesco" style={{ height: "calc(6 * var(--u) * 666 / 330.52)" }} className="w-auto" /> },
   { n: "2", nome: "O título", medida: "Mundial · caixa-alta de 2u", regra: "Mundial Regular, caixa-alta, abertura +2%, entrelinha de 3u. A linha mais longa não passa da largura útil: encolhe para caber.",
     amostra: <p style={titulo(2)}>Nome do artista<br />Nome do espetáculo</p> },
   { n: "3", nome: "O título grande", medida: "Mundial · 3u, Light", regra: "Nas peças só de tipografia, o título cresce para 3u e passa ao Light: quanto maior, mais leve, para o peso que se vê ficar o mesmo.",
@@ -203,7 +203,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
               ["À esquerda", "14-possibilidades-tipografia-1080-1080.jpg", "Sobre a imagem e nas peças de tipografia: tudo apoiado na margem esquerda e nos campos do grid."]].map(([nome, img, s], k) => (
               <Revela key={nome} atraso={k * 200}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/sistema/oficial/pecas/${img}`} alt={`Composição ${nome.toLowerCase()}`} className="mx-auto block w-full max-w-[460px]" />
+                <img loading="lazy" src={`/sistema/oficial/pecas/${img}`} alt={`Composição ${nome.toLowerCase()}`} className="mx-auto block w-full max-w-[460px]" />
                 <p className="mx-auto mt-6 max-w-[460px] font-univers text-[11px] uppercase tracking-[0.22em] text-branco/70">{nome}</p>
                 <p className="mx-auto mt-2 max-w-[460px] font-univers text-[15px] font-light leading-relaxed text-branco/55">{s}</p>
               </Revela>

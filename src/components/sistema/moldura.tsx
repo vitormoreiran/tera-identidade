@@ -4,17 +4,33 @@
    início; onde se está; o próximo encontro; anterior e próximo) e o índice
    lateral, só com nomes: o início e a pauta, as seções do livro (a aberta
    mostra as páginas dela), o laboratório e o arquivo. O escopo e o processo,
-   da equipe, ficam fora do índice (pelo Início e pelo encontro no topo). */
+   da equipe, ficam fora do índice (pelo Início e pelo encontro no topo).
+   No livro, o cabeçalho diz sempre onde se está (a seção, a página e quanto
+   do livro já passou), e os links para o livro só rolam até o lugar. */
 
 import Link from "next/link";
 import { Fragment } from "react";
 import { usePathname } from "next/navigation";
 import { MARCOS, ORDEM_MARCOS, SECOES, rotaSecao } from "@/lib/sistema/itens";
 import { diasAte, useAndamento, usePorMarco } from "./revisao";
-import { IndiceDaSecao, IndiceMovel } from "./indice";
+import { IndiceDaSecao, IndiceMovel, nomeDaPagina, useLugar } from "./indice";
+import { lugarDoLivro, rolarAte } from "./lugar";
 
 /* os nomes curtos das seções, no índice */
 const CURTO: Record<string, string> = { grid: "Grid", imagem: "Imagem" };
+const PAGINAS = SECOES.flatMap(s => s.paginas);
+
+/* dentro do livro, um link para o livro rola até o lugar em vez de recarregar */
+function aoClicar(e: React.MouseEvent) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = (e.target as HTMLElement).closest("a");
+  const href = a?.getAttribute("href");
+  if (!a || !href || a.target === "_blank") return;
+  const el = lugarDoLivro(href);
+  if (!el) return;
+  e.preventDefault();
+  rolarAte(el);
+}
 
 export function Moldura({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
@@ -27,6 +43,9 @@ export function Moldura({ children }: { children: React.ReactNode }) {
   const onde = atual ? atual.nome : caminho === "/processo" ? "O processo" : caminho === "/escopo" ? "O escopo" : caminho === "/historico" ? "O arquivo" : caminho === "/encontro" ? "A pauta do Encontro 1" : "Início";
   const proximo = montado ? ORDEM_MARCOS.find(m => diasAte(MARCOS[m].data) >= 0) : ORDEM_MARCOS[0];
   const d = montado && proximo ? diasAte(MARCOS[proximo].data) : null;
+  const lugar = useLugar(caminho);
+  const noLivro = atual ? (SECOES.find(s => s.id === lugar.secao) ?? atual) : undefined;
+  const pag = noLivro && lugar.pagina ? noLivro.paginas.find(p => p.n === lugar.pagina) : undefined;
 
   const item = (href: string, a: boolean, rotulo: string) => (
     <Link key={href} href={href} aria-current={a ? "page" : undefined}
@@ -37,7 +56,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
   const vao = <div className="h-6" />;
 
   return (
-    <div className="min-h-screen bg-preto text-branco">
+    <div className="min-h-screen bg-preto text-branco" onClickCapture={aoClicar}>
       <header className="fixed inset-x-0 top-0 z-40 flex h-[72px] items-center gap-5 border-b border-white/10 bg-preto px-4 md:px-6">
         <Link href="/" aria-label="Voltar ao início" title="Voltar ao início" className="flex h-full shrink-0 items-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -45,9 +64,12 @@ export function Moldura({ children }: { children: React.ReactNode }) {
         </Link>
         <div className="hidden h-8 w-px bg-white/15 md:block" />
         <div className="min-w-0 flex-1">
-          <p className="font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/40">Etapa final · Téra Bradesco</p>
-          <p className="truncate text-[15px] text-branco">{onde}</p>
+          <p className="truncate font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/40">
+            {noLivro ? `Brand book · ${String(SECOES.indexOf(noLivro) + 1).padStart(2, "0")} ${noLivro.nome}${pag ? ` · p. ${pag.n} de ${PAGINAS.length}` : ""}` : "Etapa final · Téra Bradesco"}
+          </p>
+          <p className="truncate text-[15px] text-branco">{pag ? nomeDaPagina(pag.titulo) : onde}</p>
         </div>
+        {noLivro && <span aria-hidden className="absolute bottom-[-1px] left-0 h-px bg-branco/70 transition-[width] duration-300" style={{ width: `${(pag ? Number(pag.n) : Number(noLivro.paginas[0]?.n ?? 1) - 1) / PAGINAS.length * 100}%` }} />}
         {proximo && (
           <Link href={`/processo#${proximo}`} className="hidden shrink-0 text-right sm:block">
             <span className="block font-neue-montreal-mono text-[10px] uppercase tracking-[0.12em] text-branco/40">{MARCOS[proximo].nome} · {MARCOS[proximo].dia}</span>

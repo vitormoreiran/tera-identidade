@@ -124,11 +124,11 @@ const BASE: Record<string, () => React.ReactNode> = {
     <>
       <Tela num="01" rotulo="A logo oficial · horizontal" pagina="7">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <Revela className="w-full"><img src={`${LOGO}horizontal_branco.svg`} alt="Téra Bradesco, horizontal" className="mx-auto w-[74%] max-w-[1060px]" /></Revela>
+        <Revela className="w-full"><img loading="lazy" src={`${LOGO}horizontal_branco.svg`} alt="Téra Bradesco, horizontal" className="mx-auto w-[74%] max-w-[1060px]" /></Revela>
       </Tela>
       <Tela num="02" rotulo="A logo oficial · vertical" pagina="7" claro>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <Revela className="w-full"><img src={`${LOGO}vertical_preto.svg`} alt="Téra Bradesco, vertical" className="mx-auto w-[42%] max-w-[580px]" /></Revela>
+        <Revela className="w-full"><img loading="lazy" src={`${LOGO}vertical_preto.svg`} alt="Téra Bradesco, vertical" className="mx-auto w-[42%] max-w-[580px]" /></Revela>
       </Tela>
       <TelaArquivosLogo />
     </>

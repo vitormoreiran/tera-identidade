@@ -3,7 +3,7 @@
 /* A leitura do livro: uma coisa por tela, em tela cheia, com o que está sendo
    entregue em destaque e o mínimo de texto em volta. O layout só dá espaço e
    ritmo: sem grade decorativa, sem caixas. Cada tela entra com uma revelação
-   suave (respeitando "reduzir movimento"), e a rolagem encaixa tela a tela.
+   suave (respeitando "reduzir movimento"). A rolagem é livre: nada encaixa.
    As páginas que ainda não existem são uma linha fina, não uma tela vazia. */
 
 import { useEffect, useRef, useState } from "react";
@@ -11,13 +11,13 @@ import { MARCOS, type Item, type PaginaBB } from "@/lib/sistema/itens";
 import { TODAS_AS_SECOES } from "./secao-sozinha";
 import { VideoVisivel } from "./linha";
 
-/* a rolagem encaixa nas telas, só nas páginas de leitura */
+/* nas páginas de leitura, o que se abre por âncora para abaixo do cabeçalho
+   (a rolagem é livre: sem encaixe, que tirava a autonomia de parar onde se quer) */
 export function useEncaixe() {
   useEffect(() => {
     const h = document.documentElement;
-    h.style.scrollSnapType = "y proximity";
     h.style.scrollPaddingTop = "72px";
-    return () => { h.style.scrollSnapType = ""; h.style.scrollPaddingTop = ""; };
+    return () => { h.style.scrollPaddingTop = ""; };
   }, []);
 }
 
@@ -121,7 +121,7 @@ export function TelaDaPeca({ i, rotulo, pagina }: { i: Item; rotulo: string; pag
   if (a && "capitulo" in a) return (
     <Tela rotulo={rotulo} pagina={pagina} claro cheia>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <Revela className="w-full"><img src={a.capitulo} alt={i.titulo} className="mx-auto block w-full max-w-[1440px]" /></Revela>
+      <Revela className="w-full"><img loading="lazy" src={a.capitulo} alt={i.titulo} className="mx-auto block w-full max-w-[1440px]" /></Revela>
     </Tela>
   );
   const img = a && "imagem" in a ? a.imagem : i.previa;
@@ -130,7 +130,7 @@ export function TelaDaPeca({ i, rotulo, pagina }: { i: Item; rotulo: string; pag
     <Tela rotulo={rotulo} pagina={pagina}>
       <Revela className="flex w-full flex-col items-center gap-6">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {img && <img src={img} alt={i.titulo} className="max-h-[72vh] w-auto max-w-full object-contain" />}
+        {img && <img loading="lazy" src={img} alt={i.titulo} className="max-h-[72vh] w-auto max-w-full object-contain" />}
         {fora && <a href={fora} target="_blank" rel="noreferrer" className="font-univers text-[12px] uppercase tracking-[0.22em] text-branco/55 hover:text-branco">abrir ↗</a>}
       </Revela>
     </Tela>
