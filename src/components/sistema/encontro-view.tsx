@@ -19,6 +19,7 @@ const ondeFica = (p: string) => {
 
 const DECIDIDO: Ponto[] = [
   { o: "A logo oficial, horizontal e vertical, preta e branca", p: "7", nota: "recebida em 23/11/2026" },
+  { o: "O acento: o ícone da Casa Bradesco, a 30% (1,5u)", p: "8", nota: "o desenho da logo oficial" },
   { o: "O conceito: o nome, a obra, a categoria, da matéria à luz, a fusão", p: "3–5", nota: "Entrega 1" },
   { o: "O manifesto", p: "6", nota: "Entrega 1" },
   { o: "A Tera-VF, a letra do nome", p: "15", nota: "Entrega 2" },
@@ -29,7 +30,6 @@ const DECIDIDO: Ponto[] = [
 
 const VALIDAR: Ponto[] = [
   { o: "A construção medida: o módulo u = H/6, as letras, o 1,5u", p: "8" },
-  { o: "A justificativa do acento", p: "8", nota: "falta o texto de quem desenhou" },
   { o: "Quando usar a vertical e a horizontal; os arquivos", p: "7" },
   { o: "A logo sobre a imagem; preta ou branca", p: "9" },
   { o: "A área de proteção de 3u e as reduções (24 e 18 px; 6 e 4,5 mm)", p: "10" },

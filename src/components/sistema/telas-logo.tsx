@@ -21,6 +21,11 @@ const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
 /* as medidas, nas unidades de cada arquivo */
 const VERT = { w: 1080, h: 666, u: 55.087, y0: 117.73, y1: 448.25, acento: [390.37, 0, 497.08, 83.21], bTopo: 531.44, bBase: 664.62, haste: 100.62 };
+/* o ícone da Casa Bradesco, o contorno dele no arquivo oficial (693 × 276,843);
+   o acento do Téra é esse contorno, vértice por vértice, a 30%: medido nos dois
+   arquivos, a diferença fica abaixo de 0,1% (proporção 1,282 no acento, 1,284 no ícone) */
+const CASA = { w: 693, h: 276.843, icone: "M 118.570 19.683 L 355.475 0 L 355.475 197.607 L 78.968 276.843 L 0 236.351 Z", iw: 355.475 };
+const NO_ACENTO = `translate(390.373 0) scale(${(497.076 - 390.373) / CASA.iw} ${83.2088 / CASA.h})`;
 const HORI = { w: 1920, h: 386, u: 47.18, y0: 100.83, y1: 383.91, a: 924.96, b0: 996, bTopo: 258.67, bBase: 384.37 };
 
 /* ------------------------------------------------------------ as cotas */
@@ -138,6 +143,26 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
               </Desenho>
             </Revela>
             <Base>A mesma medida, 1,5u, na altura do acento, na abertura do E e no vão até o BRADESCO.</Base>
+          </div>
+        </Tela>
+        <Tela num="05" rotulo="O acento" pagina="8" claro>
+          <div className="w-full max-w-[1200px]">
+            <div className="grid items-end gap-12 md:grid-cols-2 md:gap-16">
+              <Revela>
+                <svg viewBox={`-20 -20 ${CASA.w + 40} ${CASA.h + 40}`} className="block h-auto w-full" role="img" aria-label="A Casa Bradesco, com o contorno do ícone marcado">
+                  <image href={`${MARCAS}casa-bradesco_preto.svg`} x={0} y={0} width={CASA.w} height={CASA.h} />
+                  <path d={CASA.icone} fill="none" stroke={COTA} strokeWidth={3} />
+                </svg>
+                <p className={`mt-6 text-center text-preto/45 ${apoio}`}>O ícone da Casa Bradesco</p>
+              </Revela>
+              <Revela atraso={200}>
+                <Desenho versao="vertical" folga={[30, 30, 30, 30]} className="text-preto">
+                  <path d={CASA.icone} transform={NO_ACENTO} fill="none" stroke={COTA} strokeWidth={8} />
+                </Desenho>
+                <p className={`mt-6 text-center text-preto/45 ${apoio}`}>O acento do Téra · o mesmo contorno, a 30%</p>
+              </Revela>
+            </div>
+            <Base>O acento vem da Casa Bradesco: é o contorno do ícone dela, vértice por vértice, reduzido a 30%, com 1,5u de altura. A casa está no nome.</Base>
           </div>
         </Tela>
       </>
