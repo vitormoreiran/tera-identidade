@@ -2,7 +2,7 @@
 
 /* A moldura do site: o cabeçalho fixo (a logo vertical, que sempre volta ao
    início; onde se está; o próximo encontro; anterior e próximo) e o índice
-   lateral, só com nomes: o início e a pauta, as seções do livro (a aberta
+   lateral, só com nomes: o início, a pauta e os movimentos, as seções do livro (a aberta
    mostra as páginas dela), o laboratório e o arquivo. O escopo e o processo,
    da equipe, ficam fora do índice (pelo Início e pelo encontro no topo).
    No livro, o cabeçalho diz sempre onde se está (a seção, a página e quanto
@@ -40,7 +40,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
   const atual = i >= 0 ? SECOES[i] : undefined;
   const ant = i > 0 ? SECOES[i - 1] : undefined;
   const prox = i >= 0 && i < SECOES.length - 1 ? SECOES[i + 1] : undefined;
-  const onde = atual ? atual.nome : caminho === "/processo" ? "O processo" : caminho === "/escopo" ? "O escopo" : caminho === "/historico" ? "O arquivo" : caminho === "/encontro" ? "A pauta do Encontro 1" : "Início";
+  const onde = atual ? atual.nome : caminho === "/processo" ? "O processo" : caminho === "/escopo" ? "O escopo" : caminho === "/historico" ? "O arquivo" : caminho === "/encontro" ? "A pauta do Encontro 1" : caminho === "/movimentos" ? "Os movimentos" : "Início";
   const proximo = montado ? ORDEM_MARCOS.find(m => diasAte(MARCOS[m].data) >= 0) : ORDEM_MARCOS[0];
   const d = montado && proximo ? diasAte(MARCOS[proximo].data) : null;
   const lugar = useLugar(caminho);
@@ -92,6 +92,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
         <nav aria-label="Navegação">
           {item("/", caminho === "/", "Início")}
           {item("/encontro", caminho === "/encontro", "Encontro 1")}
+          {item("/movimentos", caminho === "/movimentos", "Movimentos")}
           {vao}
           {SECOES.map(s => <Fragment key={s.id}>{item(rotaSecao(s), atual === s, CURTO[s.id] ?? s.nome)}{atual === s && <IndiceDaSecao s={s} />}</Fragment>)}
           {vao}
