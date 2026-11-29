@@ -12,7 +12,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RODADAS, TODAS_AS_PECAS, type Peca } from "@/lib/sistema/movimentos-todos";
-import { FerramentaMotion } from "./motion-da-logo";
+import { MotionDaLogo } from "./motion-da-logo";
 import { useAndamento } from "./revisao";
 
 type Escolha = { v: "fica" | "sai"; quem: string; quando: string };
@@ -146,7 +146,7 @@ export function MovimentosView() {
         <p className="mt-4 max-w-[800px] font-univers text-[16px] font-light leading-relaxed text-branco/55 md:text-[18px]">
           Areia: os grãos enchem a logo. Câmera: a logo no espaço, nas seis entradas, vista por uma câmera que você move. Vetor: a malha corre dentro das letras, nos oito filmes. Todos com a logo oficial, e todos terminam nela.
         </p>
-        <div className="mt-12"><FerramentaMotion /></div>
+        <div className="mt-12"><MotionDaLogo className="h-[calc(100vh-96px)] min-h-[640px]" /></div>
       </section>
 
       <section id="videos" className="scroll-mt-[72px] px-5 pb-4 pt-14 md:px-10 md:pt-20">
