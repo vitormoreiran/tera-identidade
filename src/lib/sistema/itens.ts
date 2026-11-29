@@ -130,7 +130,7 @@ export const SECOES: Secao[] = [
       { n: "10", titulo: "Área de proteção e reduções",
         temos: [cap("lab-construcao", "A régua: unidade, espaço, proteção e mínimo", "/identidade/#construcao")],
         tarefas: [t("t-protecao", "A área de proteção e as reduções com a logo oficial", "e1")] },
-      { n: "11", titulo: "A logo em movimento", sobre: "O motion da logo (areia, câmera e vetor) ao vivo, e os vídeos com os vetores oficiais.",
+      { n: "11", titulo: "A logo em movimento", sobre: "O motion da logo (areia, pontos, câmera e vetor) ao vivo, e os vídeos com os vetores oficiais.",
         temos: [
           video("mov-chapas-v", "Chapas · vertical", MO + "chapas-vertical_16x9.mp4", OF),
           video("mov-chapas-h", "Chapas · horizontal", MO + "chapas-horizontal_16x9.mp4", OF),
@@ -338,7 +338,7 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "8": "Como a logo é construída: o módulo, as medidas, o 1,5u e o acento, que vem da Casa Bradesco: o contorno do ícone dela, reduzido a 30% (1,5u).",
   "9": "As versões, horizontal e vertical, e as cores da logo: preto, branco e sobre imagem. A base é a cor estudada no laboratório, com a assinatura anterior.",
   "10": "A área de proteção, as reduções e o tamanho mínimo. O método do laboratório vale; as medidas se refazem na logo oficial.",
-  "11": "A logo em movimento: primeiro o motion da logo, uma ferramenta só, com os três modos (areia, câmera e vetor) ao vivo na logo oficial; depois os vídeos. Chapas, Matéria e Aparecimento, refeitos com os vetores oficiais (26/11), com a mesma câmera, a mesma luz e os mesmos tempos dos movimentos aprovados. Cada um nas duas versões; no pacote, também em 9:16 e 1:1. Para revisar no Encontro 1.",
+  "11": "A logo em movimento: primeiro o motion da logo, uma ferramenta só, com os quatro modos (areia, pontos, câmera e vetor) ao vivo na logo oficial; depois os vídeos. Chapas, Matéria e Aparecimento, refeitos com os vetores oficiais (26/11), com a mesma câmera, a mesma luz e os mesmos tempos dos movimentos aprovados. Cada um nas duas versões; no pacote, também em 9:16 e 1:1. Para revisar no Encontro 1.",
   "12": "O convívio com a Casa Bradesco e o Bradesco. O laboratório tem a base; revisar com a logo oficial.",
   "13": "Os usos corretos da logo, em exemplos.",
   "14": "Os usos incorretos. A base é o “o que não se faz” do laboratório.",

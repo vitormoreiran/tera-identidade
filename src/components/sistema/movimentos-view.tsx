@@ -131,7 +131,7 @@ export function MovimentosView() {
         <p className="font-univers text-[11px] uppercase tracking-[0.28em] text-branco/40">Fora do brand book · da Entrega 1 à logo oficial</p>
         <h1 className="mt-6 font-univers text-[44px] font-light leading-[1.02] tracking-[-0.025em] md:text-[80px]">A logo em movimento</h1>
         <p className="mt-6 max-w-[800px] font-univers text-[17px] font-light leading-relaxed text-branco/60 md:text-[19px]">
-          O que desenvolvemos para o nome se mover: primeiro o motion da logo, uma ferramenta só, com os três modos (areia, câmera e vetor) ao vivo na logo oficial;
+          O que desenvolvemos para o nome se mover: primeiro o motion da logo, uma ferramenta só, com os quatro modos (areia, pontos, câmera e vetor) ao vivo na logo oficial;
           depois tudo o que já saiu delas em vídeo, {total} peças em {RODADAS.length} rodadas, cada uma uma vez só, com fica ou sai em cada uma.
         </p>
         <nav className="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-univers text-[13px] uppercase tracking-[0.2em] text-branco/60">
@@ -142,9 +142,9 @@ export function MovimentosView() {
 
       <section id="ferramentas" className="scroll-mt-[72px] border-b border-white/10 px-5 py-14 md:px-10 md:py-20">
         <p className="font-univers text-[12px] text-branco/40">O motion da logo</p>
-        <h2 className="mt-3 max-w-[900px] font-univers text-[34px] font-light leading-tight tracking-[-0.02em] md:text-[52px]">Três modos, uma ferramenta</h2>
+        <h2 className="mt-3 max-w-[900px] font-univers text-[34px] font-light leading-tight tracking-[-0.02em] md:text-[52px]">Quatro modos, uma ferramenta</h2>
         <p className="mt-4 max-w-[800px] font-univers text-[16px] font-light leading-relaxed text-branco/55 md:text-[18px]">
-          Areia: os grãos enchem a logo. Câmera: a logo no espaço, nas seis entradas, vista por uma câmera que você move. Vetor: a malha corre dentro das letras, nos oito filmes. Todos com a logo oficial, e todos terminam nela.
+          Areia: os grãos enchem a logo. Pontos: a assinatura em milhões de grãos, com espessura e cinema. Câmera: a logo no espaço, nas seis entradas, vista por uma câmera que você move. Vetor: a malha corre dentro das letras, nos oito filmes. Cada modo com todas as funções da ferramenta dele, num painel só; todos com a logo oficial.
         </p>
         <div className="mt-12"><MotionDaLogo className="h-[calc(100vh-96px)] min-h-[640px]" /></div>
       </section>

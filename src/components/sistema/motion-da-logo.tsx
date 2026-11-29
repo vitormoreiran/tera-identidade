@@ -4,6 +4,8 @@
    desenvolvemos para o nome se mover, num desenho só e num painel só.
 
      Areia   os grãos caem e enchem a logo (public/areia)
+     Pontos  a assinatura em milhões de grãos, com espessura e cinema
+             (os movimentos em pontos do laboratório, estudos/2/movimentos)
      Câmera  a logo no espaço 3D, nas seis entradas (a assinatura do laboratório)
      Vetor   a malha corre dentro das letras (o motor da marca)
 
@@ -20,8 +22,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Modo = "areia" | "camera" | "vetor";
-type Item = { rot: string; sel: string; esconder?: string[] };
+type Modo = "areia" | "pontos" | "camera" | "vetor";
+type Item = { rot: string; sel: string; esconder?: string[]; so?: string[] };
 type Desc = {
   id: Modo; nome: string; faz: string; src: string;
   css: string;                                    // a interface da ferramenta sai de vista (mas segue funcionando)
@@ -29,7 +31,7 @@ type Desc = {
   topo: Item[];                                   // a logo: versão, movimento, formato, cor
   formatoProprio?: string;                        // a ferramenta tem formato próprio (data-v = "1920x1080")
   grupos: { titulo: string; sels: (string | Item)[]; esconder?: string[] }[];
-  gruposAuto?: { sel: string; legenda: string };  // grupos montados da própria ferramenta (a Areia)
+  gruposAuto?: { sel: string; legenda: string; excluir?: string };  // grupos montados da própria ferramenta (a Areia, os Pontos)
   tempo: { tocar?: string; inicio?: string; linha?: string; antes?: string; depois?: string; tocando?: (rot: string) => boolean };
   saida: Item[];
   cicloMs?: number;                               // sem linha do tempo, quanto dura um ciclo para gravar
@@ -56,6 +58,27 @@ const MODOS: Desc[] = [
     tempo: { tocar: "#pausa", inicio: "#limpar" },
     saida: [{ rot: "Imagem", sel: "#png" }],
     cicloMs: 14000,
+  },
+  {
+    id: "pontos", nome: "Pontos", faz: "A assinatura feita de milhões de grãos, com espessura; cada grão tem um caminho no tempo. Arraste para girar; botão direito move o enquadramento; a roda aproxima.",
+    src: "/estudos/2/movimentos/index.html",
+    css: `html,body{background:#000!important;overflow:hidden!important}
+      .t-barra,.t-abertura,.t-rodape{display:none!important}
+      #painel{${FORA}width:340px!important;height:auto!important;max-height:none!important;overflow:visible!important}
+      .lado-palco>*:not(#palco){${FORA}}
+      #palco{${PALCO_CHEIO}aspect-ratio:auto!important}
+      #palco canvas{max-width:100%!important;max-height:100%!important}`,
+    canvas: "#tela",
+    topo: [
+      { rot: "Logo", sel: 'select[data-k="assin"]', so: ["oficial-v", "oficial-h"] },
+      { rot: "Movimento", sel: '[data-ctl="mov"] .t-seg' },
+      { rot: "Formato", sel: '[data-ctl="fmt"] .t-seg' },
+    ],
+    formatoProprio: '[data-ctl="fmt"] .t-seg',
+    grupos: [],
+    gruposAuto: { sel: "#painel details.grupo", legenda: "summary", excluir: '[data-ctl="assin"], [data-ctl="mov"], [data-ctl="fmt"]' },
+    tempo: { tocar: "#tocar", linha: "#linha", tocando: r => /parar/i.test(r) },
+    saida: [{ rot: "MP4 da ferramenta", sel: "#gravar" }],
   },
   {
     id: "camera", nome: "Câmera", faz: "A logo no espaço, vista por uma câmera. Arraste para mudar o ângulo; a roda aproxima; dois cliques voltam.",
@@ -143,7 +166,7 @@ function rotuloDe(el: Element): string {
 }
 function valorDe(el: HTMLElement): string {
   const doc = el.ownerDocument;
-  const o = (el.id && doc.querySelector(`output[for~="${el.id}"]`)) || el.closest(".ctl")?.querySelector("output") || el.previousElementSibling?.querySelector("output");
+  const o = (el.id && doc.querySelector(`output[for~="${el.id}"]`)) || el.closest(".ctl")?.querySelector("output, [data-val]") || el.previousElementSibling?.querySelector("output");
   return o ? txt(o) : (el as HTMLInputElement).value;
 }
 function opDe(b: HTMLElement): Op {
@@ -188,13 +211,15 @@ function lerUm(el: HTMLElement, esconder: string[], rot?: string): Ctl[] {
 function ler(doc: Document, it: Item | string, esconder: string[] = []): Ctl[] {
   const sel = typeof it === "string" ? it : it.sel, rot = typeof it === "string" ? undefined : it.rot;
   const esc = [...esconder, ...(typeof it === "string" ? [] : it.esconder ?? [])];
+  const so = typeof it === "string" ? undefined : it.so;
   const els = [...doc.querySelectorAll<HTMLElement>(sel)];
   if (!els.length) return [];
   if (els.length > 1 && els.every(ehBotao)) {
     const ops = els.filter(visivel).map(opDe).filter(o => !esc.includes(o.v));
     return ops.length ? [{ k: "seg", rot: rot ?? rotuloDe(els[0].parentElement!), ops }] : [];
   }
-  return els.flatMap(e => lerUm(e, esc, els.length === 1 ? rot : undefined));
+  const ctls = els.flatMap(e => lerUm(e, esc, els.length === 1 ? rot : undefined));
+  return so ? ctls.map(c => c.k === "select" ? { ...c, ops: c.ops.filter(o => so.includes(o.v)) } : c.k === "seg" ? { ...c, ops: c.ops.filter(o => so.includes(o.v)) } : c) : ctls;
 }
 
 /* tocar a ferramenta: o controle de verdade, com os eventos que ela escuta */
@@ -338,7 +363,7 @@ export function MotionDaLogo({ className = "" }: { className?: string }) {
   // o formato: o da ferramenta (Câmera) ou o daqui; a caixa é a maior que cabe no palco
   const formatoDaFerramenta = d.formatoProprio && doc ? [...doc.querySelectorAll<HTMLElement>(`${d.formatoProprio} button`)].find(b => b.getAttribute("aria-pressed") === "true")?.dataset.v : undefined;
   const proporcao = formatoDaFerramenta ? (([w, h]) => w / h)(formatoDaFerramenta.split("x").map(Number)) : FORMATOS.find(f => f[0] === formato)![1];
-  const nomeFormato = formatoDaFerramenta ? (FORMATOS.find(f => Math.abs(f[1] - proporcao) < 0.01)?.[0] ?? formato) : formato;
+  const nomeFormato = formatoDaFerramenta ? (FORMATOS.find(f => Math.abs(f[1] - proporcao) < 0.01)?.[0] ?? formatoDaFerramenta.replace("x", ":")) : formato;
   useEffect(() => {
     const el = area.current;
     if (!el) return;
@@ -387,7 +412,8 @@ export function MotionDaLogo({ className = "" }: { className?: string }) {
   const voltar = () => { const i = q1(d.tempo.inicio); if (i) i.click(); else if (linhaEl) mudar(linhaEl, linhaEl.min || "0"); mexeu(); };
 
   const ocupado = gravando !== null;
-  const T = TAMANHO[nomeFormato] ?? TAMANHO["16:9"];
+  // o tamanho do vídeo: o do formato, ou, num formato só da ferramenta (2,39:1, 32:17), 1920 no lado maior
+  const T: [number, number] = TAMANHO[nomeFormato] ?? (proporcao >= 1 ? [1920, Math.round(1920 / proporcao / 2) * 2] : [Math.round(1920 * proporcao / 2) * 2, 1920]);
   const gravar = async () => {
     setAviso("");
     if (!doc) { setAviso("A ferramenta ainda está carregando."); return; }
@@ -419,7 +445,10 @@ export function MotionDaLogo({ className = "" }: { className?: string }) {
   const topo = doc ? d.topo.map(it => ({ it, ctls: ler(doc, it) })) : [];
   const grupos = doc ? [
     ...d.grupos.map(g => ({ titulo: g.titulo, ctls: g.sels.flatMap(s => ler(doc, s, g.esconder)) })),
-    ...(d.gruposAuto ? [...doc.querySelectorAll(d.gruposAuto.sel)].map(sec => ({ titulo: txt(sec.querySelector(d.gruposAuto!.legenda)), ctls: [...sec.querySelectorAll<HTMLElement>("input")].flatMap(i => lerUm(i, [])) })) : []),
+    ...(d.gruposAuto ? [...doc.querySelectorAll<HTMLElement>(d.gruposAuto.sel)].map(sec => ({
+      titulo: txt(sec.querySelector(d.gruposAuto!.legenda)),
+      ctls: lerUm(sec, []).filter(c => { const ex = d.gruposAuto!.excluir; const el = c.k === "seg" ? c.ops[0]?.el : c.el; return !ex || !el?.closest(ex); }),
+    })) : []),
   ] : [];
   const saida = doc ? d.saida.flatMap(it => ler(doc, it)) : [];
   const passo = "rounded-[3px] border border-white/12 px-2.5 py-1 text-[12px] text-branco/75 hover:border-white/35 hover:text-branco disabled:opacity-40";
