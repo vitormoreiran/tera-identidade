@@ -13,7 +13,7 @@
    próprio site; a interface de cada ferramenta sai de vista e o painel daqui
    é montado a partir dos controles reais dela: o que se toca aqui toca o
    motor, então nenhuma função fica de fora e nenhuma é refeita. O painel tem
-   a mesma ordem nos três modos: a logo (versão, movimento, formato, cor), os
+   a mesma ordem nos quatro modos: a logo (versão, movimento, formato, cor), os
    ajustes do modo, em grupos, e a saída. Embaixo do palco, o tempo (tocar,
    voltar, a linha do tempo) e gravar. A Câmera se navega arrastando (ângulo)
    e com a roda (recuo); a Areia, arrastando e com a roda. Só a logo oficial:
@@ -351,7 +351,7 @@ export function MotionDaLogo({ className = "" }: { className?: string }) {
     document.addEventListener("fullscreenchange", f);
     return () => document.removeEventListener("fullscreenchange", f);
   }, []);
-  // acorda quando chega perto: os três modos usam a placa de vídeo
+  // acorda quando chega perto: os modos usam a placa de vídeo
   useEffect(() => {
     const el = raiz.current;
     if (!el) return;
@@ -455,7 +455,7 @@ export function MotionDaLogo({ className = "" }: { className?: string }) {
 
   return (
     <div ref={raiz} className={`flex flex-col overflow-hidden border ${fio} bg-[#0a0a0a] font-univers text-branco ${cheia ? "h-screen" : className}`}>
-      {/* a linha de cima: o nome, os três modos, o que o modo faz, a tela cheia */}
+      {/* a linha de cima: o nome, os quatro modos, o que o modo faz, a tela cheia */}
       <div className={`flex flex-wrap items-center gap-x-6 gap-y-2 border-b ${fio} px-4 py-2.5`}>
         <span className="text-[11px] uppercase tracking-[0.22em] text-branco/90">Motion da logo</span>
         <nav aria-label="Os modos" className="flex gap-1">
