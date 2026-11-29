@@ -46,6 +46,7 @@ const MODOS: Desc[] = [
     src: "/areia/index.html?logo=vertical&paleta=plasma",
     css: `html,body{background:#000!important;overflow:hidden!important}
       .bar,.hint,.descritor,.erro{${FORA}}
+      #hud{display:none!important}
       #painel{${FORA}display:block!important;width:320px!important;height:auto!important;max-height:none!important;overflow:visible!important}`,
     canvas: "canvas",
     topo: [
