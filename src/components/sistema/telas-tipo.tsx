@@ -16,7 +16,6 @@
    papéis são as das peças. */
 
 import { Revela, Tela } from "./leitura";
-import { MANUAL_URL } from "@/components/deck/blocos";
 
 const KIT = "https://use.typekit.net/zwi6dkh.css";   // Mundial e Indivisible, o kit do laboratório
 const MUNDIAL = '"mundial", system-ui, sans-serif', INDIVISIBLE = '"indivisible", system-ui, sans-serif';
@@ -31,11 +30,7 @@ const texto = (c: number, peso = 400): React.CSSProperties => ({ fontFamily: IND
 const rotulo = (c = 0.75): React.CSSProperties => ({ fontFamily: INDIVISIBLE, fontWeight: 500, fontSize: `calc(${c} * var(--u) / ${CAIXA.indivisible})`, letterSpacing: "0.1em", textTransform: "uppercase" });
 
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em]";
-const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const Kit = () => <link rel="stylesheet" href={KIT} />;
-const Abrir = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noreferrer" className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/55 transition-colors hover:text-branco">{children} ↗</a>
-);
 
 /* os três papéis, lado a lado */
 const PAPEIS: { nome: string; papel: string; uso: string; amostra: React.ReactNode }[] = [
@@ -77,14 +72,6 @@ const NIVEIS: { n: string; nome: string; medida: string; regra: string; amostra:
     ) },
 ];
 
-const NAO = [
-  "Usar a Tera-VF em títulos ou em texto: ela é só o nome.",
-  "Pôr o título em caixa-baixa, ou mais de duas fontes na peça.",
-  "Deixar o rótulo mais pesado que o título.",
-  "Usar dois-pontos no rótulo: ele já é a pergunta.",
-  "Pôr texto sobre a imagem sem o véu.",
-  "Medir a olho: todo tamanho e todo vão é um múltiplo de u.",
-];
 
 export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
   /* 15 · as três letras e a Tera-VF */
@@ -105,29 +92,6 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           ))}
         </div>
       </Tela>
-      <Tela num="02" rotulo="A Tera-VF · o nome" pagina="15">
-        <div className="w-full max-w-[1100px]">
-          <Revela><p className={`${frase} text-center text-[30px] leading-[1.15] md:text-[48px]`}>A Tera-VF desenha só o nome.<br className="hidden md:block" /> É a letra da logo e do movimento.</p></Revela>
-          <Revela atraso={350}>
-            <div className="mx-auto mt-16 grid max-w-[900px] grid-cols-5 items-end gap-4">
-              {[100, 200, 300, 400, 900].map(w => (
-                <div key={w} className="text-center">
-                  <p style={{ fontFamily: '"Tera VF"', fontVariationSettings: `"wght" ${w}`, fontSize: "clamp(22px, 3vw, 44px)" }} className="leading-none">TÉRA</p>
-                  <p className="mt-3 font-univers text-[11px] tracking-[0.2em] text-branco/35">{w}</p>
-                </div>
-              ))}
-            </div>
-          </Revela>
-          <Revela atraso={600}>
-            <p className="mx-auto mt-14 max-w-[640px] text-center font-univers text-[16px] font-light leading-relaxed text-branco/55 [text-wrap:balance]">
-              Uma fonte variável, de peso 100 a 900, com o acento ajustável: as versões do nome e os movimentos saem dela. Não entra em títulos nem em texto. No pacote, em 06_tipografia, com o termo de uso. A Mundial e a Indivisible não vão no pacote: vêm do Adobe Fonts, e a lista diz a licença de cada uma.
-            </p>
-          </Revela>
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-10">
-            <Abrir href={MANUAL_URL}>O manual da Tera-VF</Abrir>
-          </div>
-        </div>
-      </Tela>
     </>
   ),
 
@@ -135,7 +99,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
   "16": () => (
     <>
       <Kit />
-      <Tela num="03" rotulo="Mundial · a voz" pagina="16" claro>
+      <Tela num="02" rotulo="Mundial · a voz" pagina="16" claro>
         <div className="grid w-full max-w-[1200px] items-center gap-14 md:grid-cols-[1.3fr_1fr]" style={{ ["--u" as string]: U }}>
           <Revela>
             <p style={{ ...titulo(3.4, 300), lineHeight: 1.1 }}>Nome do artista</p>
@@ -151,7 +115,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           </Revela>
         </div>
       </Tela>
-      <Tela num="04" rotulo="Indivisible · a informação" pagina="16" claro>
+      <Tela num="03" rotulo="Indivisible · a informação" pagina="16" claro>
         <div className="grid w-full max-w-[1200px] items-center gap-14 md:grid-cols-[1.3fr_1fr]" style={{ ["--u" as string]: "clamp(14px, 1.6vw, 22px)" }}>
           <Revela>
             <div className="flex flex-wrap gap-x-[calc(3*var(--u))] gap-y-6">
@@ -177,7 +141,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
   "17": () => (
     <>
       <Kit />
-      <Tela num="05" rotulo="A hierarquia das mensagens" pagina="17" claro>
+      <Tela num="04" rotulo="A hierarquia das mensagens" pagina="17" claro>
         <div className="w-full max-w-[1240px] border-b border-preto/10" style={{ ["--u" as string]: U_HIERARQUIA }}>
           {NIVEIS.map((v, k) => (
             <Revela key={v.n} atraso={k * 90}>
@@ -194,37 +158,6 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
             </Revela>
           ))}
         </div>
-      </Tela>
-      <Tela num="06" rotulo="Formas de composição" pagina="17">
-        <div className="w-full max-w-[1240px]">
-          <div className="grid gap-12 md:grid-cols-2">
-            {[["Centrada", "08-possibilidades-evento-1080-1080.jpg", "Nas peças de evento, como no manual da Casa: a logo, o título e o serviço no eixo, montados de baixo para cima em vãos de 3u."],
-              ["À esquerda", "14-possibilidades-tipografia-1080-1080.jpg", "Sobre a imagem e nas peças de tipografia: tudo apoiado na margem esquerda e nos campos do grid."]].map(([nome, img, s], k) => (
-              <Revela key={nome} atraso={k * 200}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img loading="lazy" src={`/sistema/oficial/pecas/${img}`} alt={`Composição ${nome.toLowerCase()}`} className="mx-auto block w-full max-w-[460px]" />
-                <p className="mx-auto mt-6 max-w-[460px] font-univers text-[12px] uppercase tracking-[0.14em] text-branco/70">{nome}</p>
-                <p className="mx-auto mt-2 max-w-[460px] font-univers text-[15px] font-light leading-relaxed text-branco/55">{s}</p>
-              </Revela>
-            ))}
-          </div>
-          <Revela atraso={450}>
-            <p className="mx-auto mt-14 max-w-[760px] text-center font-univers text-[15px] font-light leading-relaxed text-branco/50 [text-wrap:balance]">
-              Os vãos também são do módulo: 3u entre a imagem, a logo, o título e o serviço; 6u entre o título e o pé, para a informação se separar do que a peça diz.
-            </p>
-          </Revela>
-        </div>
-      </Tela>
-      <Tela num="07" rotulo="O que não se faz" pagina="17">
-        <ol className="w-full max-w-[1000px] border-b border-white/10">
-          {NAO.map((x, k) => (
-            <Revela key={x} atraso={k * 80}>
-              <li className="flex gap-5 border-t border-white/10 py-4 font-univers text-[17px] font-light leading-snug text-branco/80 md:text-[20px]">
-                <span className="text-[#e5352b]">✕</span>{x}
-              </li>
-            </Revela>
-          ))}
-        </ol>
       </Tela>
     </>
   ),

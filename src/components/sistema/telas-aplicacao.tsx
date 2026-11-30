@@ -235,6 +235,36 @@ export function TelaCircunstancias({ num, pagina }: { num: string; pagina: strin
 /* ------------------------------------------------------------------ */
 /* p. 14 · as condições, onde estamos                                 */
 /* ------------------------------------------------------------------ */
+/* p. 13 · o avatar e o contraste sobre as cores da paleta (as mesmas regras do PDF) */
+export function TelaAvatarContraste({ num, pagina }: { num: string; pagina: string }) {
+  return (
+    <Tela num={num} rotulo="O avatar e o contraste" pagina={pagina}>
+      <div className="grid w-full max-w-[1180px] items-center gap-14 md:grid-cols-[auto_1fr] md:gap-20">
+        <Revela>
+          <div className="flex gap-5">
+            {["avatar-preto", "avatar-branco"].map(id => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={id} src={`${COMP}${comp(id).a}.jpg`} alt={comp(id).nome} loading="lazy" className="h-[150px] w-[150px] rounded-full md:h-[200px] md:w-[200px]" />
+            ))}
+          </div>
+        </Revela>
+        <Revela atraso={200}>
+          <div className="grid gap-10">
+            <div>
+              <p className="font-univers text-[20px] font-light">No avatar redondo</p>
+              <p className="mt-2 font-univers text-[16px] font-light leading-relaxed text-branco/65">A vertical com 72% do diâmetro. A 110 px, o Téra fica com 24 px, o mínimo.</p>
+            </div>
+            <div>
+              <p className="font-univers text-[20px] font-light">Sobre as cores da paleta</p>
+              <p className="mt-2 font-univers text-[16px] font-light leading-relaxed text-branco/65">Só a versão com contraste de 4,5:1 ou mais: preta no Branco Cal, no Cimento e no Ocre; branca no Subsolo, na Terra e no Corten.</p>
+            </div>
+          </div>
+        </Revela>
+      </div>
+    </Tela>
+  );
+}
+
 export function TelaCondicoes({ num, pagina }: { num?: string; pagina: string }) {
   return (
     <Tela num={num} rotulo="As condições de uso · onde estamos" pagina={pagina}>
@@ -321,16 +351,8 @@ const Pessoa = ({ x, base, h }: { x: number; base: number; h: number }) => {
 /* ------------------------------------------------------------------ */
 /* as páginas: grafismos, key visual e os mockups                       */
 /* ------------------------------------------------------------------ */
-const Imagem = ({ c, altura }: { c: Comp; altura: string }) => (
-  <figure style={{ width: `calc(${altura} * ${c.W / c.H})` }} className="max-w-full">
-    {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src={`${COMP}${c.a}.jpg`} alt={c.nome} loading="lazy" className="block h-auto w-full ring-1 ring-white/10" />
-    <figcaption className="mt-3 font-univers text-[13px] font-light leading-snug text-branco/55"><span className="text-branco/85">{c.nome}</span> · {c.sobre}</figcaption>
-  </figure>
-);
 
-const REGRAS_GRAFISMO: [string, string, string][] = [
-  ["De onde vêm", "a matriz da sala", "a grade de quadrados, a diagonal de 45° e a perspectiva de um ponto"],
+export const REGRAS_GRAFISMO: [string, string, string][] = [
   ["O fio", "u/12", "a grade e a perspectiva em fio fino, de 20 a 35% de opacidade; a diagonal em u/5, inteira"],
   ["A grade", "campos de 6u", "por dentro da margem de 3u; na Tela 1, os 32 × 17 quadrados da parede"],
   ["A proteção", "3u", "o grafismo nunca entra na área de proteção: ali ele é recortado, em quadrados inteiros quando possível"],
@@ -339,7 +361,7 @@ const REGRAS_GRAFISMO: [string, string, string][] = [
 ];
 
 export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
-  /* 23 · os grafismos e as composições com a logo */
+  /* 23 · os grafismos e as regras */
   "23": () => (
     <>
       <Tela num="01" rotulo="Os grafismos" pagina="23">
@@ -367,21 +389,6 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
               </Revela>
             ))}
           </div>
-        </div>
-      </Tela>
-      <Tela num="03" rotulo="Com a logo · a Tela 1" pagina="23">
-        <div className="flex w-full max-w-[1400px] flex-wrap justify-center gap-6">
-          {["tela1-grade-escuro", "tela1-grade-claro"].map((id, k) => <Revela key={id} atraso={k * 150}><Imagem c={comp(id)} altura="min(34vh, 330px)" /></Revela>)}
-        </div>
-      </Tela>
-      <Tela num="04" rotulo="Com a logo · a sala, a diagonal, a matriz" pagina="23">
-        <div className="flex w-full max-w-[1500px] flex-wrap items-start justify-center gap-6">
-          {["sala-16x9", "diagonal-4x5", "matriz-1x1"].map((id, k) => <Revela key={id} atraso={k * 150}><Imagem c={comp(id)} altura="min(40vh, 300px)" /></Revela>)}
-        </div>
-      </Tela>
-      <Tela num="05" rotulo="Com a logo · os campos, 9:16" pagina="23">
-        <div className="flex w-full max-w-[1100px] flex-wrap items-start justify-center gap-8">
-          {["campos-9x16-escuro", "campos-9x16-claro"].map((id, k) => <Revela key={id} atraso={k * 150}><Imagem c={comp(id)} altura="min(62vh, 600px)" /></Revela>)}
         </div>
       </Tela>
     </>
@@ -439,15 +446,13 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
             </svg>
           </div>
         </Tela>
-        <Tela num="02" rotulo="Painel 32K · o formato de entrega" pagina="26">
+        <Tela num="02" rotulo="Painel 32K · as medidas" pagina="26">
           <div className="w-full max-w-[1100px]">
             <dl className="border-b border-white/10">
               {[["Proporção", "32:17, a da parede: 32 × 17 quadrados de 48 cm, 15,36 × 8,16 m"],
-                ["Arquivo-mestre", "7680 × 4080 px: 240 px por quadrado, o que corresponde a um pixel pitch de 2 mm"],
-                ["Prévia", "1920 × 1020 px, o formato das peças do grid (u = 18,9 px)"],
-                ["Resolução nativa", "se o painel tiver outra, o mestre escala sem recompor: a proporção é a da parede"],
-                ["Vídeo", "H.264 ou ProRes, 30 quadros por segundo, em laço; o movimento termina na logo inteira"],
-                ["A logo", "o Téra de 12u (1,81 m na parede) quando ela é a peça; 6u (91 cm) com informação"]].map(([a, b], k) => (
+                ["A logo", "o Téra de 12u (1,81 m) quando ela é a peça; 6u (91 cm) com informação"],
+                ["O grid", "u = 15,1 cm; as peças da Tela 1 seguem o grid, em 32:17"],
+                ["Movimento", "em laço; termina sempre na logo inteira"]].map(([a, b], k) => (
                 <Revela key={a} atraso={k * 60}>
                   <div className="grid grid-cols-1 gap-1 border-t border-white/10 py-3.5 md:grid-cols-[200px_1fr] md:gap-6">
                     <dt className={`${apoio} text-branco/65 md:pt-1`}>{a}</dt>
@@ -484,9 +489,10 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
     </Tela>
   ),
 
-  /* 28 · Reels e Stories, 9:16 */
+  /* 28 · Reels, Stories e o post 4:5 */
   "28": () => (
-    <Tela rotulo="Reels e Stories · 9:16" pagina="28">
+    <>
+    <Tela num="01" rotulo="Reels e Stories · 9:16" pagina="28">
       <div className="flex w-full max-w-[1300px] flex-wrap items-start justify-center gap-10 md:gap-14">
         <Revela>
           <Celular><div className="absolute inset-x-0 top-1/2 aspect-[9/16] -translate-y-1/2"><VideoVisivel src={`${MO}chapas-vertical_9x16.mp4`} className="h-full w-full object-cover" /><InterfaceStories /></div></Celular>
@@ -504,22 +510,19 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
         </Revela>
       </div>
     </Tela>
-  ),
-
-  /* 29 · o post 4:5, estático e animado */
-  "29": () => (
-    <Tela rotulo="Post 4:5 · estático e animado" pagina="29">
+    <Tela num="02" rotulo="Post 4:5 · estático e animado" pagina="28">
       <div className="flex w-full max-w-[1100px] flex-wrap items-start justify-center gap-10 md:gap-16">
         <Revela>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <Celular><Feed><img src={`${PECAS}22-aplicacoes-digital-carrossel-1.jpg`} alt="Post 4:5 de evento" loading="lazy" className="h-full w-full object-cover" /></Feed></Celular>
-          <Legenda nome="Estático · carrossel" sobre="A peça 4:5 do grid: imagem, logo, título e serviço, com as distâncias da p. 10." />
+          <Legenda nome="Estático · carrossel" sobre="A peça 4:5 do grid no carrossel: imagem, logo, título e serviço." />
         </Revela>
         <Revela atraso={200}>
           <Celular><Feed><VideoVisivel src={`${MO}materia-vertical_4x5.mp4`} className="h-full w-full object-cover" /></Feed></Celular>
-          <Legenda nome="Animado · o movimento da logo" sobre="Matéria em 4:5, 1080 × 1350. Os três movimentos, nas duas versões, estão no pacote em 4:5." />
+          <Legenda nome="Animado · o movimento da logo" sobre="O movimento da logo em 4:5, 1080 × 1350." />
         </Revela>
       </div>
     </Tela>
+    </>
   ),
 };

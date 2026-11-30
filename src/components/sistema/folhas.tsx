@@ -263,9 +263,8 @@ function Manifesto() {
           estética fechada: estabelece um sistema reconhecível, capaz de se transformar a cada espetáculo.
         </p>
         <p>
-          Esse sistema junta as duas palavras do conceito. Matéria vem da arquitetura: as grades que revestem a sala, o formato e
-          os ângulos dos painéis de LED, a terra que ficou nos pilares. Luz vem do que acontece dentro dela: a obra que muda a cada
-          espetáculo.
+          Esse sistema junta as duas palavras do conceito. A matéria vem da arquitetura: as grades da sala, os painéis de LED, a
+          terra que ficou nos pilares. Ela dá a forma. A luz vem da obra que muda a cada espetáculo, e dá a cor.
         </p>
       </div>
     </Folha>

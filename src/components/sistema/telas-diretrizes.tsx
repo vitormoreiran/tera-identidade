@@ -8,6 +8,7 @@
 
 import { Revela, Tela } from "./leitura";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
+import { CREDITOS, LUZES, PACOTE } from "@/lib/sistema/livro-dados";
 
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em]";
 
@@ -27,33 +28,22 @@ function Ficha({ linhas, claro = false }: { linhas: [string, React.ReactNode][];
 }
 const Nome = ({ children }: { children: React.ReactNode }) => <code className="font-univers text-[14px] tracking-[0.01em] text-current opacity-90">{children}</code>;
 
-/* 7 · a logo: quando usar cada composição e os arquivos */
+/* 7 · a logo: quando usar cada versão (os arquivos estão na p. 30) */
 export function TelaArquivosLogo() {
   return (
-    <Tela num="03" rotulo="A logo oficial · os arquivos" pagina="7">
-      <div className="grid w-full max-w-[1240px] gap-14 md:grid-cols-[1fr_1.4fr]">
-        <Revela>
-          <div className="grid gap-8">
-            {[["vertical", "A vertical", "Nas peças com informação, na fachada, na Tela 1 e quando a logo é a peça: o BRADESCO embaixo, na largura do Téra."],
-              ["horizontal", "A horizontal", "Onde a altura é pouca: faixas, rodapés, régua de créditos, papelaria, assinatura de e-mail."]].map(([v, n, s]) => (
-              <div key={v} className="grid grid-cols-[120px_1fr] items-center gap-6 border-t border-white/12 pt-6">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img loading="lazy" src={`/brand/oficial/tera-bradesco_logo_${v}_branco.svg`} alt={`Téra Bradesco, ${v}`} className="w-full" />
-                <div><p className="font-univers text-[18px] font-light">{n}</p><p className="mt-1 font-univers text-[14px] font-light leading-relaxed text-branco/55">{s}</p></div>
-              </div>
-            ))}
-          </div>
-        </Revela>
-        <Revela atraso={250}>
-          <Ficha linhas={[
-            ["Vetor", "AI, EPS, PDF e SVG: impressão, recorte, sinalização, arte-final"],
-            ["Bitmap", "PNG com fundo transparente e JPG: telas, documentos, onde o vetor não entra"],
-            ["Composições", "vertical e horizontal"],
-            ["Cores", "preta (sobre claro) e branca (sobre escuro e sobre a imagem)"],
-            ["Nome", <Nome key="n">tera-bradesco_logo_vertical_preto.svg</Nome>],
-            ["No pacote", "02_logo / vertical e horizontal / uma pasta por extensão"],
-          ]} />
-        </Revela>
+    <Tela num="03" rotulo="A logo oficial · quando usar" pagina="7">
+      <div className="grid w-full max-w-[1180px] gap-12 md:grid-cols-2 md:gap-16">
+        {[["vertical", "A vertical", "Nas peças com informação, na fachada, na Tela 1 e quando a logo é a peça. O BRADESCO embaixo, na largura do Téra."],
+          ["horizontal", "A horizontal", "Onde a altura é pouca: faixas, rodapés, régua de créditos, papelaria, assinatura de e-mail."]].map(([v, n, t], k) => (
+          <Revela key={v} atraso={k * 200}>
+            <div className="border-t border-white/12 pt-8">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img loading="lazy" src={`/brand/oficial/tera-bradesco_logo_${v}_branco.svg`} alt={`Téra Bradesco, ${v}`} className={v === "vertical" ? "h-[96px] w-auto" : "h-[64px] w-auto"} />
+              <p className="mt-8 font-univers text-[20px] font-light">{n}</p>
+              <p className="mt-2 font-univers text-[16px] font-light leading-relaxed text-branco/65">{t}</p>
+            </div>
+          </Revela>
+        ))}
       </div>
     </Tela>
   );
@@ -107,32 +97,19 @@ export function TelaCodigos() {
               <div className={`grid grid-cols-[1.4fr_repeat(3,1fr)] gap-4 pb-3 ${apoio} text-preto/65 md:grid-cols-[56px_1.4fr_repeat(4,1fr)]`}>
                 <span className="hidden md:block" /><span>Cor</span><span>HEX</span><span>RGB</span><span>CMYK</span><span className="hidden md:block">Pantone</span>
               </div>
-              {POSSIBILIDADE_PALETTE.map(c => (
-                <div key={c.name} className="grid grid-cols-[1.4fr_repeat(3,1fr)] items-center gap-4 border-t border-preto/10 py-3 font-univers text-[14px] font-light text-preto/80 md:grid-cols-[56px_1.4fr_repeat(4,1fr)] md:text-[15px]">
-                  <span className="hidden h-9 w-9 border border-preto/10 md:block" style={{ background: c.hex }} />
-                  <span>{c.name}<span className="ml-2 text-[10.5px] uppercase tracking-[0.14em] text-preto/65">{c.role}</span></span>
-                  <span>{c.hex}</span><span>{c.rgb}</span><span>{c.cmyk}</span><span className="hidden text-preto/35 md:block">a definir</span>
+              {[...POSSIBILIDADE_PALETTE.map(c => [c.name, c.role, c.hex, c.rgb, c.cmyk]), ...LUZES.map(([nome, hex, rgb, cmyk]) => [nome, "Luz", hex, rgb, cmyk])].map(([nome, papel, hex, rgb, cmyk]) => (
+                <div key={nome} className="grid grid-cols-[1.4fr_repeat(3,1fr)] items-center gap-4 border-t border-preto/10 py-3 font-univers text-[14px] font-light text-preto/80 md:grid-cols-[56px_1.4fr_repeat(4,1fr)] md:text-[15px]">
+                  <span className="hidden h-9 w-9 border border-preto/10 md:block" style={{ background: hex }} />
+                  <span>{nome}<span className="ml-2 text-[11px] uppercase tracking-[0.14em] text-preto/65">{papel}</span></span>
+                  <span>{hex}</span><span>{rgb}</span><span>{cmyk}</span><span className="hidden text-preto/50 md:block">a definir</span>
                 </div>
               ))}
             </div>
           </Revela>
           <Revela atraso={300}>
             <p className="mx-auto mt-10 max-w-[760px] text-center font-univers text-[15px] font-light leading-relaxed text-preto/55 [text-wrap:balance]">
-              Branco Cal e Preto Subsolo são a base: o fundo e a logo. Cimento, Terra, Corten e Ocre são acentos, em campos e na imagem; nunca na logo. A Luz é o gradiente que vem de cada obra.
+              Branco Cal e Preto Subsolo são a base: o fundo e a logo. Cimento, Terra, Corten e Ocre são acentos, em campos e na imagem; nunca na logo. A Luz é o gradiente que vem de cada obra, na imagem e nas telas; nunca na logo.
             </p>
-          </Revela>
-        </div>
-      </Tela>
-      <Tela num="02" rotulo="Os códigos · os arquivos" pagina="19">
-        <div className="w-full max-w-[1000px]">
-          <Revela>
-            <Ficha linhas={[
-              ["Tela", "HEX e RGB"],
-              ["Impressão", "CMYK; Pantone para cor especial (a definir com a gráfica e o cliente)"],
-              ["Arquivos", "o PDF da paleta, com os quatro códigos, e a biblioteca de amostras ASE (Adobe)"],
-              ["Nome", <Nome key="n">tera-bradesco_paleta.ase</Nome>],
-              ["No pacote", "07_paleta"],
-            ]} />
           </Revela>
         </div>
       </Tela>
@@ -151,9 +128,36 @@ export function TelaImagemFicha() {
             ["A cor", "vem da obra e da luz da sala; nas peças de serviço, a sala em preto e branco deixa a cor para o evento. A logo é sempre preta ou branca"],
             ["Sob o texto", "um véu de preto, do pé para cima, para a logo e o título em branco serem lidos"],
             ["Na peça", "a imagem cheia ou no alto, cortada para cobrir o campo, sem bordas nem molduras"],
-            ["Créditos", "sempre junto da imagem (por exemplo: foto de Carol Cerejo)"],
-            ["No pacote", "08_assets / imagens, com os créditos"],
+            ["Créditos", "sempre junto da imagem"],
           ]} />
+        </Revela>
+      </div>
+    </Tela>
+  );
+}
+
+/* 30 · arquivos e créditos: o pacote e os créditos (os mesmos do PDF) */
+export function TelaArquivosCreditos() {
+  return (
+    <Tela rotulo="Arquivos e créditos" pagina="30">
+      <div className="grid w-full max-w-[1320px] gap-14 md:grid-cols-[1.6fr_1fr] md:gap-20">
+        <Revela>
+          {/* as pastas com o nome como ele é (sem caixa-alta: nome de arquivo) */}
+          <dl className="border-b border-white/10">
+            {PACOTE.map(([a, b]) => (
+              <div key={a} className="grid grid-cols-1 gap-1 border-t border-white/10 py-3.5 md:grid-cols-[190px_1fr] md:gap-6">
+                <dt className="font-univers text-[16px] text-branco/90">{a}</dt>
+                <dd className="font-univers text-[16px] font-light leading-relaxed text-branco/70">{b}</dd>
+              </div>
+            ))}
+          </dl>
+        </Revela>
+        <Revela atraso={250}>
+          <div className="grid gap-9">
+            {CREDITOS.map(([r, t]) => (
+              <div key={r}><p className={`${apoio} text-branco/65`}>{r}</p><p className="mt-2 font-univers text-[17px] font-light leading-relaxed text-branco/80">{t}</p></div>
+            ))}
+          </div>
         </Revela>
       </div>
     </Tela>

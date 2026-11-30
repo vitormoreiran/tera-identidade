@@ -159,7 +159,7 @@ export const SECOES: Secao[] = [
     id: "tipografia", nome: "Tipografia",
     sobre: "A Tera-VF, a fonte criada para o Téra, e as famílias do sistema, Mundial e Indivisible.",
     paginas: [
-      { n: "15", titulo: "A Tera-VF",
+      { n: "15", titulo: "Três letras, três papéis",
         temos: [
           { ...sec("tera-vf", "A Tera-VF: construção, versões e a fonte inteira", ["manual"], A2, "O manual da fonte, como foi apresentado na Entrega 2.", true), previa: `${P}e2-manual.jpg` },
           { id: "poster-lab", titulo: "Poster Lab · cartazes com a Tera-VF", origem: A2, abrir: { pagina: "/manual/lab/index.html" }, previa: `${P}e2-tera-vf.jpg` },
@@ -168,7 +168,7 @@ export const SECOES: Secao[] = [
       { n: "16", titulo: "Mundial e Indivisible",
         temos: [{ ...sec("tipo-sistema", "As famílias do sistema", ["tipo-sistema"], BL, "Mundial leve nos títulos e no texto; Indivisible na informação.", true), naLeitura: true }],
         tarefas: [t("t-licencas", "A lista das fontes de terceiros com as licenças", "final", "Mundial e Indivisible vêm do Adobe Fonts: o cliente precisa de licença própria.")] },
-      { n: "17", titulo: "Composição e hierarquia",
+      { n: "17", titulo: "A hierarquia das mensagens",
         temos: [mov("tipografica")],
         tarefas: [t("t-composicao", "A composição tipográfica e os usos: hierarquia, escala, convívio com a logo", "e1")] },
     ],
@@ -192,16 +192,16 @@ export const SECOES: Secao[] = [
     id: "grid", nome: "Grid e composição",
     sobre: "A matriz da sala, o módulo e o grid nos formatos, refeitos com a logo oficial.",
     paginas: [
-      { n: "20", titulo: "A matriz e o módulo",
+      { n: "20", titulo: "A matriz",
         temos: [
           sec("defesa", "A matriz 1:1 e o ponto de perspectiva", ["defesa"], A2),
           cap("lab-modulo", "O módulo e do módulo à peça", "/identidade/grid/#modulo"),
         ],
         tarefas: [t("t-grid-teste", "Testar a construção da logo oficial nas regras da matriz", "e1")] },
-      { n: "21", titulo: "O grid nos formatos",
+      { n: "21", titulo: "O grid",
         temos: [cap("lab-formatos", "Margens e campos em cada formato", "/identidade/grid/#formatos")],
         tarefas: [t("t-grid", "O grid refeito com a logo oficial", "e1")] },
-      { n: "22", titulo: "Composição e movimento nos layouts",
+      { n: "22", titulo: "Os formatos e as composições",
         temos: [
           cap("lab-composicoes", "As composições: evento, imagem, tipografia", "/identidade/grid/#possibilidades"),
           cap("lab-layouts", "Os layouts em movimento", "/movimento/#layouts"),
@@ -234,21 +234,21 @@ export const SECOES: Secao[] = [
     id: "aplicacoes", nome: "Aplicações",
     sobre: "Os mockups que o contrato pede, em imagem e em vídeo.",
     paginas: [
-      { n: "26", titulo: "Painel 32K",
+      { n: "26", titulo: "Painel 32K · a Tela 1",
         temos: [cap("lab-aplicacoes", "A Tela 1 e a sala, no laboratório", "/identidade/#aplicacoes")],
         tarefas: [
           t("t-32k-spec", "Receber do cliente a especificação do painel 32K", "e1"),
           t("t-32k", "O mockup animado do painel 32K", "e2"),
         ] },
       { n: "27", titulo: "OOH digital", tarefas: [t("t-ooh", "O mockup animado do OOH digital", "e2")] },
-      { n: "28", titulo: "Reels e Stories 9:16", tarefas: [t("t-916", "O mockup animado 9:16", "e2")] },
-      { n: "29", titulo: "Post estático 4:5",
+      { n: "28", titulo: "Reels, Stories e post 4:5", tarefas: [t("t-916", "O mockup animado 9:16", "e2")] },
+      { n: "29", titulo: "Aplicações",
         temos: [{ ...sec("mockups-logo1", "Porta, boné e gradiente (Logo 1)", ["v0-mockups"], A2), foraDaLeitura: true }],
         tarefas: [t("t-45", "O mockup 4:5, estático e animado", "e2")] },
     ],
   },
   {
-    id: "fechamento", nome: "Fechamento", foraDoLivro: true, // entra no livro quando a p. 30 existir
+    id: "fechamento", nome: "Fechamento",
     sobre: "A última página do livro e o pacote de arquivos, na estrutura aprovada em 24/11.",
     paginas: [
       { n: "30", titulo: "Arquivos e créditos", tarefas: [t("t-creditos", "A página de arquivos e créditos", "final")] },

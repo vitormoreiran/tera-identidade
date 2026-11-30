@@ -95,7 +95,7 @@ export function TelaModulo({ num, pagina, rotulo = "O módulo" }: { num?: string
 export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
   /* 8 · a construção */
   "8": () => {
-    const v = VERT, h = HORI;
+    const v = VERT;
     return (
       <>
         <TelaModulo num="01" pagina="8" />
@@ -115,37 +115,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
             <Base>Letras de 4,3u (o T, 4,75u), a 0,65u uma da outra. O acento a 0,65u do Téra; o BRADESCO a 1,5u, da haste do T à borda do A.</Base>
           </div>
         </Tela>
-        <Tela num="03" rotulo="As medidas · horizontal" pagina="8" claro>
-          <div className="w-full max-w-[1200px]">
-            <Revela>
-              <Desenho versao="horizontal" folga={[40, 150, 130, 150]} className="text-preto">
-                <CotaV x={-50} y1={h.y0} y2={h.y1} rotulo="6u" lado="e" />
-                <CotaV x={1990} y1={h.bTopo} y2={h.bBase} rotulo="2,7u" />
-                <CotaH y={200} x1={h.a} x2={h.b0} rotulo="1,5u" />
-                <CotaH y={450} x1={0} x2={h.a} rotulo="19,6u" acima={false} />
-                <CotaH y={450} x1={h.b0} x2={h.w} rotulo="19,6u" acima={false} />
-                <Guia x1={-20} y1={h.y1} x2={h.w + 20} y2={h.y1} />
-              </Desenho>
-            </Revela>
-            <Base>O BRADESCO ao lado, na mesma linha de base, a 1,5u do Téra e com a mesma largura dele.</Base>
-          </div>
-        </Tela>
-        <Tela num="04" rotulo="O 1,5u" pagina="8" claro>
-          <div className="w-full max-w-[860px]">
-            <Revela>
-              <Desenho versao="vertical" folga={[30, 30, 30, 30]} className="text-preto">
-                <g fill={COTA} fillOpacity={0.28}>
-                  <rect x={v.acento[0]} y={v.acento[1]} width={v.acento[2] - v.acento[0]} height={v.acento[3] - v.acento[1]} />
-                  <rect x={357.75} y={172.98} width={534.33 - 357.75} height={255.2 - 172.98} />
-                  <rect x={357.75} y={310.45} width={534.33 - 357.75} height={393 - 310.45} />
-                  <rect x={0} y={v.y1} width={v.w} height={v.bTopo - v.y1} />
-                </g>
-              </Desenho>
-            </Revela>
-            <Base>A mesma medida, 1,5u, na altura do acento, na abertura do E e no vão até o BRADESCO.</Base>
-          </div>
-        </Tela>
-        <Tela num="05" rotulo="O acento" pagina="8" claro>
+        <Tela num="03" rotulo="O acento" pagina="8" claro>
           <div className="w-full max-w-[1200px]">
             <div className="grid items-end gap-12 md:grid-cols-2 md:gap-16">
               <Revela>
@@ -335,7 +305,7 @@ const IMG = (estilo: React.CSSProperties = {}, cor: "preto" | "branco" = "preto"
 const PINTADA = (fundo: string, w = "56%") => (
   <div aria-hidden style={{ width: w, aspectRatio: "1080 / 666", background: fundo, WebkitMaskImage: `url(${LOGO}vertical_preto.svg)`, maskImage: `url(${LOGO}vertical_preto.svg)`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" }} />
 );
-const ERROS: [string, () => React.ReactNode][] = [
+export const ERROS: [string, () => React.ReactNode][] = [
   ["Não distorcer", () => IMG({ transform: "scaleX(1.35)" }, "preto", "48%")],
   ["Não girar", () => IMG({ transform: "rotate(-14deg)" })],
   ["Não trocar a cor", () => PINTADA("#A54E1F")],

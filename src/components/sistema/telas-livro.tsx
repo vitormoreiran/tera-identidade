@@ -9,13 +9,13 @@
 import { Revela, Tela } from "./leitura";
 import { VideoVisivel } from "./linha";
 import { MotionDaLogo } from "./motion-da-logo";
-import { TELAS_LOGO, TelaModulo } from "./telas-logo";
+import { TELAS_LOGO } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
 import { FiguraDiagonal, FiguraPerspectiva, FiguraTela } from "./telas-matriz";
 import { TELAS_TIPO } from "./telas-tipo";
-import { TELAS_APLICACAO, TelaCircunstancias, TelaContraste, TelaDistancias, TelaZonaSegura } from "./telas-aplicacao";
-import { TelaArquivosLogo, TelaCodigos, TelaImagemFicha, TelaMovimentoFicha } from "./telas-diretrizes";
-import { POSSIBILIDADE_PALETTE, POSSIBILIDADE_GRADIENT, LUZ_GRADIENT } from "@/components/deck/blocos";
+import { TELAS_APLICACAO, TelaAvatarContraste } from "./telas-aplicacao";
+import { TelaArquivosCreditos, TelaArquivosLogo, TelaCodigos, TelaImagemFicha } from "./telas-diretrizes";
+import { POSSIBILIDADE_PALETTE, LUZ_GRADIENT } from "@/components/deck/blocos";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
@@ -53,36 +53,6 @@ function Cor({ nome, hex, fundo, escuro, papel, k }: { nome: string; hex?: strin
 const Rotulo = ({ children, escuro = false }: { children: React.ReactNode; escuro?: boolean }) => (
   <p className={`absolute left-6 top-7 z-10 font-univers text-[12px] uppercase tracking-[0.14em] md:left-12 md:top-10 ${escuro ? "text-preto/65" : "text-branco/65"}`}>{children}</p>
 );
-
-/* os formatos, no grid das peças (p. 21): o lado menor tem 54u; por dentro da margem
-   de 3u, campos de 6u, a altura do Téra (o quadrado da matriz). No lado menor cabem
-   sempre 8; os campos contam da margem de baixo, onde a peça é montada, e o que sobra
-   fica em cima, com a imagem. Na largura, a sobra se divide nos dois lados. É a mesma
-   conta do laboratório (comum/grid.js, campos). */
-const FORMATOS: [string, number, number][] = [["Story · 9:16", 1080, 1920], ["Feed · 4:5", 1080, 1350], ["Quadrado · 1:1", 1080, 1080],
-  ["Cartaz · A", 1000, 1414], ["Telão · 16:9", 1920, 1080], ["Tela 1 · 32:17", 1920, 1020]];
-function camposDe(W: number, H: number) {
-  const u = Math.min(W, H) / 54, m = 3 * u, c = 6 * u, iw = W - 2 * m, ih = H - 2 * m;
-  const nx = iw / c, ny = ih / c, dx = (iw - Math.floor(nx + 1e-6) * c) / 2;
-  const xs: number[] = [], ys: number[] = [];
-  for (let x = m + dx + (dx > 1 ? 0 : c); x < W - m - 1; x += c) xs.push(x);
-  for (let y = H - m - c; y > m + 1; y -= c) ys.push(y);
-  const casa = (v: number) => (Math.abs(v - Math.round(v)) < 0.02 ? String(Math.round(v)) : v.toFixed(1).replace(".", ","));
-  return { m, xs, ys, rotulo: `${casa(nx)} × ${casa(ny)}` };
-}
-function Grade({ W, H }: { W: number; H: number }) {
-  const { m, xs, ys } = camposDe(W, H);
-  const fio = { stroke: "currentColor", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const };
-  return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ height: `calc(${(H / 120).toFixed(2)} * min(2.3vh, 1.35vw))` }} className="block w-auto overflow-visible">
-      <rect x={0} y={0} width={W} height={H} fill="none" strokeOpacity={0.3} strokeDasharray="3 4" {...fio} />
-      {xs.map(x => <line key={`c${x}`} x1={x} y1={m} x2={x} y2={H - m} strokeOpacity={0.22} {...fio} />)}
-      {ys.map(y => <line key={`l${y}`} x1={m} y1={y} x2={W - m} y2={y} strokeOpacity={0.22} {...fio} />)}
-      <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m} fill="none" strokeOpacity={0.75} {...fio} />
-    </svg>
-  );
-}
-
 
 const BASE: Record<string, () => React.ReactNode> = {
   /* a capa: a logo oficial feita de grãos, de frente (Pontos · crescimento): cada
@@ -166,7 +136,6 @@ const BASE: Record<string, () => React.ReactNode> = {
           <VideoVisivel src={`${MO}${id}-vertical_16x9.mp4`} className={`h-[calc(100vh-72px)] w-full ${ajuste}`} />
         </Tela>
       ))}
-      <TelaMovimentoFicha />
     </>
   ),
   /* Paleta: as cores apresentadas na Entrega 1 */
@@ -176,14 +145,6 @@ const BASE: Record<string, () => React.ReactNode> = {
         <Rotulo escuro>Matéria</Rotulo>
         <div className="grid h-[calc(100vh-72px)] w-full grid-cols-2 grid-rows-3 md:grid-cols-6 md:grid-rows-1">
           {POSSIBILIDADE_PALETTE.map((c, k) => <Cor key={c.name} k={k} nome={c.name} hex={c.hex} papel={c.role} fundo={c.hex} escuro={c.text === "text-preto"} />)}
-        </div>
-      </Tela>
-      <Tela nome="Matéria em variação" cheia>
-        <div className="flex h-[calc(100vh-72px)] w-full flex-col justify-end p-6 md:p-12" style={{ background: POSSIBILIDADE_GRADIENT }}>
-          <Revela>
-            <p className={`${frase} text-[40px] leading-none text-branco md:text-[84px]`}>Matéria em variação</p>
-            <p className="mt-5 font-univers text-[12px] uppercase tracking-[0.14em] text-branco/70">Cimento · Terra · Corten · Ocre</p>
-          </Revela>
         </div>
       </Tela>
       <Tela nome="Luz" cheia>
@@ -214,26 +175,8 @@ const BASE: Record<string, () => React.ReactNode> = {
         Numa grade 1:1, o 45°<Q />é o que dá profundidade.
       </Afirmacao>
       <FiguraDiagonal num="06" />
-      <Tela num="07" rotulo="Aplicação" pagina="20">
-        <div className="flex w-full flex-col items-center">
-          <Revela><p className={`${frase} text-center text-[34px] leading-[1.1] md:text-[56px]`}>O formato muda. A matriz não.</p></Revela>
-          <Revela atraso={150}><p className="mx-auto mt-6 max-w-[720px] text-center font-univers text-[15px] font-light leading-relaxed text-branco/55 [text-wrap:balance] md:text-[17px]">O quadrado da matriz é o campo de 6u, a altura do Téra. Por dentro da margem de 3u, o lado menor tem sempre 8 campos; o que sobra fica em cima, com a imagem.</p></Revela>
-          <div className="mt-16 flex flex-wrap items-end justify-center gap-8 md:gap-14">
-            {FORMATOS.map(([nome, W, H], k) => (
-              <Revela key={nome} atraso={300 + k * 120}>
-                <Grade W={W} H={H} />
-                <p className="mt-4 font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65">{nome} · {camposDe(W, H).rotulo}</p>
-              </Revela>
-            ))}
-          </div>
-        </div>
-      </Tela>
-      <Afirmacao num="08" rotulo="O fecho" pagina="20">
+      <Afirmacao num="07" rotulo="O fecho" pagina="20">
         O quadrado dá a regra.<Q />A diagonal dá a exceção.
-      </Afirmacao>
-      <TelaModulo num="09" pagina="20" />
-      <Afirmacao num="10" rotulo="Do módulo à peça" pagina="20" base="Num post de 1080 px, u vale 20 px e o Téra tem 120 px · num cartaz de 1000 mm, 18,5 mm">
-        O lado menor de qualquer peça<Q />tem <Sub>54 módulos</Sub>.
       </Afirmacao>
     </>
   ),
@@ -259,7 +202,7 @@ const BASE: Record<string, () => React.ReactNode> = {
 /* as telas de todas as páginas: as daqui, as da logo medida, as do grid e as da aplicação */
 export const TELAS: Record<string, () => React.ReactNode> = {
   ...BASE, ...TELAS_LOGO, ...TELAS_TIPO, ...TELAS_GRID, ...TELAS_APLICACAO,
-  /* as regras de aplicação: as distâncias, a zona da interface, o contraste, as circunstâncias e, no fim da logo, onde estamos */
-  "10": () => <>{TELAS_LOGO["10"]()}<TelaDistancias num="04" pagina="10" /><TelaZonaSegura num="05" pagina="10" /></>,
-  "13": () => <>{TELAS_LOGO["13"]()}<TelaContraste num="02" pagina="13" /><TelaCircunstancias num="03" pagina="13" /></>,
+  /* os usos corretos, o avatar e o contraste; e o fechamento */
+  "13": () => <>{TELAS_LOGO["13"]()}<TelaAvatarContraste num="02" pagina="13" /></>,
+  "30": () => <TelaArquivosCreditos />,
 };
