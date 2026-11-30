@@ -13,7 +13,7 @@ import { LABORATORIO } from "@/lib/sistema/laboratorio";
 
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
-const caminho = "font-univers text-[13px] uppercase tracking-[0.24em] text-branco/60 underline decoration-white/20 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white";
+const caminho = "font-univers text-[13px] uppercase tracking-[0.14em] text-branco/60 underline decoration-white/20 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white";
 
 /* a entrada: a assinatura em pontos acontecendo ao vivo, como no laboratório,
    e depois parada para girar; os caminhos embaixo, desde o começo */
@@ -22,7 +22,7 @@ function Entrada() {
     <Tela cheia>
       <div className="flex h-[calc(100vh-72px)] w-full flex-col items-center justify-center">
         <AssinaturaViva className="h-[min(64vh,700px)] w-full" />
-        <p className="mt-1 px-6 text-center font-univers text-[11px] uppercase tracking-[0.24em] text-branco/30">arraste para girar<span className="hidden md:inline"> · dois cliques, de novo</span></p>
+        <p className="mt-1 px-6 text-center font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65">arraste para girar<span className="hidden md:inline"> · dois cliques, de novo</span></p>
         <nav aria-label="Caminhos" className="mt-10 flex flex-wrap items-baseline justify-center gap-x-10 gap-y-5">
           <Link href={rotaSecao(SECOES[0])} className={caminho}>Brand book →</Link>
           <Link href="/encontro" className={caminho}>Encontro 1 →</Link>
@@ -48,10 +48,10 @@ export function InicioView() {
             </p>
           </Revela>
           <Revela atraso={700}>
-            <Link href={rotaSecao(SECOES[0])} className="mt-12 inline-block font-univers text-[13px] uppercase tracking-[0.24em] text-branco/70 underline decoration-white/25 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white">
+            <Link href={rotaSecao(SECOES[0])} className="mt-12 inline-block font-univers text-[13px] uppercase tracking-[0.14em] text-branco/70 underline decoration-white/25 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white">
               Abrir o brand book →
             </Link>
-            <Link href="/encontro" className="ml-10 mt-12 inline-block font-univers text-[13px] uppercase tracking-[0.24em] text-branco/50 underline decoration-white/15 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white">
+            <Link href="/encontro" className="ml-10 mt-12 inline-block font-univers text-[13px] uppercase tracking-[0.14em] text-branco/65 underline decoration-white/15 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white">
               A pauta do Encontro 1 →
             </Link>
           </Revela>
@@ -75,7 +75,7 @@ export function InicioView() {
                 <Link href={rotaSecao(s)} className="group grid grid-cols-[44px_1fr_auto] items-baseline gap-4 border-t border-white/10 py-3 md:grid-cols-[64px_1fr_auto] md:py-4">
                   <span className="font-univers text-[12px] text-branco/35">{String(k + 1).padStart(2, "0")}</span>
                   <span className="font-univers text-[26px] font-light leading-tight tracking-[-0.02em] text-branco/80 transition-colors group-hover:text-branco md:text-[42px]">{s.nome}</span>
-                  <span className="font-univers text-[11px] uppercase tracking-[0.2em] text-branco/35">{paginasDe(s)}</span>
+                  <span className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65">{paginasDe(s)}</span>
                 </Link>
               </Revela>
             </li>

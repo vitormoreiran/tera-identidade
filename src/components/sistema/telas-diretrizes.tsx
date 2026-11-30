@@ -9,7 +9,7 @@
 import { Revela, Tela } from "./leitura";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 
-const apoio = "font-univers text-[11px] uppercase tracking-[0.24em]";
+const apoio = "font-univers text-[12px] uppercase tracking-[0.14em]";
 
 /* uma ficha: linhas de "o quê" e "como", com fio entre elas */
 function Ficha({ linhas, claro = false }: { linhas: [string, React.ReactNode][]; claro?: boolean }) {
@@ -76,7 +76,7 @@ export function TelaMovimentoFicha() {
             {MOVIMENTOS.map(([n, t, s]) => (
               <div key={n} className="grid grid-cols-[1fr_auto] gap-x-6 border-t border-white/10 py-4">
                 <p className="font-univers text-[19px] font-light">{n}</p>
-                <p className={`${apoio} pt-1.5 text-branco/40`}>{t}</p>
+                <p className={`${apoio} pt-1.5 text-branco/65`}>{t}</p>
                 <p className="col-span-2 mt-1 font-univers text-[14.5px] font-light leading-relaxed text-branco/55">{s}</p>
               </div>
             ))}
@@ -105,13 +105,13 @@ export function TelaCodigos() {
         <div className="w-full max-w-[1240px]">
           <Revela>
             <div className="border-b border-preto/10">
-              <div className={`grid grid-cols-[1.4fr_repeat(3,1fr)] gap-4 pb-3 ${apoio} text-preto/40 md:grid-cols-[56px_1.4fr_repeat(4,1fr)]`}>
+              <div className={`grid grid-cols-[1.4fr_repeat(3,1fr)] gap-4 pb-3 ${apoio} text-preto/65 md:grid-cols-[56px_1.4fr_repeat(4,1fr)]`}>
                 <span className="hidden md:block" /><span>Cor</span><span>HEX</span><span>RGB</span><span>CMYK</span><span className="hidden md:block">Pantone</span>
               </div>
               {POSSIBILIDADE_PALETTE.map(c => (
                 <div key={c.name} className="grid grid-cols-[1.4fr_repeat(3,1fr)] items-center gap-4 border-t border-preto/10 py-3 font-univers text-[14px] font-light text-preto/80 md:grid-cols-[56px_1.4fr_repeat(4,1fr)] md:text-[15px]">
                   <span className="hidden h-9 w-9 border border-preto/10 md:block" style={{ background: c.hex }} />
-                  <span>{c.name}<span className="ml-2 text-[10.5px] uppercase tracking-[0.18em] text-preto/40">{c.role}</span></span>
+                  <span>{c.name}<span className="ml-2 text-[10.5px] uppercase tracking-[0.14em] text-preto/65">{c.role}</span></span>
                   <span>{c.hex}</span><span>{c.rgb}</span><span>{c.cmyk}</span><span className="hidden text-preto/35 md:block">a definir</span>
                 </div>
               ))}

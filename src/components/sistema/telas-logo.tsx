@@ -16,7 +16,7 @@ const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MARCAS = "/sistema/oficial/marcas/";
 const SALA = "/sistema/oficial/sala.jpg";
 export const COTA = "#e5352b";
-const apoio = "font-univers text-[11px] uppercase tracking-[0.28em] md:text-[12px]";
+const apoio = "font-univers text-[12px] uppercase tracking-[0.14em] md:text-[13px]";
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
 /* as medidas, nas unidades de cada arquivo */
@@ -192,7 +192,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
       <Tela rotulo="A cor" pagina="9">
         <div className="mx-auto max-w-[1100px] text-center">
           <Revela><p className={`${frase} text-[34px] leading-[1.14] md:text-[62px]`}>Preta ou branca.<br className="hidden md:block" /> A cor mora na imagem, nunca na logo.</p></Revela>
-          <Revela atraso={400}><p className={`${apoio} mt-12 text-branco/40`}>Preta sobre fundo claro · branca sobre fundo escuro e sobre a imagem, com véu</p></Revela>
+          <Revela atraso={400}><p className={`${apoio} mt-12 text-branco/65`}>Preta sobre fundo claro · branca sobre fundo escuro e sobre a imagem, com véu</p></Revela>
         </div>
       </Tela>
     </>
@@ -240,7 +240,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
                     <div key={a}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img loading="lazy" src={`${LOGO}${v}_preto.svg`} alt={`Téra Bradesco, ${v}, com o Téra de ${a} px`} style={{ height: a * k }} className="w-auto" />
-                      <p className="mt-4 font-univers text-[11px] uppercase tracking-[0.2em] text-preto/45">Téra {a} px{i === alturas.length - 1 ? " · o mínimo" : ""}</p>
+                      <p className="mt-4 font-univers text-[12px] uppercase tracking-[0.14em] text-preto/65">Téra {a} px{i === alturas.length - 1 ? " · o mínimo" : ""}</p>
                     </div>
                   ))}
                 </div>
@@ -289,7 +289,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
         <Tela num="03" rotulo="As três juntas, não" pagina="12">
           <div className="mx-auto max-w-[1100px] text-center">
             <Revela><p className={`${frase} text-[34px] leading-[1.14] md:text-[62px]`}>Com a Casa, o Bradesco não entra:<br className="hidden md:block" /> a Casa já o traz.</p></Revela>
-            <Revela atraso={400}><p className={`${apoio} mt-12 text-branco/40`}>Orientação de Naming Rights, manual da Casa Bradesco</p></Revela>
+            <Revela atraso={400}><p className={`${apoio} mt-12 text-branco/65`}>Orientação de Naming Rights, manual da Casa Bradesco</p></Revela>
           </div>
         </Tela>
       </>
@@ -306,7 +306,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
             {fundo === "imagem" && <div className="absolute inset-0 bg-preto/45" />}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <Revela atraso={k * 150} className="relative flex w-full justify-center"><img loading="lazy" src={`${LOGO}vertical_${cor}.svg`} alt={leg} className="w-[34%]" /></Revela>
-            <p className={`absolute bottom-5 left-6 font-univers text-[11px] uppercase tracking-[0.22em] ${claro ? "text-preto/55" : "text-branco/60"}`}>{leg}</p>
+            <p className={`absolute bottom-5 left-6 font-univers text-[12px] uppercase tracking-[0.14em] ${claro ? "text-preto/55" : "text-branco/60"}`}>{leg}</p>
           </div>
         ))}
       </div>

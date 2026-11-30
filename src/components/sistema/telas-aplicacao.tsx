@@ -20,7 +20,7 @@ const GRAF = "/sistema/oficial/grafismos/tera-bradesco_grafismo_";
 const COMP = "/sistema/oficial/composicoes/";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
 const SALA = "/sistema/oficial/sala.jpg";
-const apoio = "font-univers text-[11px] uppercase tracking-[0.24em]";
+const apoio = "font-univers text-[12px] uppercase tracking-[0.14em]";
 
 type Comp = { id: string; nome: string; sobre: string; W: number; H: number; a: string; palco?: { x: number; y: number; w: number; h: number } };
 const C = COMPOSICOES as Comp[];
@@ -31,7 +31,7 @@ const Texto = ({ children, claro = false, className = "" }: { children: React.Re
 );
 /* o selo do estado: proposta ou pendente, para não se confundir com o aprovado */
 const Selo = ({ estado }: { estado: keyof typeof ESTADO_REGRA }) => (
-  <span className="inline-flex items-center gap-2 whitespace-nowrap font-univers text-[10px] uppercase tracking-[0.2em]" style={{ color: ESTADO_REGRA[estado].cor }}>
+  <span className="inline-flex items-center gap-2 whitespace-nowrap font-univers text-[11px] uppercase tracking-[0.14em]" style={{ color: ESTADO_REGRA[estado].cor }}>
     <span className="h-1.5 w-1.5 rounded-full" style={{ background: ESTADO_REGRA[estado].cor }} />{ESTADO_REGRA[estado].nome}
   </span>
 );
@@ -74,7 +74,7 @@ export function TelaDistancias({ num, pagina }: { num: string; pagina: string })
             {[["Margem", "3u em volta de tudo; só a imagem cheia passa dela"], ["Imagem → logo", "3u"], ["Logo → título", "3u, da base do BRADESCO ao topo do título"],
               ["Título", "caixa-alta de 2u, entrelinha de 3u"], ["Título → serviço", "6u: um campo inteiro"], ["Logo", "Téra de 6u nas peças com informação; 12u quando a logo é a peça"]].map(([a, b]) => (
               <div key={a} className="grid grid-cols-[140px_1fr] gap-4 border-t border-preto/10 py-3">
-                <dt className={`${apoio} pt-1 text-preto/45`}>{a}</dt>
+                <dt className={`${apoio} pt-1 text-preto/65`}>{a}</dt>
                 <dd className="font-univers text-[15px] font-light leading-snug text-preto/75 md:text-[17px]">{b}</dd>
               </div>
             ))}
@@ -139,7 +139,7 @@ export function TelaContraste({ num, pagina }: { num: string; pagina: string }) 
   return (
     <Tela nome="Sobre a cor · o contraste medido" pagina={pagina} cheia>
       <p className="absolute left-6 top-7 z-10 flex items-center gap-4 font-univers text-branco mix-blend-difference md:left-12 md:top-10">
-        <span className="text-[12px] opacity-60">{num}</span><span className="h-px w-10 bg-current opacity-40" /><span className="text-[11px] uppercase tracking-[0.28em] opacity-60">Sobre a cor · o contraste medido</span>
+        <span className="text-[12px] opacity-60">{num}</span><span className="h-px w-10 bg-current opacity-40" /><span className="text-[12px] uppercase tracking-[0.14em] opacity-60">Sobre a cor · o contraste medido</span>
       </p>
       <div className="flex h-[calc(100vh-72px)] w-full flex-col">
         <div className="grid min-h-0 flex-1 grid-cols-2 md:grid-cols-6">
@@ -152,8 +152,8 @@ export function TelaContraste({ num, pagina }: { num: string; pagina: string }) 
                 <Revela atraso={k * 100} className="flex w-full justify-center"><img src={`${LOGO}vertical_${cor}.svg`} alt={`Téra Bradesco, ${cor === "preto" ? "preta" : "branca"}, sobre ${c.name}`} className="w-[64%]" loading="lazy" /></Revela>
                 <div className={`absolute inset-x-4 bottom-5 font-univers ${claro ? "text-preto" : "text-branco"}`}>
                   <p className="text-[14px] font-light leading-tight md:text-[16px]">{c.name}</p>
-                  <p className="mt-1.5 text-[10px] uppercase tracking-[0.18em] opacity-70">{cor === "preto" ? "preta" : "branca"} {fmt(Math.max(rp, rb))} ✓</p>
-                  <p className="mt-0.5 text-[10px] uppercase tracking-[0.18em] opacity-45">{cor === "preto" ? "branca" : "preta"} {fmt(outra)} ✕</p>
+                  <p className="mt-1.5 text-[11px] uppercase tracking-[0.14em] opacity-70">{cor === "preto" ? "preta" : "branca"} {fmt(Math.max(rp, rb))} ✓</p>
+                  <p className="mt-0.5 text-[11px] uppercase tracking-[0.14em] opacity-45">{cor === "preto" ? "branca" : "preta"} {fmt(outra)} ✕</p>
                 </div>
               </div>
             );
@@ -361,7 +361,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
               <Revela key={o} atraso={k * 50}>
                 <div className="grid grid-cols-[120px_1fr] gap-x-6 gap-y-1 border-t border-white/10 py-3.5 md:grid-cols-[150px_180px_1fr]">
                   <span className="font-univers text-[16px] font-light md:text-[18px]">{o}</span>
-                  <span className="font-univers text-[11px] uppercase tracking-[0.18em] text-branco/50 md:pt-1.5">{m}</span>
+                  <span className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:pt-1.5">{m}</span>
                   <span className="col-span-2 font-univers text-[14px] font-light leading-snug text-branco/60 md:col-span-1 md:text-[15px]">{r}</span>
                 </div>
               </Revela>
@@ -450,7 +450,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
                 ["A logo", "o Téra de 12u (1,81 m na parede) quando ela é a peça; 6u (91 cm) com informação"]].map(([a, b], k) => (
                 <Revela key={a} atraso={k * 60}>
                   <div className="grid grid-cols-1 gap-1 border-t border-white/10 py-3.5 md:grid-cols-[200px_1fr] md:gap-6">
-                    <dt className={`${apoio} text-branco/45 md:pt-1`}>{a}</dt>
+                    <dt className={`${apoio} text-branco/65 md:pt-1`}>{a}</dt>
                     <dd className="font-univers text-[16px] font-light leading-relaxed text-branco/80 md:text-[18px]">{b}</dd>
                   </div>
                 </Revela>

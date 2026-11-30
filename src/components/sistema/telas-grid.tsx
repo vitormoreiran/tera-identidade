@@ -38,7 +38,7 @@ function Grupo({ pecas, alvo = 3.2 }: { pecas: Peca[]; alvo?: number }) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={DIR + p.a} alt={`${p.t}${p.s ? `, ${p.s}` : ""}`} loading="lazy" className="block h-auto w-full" style={{ aspectRatio: `${p.W} / ${p.H}` }} />
                 <p className="mt-3 font-univers text-[11px] leading-snug text-branco/45">
-                  <span className="uppercase tracking-[0.18em] text-branco/70">{p.t}</span>{p.s ? ` · ${p.s}` : ""}
+                  <span className="uppercase tracking-[0.14em] text-branco/70">{p.t}</span>{p.s ? ` · ${p.s}` : ""}
                 </p>
               </Revela>
             </div>
@@ -74,7 +74,7 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
             <Revela key={o} atraso={k * 50}>
               <div className="grid grid-cols-[110px_1fr] gap-x-6 gap-y-1 border-t border-white/10 py-3.5 md:grid-cols-[150px_200px_1fr]">
                 <span className="font-univers text-[16px] font-light text-branco md:text-[18px]">{o}</span>
-                <span className="font-univers text-[11px] uppercase tracking-[0.18em] text-branco/50 md:pt-1.5">{m}</span>
+                <span className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:pt-1.5">{m}</span>
                 <span className="col-span-2 font-univers text-[14px] font-light leading-snug text-branco/60 md:col-span-1 md:text-[15px]">{r}</span>
               </div>
             </Revela>

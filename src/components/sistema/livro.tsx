@@ -60,7 +60,7 @@ export function Peca({ i }: { i: Item }) {
   return (
     <figure className="border-t border-white/8">
       <figcaption className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 pb-1 pt-5 md:px-8">
-        <span className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.12em] text-branco/40">{i.origem}</span>
+        <span className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.12em] text-branco/65">{i.origem}</span>
         <span className="text-[14px] text-branco/80">{i.titulo}</span>
         {i.sobre && <span className="text-[12.5px] text-branco/45">{i.sobre}</span>}
       </figcaption>
@@ -81,7 +81,7 @@ export function PaginaLivro({ p }: { p: PaginaBB }) {
           {texto && <p className="mt-4 text-[16.5px] leading-relaxed text-branco/70">{texto}</p>}
           {p.tarefas && p.tarefas.length > 0 && (
             <div className="mt-6 border-l border-white/20 pl-4">
-              <p className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.14em] text-branco/45">Para produzir</p>
+              <p className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.14em] text-branco/65">Para produzir</p>
               <ul className="mt-2 space-y-1.5">
                 {p.tarefas.map(t => (
                   <li key={t.id} className="text-[14.5px] leading-snug text-branco/85">
@@ -117,7 +117,7 @@ function Referencia({ itens }: { itens: Item[] }) {
   return (
     <div className="border-t border-white/8">
       <button type="button" onClick={() => setAberta(a => !a)} className="flex w-full items-baseline gap-3 px-5 py-4 text-left hover:bg-white/[0.03] md:px-8">
-        <span className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.12em] text-branco/40">Como foi apresentado</span>
+        <span className="font-neue-montreal-mono text-[10.5px] uppercase tracking-[0.12em] text-branco/65">Como foi apresentado</span>
         <span className="text-[13px] text-branco/65">{itens.map(i => i.titulo).join(" · ")}</span>
         <span className="ml-auto text-[12.5px] text-branco/50">{aberta ? "recolher ↑" : "ver ↓"}</span>
       </button>

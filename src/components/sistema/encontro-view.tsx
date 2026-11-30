@@ -61,9 +61,9 @@ function Lista({ pontos }: { pontos: Ponto[] }) {
           <Revela atraso={k * 50}>
             <Link href={ondeFica(x.p)} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-6 border-t border-white/10 py-3.5">
               <span className="font-univers text-[17px] font-light leading-snug text-branco/85 group-hover:text-branco md:text-[20px]">
-                {x.o}{x.nota && <span className="ml-3 text-[11px] uppercase tracking-[0.18em] text-branco/40">{x.nota}</span>}
+                {x.o}{x.nota && <span className="ml-3 text-[12px] uppercase tracking-[0.14em] text-branco/65">{x.nota}</span>}
               </span>
-              <span className="font-univers text-[12px] uppercase tracking-[0.18em] text-branco/45 group-hover:text-branco">p. {x.p} →</span>
+              <span className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 group-hover:text-branco">p. {x.p} →</span>
             </Link>
           </Revela>
         </li>
@@ -78,7 +78,7 @@ export function EncontroView() {
     <main>
       <Tela>
         <Revela className="text-center">
-          <p className="font-univers text-[11px] uppercase tracking-[0.28em] text-branco/40">A pauta · {MARCOS.e1.dia}</p>
+          <p className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65">A pauta · {MARCOS.e1.dia}</p>
           <h1 className="mt-6 font-univers text-[52px] font-light leading-[1.02] tracking-[-0.03em] md:text-[112px]">Encontro 1</h1>
           <p className="mx-auto mt-10 max-w-[640px] font-univers text-[17px] font-light leading-relaxed text-branco/55 [text-wrap:balance] md:text-[20px]">
             Uma rota só: o que está decidido, o que a logo oficial muda e precisa de validação, e o que vem até 11/12.
@@ -104,7 +104,7 @@ export function EncontroView() {
             </Revela>
           ))}
           <Revela atraso={360}>
-            <p className="font-univers text-[11px] uppercase tracking-[0.24em] text-branco/40 md:pt-6">Depende de outras pessoas</p>
+            <p className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:pt-6">Depende de outras pessoas</p>
             <ul className="mt-6 border-t border-white/10 pt-4">
               {DEPENDE.map(i => <li key={i} className="py-1.5 font-univers text-[15px] font-light leading-snug text-branco/70">{i}</li>)}
             </ul>

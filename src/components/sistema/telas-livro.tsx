@@ -20,7 +20,7 @@ const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
 
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
-const apoio = "font-univers text-[11px] uppercase tracking-[0.28em] text-branco/40 md:text-[12px]";
+const apoio = "font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:text-[13px]";
 
 /* uma afirmação do conceito: a frase e, embaixo, de onde ela vem */
 function Afirmacao({ num, rotulo, pagina, children, base }: { num?: string; rotulo: string; pagina: string; children: React.ReactNode; base?: string }) {
@@ -44,13 +44,13 @@ function Cor({ nome, hex, fundo, escuro, papel, k }: { nome: string; hex?: strin
     <div className={`relative flex h-full flex-col justify-end p-5 md:p-8 ${escuro ? "text-preto" : "text-branco"}`} style={{ background: fundo }}>
       <Revela atraso={k * 120}>
         <p className="font-univers text-[15px] font-light leading-tight md:text-[19px]">{nome}</p>
-        <p className="mt-2 font-univers text-[10px] uppercase tracking-[0.22em] opacity-55 md:text-[11px]">{[papel, hex].filter(Boolean).join(" · ")}</p>
+        <p className="mt-2 font-univers text-[11px] uppercase tracking-[0.14em] opacity-55 md:text-[11px]">{[papel, hex].filter(Boolean).join(" · ")}</p>
       </Revela>
     </div>
   );
 }
 const Rotulo = ({ children, escuro = false }: { children: React.ReactNode; escuro?: boolean }) => (
-  <p className={`absolute left-6 top-7 z-10 font-univers text-[11px] uppercase tracking-[0.28em] md:left-12 md:top-10 ${escuro ? "text-preto/50" : "text-branco/50"}`}>{children}</p>
+  <p className={`absolute left-6 top-7 z-10 font-univers text-[12px] uppercase tracking-[0.14em] md:left-12 md:top-10 ${escuro ? "text-preto/65" : "text-branco/65"}`}>{children}</p>
 );
 
 /* os formatos, no grid das peças (p. 21): o lado menor tem 54u; por dentro da margem
@@ -181,7 +181,7 @@ const BASE: Record<string, () => React.ReactNode> = {
         <div className="flex h-[calc(100vh-72px)] w-full flex-col justify-end p-6 md:p-12" style={{ background: POSSIBILIDADE_GRADIENT }}>
           <Revela>
             <p className={`${frase} text-[40px] leading-none text-branco md:text-[84px]`}>Matéria em variação</p>
-            <p className="mt-5 font-univers text-[11px] uppercase tracking-[0.26em] text-branco/70">Cimento · Terra · Corten · Ocre</p>
+            <p className="mt-5 font-univers text-[12px] uppercase tracking-[0.14em] text-branco/70">Cimento · Terra · Corten · Ocre</p>
           </Revela>
         </div>
       </Tela>
@@ -218,7 +218,7 @@ const BASE: Record<string, () => React.ReactNode> = {
             {FORMATOS.map(([nome, W, H], k) => (
               <Revela key={nome} atraso={300 + k * 120}>
                 <Grade W={W} H={H} />
-                <p className="mt-4 font-univers text-[11px] uppercase tracking-[0.22em] text-branco/45">{nome} · {camposDe(W, H).rotulo}</p>
+                <p className="mt-4 font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65">{nome} · {camposDe(W, H).rotulo}</p>
               </Revela>
             ))}
           </div>

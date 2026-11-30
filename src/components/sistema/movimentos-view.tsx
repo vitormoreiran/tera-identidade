@@ -128,13 +128,13 @@ export function MovimentosView() {
   return (
     <main className="pb-32">
       <section className="border-b border-white/10 px-5 py-10 md:px-10 md:py-16">
-        <p className="font-univers text-[11px] uppercase tracking-[0.28em] text-branco/40">Fora do brand book · da Entrega 1 à logo oficial</p>
+        <p className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65">Fora do brand book · da Entrega 1 à logo oficial</p>
         <h1 className="mt-6 font-univers text-[44px] font-light leading-[1.02] tracking-[-0.025em] md:text-[80px]">A logo em movimento</h1>
         <p className="mt-6 max-w-[800px] font-univers text-[17px] font-light leading-relaxed text-branco/60 md:text-[19px]">
           O que desenvolvemos para o nome se mover: primeiro o motion da logo, uma ferramenta só, com os quatro modos (areia, pontos, câmera e vetor) ao vivo na logo oficial;
           depois tudo o que já saiu delas em vídeo, {total} peças em {RODADAS.length} rodadas, cada uma uma vez só, com fica ou sai em cada uma.
         </p>
-        <nav className="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-univers text-[13px] uppercase tracking-[0.2em] text-branco/60">
+        <nav className="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-univers text-[13px] uppercase tracking-[0.14em] text-branco/60">
           <a href="#ferramentas" className="underline decoration-white/20 underline-offset-[8px] hover:text-branco">O motion da logo</a>
           <a href="#videos" className="underline decoration-white/20 underline-offset-[8px] hover:text-branco">Os vídeos · {total}</a>
         </nav>
@@ -194,7 +194,7 @@ export function MovimentosView() {
               {series.map(s => (
                 <div key={s.nome}>
                   <div className="mb-4 flex items-baseline gap-4">
-                    <h3 className="font-univers text-[13px] uppercase tracking-[0.2em] text-branco/70">{s.nome}</h3>
+                    <h3 className="font-univers text-[13px] uppercase tracking-[0.14em] text-branco/70">{s.nome}</h3>
                     <span className="font-univers text-[12px] text-branco/35">{s.pecas.length}</span>
                   </div>
                   <div className="flex flex-wrap gap-x-4 gap-y-6">

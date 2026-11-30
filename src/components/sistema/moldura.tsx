@@ -64,7 +64,7 @@ export function Moldura({ children }: { children: React.ReactNode }) {
         </Link>
         <div className="hidden h-8 w-px bg-white/15 md:block" />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-neue-montreal-mono text-[10px] uppercase tracking-[0.14em] text-branco/40">
+          <p className="truncate font-neue-montreal-mono text-[11px] uppercase tracking-[0.1em] text-branco/65">
             {noLivro ? `Brand book · ${String(SECOES.indexOf(noLivro) + 1).padStart(2, "0")} ${noLivro.nome}${pag ? ` · p. ${pag.n} de ${PAGINAS.length}` : ""}` : "Etapa final · Téra Bradesco"}
           </p>
           <p className="truncate text-[15px] text-branco">{pag ? nomeDaPagina(pag.titulo) : onde}</p>
@@ -72,11 +72,11 @@ export function Moldura({ children }: { children: React.ReactNode }) {
         {noLivro && <span aria-hidden className="absolute bottom-[-1px] left-0 h-px bg-branco/70 transition-[width] duration-300" style={{ width: `${(pag ? Number(pag.n) : Number(noLivro.paginas[0]?.n ?? 1) - 1) / PAGINAS.length * 100}%` }} />}
         {proximo && (
           <Link href={`/processo#${proximo}`} className="hidden shrink-0 text-right sm:block">
-            <span className="block font-neue-montreal-mono text-[10px] uppercase tracking-[0.12em] text-branco/40">{MARCOS[proximo].nome} · {MARCOS[proximo].dia}</span>
+            <span className="block font-neue-montreal-mono text-[11px] uppercase tracking-[0.1em] text-branco/65">{MARCOS[proximo].nome} · {MARCOS[proximo].dia}</span>
             <span className="block font-neue-montreal-mono text-[11.5px] text-branco/75">{d === null ? "" : d === 0 ? "hoje · " : `em ${d} dia${d > 1 ? "s" : ""} · `}{por[proximo].pronto}/{por[proximo].total} prontas</span>
           </Link>
         )}
-        <button type="button" onClick={trocarNome} title="Trocar o nome" className="hidden shrink-0 items-center gap-1.5 font-neue-montreal-mono text-[11px] text-branco/50 hover:text-branco lg:flex">
+        <button type="button" onClick={trocarNome} title="Trocar o nome" className="hidden shrink-0 items-center gap-1.5 font-neue-montreal-mono text-[11px] text-branco/65 hover:text-branco lg:flex">
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: conexao === "erro" ? "#ef8a7a" : conexao === "salvo" ? "#8fd19e" : "#e2b860" }} />
           {conexao === "erro" ? "sem conexão" : conexao === "salvando" ? "salvando…" : conexao === "carregando" ? "carregando…" : "salvo"}{nome ? ` · ${nome}` : ""}
         </button>

@@ -30,11 +30,11 @@ const titulo = (c: number, peso = 400): React.CSSProperties => ({ fontFamily: MU
 const texto = (c: number, peso = 400): React.CSSProperties => ({ fontFamily: INDIVISIBLE, fontWeight: peso, fontSize: `calc(${c} * var(--u) / ${CAIXA.indivisible})`, lineHeight: 1.5 * CAIXA.indivisible });
 const rotulo = (c = 0.75): React.CSSProperties => ({ fontFamily: INDIVISIBLE, fontWeight: 500, fontSize: `calc(${c} * var(--u) / ${CAIXA.indivisible})`, letterSpacing: "0.1em", textTransform: "uppercase" });
 
-const apoio = "font-univers text-[11px] uppercase tracking-[0.24em]";
+const apoio = "font-univers text-[12px] uppercase tracking-[0.14em]";
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const Kit = () => <link rel="stylesheet" href={KIT} />;
 const Abrir = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noreferrer" className="font-univers text-[12px] uppercase tracking-[0.24em] text-branco/55 transition-colors hover:text-branco">{children} ↗</a>
+  <a href={href} target="_blank" rel="noreferrer" className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/55 transition-colors hover:text-branco">{children} ↗</a>
 );
 
 /* os três papéis, lado a lado */
@@ -96,7 +96,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           {PAPEIS.map((p, k) => (
             <Revela key={p.nome} atraso={k * 180}>
               <div className="flex h-full flex-col border-t border-white/15 pt-6">
-                <p className={`${apoio} text-branco/40`}>{p.papel}</p>
+                <p className={`${apoio} text-branco/65`}>{p.papel}</p>
                 <p className="mt-3 font-univers text-[26px] font-light md:text-[30px]">{p.nome}</p>
                 <div className="flex min-h-[120px] items-center overflow-hidden py-8 text-branco">{p.amostra}</div>
                 <p className="font-univers text-[15px] font-light leading-relaxed text-branco/60 [text-wrap:pretty]">{p.uso}</p>
@@ -146,7 +146,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           <Revela atraso={300}>
             <dl className="font-univers text-[15px] font-light leading-relaxed text-preto/70">
               {[["Diz", "o que a peça é: o título, o nome do artista, do espetáculo, da sala"], ["Caixa", "sempre alta, aberta em 2%"], ["Peso", "Regular até 3u de caixa-alta; acima disso, Light"], ["Entrelinha", "1½ da caixa-alta"]].map(([a, b]) => (
-                <div key={a} className="grid grid-cols-[100px_1fr] gap-4 border-t border-preto/10 py-3"><dt className="text-[11px] uppercase tracking-[0.22em] text-preto/45">{a}</dt><dd>{b}</dd></div>
+                <div key={a} className="grid grid-cols-[100px_1fr] gap-4 border-t border-preto/10 py-3"><dt className="text-[12px] uppercase tracking-[0.14em] text-preto/65">{a}</dt><dd>{b}</dd></div>
               ))}
             </dl>
           </Revela>
@@ -165,7 +165,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           <Revela atraso={300}>
             <dl className="font-univers text-[15px] font-light leading-relaxed text-preto/70">
               {[["Diz", "onde, quando e como: o serviço, as datas, os horários, os créditos"], ["Texto", "Regular, caixa alta e baixa, 1u; entrelinha 1½u"], ["Rótulo", "Medium, caixa-alta, ¾u, aberto em 10%"], ["Regra", "o rótulo é a pergunta, o texto a resposta: sem dois-pontos"]].map(([a, b]) => (
-                <div key={a} className="grid grid-cols-[100px_1fr] gap-4 border-t border-preto/10 py-3"><dt className="text-[11px] uppercase tracking-[0.22em] text-preto/45">{a}</dt><dd>{b}</dd></div>
+                <div key={a} className="grid grid-cols-[100px_1fr] gap-4 border-t border-preto/10 py-3"><dt className="text-[12px] uppercase tracking-[0.14em] text-preto/65">{a}</dt><dd>{b}</dd></div>
               ))}
             </dl>
           </Revela>
@@ -187,7 +187,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
                 <div className="grid grid-cols-[28px_1fr] gap-x-3">
                   <span className="font-univers text-[12px] text-preto/35">{v.n}</span>
                   <div>
-                    <p className="font-univers text-[17px] font-light text-preto">{v.nome}<span className="ml-3 text-[10.5px] uppercase tracking-[0.2em] text-preto/45">{v.medida}</span></p>
+                    <p className="font-univers text-[17px] font-light text-preto">{v.nome}<span className="ml-3 text-[10.5px] uppercase tracking-[0.14em] text-preto/65">{v.medida}</span></p>
                     <p className="mt-1 font-univers text-[13.5px] font-light leading-relaxed text-preto/60 [text-wrap:pretty]">{v.regra}</p>
                   </div>
                 </div>
@@ -204,7 +204,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
               <Revela key={nome} atraso={k * 200}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img loading="lazy" src={`/sistema/oficial/pecas/${img}`} alt={`Composição ${nome.toLowerCase()}`} className="mx-auto block w-full max-w-[460px]" />
-                <p className="mx-auto mt-6 max-w-[460px] font-univers text-[11px] uppercase tracking-[0.22em] text-branco/70">{nome}</p>
+                <p className="mx-auto mt-6 max-w-[460px] font-univers text-[12px] uppercase tracking-[0.14em] text-branco/70">{nome}</p>
                 <p className="mx-auto mt-2 max-w-[460px] font-univers text-[15px] font-light leading-relaxed text-branco/55">{s}</p>
               </Revela>
             ))}
