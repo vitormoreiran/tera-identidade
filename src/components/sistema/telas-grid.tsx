@@ -51,8 +51,8 @@ function Grupo({ pecas, alvo = 3.2 }: { pecas: Peca[]; alvo?: number }) {
 
 const REGRAS: [string, string, string][] = [
   ["Módulo", "u = H/6", "o traço do Téra; o lado menor da peça tem 54u (nas finas, a altura tem 18u)"],
-  ["Margem", "3u", "em volta de tudo; nada encosta nela, a não ser a imagem cheia"],
-  ["Campo", "6u", "a altura do Téra; os blocos começam e terminam nos campos"],
+  ["Margem", "3u", "em volta de tudo; só a imagem passa dela e sangra até a borda"],
+  ["Campo", "6u", "a altura do Téra e o quadrado da matriz; 8 no lado menor, contados da margem de baixo; a sobra fica em cima, com a imagem"],
   ["Vão", "3u", "entre a imagem, a logo, o título, o serviço e a régua"],
   ["Pé", "6u", "o serviço e a régua ficam a um campo inteiro do título"],
   ["Logo", "Téra de 6u · 12u", "6u nas peças com informação; 12u quando a logo é a peça"],

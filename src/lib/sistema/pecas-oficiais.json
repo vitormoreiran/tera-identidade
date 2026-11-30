@@ -4,7 +4,7 @@
   "c": "formatos",
   "g": "",
   "t": "9:16",
-  "s": "Stories e reels · u = 20,0 px",
+  "s": "Stories e reels · u = 20,0 px · 8 × 15 campos",
   "W": 1080,
   "H": 1920
  },
@@ -13,7 +13,7 @@
   "c": "formatos",
   "g": "",
   "t": "4:5",
-  "s": "Feed · u = 20,0 px",
+  "s": "Feed · u = 20,0 px · 8 × 10,3 campos",
   "W": 1080,
   "H": 1350
  },
@@ -22,7 +22,7 @@
   "c": "formatos",
   "g": "",
   "t": "1:1",
-  "s": "Quadrado · u = 20,0 px",
+  "s": "Quadrado · u = 20,0 px · 8 × 8 campos",
   "W": 1080,
   "H": 1080
  },
@@ -31,7 +31,7 @@
   "c": "formatos",
   "g": "",
   "t": "16:9",
-  "s": "Telão, vídeo, apresentação · u = 20,0 px",
+  "s": "Telão, vídeo, apresentação · u = 20,0 px · 15 × 8 campos",
   "W": 1920,
   "H": 1080
  },
@@ -40,7 +40,7 @@
   "c": "formatos",
   "g": "",
   "t": "32:17",
-  "s": "Tela 1 da Sala, 32 × 17 módulos de LED · u = 18,9 px",
+  "s": "Tela 1 da Sala, 32 × 17 módulos de LED · u = 18,9 px · 15,9 × 8 campos",
   "W": 1920,
   "H": 1020
  },
@@ -49,7 +49,7 @@
   "c": "formatos",
   "g": "",
   "t": "A · 1:√2",
-  "s": "Cartaz, A4 a A0 · u = 18,5 px",
+  "s": "Cartaz, A4 a A0 · u = 18,5 px · 8 × 11,7 campos",
   "W": 1000,
   "H": 1414
  },

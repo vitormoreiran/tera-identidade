@@ -105,7 +105,7 @@ export function TelaZonaSegura({ num, pagina }: { num: string; pagina: string })
       <div className="w-full max-w-[1200px]">
         <div className="flex flex-wrap items-start justify-center gap-10 md:gap-16">
           {[[`${COMP}zona-antes-stories-2.jpg`, "Antes · o pé na margem", "A logo, o título e o serviço desciam até a margem de 3u: no Reels, ficavam sob a legenda e os botões.", ""],
-            [`${PECAS}20-aplicacoes-digital-stories-2.jpg`, "Agora · a informação acima dos 35%", "O bloco termina a 65% da altura; a imagem continua por baixo da interface, e a informação fica numa faixa branca.", "medida"],
+            [`${PECAS}20-aplicacoes-digital-stories-2.jpg`, "Agora · a informação acima dos 35%", "O bloco termina a 65% da altura. A imagem sangra em cima, de ponta a ponta; o pé, onde a interface cobre, fica no branco.", "medida"],
             [`${PECAS}19-aplicacoes-digital-stories-1.jpg`, "Sobre a imagem", "A logo, o título e a data sobem juntos; o véu acompanha.", "medida"]].map(([src, nome, sobre, est], k) => (
             <Revela key={nome} atraso={k * 200} className="w-[min(28vw,260px)]">
               <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#111]">
@@ -119,7 +119,7 @@ export function TelaZonaSegura({ num, pagina }: { num: string; pagina: string })
             </Revela>
           ))}
         </div>
-        <Texto className="mt-12">Nas telas 9:16, a logo, o título e a data ficam fora dos 14% de cima e dos 35% de baixo, onde a interface do Reels cobre (nos Stories, 20%); dos lados, a margem de 3u. A imagem pode passar por baixo; a informação, não. As peças do grid já saem assim.</Texto>
+        <Texto className="mt-12">Nas telas 9:16, a logo, o título e a data ficam fora dos 14% de cima e dos 35% de baixo, onde a interface do Reels cobre (nos Stories, 20%); dos lados, a margem de 3u. A imagem pode passar por baixo da interface; a informação, não. As peças do grid já saem assim.</Texto>
       </div>
     </Tela>
   );
@@ -496,7 +496,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
         <Revela atraso={150}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <Celular><div className="absolute inset-x-0 top-1/2 aspect-[9/16] -translate-y-1/2"><img src={`${PECAS}20-aplicacoes-digital-stories-2.jpg`} alt="Story de evento" loading="lazy" className="h-full w-full object-cover" /><InterfaceStories /></div></Celular>
-          <Legenda nome="O story de evento" sobre="A peça do grid: a informação acima da caixa de resposta, a imagem por baixo dela." />
+          <Legenda nome="O story de evento" sobre="A peça do grid: a imagem em cima e a informação acima da caixa de resposta." />
         </Revela>
         <Revela atraso={300}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

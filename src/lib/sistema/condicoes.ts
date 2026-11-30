@@ -20,7 +20,7 @@ export const CONDICOES: Condicao[] = [
   { regra: "A área de proteção: 3u em volta", p: "10", estado: "medida", nota: "meia altura do Téra, o acento incluído" },
   { regra: "As reduções: Téra de 24 px (vertical) e 18 px (horizontal); 6 e 4,5 mm", p: "10", estado: "medida", nota: "abaixo disso o BRADESCO deixa de ser lido" },
   { regra: "As distâncias nas peças: margem 3u, vão 3u, pé 6u", p: "10", estado: "medida", nota: "as do grid (p. 21), cotadas numa peça 4:5" },
-  { regra: "A zona da interface nas telas 9:16: fora dos 14% de cima e dos 35% de baixo", p: "10", estado: "medida", nota: "as peças 9:16 do grid já saem assim: a informação sobe, a imagem passa por baixo" },
+  { regra: "A zona da interface nas telas 9:16: fora dos 14% de cima e dos 35% de baixo", p: "10", estado: "medida", nota: "as peças 9:16 do grid já saem assim: a informação sobe e o pé fica livre para a interface" },
   { regra: "O contraste sobre as cores da paleta", p: "13", estado: "medida", nota: "só a versão com 4,5:1 ou mais: preta no Branco Cal, no Cimento e no Ocre; branca no Subsolo, na Terra e no Corten" },
   { regra: "Sobre a imagem: o véu no pé (0 → 55 → 80%)", p: "13", estado: "medida", nota: "o do grid; a logo fica parada quando a imagem se move" },
   { regra: "Sobre a imagem clara: véu claro e logo preta", p: "13", estado: "proposta", nota: "não havia regra para imagem clara" },

@@ -53,25 +53,44 @@ const Rotulo = ({ children, escuro = false }: { children: React.ReactNode; escur
   <p className={`absolute left-6 top-7 z-10 font-univers text-[11px] uppercase tracking-[0.28em] md:left-12 md:top-10 ${escuro ? "text-preto/50" : "text-branco/50"}`}>{children}</p>
 );
 
-/* os formatos da matriz: a grade de cada um, com o mesmo quadrado */
-const FORMATOS: [string, number, number][] = [["Feed", 8, 8], ["Story", 9, 16], ["Cartaz", 8, 12], ["Web", 8, 5]];
-function Grade({ c, l }: { c: number; l: number }) {
+/* os formatos, no grid das peças (p. 21): o lado menor tem 54u; por dentro da margem
+   de 3u, campos de 6u, a altura do Téra (o quadrado da matriz). No lado menor cabem
+   sempre 8; os campos contam da margem de baixo, onde a peça é montada, e o que sobra
+   fica em cima, com a imagem. Na largura, a sobra se divide nos dois lados. É a mesma
+   conta do laboratório (comum/grid.js, campos). */
+const FORMATOS: [string, number, number][] = [["Story · 9:16", 1080, 1920], ["Feed · 4:5", 1080, 1350], ["Quadrado · 1:1", 1080, 1080],
+  ["Cartaz · A", 1000, 1414], ["Telão · 16:9", 1920, 1080], ["Tela 1 · 32:17", 1920, 1020]];
+function camposDe(W: number, H: number) {
+  const u = Math.min(W, H) / 54, m = 3 * u, c = 6 * u, iw = W - 2 * m, ih = H - 2 * m;
+  const nx = iw / c, ny = ih / c, dx = (iw - Math.floor(nx + 1e-6) * c) / 2;
+  const xs: number[] = [], ys: number[] = [];
+  for (let x = m + dx + (dx > 1 ? 0 : c); x < W - m - 1; x += c) xs.push(x);
+  for (let y = H - m - c; y > m + 1; y -= c) ys.push(y);
+  const casa = (v: number) => (Math.abs(v - Math.round(v)) < 0.02 ? String(Math.round(v)) : v.toFixed(1).replace(".", ","));
+  return { m, xs, ys, rotulo: `${casa(nx)} × ${casa(ny)}` };
+}
+function Grade({ W, H }: { W: number; H: number }) {
+  const { m, xs, ys } = camposDe(W, H);
   const fio = { stroke: "currentColor", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const };
   return (
-    <svg viewBox={`0 0 ${c} ${l}`} style={{ height: `calc(${l} * min(3vh, 1.8vw))` }} className="block w-auto overflow-visible">
-      {Array.from({ length: c - 1 }, (_, i) => <line key={`c${i}`} x1={i + 1} y1={0} x2={i + 1} y2={l} strokeOpacity={0.22} {...fio} />)}
-      {Array.from({ length: l - 1 }, (_, i) => <line key={`l${i}`} x1={0} y1={i + 1} x2={c} y2={i + 1} strokeOpacity={0.22} {...fio} />)}
-      <rect x={0} y={0} width={c} height={l} fill="none" strokeOpacity={0.7} {...fio} />
+    <svg viewBox={`0 0 ${W} ${H}`} style={{ height: `calc(${(H / 120).toFixed(2)} * min(2.3vh, 1.35vw))` }} className="block w-auto overflow-visible">
+      <rect x={0} y={0} width={W} height={H} fill="none" strokeOpacity={0.3} strokeDasharray="3 4" {...fio} />
+      {xs.map(x => <line key={`c${x}`} x1={x} y1={m} x2={x} y2={H - m} strokeOpacity={0.22} {...fio} />)}
+      {ys.map(y => <line key={`l${y}`} x1={m} y1={y} x2={W - m} y2={y} strokeOpacity={0.22} {...fio} />)}
+      <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m} fill="none" strokeOpacity={0.75} {...fio} />
     </svg>
   );
 }
 
 
 const BASE: Record<string, () => React.ReactNode> = {
-  /* a capa: a logo oficial feita de grãos, com a câmera de cinema (Pontos · areia) */
+  /* a capa: a logo oficial feita de grãos, de frente (Pontos · crescimento): cada
+     letra nasce do meio do traço até o contorno, com a câmera se aproximando.
+     Em screen, o preto do vídeo some e fica só a luz; por isso cabe inteiro
+     (contain) em qualquer tela, sem faixa. */
   "1": () => (
-    <Tela nome="A capa · Pontos, areia" cheia>
-      <VideoVisivel src={`${MO}pontos-areia-vertical_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-cover" />
+    <Tela nome="A capa · Pontos, crescimento" cheia>
+      <VideoVisivel src={`${MO}pontos-crescimento-vertical_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-contain mix-blend-screen" />
     </Tela>
   ),
   /* o sumário fica no PDF; na leitura, o índice é a navegação */
@@ -140,7 +159,7 @@ const BASE: Record<string, () => React.ReactNode> = {
       <Tela nome="A logo em movimento · o motion da logo" pagina="11" cheia>
         <MotionDaLogo className="h-[calc(100vh-72px)] w-full" />
       </Tela>
-      {[["pontos-areia", "Pontos · areia", "object-cover"], ["pontos-convergencia", "Pontos · convergência", "object-cover"],
+      {[["pontos-crescimento", "Pontos · crescimento", "object-cover"], ["pontos-areia", "Pontos · areia", "object-cover"], ["pontos-convergencia", "Pontos · convergência", "object-cover"],
         ["chapas", "Chapas", "object-contain"], ["materia", "Matéria", "object-contain"], ["aparecimento", "Aparecimento", "object-contain"]].map(([id, nome, ajuste]) => (
         <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="11" cheia>
           <VideoVisivel src={`${MO}${id}-vertical_16x9.mp4`} className={`h-[calc(100vh-72px)] w-full ${ajuste}`} />
@@ -174,9 +193,6 @@ const BASE: Record<string, () => React.ReactNode> = {
           <Cor k={2} nome="Luz" papel="Gradiente" fundo={LUZ_GRADIENT} escuro={false} />
         </div>
       </Tela>
-      <Tela rotulo="A luz em movimento" pagina="18" cheia>
-        <VideoVisivel src="/media/entrega2-capa-resonance.mp4" className="h-[calc(100vh-72px)] w-full object-cover" />
-      </Tela>
     </>
   ),
 
@@ -197,11 +213,12 @@ const BASE: Record<string, () => React.ReactNode> = {
       <Tela num="04" rotulo="Aplicação" pagina="20">
         <div className="flex w-full flex-col items-center">
           <Revela><p className={`${frase} text-center text-[34px] leading-[1.1] md:text-[56px]`}>O formato muda. A matriz não.</p></Revela>
+          <Revela atraso={150}><p className="mx-auto mt-6 max-w-[720px] text-center font-univers text-[15px] font-light leading-relaxed text-branco/55 [text-wrap:balance] md:text-[17px]">O quadrado da matriz é o campo de 6u, a altura do Téra. Por dentro da margem de 3u, o lado menor tem sempre 8 campos; o que sobra fica em cima, com a imagem.</p></Revela>
           <div className="mt-16 flex flex-wrap items-end justify-center gap-8 md:gap-14">
-            {FORMATOS.map(([nome, c, l], k) => (
-              <Revela key={nome} atraso={300 + k * 150}>
-                <Grade c={c} l={l} />
-                <p className="mt-4 font-univers text-[11px] uppercase tracking-[0.22em] text-branco/45">{nome} · {c} × {l}</p>
+            {FORMATOS.map(([nome, W, H], k) => (
+              <Revela key={nome} atraso={300 + k * 120}>
+                <Grade W={W} H={H} />
+                <p className="mt-4 font-univers text-[11px] uppercase tracking-[0.22em] text-branco/45">{nome} · {camposDe(W, H).rotulo}</p>
               </Revela>
             ))}
           </div>

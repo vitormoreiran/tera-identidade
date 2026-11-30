@@ -65,7 +65,7 @@ const MOVIMENTOS: [string, string, string][] = [
   ["Chapas", "5,4 s", "O nome cortado em chapas, em planos de profundidade, que se fecham no plano."],
   ["Matéria", "6,4 s", "A matéria nasce do escuro, em grãos, e converge no nome."],
   ["Aparecimento", "3,6 s", "Cada letra sobe da linha de base, na ordem da leitura, e assenta."],
-  ["Pontos", "5 s", "A logo feita de grãos, com câmera de cinema: areia e convergência. Para aberturas e telas grandes."],
+  ["Pontos", "5 s", "A logo feita de grãos, com câmera de cinema: crescimento, areia e convergência. Para aberturas e telas grandes."],
 ];
 export function TelaMovimentoFicha() {
   return (

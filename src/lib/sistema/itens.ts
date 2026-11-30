@@ -345,7 +345,7 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "15": "A Tera-VF, a fonte criada para o Téra, inteira: a construção, as versões e os caracteres. Aprovada na Entrega 2.",
   "16": "As famílias do sistema: Mundial, leve, nos títulos e no texto; Indivisible na informação.",
   "17": "Como compor: hierarquia, escala, entrelinha e o convívio do texto com a logo. Está por fazer; a referência em movimento são os estudos tipográficos.",
-  "18": "A paleta como foi apresentada: Matéria e Luz, a luz em movimento e a Cromática, que dá a cor de cada evento. Revisar para a fusão.",
+  "18": "A paleta como foi apresentada: Matéria e Luz e a Cromática, que dá a cor de cada evento. Revisar para a fusão.",
   "19": "Os códigos de cada cor: CMYK, RGB, HEX e Pantone.",
   "20": "A matriz da sala, aprovada na Entrega 2: o módulo de 48 cm, a parede de 32 × 17 e o ponto de perspectiva. A logo oficial é testada nessas regras.",
   "21": "O grid em cada formato, refeito com a logo oficial. A base é o grid do laboratório.",
