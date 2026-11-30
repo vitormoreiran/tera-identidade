@@ -52,7 +52,6 @@ export function TelaArquivosLogo() {
             ["Cores", "preta (sobre claro) e branca (sobre escuro e sobre a imagem)"],
             ["Nome", <Nome key="n">tera-bradesco_logo_vertical_preto.svg</Nome>],
             ["No pacote", "02_logo / vertical e horizontal / uma pasta por extensão"],
-            ["Origem", "os arquivos recebidos em 23/11/2026, sem alteração"],
           ]} />
         </Revela>
       </div>

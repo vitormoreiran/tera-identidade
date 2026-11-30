@@ -125,7 +125,6 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           </Revela>
           <div className="mt-12 flex flex-wrap items-center justify-center gap-10">
             <Abrir href={MANUAL_URL}>O manual da Tera-VF</Abrir>
-            <Abrir href="/manual/lab/index.html">Poster Lab</Abrir>
           </div>
         </div>
       </Tela>

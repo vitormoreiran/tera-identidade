@@ -11,7 +11,7 @@
 import Link from "next/link";
 import { Fragment } from "react";
 import { usePathname } from "next/navigation";
-import { MARCOS, ORDEM_MARCOS, SECOES, rotaSecao } from "@/lib/sistema/itens";
+import { LIVRO, MARCOS, ORDEM_MARCOS, SECOES, rotaSecao } from "@/lib/sistema/itens";
 import { diasAte, useAndamento, usePorMarco } from "./revisao";
 import { IndiceDaSecao, IndiceMovel, nomeDaPagina, useLugar } from "./indice";
 import { lugarDoLivro, rolarAte } from "./lugar";
@@ -36,15 +36,15 @@ export function Moldura({ children }: { children: React.ReactNode }) {
   const caminho = usePathname();
   const { conexao, nome, trocarNome, montado } = useAndamento();
   const por = usePorMarco();
-  const i = SECOES.findIndex(s => caminho === rotaSecao(s));
-  const atual = i >= 0 ? SECOES[i] : undefined;
-  const ant = i > 0 ? SECOES[i - 1] : undefined;
-  const prox = i >= 0 && i < SECOES.length - 1 ? SECOES[i + 1] : undefined;
+  const i = LIVRO.findIndex(s => caminho === rotaSecao(s));
+  const atual = i >= 0 ? LIVRO[i] : undefined;
+  const ant = i > 0 ? LIVRO[i - 1] : undefined;
+  const prox = i >= 0 && i < LIVRO.length - 1 ? LIVRO[i + 1] : undefined;
   const onde = atual ? atual.nome : caminho === "/processo" ? "O processo" : caminho === "/escopo" ? "O escopo" : caminho === "/historico" ? "O arquivo" : caminho === "/encontro" ? "A pauta do Encontro 1" : caminho === "/movimentos" ? "Os movimentos" : "Início";
   const proximo = montado ? ORDEM_MARCOS.find(m => diasAte(MARCOS[m].data) >= 0) : ORDEM_MARCOS[0];
   const d = montado && proximo ? diasAte(MARCOS[proximo].data) : null;
   const lugar = useLugar(caminho);
-  const noLivro = atual ? (SECOES.find(s => s.id === lugar.secao) ?? atual) : undefined;
+  const noLivro = atual ? (LIVRO.find(s => s.id === lugar.secao) ?? atual) : undefined;
   const pag = noLivro && lugar.pagina ? noLivro.paginas.find(p => p.n === lugar.pagina) : undefined;
 
   const item = (href: string, a: boolean, rotulo: string) => (
@@ -70,33 +70,35 @@ export function Moldura({ children }: { children: React.ReactNode }) {
           <p className="truncate text-[15px] text-branco">{pag ? nomeDaPagina(pag.titulo) : onde}</p>
         </div>
         {noLivro && <span aria-hidden className="absolute bottom-[-1px] left-0 h-px bg-branco/70 transition-[width] duration-300" style={{ width: `${(pag ? Number(pag.n) : Number(noLivro.paginas[0]?.n ?? 1) - 1) / PAGINAS.length * 100}%` }} />}
-        {proximo && (
+        {/* o próximo encontro e o salvamento são do processo: no livro, não aparecem */}
+        {proximo && !atual && (
           <Link href={`/processo#${proximo}`} className="hidden shrink-0 text-right sm:block">
             <span className="block font-neue-montreal-mono text-[11px] uppercase tracking-[0.1em] text-branco/65">{MARCOS[proximo].nome} · {MARCOS[proximo].dia}</span>
             <span className="block font-neue-montreal-mono text-[11.5px] text-branco/75">{d === null ? "" : d === 0 ? "hoje · " : `em ${d} dia${d > 1 ? "s" : ""} · `}{por[proximo].pronto}/{por[proximo].total} prontas</span>
           </Link>
         )}
-        <button type="button" onClick={trocarNome} title="Trocar o nome" className="hidden shrink-0 items-center gap-1.5 font-neue-montreal-mono text-[11px] text-branco/65 hover:text-branco lg:flex">
+        {!atual && <button type="button" onClick={trocarNome} title="Trocar o nome" className="hidden shrink-0 items-center gap-1.5 font-neue-montreal-mono text-[11px] text-branco/65 hover:text-branco lg:flex">
           <span className="h-1.5 w-1.5 rounded-full" style={{ background: conexao === "erro" ? "#ef8a7a" : conexao === "salvo" ? "#8fd19e" : "#e2b860" }} />
           {conexao === "erro" ? "sem conexão" : conexao === "salvando" ? "salvando…" : conexao === "carregando" ? "carregando…" : "salvo"}{nome ? ` · ${nome}` : ""}
-        </button>
+        </button>}
         <div className="flex shrink-0 items-center gap-1.5">
           {ant && <Link href={rotaSecao(ant)} title={ant.nome} className="rounded-full border border-white/15 px-3 py-1.5 text-[12.5px] text-branco/75 hover:border-white/45 hover:text-branco">←</Link>}
           {prox ? <Link href={rotaSecao(prox)} title={prox.nome} className="rounded-full bg-branco px-3 py-1.5 text-[12.5px] text-preto hover:bg-white/85">{prox.nome} →</Link>
                 : !atual ? <Link href={rotaSecao(SECOES[0])} className="rounded-full bg-branco px-3 py-1.5 text-[12.5px] text-preto hover:bg-white/85">Brand book →</Link>
-                : <Link href="/processo" className="rounded-full bg-branco px-3 py-1.5 text-[12.5px] text-preto hover:bg-white/85">Processo →</Link>}
+                : null}
         </div>
       </header>
 
       <aside data-rola className="fixed bottom-0 left-0 top-[72px] z-30 hidden w-[264px] overflow-y-auto border-r border-white/10 bg-preto px-4 py-8 lg:block">
         <nav aria-label="Navegação">
           {item("/", caminho === "/", "Início")}
-          {item("/encontro", caminho === "/encontro", "Encontro 1")}
-          {item("/movimentos", caminho === "/movimentos", "Movimentos")}
+          {/* no livro, o índice é só o livro; a pauta, os movimentos e o arquivo ficam no Início */}
+          {!atual && item("/encontro", caminho === "/encontro", "Encontro 1")}
+          {!atual && item("/movimentos", caminho === "/movimentos", "Movimentos")}
           {vao}
-          {SECOES.map(s => <Fragment key={s.id}>{item(rotaSecao(s), atual === s, CURTO[s.id] ?? s.nome)}{atual === s && <IndiceDaSecao s={s} />}</Fragment>)}
-          {vao}
-          {item("/historico", caminho === "/historico", "Arquivo")}
+          {LIVRO.map(s => <Fragment key={s.id}>{item(rotaSecao(s), atual === s, CURTO[s.id] ?? s.nome)}{atual === s && <IndiceDaSecao s={s} />}</Fragment>)}
+          {!atual && vao}
+          {!atual && item("/historico", caminho === "/historico", "Arquivo")}
         </nav>
       </aside>
 

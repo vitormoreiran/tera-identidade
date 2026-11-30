@@ -29,8 +29,10 @@ const comp = (id: string) => C.find(c => c.id === id)!;
 const Texto = ({ children, claro = false, className = "" }: { children: React.ReactNode; claro?: boolean; className?: string }) => (
   <p className={`mx-auto max-w-[720px] text-center font-univers text-[16px] font-light leading-relaxed [text-wrap:balance] md:text-[19px] ${claro ? "text-preto/60" : "text-branco/55"} ${className}`}>{children}</p>
 );
-/* o selo do estado: proposta ou pendente, para não se confundir com o aprovado */
-const Selo = ({ estado }: { estado: keyof typeof ESTADO_REGRA }) => (
+/* o selo do estado de uma regra (aprovada, medida, proposta, pendente). É coisa da
+   pauta do encontro: no livro, que é o brand book, não aparece. Só a TelaCondicoes,
+   que fica na pauta, o mostra (naPauta). */
+const Selo = ({ estado, naPauta = false }: { estado: keyof typeof ESTADO_REGRA; naPauta?: boolean }) => !naPauta ? null : (
   <span className="inline-flex items-center gap-2 whitespace-nowrap font-univers text-[11px] uppercase tracking-[0.14em]" style={{ color: ESTADO_REGRA[estado].cor }}>
     <span className="h-1.5 w-1.5 rounded-full" style={{ background: ESTADO_REGRA[estado].cor }} />{ESTADO_REGRA[estado].nome}
   </span>
@@ -104,8 +106,7 @@ export function TelaZonaSegura({ num, pagina }: { num: string; pagina: string })
     <Tela num={num} rotulo="A zona da interface · 9:16" pagina={pagina}>
       <div className="w-full max-w-[1200px]">
         <div className="flex flex-wrap items-start justify-center gap-10 md:gap-16">
-          {[[`${COMP}zona-antes-stories-2.jpg`, "Antes · o pé na margem", "A logo, o título e o serviço desciam até a margem de 3u: no Reels, ficavam sob a legenda e os botões.", ""],
-            [`${PECAS}20-aplicacoes-digital-stories-2.jpg`, "Agora · a informação acima dos 35%", "O bloco termina a 65% da altura. A imagem sangra em cima, de ponta a ponta; o pé, onde a interface cobre, fica no branco.", "medida"],
+          {[[`${PECAS}20-aplicacoes-digital-stories-2.jpg`, "A informação acima dos 35%", "O bloco termina a 65% da altura. A imagem sangra em cima, de ponta a ponta; o pé, onde a interface cobre, fica no branco.", "medida"],
             [`${PECAS}19-aplicacoes-digital-stories-1.jpg`, "Sobre a imagem", "A logo, o título e a data sobem juntos; o véu acompanha.", "medida"]].map(([src, nome, sobre, est], k) => (
             <Revela key={nome} atraso={k * 200} className="w-[min(28vw,260px)]">
               <div className="relative aspect-[9/16] w-full overflow-hidden bg-[#111]">
@@ -119,7 +120,7 @@ export function TelaZonaSegura({ num, pagina }: { num: string; pagina: string })
             </Revela>
           ))}
         </div>
-        <Texto className="mt-12">Nas telas 9:16, a logo, o título e a data ficam fora dos 14% de cima e dos 35% de baixo, onde a interface do Reels cobre (nos Stories, 20%); dos lados, a margem de 3u. A imagem pode passar por baixo da interface; a informação, não. As peças do grid já saem assim.</Texto>
+        <Texto className="mt-12">Nas telas 9:16, a logo, o título e a data ficam fora dos 14% de cima e dos 35% de baixo, onde a interface do Reels cobre (nos Stories, 20%); dos lados, a margem de 3u. A imagem pode passar por baixo da interface; a informação, não.</Texto>
       </div>
     </Tela>
   );
@@ -207,7 +208,7 @@ const CIRCUNSTANCIAS: { nome: string; regra: string; estado?: "proposta" | "pend
       <img src={`${PECAS}44-aplicacoes-institucional-regua-de-creditos.jpg`} alt="" loading="lazy" className="w-full" />
     </div>
   ) },
-  { nome: "Em movimento", regra: "A logo só se move pelos movimentos aprovados (p. 11), e todo movimento termina nela, parada e inteira.", desenho: () => (
+  { nome: "Em movimento", regra: "A logo só se move pelos movimentos da p. 11, e todo movimento termina nela, parada e inteira.", desenho: () => (
     <VideoVisivel src={`${MO}aparecimento-vertical_16x9.mp4`} className="absolute inset-0 h-full w-full bg-preto object-cover" />
   ) },
 ];
@@ -241,7 +242,7 @@ export function TelaCondicoes({ num, pagina }: { num?: string; pagina: string })
         <div className="mb-8 flex flex-wrap gap-x-8 gap-y-2">
           {(Object.keys(ESTADO_REGRA) as (keyof typeof ESTADO_REGRA)[]).map(e => (
             <span key={e} className="flex items-baseline gap-2">
-              <Selo estado={e} /><span className="font-univers text-[12px] text-branco/40">{CONDICOES.filter(c => c.estado === e).length}</span>
+              <Selo estado={e} naPauta /><span className="font-univers text-[12px] text-branco/40">{CONDICOES.filter(c => c.estado === e).length}</span>
             </span>
           ))}
         </div>
@@ -253,7 +254,7 @@ export function TelaCondicoes({ num, pagina }: { num?: string; pagina: string })
                   <span className="font-univers text-[12px] text-branco/40">p. {c.p}</span>
                   <span className="font-univers text-[15px] font-light leading-snug text-branco/85 md:text-[16px]">{c.regra}</span>
                   <span className="col-start-2 font-univers text-[13px] font-light leading-snug text-branco/50 md:col-start-auto">{c.nota}</span>
-                  <span className="col-start-2 md:col-start-auto md:text-right"><Selo estado={c.estado} /></span>
+                  <span className="col-start-2 md:col-start-auto md:text-right"><Selo estado={c.estado} naPauta /></span>
                 </div>
               </Revela>
             </li>
@@ -329,7 +330,7 @@ const Imagem = ({ c, altura }: { c: Comp; altura: string }) => (
 );
 
 const REGRAS_GRAFISMO: [string, string, string][] = [
-  ["De onde vêm", "a matriz da sala", "a grade de quadrados, a diagonal de 45° e a perspectiva de um ponto, aprovadas na Entrega 2"],
+  ["De onde vêm", "a matriz da sala", "a grade de quadrados, a diagonal de 45° e a perspectiva de um ponto"],
   ["O fio", "u/12", "a grade e a perspectiva em fio fino, de 20 a 35% de opacidade; a diagonal em u/5, inteira"],
   ["A grade", "campos de 6u", "por dentro da margem de 3u; na Tela 1, os 32 × 17 quadrados da parede"],
   ["A proteção", "3u", "o grafismo nunca entra na área de proteção: ali ele é recortado, em quadrados inteiros quando possível"],
@@ -355,7 +356,6 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
       </Tela>
       <Tela num="02" rotulo="Os grafismos · as regras" pagina="23">
         <div className="w-full max-w-[1180px]">
-          <div className="mb-6"><Selo estado="proposta" /></div>
           <div className="border-b border-white/10">
             {REGRAS_GRAFISMO.map(([o, m, r], k) => (
               <Revela key={o} atraso={k * 50}>
@@ -456,7 +456,6 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
                 </Revela>
               ))}
             </dl>
-            <p className="mt-6 font-univers text-[14px] font-light text-branco/50">Definido a partir da matriz aprovada. A especificação técnica do painel, quando vier, só confirma a resolução nativa.</p>
           </div>
         </Tela>
       </>

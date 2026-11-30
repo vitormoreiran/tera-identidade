@@ -6,12 +6,12 @@
    página #pN) e, dali em diante, o índice, as setas e os links da pauta só
    rolam até o lugar, sem recarregar nada. O endereço acompanha a seção que
    está na tela, para o cabeçalho, o índice e o link copiado apontarem para o
-   lugar certo. As páginas que ainda não existem são uma linha fina. */
+   lugar certo. O livro se lê como o brand book: sem datas, estados de aprovação
+   nem páginas por fazer (essas ficam na pauta do encontro e no processo). */
 
-import Link from "next/link";
 import { useEffect } from "react";
-import { SECOES, paginasDe, type Secao } from "@/lib/sistema/itens";
-import { Pendente, TelaDaPeca, TelaDeSecao, useEncaixe } from "./leitura";
+import { LIVRO, paginasDe, type Secao } from "@/lib/sistema/itens";
+import { TelaDaPeca, TelaDeSecao, useEncaixe } from "./leitura";
 import { TELAS } from "./telas-livro";
 import { lugarDoLivro, rolarAte } from "./lugar";
 
@@ -31,7 +31,8 @@ function SecaoCorpo({ s, k }: { s: Secao; k: number }) {
             {entregues.map(i => <TelaDaPeca key={i.id} i={i} rotulo={`${p.titulo} · ${i.titulo}`} pagina={p.n} />)}
           </div>
         );
-        return <div key={p.n} id={`p${p.n}`} data-pagina={p.n}><Pendente p={p} /></div>;
+        // a página que ainda não existe não aparece: o livro é lido como o brand book pronto
+        return null;
       })}
     </div>
   );
@@ -69,10 +70,7 @@ export function SecaoView({ id }: { id: string }) {
 
   return (
     <main>
-      {SECOES.map((s, k) => <SecaoCorpo key={s.id} s={s} k={k} />)}
-      <div className="flex justify-end bg-preto px-6 py-16 md:px-10">
-        <Link href="/escopo" className="font-univers text-[13px] uppercase tracking-[0.24em] text-branco/60 hover:text-branco">O escopo →</Link>
-      </div>
+      {LIVRO.map((s, k) => <SecaoCorpo key={s.id} s={s} k={k} />)}
     </main>
   );
 }

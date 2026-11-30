@@ -92,7 +92,8 @@ export type PaginaBB = {
   referencia?: Item[];        // como foi apresentado, recolhido
   tarefas?: Tarefa[];
 };
-export type Secao = { id: string; nome: string; sobre: string; paginas: PaginaBB[] };
+// foraDoLivro: a seção ainda não tem nenhuma página pronta e não aparece na leitura do brand book
+export type Secao = { id: string; nome: string; sobre: string; paginas: PaginaBB[]; foraDoLivro?: boolean };
 
 const t = (id: string, titulo: string, marco: Marco, sobre?: string): Tarefa => ({ id, titulo, marco, sobre });
 
@@ -247,13 +248,16 @@ export const SECOES: Secao[] = [
     ],
   },
   {
-    id: "fechamento", nome: "Fechamento",
+    id: "fechamento", nome: "Fechamento", foraDoLivro: true, // entra no livro quando a p. 30 existir
     sobre: "A última página do livro e o pacote de arquivos, na estrutura aprovada em 24/11.",
     paginas: [
       { n: "30", titulo: "Arquivos e créditos", tarefas: [t("t-creditos", "A página de arquivos e créditos", "final")] },
     ],
   },
 ];
+
+/* o livro como se lê: as seções que já têm página pronta */
+export const LIVRO: Secao[] = SECOES.filter(s => !s.foraDoLivro);
 
 /* as tarefas que não são de uma página: o livro inteiro e o pacote */
 export const TAREFAS_GERAIS: Tarefa[] = [
