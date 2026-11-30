@@ -11,8 +11,9 @@ import { VideoVisivel } from "./linha";
 import { MotionDaLogo } from "./motion-da-logo";
 import { TELAS_LOGO, TelaModulo } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
+import { FiguraDiagonal, FiguraPerspectiva, FiguraTela } from "./telas-matriz";
 import { TELAS_TIPO } from "./telas-tipo";
-import { TELAS_APLICACAO, TelaCircunstancias, TelaCondicoes, TelaContraste, TelaDistancias, TelaZonaSegura } from "./telas-aplicacao";
+import { TELAS_APLICACAO, TelaCircunstancias, TelaContraste, TelaDistancias, TelaZonaSegura } from "./telas-aplicacao";
 import { TelaArquivosLogo, TelaCodigos, TelaImagemFicha, TelaMovimentoFicha } from "./telas-diretrizes";
 import { POSSIBILIDADE_PALETTE, POSSIBILIDADE_GRADIENT, LUZ_GRADIENT } from "@/components/deck/blocos";
 
@@ -204,13 +205,16 @@ const BASE: Record<string, () => React.ReactNode> = {
       <Afirmacao num="01" rotulo="Onde ela está" pagina="20" base="A tela de fundo · 32 × 17 quadrados de 48 cm">
         Toda superfície da sala<Q />é uma grade de quadrados.
       </Afirmacao>
-      <Afirmacao num="02" rotulo="Como ela é vista" pagina="20" base="As quatro arestas encontram o ponto dentro da tela">
+      <FiguraTela num="02" />
+      <Afirmacao num="03" rotulo="Como ela é vista" pagina="20" base="As quatro arestas encontram o ponto dentro da tela">
         A sala inteira converge<Q />para <Sub>um ponto</Sub>.
       </Afirmacao>
-      <Afirmacao num="03" rotulo="O que a diagonal faz" pagina="20" base="Cada cruzamento com a diagonal é uma profundidade">
+      <FiguraPerspectiva num="04" />
+      <Afirmacao num="05" rotulo="O que a diagonal faz" pagina="20" base="Cada cruzamento com a diagonal é uma profundidade">
         Numa grade 1:1, o 45°<Q />é o que dá profundidade.
       </Afirmacao>
-      <Tela num="04" rotulo="Aplicação" pagina="20">
+      <FiguraDiagonal num="06" />
+      <Tela num="07" rotulo="Aplicação" pagina="20">
         <div className="flex w-full flex-col items-center">
           <Revela><p className={`${frase} text-center text-[34px] leading-[1.1] md:text-[56px]`}>O formato muda. A matriz não.</p></Revela>
           <Revela atraso={150}><p className="mx-auto mt-6 max-w-[720px] text-center font-univers text-[15px] font-light leading-relaxed text-branco/55 [text-wrap:balance] md:text-[17px]">O quadrado da matriz é o campo de 6u, a altura do Téra. Por dentro da margem de 3u, o lado menor tem sempre 8 campos; o que sobra fica em cima, com a imagem.</p></Revela>
@@ -224,11 +228,11 @@ const BASE: Record<string, () => React.ReactNode> = {
           </div>
         </div>
       </Tela>
-      <Afirmacao num="05" rotulo="O fecho" pagina="20">
+      <Afirmacao num="08" rotulo="O fecho" pagina="20">
         O quadrado dá a regra.<Q />A diagonal dá a exceção.
       </Afirmacao>
-      <TelaModulo num="06" pagina="20" />
-      <Afirmacao num="07" rotulo="Do módulo à peça" pagina="20" base="Num post de 1080 px, u vale 20 px e o Téra tem 120 px · num cartaz de 1000 mm, 18,5 mm">
+      <TelaModulo num="09" pagina="20" />
+      <Afirmacao num="10" rotulo="Do módulo à peça" pagina="20" base="Num post de 1080 px, u vale 20 px e o Téra tem 120 px · num cartaz de 1000 mm, 18,5 mm">
         O lado menor de qualquer peça<Q />tem <Sub>54 módulos</Sub>.
       </Afirmacao>
     </>
@@ -237,7 +241,7 @@ const BASE: Record<string, () => React.ReactNode> = {
   /* Grafismos e imagem: a sala, como foi apresentada (sem logo) */
   "24": () => (
     <>
-    <Afirmacao rotulo="Direção de imagem" pagina="24" base="Da Entrega 1 · o caminho da Luz">
+    <Afirmacao rotulo="Direção de imagem" pagina="24">
       O sistema não escolhe a imagem:<Q />abre lugar para ela.
     </Afirmacao>
     <Tela rotulo="Direção de imagem · a sala" pagina="24">
@@ -258,5 +262,4 @@ export const TELAS: Record<string, () => React.ReactNode> = {
   /* as regras de aplicação: as distâncias, a zona da interface, o contraste, as circunstâncias e, no fim da logo, onde estamos */
   "10": () => <>{TELAS_LOGO["10"]()}<TelaDistancias num="04" pagina="10" /><TelaZonaSegura num="05" pagina="10" /></>,
   "13": () => <>{TELAS_LOGO["13"]()}<TelaContraste num="02" pagina="13" /><TelaCircunstancias num="03" pagina="13" /></>,
-  "14": () => <>{TELAS_LOGO["14"]()}<TelaCondicoes pagina="14" /></>,
 };
