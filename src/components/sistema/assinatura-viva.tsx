@@ -10,18 +10,21 @@
    Arrastar gira a câmera em volta do nome (no celular, só o arrasto
    horizontal: o vertical continua rolando a página); a roda rola a página;
    dois cliques fazem a entrada de novo. Sem WebGPU, entra o vídeo do mesmo
-   movimento. */
+   movimento. Em screen: o preto some e fica só a luz do nome. */
 
 import { useEffect, useRef, useState } from "react";
 
-const VIDEO = "/media/movimento-oficial/tera-bradesco_movimento_pontos-convergencia-vertical_16x9.mp4";
-// o cinema e a câmera do laboratório, no tratamento "Cinema", três quartos
+const VIDEO = "/media/movimento-oficial/tera-bradesco_movimento_pontos-fiadas-vertical_16x9.mp4";
+/* as Fiadas, de frente: o nome se monta pelas fiadas do módulo do Téra (H/6), que
+   chegam de profundidades diferentes e se fecham no plano, do centro para fora. A
+   câmera só se aproxima, numa lente fechada (12°), para a logo não deformar; o
+   cinema do laboratório, com a luz mais forte, porque em screen só a luz aparece */
 const AJUSTES = {
-  mov: "convergencia", ordem: "de-baixo", forca: 1, entrada: 3.6, pausa: 1.4, tamanho: 1,
-  luz: [-0.45, 0.55, 0.7], ambiente: 0.6 - 0.55 * 0.58, fundo: "preto", lente: 28, percurso: "dolly", mao: false,
-  abertura: 0.1, foco: "puxado", obturador: 1.5 / 30, contraluz: 0.9, brilho: 0.5, pelicula: 1,
+  mov: "fiadas", ordem: "do-centro", forca: 0.5, entrada: 3.2, pausa: 1.4, tamanho: 1,
+  luz: [-0.45, 0.55, 0.7], ambiente: 0.6 - 0.55 * 0.45, fundo: "preto", lente: 12, percurso: "aproxima", mao: false,
+  abertura: 0.1, foco: "puxado", obturador: 2 / 30, contraluz: 1.2, brilho: 0.9, pelicula: 1,
 };
-const ANGULO = { az: 24, el: 12 };
+const ANGULO = { az: 0, el: 0 };
 
 type Palco = { P: Record<string, unknown> & { az: number; el: number; dist: number; mira: number[] }; carregar: (d: unknown) => void; desenhar: (t: number) => void };
 
@@ -109,9 +112,9 @@ export function AssinaturaViva({ className = "" }: { className?: string }) {
   return (
     <div ref={caixa} className={`relative ${className}`}>
       <canvas ref={tela} aria-label="A assinatura Téra Bradesco em pontos, em 3D"
-              className={`block h-full w-full touch-pan-y transition-opacity duration-700 ${modo === "vivo" ? "cursor-grab opacity-100" : "opacity-0"}`} />
+              className={`block h-full w-full touch-pan-y mix-blend-screen transition-opacity duration-700 ${modo === "vivo" ? "cursor-grab opacity-100" : "opacity-0"}`} />
       {modo === "video" && (
-        <video src={VIDEO} autoPlay muted playsInline className="absolute inset-0 h-full w-full object-contain" />
+        <video src={VIDEO} autoPlay muted playsInline className="absolute inset-0 h-full w-full object-contain mix-blend-screen" />
       )}
     </div>
   );

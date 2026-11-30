@@ -20,7 +20,7 @@ const caminho = "font-univers text-[13px] uppercase tracking-[0.24em] text-branc
 function Entrada() {
   return (
     <Tela cheia>
-      <div className="flex h-[calc(100vh-72px)] w-full flex-col items-center justify-center bg-black">
+      <div className="flex h-[calc(100vh-72px)] w-full flex-col items-center justify-center">
         <AssinaturaViva className="h-[min(64vh,700px)] w-full" />
         <p className="mt-1 px-6 text-center font-univers text-[11px] uppercase tracking-[0.24em] text-branco/30">arraste para girar<span className="hidden md:inline"> · dois cliques, de novo</span></p>
         <nav aria-label="Caminhos" className="mt-10 flex flex-wrap items-baseline justify-center gap-x-10 gap-y-5">
