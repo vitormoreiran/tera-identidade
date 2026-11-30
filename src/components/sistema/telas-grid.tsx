@@ -5,6 +5,7 @@
    com os vetores oficiais e exportadas em imagem (pecas-oficiais.json);
    o grid só muda de assinatura: o u = H/6 da logo oficial é o mesmo. */
 
+import { useEffect, useRef, useState } from "react";
 import { Revela, Tela } from "./leitura";
 import PECAS from "@/lib/sistema/pecas-oficiais.json";
 
@@ -64,11 +65,82 @@ const REGRAS: [string, string, string][] = [
 
 const grupo = (c: string, g?: string) => P.filter(p => p.c === c && (g === undefined || p.g === g));
 
+/* a construção: o cartaz da série A montado passo a passo, com a medida de cada
+   passo em vermelho. As imagens saem do laboratório (comum/grid.js, construcao),
+   todas com a mesma moldura: uma vai sobre a outra e a peça se monta. Quando a
+   tela aparece, os passos andam sozinhos; um clique escolhe o passo e para. */
+const PASSOS: [string, string, string][] = [
+  ["O módulo", "54u", "O lado menor tem 54u. Num cartaz de 1000 mm, u vale 18,5 mm."],
+  ["A margem", "3u", "3u em volta de tudo."],
+  ["Os campos", "6u", "Campos de 6u, a altura do Téra: 8 no lado menor, contados da margem de baixo. A sobra fica em cima, com a imagem."],
+  ["A régua", "2u", "As marcas com 2u, apoiadas na margem de baixo, de margem a margem."],
+  ["O serviço", "3u", "A um vão (3u) da régua; texto de 1u, rótulos de ¾u."],
+  ["O título", "6u · 2u", "A um campo inteiro (6u) do serviço: é o pé. Caixa-alta de 2u, entrelinha de 3u."],
+  ["A logo", "3u · 6u", "A um vão (3u) do título, com o Téra de 6u: a altura de um campo."],
+  ["A imagem", "3u", "Fica com o que sobra: sangra até a borda e para a um vão (3u) da logo."],
+  ["A peça", "", "O grid sai; as medidas ficam."],
+];
+const PASSO = (i: number) => `/sistema/oficial/construcao/passo-${String(i + 1).padStart(2, "0")}.jpg`;
+
+export function TelaConstrucao({ num, pagina }: { num?: string; pagina: string }) {
+  const [k, setK] = useState(0);
+  const [solto, setSolto] = useState(true);
+  const [visivel, setVisivel] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisivel(e.isIntersecting), { threshold: 0.5 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!solto || !visivel || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // o último passo (a peça pronta) fica mais tempo antes de recomeçar
+    const t = setTimeout(() => setK(v => (v + 1) % PASSOS.length), k === PASSOS.length - 1 ? 4200 : 2400);
+    return () => clearTimeout(t);
+  }, [k, solto, visivel]);
+  const escolher = (i: number) => { setSolto(false); setK(i); };
+  return (
+    <Tela num={num} rotulo="A construção" pagina={pagina} claro>
+      <div ref={ref} className="grid w-full max-w-[1320px] items-center gap-10 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] md:gap-12">
+        {/* as imagens, uma sobre a outra: a do passo aparece por cima das de antes */}
+        <div className="relative mx-auto w-full max-w-[min(100%,calc((100vh-170px)*1428/1503))]" style={{ aspectRatio: "1428 / 1503" }}>
+          {PASSOS.map(([t], i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={t} src={PASSO(i)} alt={i === k ? `A construção, passo ${i + 1}: ${t}` : ""} aria-hidden={i !== k}
+              className={`absolute inset-0 h-full w-full mix-blend-multiply transition-opacity duration-500 ease-out motion-reduce:transition-none ${i === k ? "opacity-100" : "opacity-0"}`} />
+          ))}
+        </div>
+        <div>
+          <p className="mb-8 font-univers text-[17px] font-light leading-relaxed text-preto/70 [text-wrap:balance] md:text-[19px]">
+            Uma peça montada passo a passo: o módulo, a margem e os campos; depois as partes, de baixo para cima, cada uma a uma medida da anterior. A imagem fica com o que sobra.
+          </p>
+          <ol className="border-b border-preto/12">
+            {PASSOS.map(([t, m, s], i) => (
+              <li key={t} className="border-t border-preto/12">
+                <button type="button" onClick={() => escolher(i)} aria-current={i === k ? "step" : undefined}
+                  className="grid w-full grid-cols-[2.2em_1fr_auto] items-baseline gap-x-3 py-2.5 text-left font-univers">
+                  <span className={`text-[12px] tabular-nums ${i === k ? "text-[#e5352b]" : "text-preto/45"}`}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className={`text-[16px] md:text-[17px] ${i === k ? "text-preto" : "text-preto/55"}`}>{t}</span>
+                  <span className={`text-[12px] uppercase tracking-[0.14em] ${i === k ? "text-[#e5352b]" : "text-preto/45"}`}>{m}</span>
+                  {i === k && <span className="col-start-2 col-end-4 pt-1.5 text-[14px] font-light leading-snug text-preto/70 md:text-[15px]">{s}</span>}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </Tela>
+  );
+}
+
 export const TELAS_GRID: Record<string, () => React.ReactNode> = {
   /* 21 · o grid nos formatos */
   "21": () => (
     <>
-      <Tela num="01" rotulo="As regras" pagina="21">
+      <TelaConstrucao num="01" pagina="21" />
+      <Tela num="02" rotulo="As regras" pagina="21">
         <div className="w-full max-w-[1180px] border-b border-white/10">
           {REGRAS.map(([o, m, r], k) => (
             <Revela key={o} atraso={k * 50}>
@@ -81,7 +153,7 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
           ))}
         </div>
       </Tela>
-      <Tela num="02" rotulo="O grid nos formatos" pagina="21">
+      <Tela num="03" rotulo="O grid nos formatos" pagina="21">
         <div className="w-full max-w-[1400px]">
           <Revela><p className={`${frase} mb-14 text-center text-[28px] leading-[1.15] md:text-[44px]`}>Margem de 3u e, por dentro, campos de 6u: a altura do Téra.</p></Revela>
           <Grupo pecas={grupo("formatos")} alvo={4.2} />
