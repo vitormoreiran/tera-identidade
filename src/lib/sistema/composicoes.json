@@ -1,0 +1,96 @@
+[
+ {
+  "id": "tela1-grade-escuro",
+  "nome": "Tela 1 · a grade · escuro",
+  "sobre": "A parede de 32 × 17 quadrados, a logo no centro com o Téra de 12u; a grade recua em quadrados inteiros até a área de proteção.",
+  "W": 1920,
+  "H": 1020,
+  "a": "tera-bradesco_composicao_tela1-grade-escuro"
+ },
+ {
+  "id": "tela1-grade-claro",
+  "nome": "Tela 1 · a grade · claro",
+  "sobre": "A parede de 32 × 17 quadrados, a logo no centro com o Téra de 12u; a grade recua em quadrados inteiros até a área de proteção.",
+  "W": 1920,
+  "H": 1020,
+  "a": "tera-bradesco_composicao_tela1-grade-claro"
+ },
+ {
+  "id": "sala-16x9",
+  "nome": "A sala · a logo no ponto de fuga",
+  "sobre": "A sala vista de um ponto só: as arestas convergem para a parede do fundo, e a logo está nela, no centro da perspectiva.",
+  "W": 1920,
+  "H": 1080,
+  "a": "tera-bradesco_composicao_sala-16x9"
+ },
+ {
+  "id": "campos-9x16-escuro",
+  "nome": "9:16 · os campos · escuro",
+  "sobre": "A margem de 3u e os campos de 6u à vista; a logo começa num campo e termina antes dos 35% de baixo, onde fica a interface do Reels.",
+  "W": 1080,
+  "H": 1920,
+  "a": "tera-bradesco_composicao_campos-9x16-escuro"
+ },
+ {
+  "id": "campos-9x16-claro",
+  "nome": "9:16 · os campos · claro",
+  "sobre": "A margem de 3u e os campos de 6u à vista; a logo começa num campo e termina antes dos 35% de baixo, onde fica a interface do Reels.",
+  "W": 1080,
+  "H": 1920,
+  "a": "tera-bradesco_composicao_campos-9x16-claro"
+ },
+ {
+  "id": "diagonal-4x5",
+  "nome": "4:5 · a diagonal",
+  "sobre": "O 45° numa grade 1:1 é a profundidade: a diagonal atravessa os campos de canto a canto e para na área de proteção da logo.",
+  "W": 1080,
+  "H": 1350,
+  "a": "tera-bradesco_composicao_diagonal-4x5"
+ },
+ {
+  "id": "matriz-1x1",
+  "nome": "1:1 · a matriz 8 × 8",
+  "sobre": "O feed na matriz da Entrega 2: 8 × 8 e a diagonal. A logo no centro; a diagonal passa por trás e se interrompe na área de proteção.",
+  "W": 1080,
+  "H": 1080,
+  "a": "tera-bradesco_composicao_matriz-1x1"
+ },
+ {
+  "id": "kv-16x9",
+  "nome": "Key visual · a logo acesa na parede",
+  "sobre": "A sala em perspectiva e a Tela 1 acesa com a luz da paleta; a logo branca no ponto de fuga. A cor está na imagem, não na logo.",
+  "W": 1920,
+  "H": 1080,
+  "a": "tera-bradesco_composicao_kv-16x9"
+ },
+ {
+  "id": "sala-palco-16x9",
+  "nome": "A sala · o palco",
+  "sobre": "A sala em perspectiva com a parede do fundo vazia: o lugar do vídeo nos mockups.",
+  "W": 1920,
+  "H": 1080,
+  "palco": {
+   "x": 25,
+   "y": 26.38888888888889,
+   "w": 50,
+   "h": 47.22222222222222
+  },
+  "a": "tera-bradesco_composicao_sala-palco-16x9"
+ },
+ {
+  "id": "avatar-preto",
+  "nome": "Avatar · preto",
+  "sobre": "A vertical com 72% do diâmetro: o círculo faz a área de proteção.",
+  "W": 1080,
+  "H": 1080,
+  "a": "tera-bradesco_composicao_avatar-preto"
+ },
+ {
+  "id": "avatar-branco",
+  "nome": "Avatar · branco",
+  "sobre": "A vertical com 72% do diâmetro: o círculo faz a área de proteção.",
+  "W": 1080,
+  "H": 1080,
+  "a": "tera-bradesco_composicao_avatar-branco"
+ }
+]

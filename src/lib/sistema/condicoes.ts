@@ -1,0 +1,36 @@
+/* As condições de uso da logo oficial: cada regra, a página onde está e em
+   que estado: aprovada (veio do cliente ou já foi apresentada), medida (tirada
+   da logo oficial, para validar), proposta (desenhada agora, para validar) ou
+   pendente (depende de uma decisão ou de outra pessoa). Usada no livro (p. 14)
+   e na pauta do Encontro 1. Atualizada em 29/11/2026. */
+
+export type EstadoRegra = "aprovada" | "medida" | "proposta" | "pendente";
+export const ESTADO_REGRA: Record<EstadoRegra, { nome: string; cor: string }> = {
+  aprovada: { nome: "Aprovada", cor: "#8fd19e" },
+  medida: { nome: "Medida · validar", cor: "#9fc3e6" },
+  proposta: { nome: "Proposta · validar", cor: "#e2b860" },
+  pendente: { nome: "Pendente", cor: "#ef8a7a" },
+};
+export type Condicao = { regra: string; p: string; estado: EstadoRegra; nota: string };
+
+export const CONDICOES: Condicao[] = [
+  { regra: "A logo oficial e os arquivos", p: "7", estado: "aprovada", nota: "recebida em 23/11/2026; vertical e horizontal, preta e branca; nunca se redesenha" },
+  { regra: "A construção: u = H/6, o 1,5u, o acento", p: "8", estado: "medida", nota: "medida nos caminhos dos arquivos oficiais" },
+  { regra: "A cor: preta ou branca, nunca outra", p: "9", estado: "medida", nota: "a cor mora na imagem" },
+  { regra: "A área de proteção: 3u em volta", p: "10", estado: "medida", nota: "meia altura do Téra, o acento incluído" },
+  { regra: "As reduções: Téra de 24 px (vertical) e 18 px (horizontal); 6 e 4,5 mm", p: "10", estado: "medida", nota: "abaixo disso o BRADESCO deixa de ser lido" },
+  { regra: "As distâncias nas peças: margem 3u, vão 3u, pé 6u", p: "10", estado: "medida", nota: "as do grid (p. 21), cotadas numa peça 4:5" },
+  { regra: "A zona da interface nas telas 9:16: fora dos 14% de cima e dos 35% de baixo", p: "10", estado: "medida", nota: "as peças 9:16 do grid já saem assim: a informação sobe, a imagem passa por baixo" },
+  { regra: "O contraste sobre as cores da paleta", p: "13", estado: "medida", nota: "só a versão com 4,5:1 ou mais: preta no Branco Cal, no Cimento e no Ocre; branca no Subsolo, na Terra e no Corten" },
+  { regra: "Sobre a imagem: o véu no pé (0 → 55 → 80%)", p: "13", estado: "medida", nota: "o do grid; a logo fica parada quando a imagem se move" },
+  { regra: "Sobre a imagem clara: véu claro e logo preta", p: "13", estado: "proposta", nota: "não havia regra para imagem clara" },
+  { regra: "No avatar redondo: a vertical com 72% do diâmetro", p: "13", estado: "medida", nota: "a 110 px, o Téra tem 24 px, o mínimo; os arquivos estão no pacote" },
+  { regra: "Na Tela 1: 32:17, mestre em 7680 × 4080; o Téra de 12u tem 1,81 m", p: "26", estado: "proposta", nota: "240 px por quadrado (pitch de 2 mm); escala para a resolução nativa sem recompor" },
+  { regra: "Com a Casa Bradesco (3u) e com o Bradesco (1½ h)", p: "12", estado: "medida", nota: "confirmar com o Bradesco a orientação de naming rights" },
+  { regra: "Os usos incorretos: doze casos", p: "14", estado: "medida", nota: "cada um é a logo oficial com o erro aplicado só na tela" },
+  { regra: "A logo em movimento: só pelos movimentos aprovados, terminando na logo parada", p: "11", estado: "aprovada", nota: "os movimentos refeitos com os vetores oficiais" },
+  { regra: "Os grafismos com a logo: recortados na área de proteção", p: "23", estado: "proposta", nota: "fio de u/12, diagonal de u/5; a grade nos campos de 6u; a logo no ponto de fuga" },
+  { regra: "O key visual: a logo acesa na parede da sala", p: "25", estado: "proposta", nota: "em imagem e animado" },
+  { regra: "Os mockups em tela: painel 32K, OOH digital, 9:16 e 4:5", p: "26–29", estado: "proposta", nota: "com os vídeos; o OOH em 9:16 e 16:9, o 4:5 animado no pacote" },
+  { regra: "O Pantone de cada cor", p: "19", estado: "pendente", nota: "a definir" },
+];

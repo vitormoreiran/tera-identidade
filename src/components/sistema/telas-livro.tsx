@@ -12,6 +12,7 @@ import { MotionDaLogo } from "./motion-da-logo";
 import { TELAS_LOGO, TelaModulo } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
 import { TELAS_TIPO } from "./telas-tipo";
+import { TELAS_APLICACAO, TelaCircunstancias, TelaCondicoes, TelaContraste, TelaDistancias, TelaZonaSegura } from "./telas-aplicacao";
 import { TelaArquivosLogo, TelaCodigos, TelaImagemFicha, TelaMovimentoFicha } from "./telas-diretrizes";
 import { POSSIBILIDADE_PALETTE, POSSIBILIDADE_GRADIENT, LUZ_GRADIENT } from "@/components/deck/blocos";
 
@@ -234,5 +235,11 @@ const BASE: Record<string, () => React.ReactNode> = {
   ),
 };
 
-/* as telas de todas as páginas: as daqui, as da logo medida e as do grid */
-export const TELAS: Record<string, () => React.ReactNode> = { ...BASE, ...TELAS_LOGO, ...TELAS_TIPO, ...TELAS_GRID };
+/* as telas de todas as páginas: as daqui, as da logo medida, as do grid e as da aplicação */
+export const TELAS: Record<string, () => React.ReactNode> = {
+  ...BASE, ...TELAS_LOGO, ...TELAS_TIPO, ...TELAS_GRID, ...TELAS_APLICACAO,
+  /* as regras de aplicação: as distâncias, a zona da interface, o contraste, as circunstâncias e, no fim da logo, onde estamos */
+  "10": () => <>{TELAS_LOGO["10"]()}<TelaDistancias num="04" pagina="10" /><TelaZonaSegura num="05" pagina="10" /></>,
+  "13": () => <>{TELAS_LOGO["13"]()}<TelaContraste num="02" pagina="13" /><TelaCircunstancias num="03" pagina="13" /></>,
+  "14": () => <>{TELAS_LOGO["14"]()}<TelaCondicoes pagina="14" /></>,
+};

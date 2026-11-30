@@ -15,7 +15,7 @@ import { Revela, Tela } from "./leitura";
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MARCAS = "/sistema/oficial/marcas/";
 const SALA = "/sistema/oficial/sala.jpg";
-const COTA = "#e5352b";
+export const COTA = "#e5352b";
 const apoio = "font-univers text-[11px] uppercase tracking-[0.28em] md:text-[12px]";
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
@@ -30,7 +30,7 @@ const HORI = { w: 1920, h: 386, u: 47.18, y0: 100.83, y1: 383.91, a: 924.96, b0:
 
 /* ------------------------------------------------------------ as cotas */
 const TXT = { fontFamily: "var(--font-univers), Helvetica, Arial, sans-serif", fill: "currentColor" } as const;
-function CotaV({ x, y1, y2, rotulo, lado = "d", tam = 28 }: { x: number; y1: number; y2: number; rotulo: string; lado?: "d" | "e"; tam?: number }) {
+export function CotaV({ x, y1, y2, rotulo, lado = "d", tam = 28 }: { x: number; y1: number; y2: number; rotulo: string; lado?: "d" | "e"; tam?: number }) {
   const t = 9, dx = lado === "d" ? 18 : -18;
   return (
     <g stroke={COTA} strokeWidth={2} vectorEffect="non-scaling-stroke">
@@ -40,7 +40,7 @@ function CotaV({ x, y1, y2, rotulo, lado = "d", tam = 28 }: { x: number; y1: num
     </g>
   );
 }
-function CotaH({ y, x1, x2, rotulo, acima = true, tam = 28 }: { y: number; x1: number; x2: number; rotulo: string; acima?: boolean; tam?: number }) {
+export function CotaH({ y, x1, x2, rotulo, acima = true, tam = 28 }: { y: number; x1: number; x2: number; rotulo: string; acima?: boolean; tam?: number }) {
   const t = 9;
   return (
     <g stroke={COTA} strokeWidth={2}>
@@ -352,5 +352,18 @@ const ERROS: [string, () => React.ReactNode][] = [
   ["Não usar com pouco contraste", () => <div className="flex h-full w-full items-center justify-center bg-[#B8B5AF]">{IMG({}, "branco")}</div>],
   ["Não pôr sobre a imagem sem véu", () => (
     <div className="flex h-full w-full items-center justify-center bg-cover" style={{ backgroundImage: `url(${SALA})`, backgroundPosition: "70% 40%" }}>{IMG({}, "preto")}</div>
+  )],
+  ["Não cruzar o grafismo pela área de proteção", () => (
+    <div className="flex h-full w-full items-center justify-center" style={{ backgroundImage: "linear-gradient(#0003 1px, transparent 1px), linear-gradient(90deg, #0003 1px, transparent 1px)", backgroundSize: "12.5% 16.66%" }}>{IMG()}</div>
+  )],
+  ["Não cortar na borda", () => IMG({ transform: "translate(38%, 22%)" }, "preto", "86%")],
+  ["Não usar só o contorno", () => (
+    <svg viewBox="-40 -40 1160 746" style={{ width: "56%" }} aria-hidden>
+      <filter id="contorno"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d" /><feComposite in="d" in2="SourceAlpha" operator="out" /></filter>
+      <image href={`${LOGO}vertical_preto.svg`} width={1080} height={666} filter="url(#contorno)" />
+    </svg>
+  )],
+  ["Não repetir como padrão", () => (
+    <div className="grid h-full w-full grid-cols-4 place-items-center gap-1 p-3 opacity-70">{Array.from({ length: 12 }, (_, i) => <div key={i} className="flex w-full justify-center">{IMG({}, "preto", "80%")}</div>)}</div>
   )],
 ];

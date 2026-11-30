@@ -7,6 +7,7 @@
 import Link from "next/link";
 import { MARCOS, SECOES, rotaSecao } from "@/lib/sistema/itens";
 import { Revela, Tela, useEncaixe } from "./leitura";
+import { TelaCondicoes } from "./telas-aplicacao";
 
 type Ponto = { o: string; p: string; nota?: string };
 
@@ -35,7 +36,11 @@ const VALIDAR: Ponto[] = [
   { o: "A área de proteção de 3u e as reduções (24 e 18 px; 6 e 4,5 mm)", p: "10" },
   { o: "Os movimentos com os vetores oficiais, e os Pontos", p: "11" },
   { o: "O convívio com a Casa Bradesco (3u) e o Bradesco (1½ h)", p: "12" },
-  { o: "Os usos corretos e incorretos", p: "13" },
+  { o: "As distâncias nas peças e a zona da interface 9:16", p: "10", nota: "as peças 9:16 já corrigidas" },
+  { o: "O avatar dos perfis e os formatos do painel 32K e do OOH", p: "13, 26–27", nota: "proposta fechada" },
+  { o: "Os usos corretos e incorretos; o contraste sobre a paleta; as circunstâncias", p: "13–14" },
+  { o: "Os grafismos com a logo e o key visual", p: "23, 25", nota: "proposta" },
+  { o: "Os mockups em tela: 32K, OOH, 9:16 e 4:5", p: "26–29", nota: "proposta" },
   { o: "A tipografia: os três papéis, a hierarquia, a composição", p: "15–17" },
   { o: "Os códigos de cor; o Pantone", p: "19", nota: "o Pantone está a definir" },
   { o: "O grid das peças com a logo oficial: regras, formatos, composições, aplicações", p: "21–22" },
@@ -43,10 +48,10 @@ const VALIDAR: Ponto[] = [
 ];
 
 const VEM: { marco: "e2" | "final"; itens: string[] }[] = [
-  { marco: "e2", itens: ["Os grafismos (p. 23)", "O key visual (p. 25)", "Os mockups animados: painel 32K, OOH digital, 9:16 e 4:5 (p. 26–29)", "A paleta revista para a fusão", "O brand book completo, em rascunho"] },
+  { marco: "e2", itens: ["Os grafismos e o key visual fechados (p. 23, 25)", "Os mockups fotográficos do painel 32K e do OOH (p. 26–27)", "A paleta revista para a fusão", "O brand book completo, em rascunho"] },
   { marco: "final", itens: ["O brand book em PDF, para tela e impressão", "O pacote: logo, layouts, mockups, movimento, tipografia, paleta, assets", "Arquivos e créditos (p. 30)", "O handoff"] },
 ];
-const DEPENDE = ["A especificação do painel 32K, do cliente", "O termo de uso da Tera-VF", "As licenças da Mundial e da Indivisible (Adobe Fonts)"];
+const DEPENDE = ["A especificação do painel 32K, do cliente, só para confirmar a resolução nativa", "A orientação de naming rights com o Bradesco", "O termo de uso da Tera-VF", "As licenças da Mundial e da Indivisible (Adobe Fonts)"];
 
 function Lista({ pontos }: { pontos: Ponto[] }) {
   return (
@@ -86,7 +91,8 @@ export function EncontroView() {
       <Tela num="02" rotulo="O que a logo oficial muda · para validar">
         <div className="w-full max-w-[1100px]"><Lista pontos={VALIDAR} /></div>
       </Tela>
-      <Tela num="03" rotulo="O que vem">
+      <TelaCondicoes num="03" pagina="" />
+      <Tela num="04" rotulo="O que vem">
         <div className="grid w-full max-w-[1240px] gap-14 md:grid-cols-3 md:gap-10">
           {VEM.map((v, k) => (
             <Revela key={v.marco} atraso={k * 180}>

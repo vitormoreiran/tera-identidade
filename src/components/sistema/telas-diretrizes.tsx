@@ -86,7 +86,7 @@ export function TelaMovimentoFicha() {
           <Ficha linhas={[
             ["Uso", "abrir e fechar vídeos, vinhetas e sequências; telas em repouso; redes. O movimento termina sempre na logo parada, inteira"],
             ["Versões", "Chapas, Matéria e Aparecimento na vertical e na horizontal; Pontos na vertical"],
-            ["Formatos", "16:9 (1920 × 1080), 9:16 (1080 × 1920) e 1:1 (1080 × 1080); Pontos em 16:9"],
+            ["Formatos", "16:9 (1920 × 1080), 9:16 (1080 × 1920), 4:5 (1080 × 1350) e 1:1 (1080 × 1080); Pontos em 16:9"],
             ["Arquivo", "MP4, H.264, 30 quadros por segundo, sem som"],
             ["Nome", <Nome key="n">tera-bradesco_movimento_chapas-vertical_16x9.mp4</Nome>],
             ["No pacote", "05_movimento"],
