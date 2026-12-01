@@ -32,5 +32,4 @@ export const CONDICOES: Condicao[] = [
   { regra: "Os grafismos com a logo: recortados na área de proteção", p: "23", estado: "proposta", nota: "fio de u/12, diagonal de u/5; a grade nos campos de 6u; a logo no ponto de fuga" },
   { regra: "O key visual: a logo acesa na parede da sala", p: "25", estado: "proposta", nota: "em imagem e animado" },
   { regra: "Os mockups em tela: painel 32K, OOH digital, 9:16 e 4:5", p: "26–29", estado: "proposta", nota: "com os vídeos; o OOH em 9:16 e 16:9, o 4:5 animado no pacote" },
-  { regra: "O Pantone de cada cor", p: "17", estado: "pendente", nota: "a definir" },
 ];

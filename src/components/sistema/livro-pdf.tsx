@@ -380,17 +380,16 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   "17": () => (
     <Pagina n="17">
       <div style={{ borderBottom: FIO }}>
-        <div className="grid" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr 1fr", columnGap: 20, padding: "0 0 12px" }}>
-          {["", "Cor", "HEX", "RGB", "CMYK", "Pantone"].map(h => <span key={h} style={{ ...rotuloEstilo(12), opacity: 0.55 }}>{h}</span>)}
+        <div className="grid" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr", columnGap: 20, padding: "0 0 12px" }}>
+          {["", "Cor", "HEX", "RGB", "CMYK"].map(h => <span key={h} style={{ ...rotuloEstilo(12), opacity: 0.55 }}>{h}</span>)}
         </div>
         {[...POSSIBILIDADE_PALETTE.map(c => [c.hex, `${c.name} · ${c.role.toLowerCase()}`, c.hex, c.rgb, c.cmyk]), ...LUZES.map(([nome, hex, rgb, cmyk]) => [hex, `${nome} · luz`, hex, rgb, cmyk])].map(([cor, nome, hex, rgb, cmyk]) => (
-          <div key={nome} className="grid items-center" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr 1fr", columnGap: 20, borderTop: FIO, padding: "11px 0" }}>
+          <div key={nome} className="grid items-center" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr", columnGap: 20, borderTop: FIO, padding: "11px 0" }}>
             <span style={{ width: 30, height: 30, background: cor, outline: "1px solid rgba(247,247,245,.2)" }} />
             <span style={{ fontSize: 19 }}>{nome}</span>
             <span style={{ fontSize: 19, fontWeight: 300 }}>{hex}</span>
             <span style={{ fontSize: 19, fontWeight: 300 }}>{rgb}</span>
             <span style={{ fontSize: 19, fontWeight: 300 }}>{cmyk}</span>
-            <span style={{ fontSize: 19, fontWeight: 300, opacity: 0.5 }}>a definir</span>
           </div>
         ))}
       </div>

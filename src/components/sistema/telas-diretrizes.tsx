@@ -86,7 +86,7 @@ export function TelaMovimentoFicha() {
   );
 }
 
-/* 19 · os códigos de cada cor (os apresentados na Entrega 1; o Pantone está por definir) */
+/* 17 · os códigos de cada cor: HEX, RGB e CMYK */
 export function TelaCodigos() {
   return (
     <>
@@ -94,14 +94,14 @@ export function TelaCodigos() {
         <div className="w-full max-w-[1240px]">
           <Revela>
             <div className="border-b border-preto/10">
-              <div className={`grid grid-cols-[1.4fr_repeat(3,1fr)] gap-4 pb-3 ${apoio} text-preto/65 md:grid-cols-[56px_1.4fr_repeat(4,1fr)]`}>
-                <span className="hidden md:block" /><span>Cor</span><span>HEX</span><span>RGB</span><span>CMYK</span><span className="hidden md:block">Pantone</span>
+              <div className={`grid grid-cols-[1.4fr_repeat(3,1fr)] gap-4 pb-3 ${apoio} text-preto/65 md:grid-cols-[56px_1.4fr_repeat(3,1fr)]`}>
+                <span className="hidden md:block" /><span>Cor</span><span>HEX</span><span>RGB</span><span>CMYK</span>
               </div>
               {[...POSSIBILIDADE_PALETTE.map(c => [c.name, c.role, c.hex, c.rgb, c.cmyk]), ...LUZES.map(([nome, hex, rgb, cmyk]) => [nome, "Luz", hex, rgb, cmyk])].map(([nome, papel, hex, rgb, cmyk]) => (
-                <div key={nome} className="grid grid-cols-[1.4fr_repeat(3,1fr)] items-center gap-4 border-t border-preto/10 py-3 font-univers text-[14px] font-light text-preto/80 md:grid-cols-[56px_1.4fr_repeat(4,1fr)] md:text-[15px]">
+                <div key={nome} className="grid grid-cols-[1.4fr_repeat(3,1fr)] items-center gap-4 border-t border-preto/10 py-3 font-univers text-[14px] font-light text-preto/80 md:grid-cols-[56px_1.4fr_repeat(3,1fr)] md:text-[15px]">
                   <span className="hidden h-9 w-9 border border-preto/10 md:block" style={{ background: hex }} />
                   <span>{nome}<span className="ml-2 text-[11px] uppercase tracking-[0.14em] text-preto/65">{papel}</span></span>
-                  <span>{hex}</span><span>{rgb}</span><span>{cmyk}</span><span className="hidden text-preto/50 md:block">a definir</span>
+                  <span>{hex}</span><span>{rgb}</span><span>{cmyk}</span>
                 </div>
               ))}
             </div>

@@ -183,7 +183,7 @@ export const SECOES: Secao[] = [
           ferr("tool-cromatica", "Cromática · a cor de cada evento", "/laboratorio/#cromatica"),
         ],
         tarefas: [t("t-paleta", "A paleta revista para a fusão", "e1")] },
-      { n: "17", titulo: "Os códigos", tarefas: [t("t-codigos", "CMYK, RGB, HEX e Pantone de cada cor", "e1")] },
+      { n: "17", titulo: "Os códigos", tarefas: [t("t-codigos", "CMYK, RGB e HEX de cada cor", "e1")] },
     ],
   },
   {
@@ -348,7 +348,7 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "14": "As famílias do sistema: Mundial, leve, nos títulos e no texto; Indivisible na informação.",
   "15": "Como compor: hierarquia, escala, entrelinha e o convívio do texto com a logo. Está por fazer; a referência em movimento são os estudos tipográficos.",
   "16": "A paleta como foi apresentada: Matéria e Luz e a Cromática, que dá a cor de cada evento. Revisar para a fusão.",
-  "17": "Os códigos de cada cor: CMYK, RGB, HEX e Pantone.",
+  "17": "Os códigos de cada cor: HEX, RGB e CMYK.",
   "18": "A matriz da sala, aprovada na Entrega 2: o módulo de 48 cm, a parede de 32 × 17 e o ponto de perspectiva. A logo oficial é testada nessas regras.",
   "19": "A construção de uma peça, passo a passo: o módulo, a margem e os campos; a régua, o serviço, o título, a logo e a imagem, cada um a uma medida do anterior.",
   "20": "As regras do grid: o módulo, a margem, o campo, o vão, o pé, a logo, o título, o texto, a régua e a cor.",
