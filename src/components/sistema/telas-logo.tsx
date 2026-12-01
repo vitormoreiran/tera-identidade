@@ -94,12 +94,12 @@ export function TelaModulo({ num, pagina, rotulo = "O módulo" }: { num?: string
 /* ----------------------------------------------------------- as páginas */
 export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
   /* 8 · a construção */
-  "8": () => {
+  "6": () => {
     const v = VERT;
     return (
       <>
-        <TelaModulo num="01" pagina="8" />
-        <Tela num="02" rotulo="As medidas · vertical" pagina="8" claro>
+        <TelaModulo num="01" pagina="6" />
+        <Tela num="02" rotulo="As medidas · vertical" pagina="6" claro>
           <div className="w-full max-w-[1000px]">
             <Revela>
               <Desenho versao="vertical" folga={[30, 250, 40, 40]} className="text-preto">
@@ -115,7 +115,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
             <Base>Letras de 4,3u (o T, 4,75u), a 0,65u uma da outra. O acento a 0,65u do Téra; o BRADESCO a 1,5u, da haste do T à borda do A.</Base>
           </div>
         </Tela>
-        <Tela num="03" rotulo="O acento" pagina="8" claro>
+        <Tela num="03" rotulo="O acento" pagina="6" claro>
           <div className="w-full max-w-[1200px]">
             <div className="grid items-end gap-12 md:grid-cols-2 md:gap-16">
               <Revela>
@@ -140,9 +140,9 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
   },
 
   /* 9 · versões e cores: as quatro e a logo sobre a imagem */
-  "9": () => (
+  "7": () => (
     <>
-      <Tela rotulo="Versões" pagina="9" cheia>
+      <Tela rotulo="Versões" pagina="7" cheia>
         <div className="grid h-[calc(100vh-72px)] w-full grid-cols-2 grid-rows-2">
           {[["horizontal_branco", "bg-preto", "w-[64%]"], ["horizontal_preto", "bg-branco", "w-[64%]"], ["vertical_preto", "bg-branco", "w-[36%]"], ["vertical_branco", "bg-preto", "w-[36%]"]].map(([f, bg, w], k) => (
             <div key={f} className={`flex items-center justify-center ${bg}`}>
@@ -152,14 +152,14 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
           ))}
         </div>
       </Tela>
-      <Tela rotulo="Sobre a imagem" pagina="9" cheia>
+      <Tela rotulo="Sobre a imagem" pagina="7" cheia>
         <div className="relative flex h-[calc(100vh-72px)] w-full items-center justify-center bg-cover bg-center" style={{ backgroundImage: `url(${SALA})` }}>
           <div className="absolute inset-0 bg-preto/45" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <Revela className="relative flex w-full justify-center"><img loading="lazy" src={`${LOGO}vertical_branco.svg`} alt="Téra Bradesco, branca, sobre a imagem" className="w-[34%] max-w-[520px]" /></Revela>
         </div>
       </Tela>
-      <Tela rotulo="A cor" pagina="9">
+      <Tela rotulo="A cor" pagina="7">
         <div className="mx-auto max-w-[1100px] text-center">
           <Revela><p className={`${frase} text-[34px] leading-[1.14] md:text-[62px]`}>Preta ou branca.<br className="hidden md:block" /> A cor mora na imagem, nunca na logo.</p></Revela>
           <Revela atraso={400}><p className={`${apoio} mt-12 text-branco/65`}>Preta sobre fundo claro · branca sobre fundo escuro e sobre a imagem, com véu</p></Revela>
@@ -169,11 +169,11 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
   ),
 
   /* 10 · área de proteção e reduções */
-  "10": () => {
+  "8": () => {
     const pv = 3 * VERT.u, ph = 3 * HORI.u;
     return (
       <>
-        <Tela num="01" rotulo="Área de proteção · vertical" pagina="10" claro>
+        <Tela num="01" rotulo="Área de proteção · vertical" pagina="8" claro>
           <div className="w-full max-w-[820px]">
             <Revela>
               <Desenho versao="vertical" folga={[pv + 40, pv + 40, pv + 40, pv + 110]} className="text-preto">
@@ -187,7 +187,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
             <Base>3u em volta, o acento incluído: meia altura do Téra. Nada entra nessa área; é o mesmo vão das peças.</Base>
           </div>
         </Tela>
-        <Tela num="02" rotulo="Área de proteção · horizontal" pagina="10" claro>
+        <Tela num="02" rotulo="Área de proteção · horizontal" pagina="8" claro>
           <div className="w-full max-w-[1200px]">
             <Revela>
               <Desenho versao="horizontal" folga={[ph + 40, ph + 40, ph + 110, ph + 110]} className="text-preto">
@@ -201,7 +201,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
             <Base>Na horizontal, a mesma regra: 3u do Téra dela em volta.</Base>
           </div>
         </Tela>
-        <Tela num="03" rotulo="Reduções" pagina="10" claro>
+        <Tela num="03" rotulo="Reduções" pagina="8" claro>
           <div className="w-full max-w-[1100px]">
             {([["vertical", [96, 48, 24], 666 / 330.52], ["horizontal", [72, 36, 18], 386 / 283.08]] as [string, number[], number][]).map(([v, alturas, k], j) => (
               <Revela key={v} atraso={j * 250}>
@@ -224,12 +224,12 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
   },
 
   /* 12 · com as outras marcas */
-  "12": () => {
+  "10": () => {
     const v = VERT, kC = (v.y1 - v.y0) / 276.843, wC = 693 * kC, xC = v.w + 3 * v.u;
     const kB = v.h / 183.263, wB = 216.632 * kB, gB = 1.5 * 43.52 * kB, xB = v.w + gB;
     return (
       <>
-        <Tela num="01" rotulo="Com a Casa Bradesco" pagina="12" claro>
+        <Tela num="01" rotulo="Com a Casa Bradesco" pagina="10" claro>
           <div className="w-full max-w-[1300px]">
             <Revela>
               <svg viewBox={`-40 -60 ${xC + wC + 80} ${v.h + 120}`} className="block h-auto w-full" role="img" aria-label="Téra Bradesco ao lado da Casa Bradesco">
@@ -243,7 +243,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
             <Base>A Casa ao lado, na altura do Téra e na faixa dele, a 3u: a área de proteção da logo.</Base>
           </div>
         </Tela>
-        <Tela num="02" rotulo="Com o Bradesco" pagina="12" claro>
+        <Tela num="02" rotulo="Com o Bradesco" pagina="10" claro>
           <div className="w-full max-w-[1200px]">
             <Revela>
               <svg viewBox={`-40 -40 ${xB + wB + 80} ${v.h + 140}`} className="block h-auto w-full" role="img" aria-label="Téra Bradesco ao lado do Bradesco">
@@ -256,7 +256,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
             <Base>O Bradesco na mesma altura da logo, pela base, a 1½ h, a distância do brandbook do banco (p. 14).</Base>
           </div>
         </Tela>
-        <Tela num="03" rotulo="As três juntas, não" pagina="12">
+        <Tela num="03" rotulo="As três juntas, não" pagina="10">
           <div className="mx-auto max-w-[1100px] text-center">
             <Revela><p className={`${frase} text-[34px] leading-[1.14] md:text-[62px]`}>Com a Casa, o Bradesco não entra:<br className="hidden md:block" /> a Casa já o traz.</p></Revela>
             <Revela atraso={400}><p className={`${apoio} mt-12 text-branco/65`}>Orientação de Naming Rights, manual da Casa Bradesco</p></Revela>
@@ -267,8 +267,8 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
   },
 
   /* 13 · usos corretos */
-  "13": () => (
-    <Tela rotulo="Usos corretos" pagina="13" cheia>
+  "11": () => (
+    <Tela rotulo="Usos corretos" pagina="11" cheia>
       <div className="grid h-[calc(100vh-72px)] w-full grid-cols-2 grid-rows-2">
         {([["preto", "#F7F7F5", "Preta sobre o Branco Cal", true], ["branco", "#0A0A0A", "Branca sobre o Preto Subsolo", false],
            ["branco", "imagem", "Branca sobre a imagem, com véu", false], ["preto", "#B8B5AF", "Preta sobre o Cinza Cimento", true]] as [string, string, string, boolean][]).map(([cor, fundo, leg, claro], k) => (
@@ -284,8 +284,8 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
   ),
 
   /* 14 · usos incorretos: a logo oficial, com o erro aplicado só na tela */
-  "14": () => (
-    <Tela rotulo="Usos incorretos" pagina="14" claro>
+  "12": () => (
+    <Tela rotulo="Usos incorretos" pagina="12" claro>
       <div className="grid w-full max-w-[1280px] grid-cols-2 gap-3 md:grid-cols-4">
         {ERROS.map(([leg, desenho], k) => (
           <Revela key={leg} atraso={k * 80}>

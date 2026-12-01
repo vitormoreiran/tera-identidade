@@ -208,7 +208,7 @@ const CIRCUNSTANCIAS: { nome: string; regra: string; estado?: "proposta" | "pend
       <img src={`${PECAS}44-aplicacoes-institucional-regua-de-creditos.jpg`} alt="" loading="lazy" className="w-full" />
     </div>
   ) },
-  { nome: "Em movimento", regra: "A logo só se move pelos movimentos da p. 11, e todo movimento termina nela, parada e inteira.", desenho: () => (
+  { nome: "Em movimento", regra: "A logo só se move pelos movimentos da p. 9, e todo movimento termina nela, parada e inteira.", desenho: () => (
     <VideoVisivel src={`${MO}aparecimento-vertical_16x9.mp4`} className="absolute inset-0 h-full w-full bg-preto object-cover" />
   ) },
 ];

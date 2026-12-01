@@ -69,7 +69,7 @@ const grupo = (c: string, g?: string) => P.filter(p => p.c === c && (g === undef
    passo em vermelho. As imagens saem do laboratório (comum/grid.js, construcao),
    todas com a mesma moldura: uma vai sobre a outra e a peça se monta. Quando a
    tela aparece, os passos andam sozinhos; um clique escolhe o passo e para. */
-const PASSOS: [string, string, string][] = [
+export const PASSOS: [string, string, string][] = [
   ["O módulo", "54u", "O lado menor tem 54u. Num cartaz de 1000 mm, u vale 18,5 mm."],
   ["A margem", "3u", "3u em volta de tudo."],
   ["Os campos", "6u", "Campos de 6u, a altura do Téra: 8 no lado menor, contados da margem de baixo. A sobra fica em cima, com a imagem."],
@@ -136,11 +136,17 @@ export function TelaConstrucao({ num, pagina }: { num?: string; pagina: string }
 }
 
 export const TELAS_GRID: Record<string, () => React.ReactNode> = {
-  /* 21 · o grid: a construção de uma peça e as regras */
-  "21": () => (
+  /* 19 · a construção de uma peça */
+  "19": () => (
     <>
-      <TelaConstrucao num="01" pagina="21" />
-      <Tela num="02" rotulo="As regras" pagina="21">
+      <TelaConstrucao num="01" pagina="19" />
+    </>
+  ),
+
+  /* 20 · as regras do grid */
+  "20": () => (
+    <>
+      <Tela num="01" rotulo="As regras" pagina="20">
         <div className="w-full max-w-[1180px] border-b border-white/10">
           {REGRAS.map(([o, m, r], k) => (
             <Revela key={o} atraso={k * 50}>
@@ -156,20 +162,26 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
     </>
   ),
 
-  /* 22 · os formatos e as composições (como no PDF: o grid em cada formato, depois os quatro arranjos) */
-  "22": () => (
+  /* 21 · os formatos: o grid em cada um */
+  "21": () => (
     <>
-      <Tela num="01" rotulo="Os formatos" pagina="22">
+      <Tela num="01" rotulo="Os formatos" pagina="21">
         <div className="w-full max-w-[1400px]">
           <Revela><p className={`${frase} mb-14 text-center text-[28px] leading-[1.15] md:text-[44px]`}>Margem de 3u e, por dentro, campos de 6u: a altura do Téra.</p></Revela>
           <Grupo pecas={grupo("formatos")} alvo={4.2} />
         </div>
       </Tela>
+    </>
+  ),
+
+  /* 22 · as composições */
+  "22": () => (
+    <>
       {[["Evento", "A imagem em cima; a logo, o título e o serviço embaixo, de baixo para cima."],
         ["Sobre a imagem", "A imagem cheia, com um véu no pé; a logo em branco, o título e a data à esquerda."],
         ["Tipografia", "Sem imagem: a logo no alto, o título grande e a data embaixo."],
         ["Assinatura", "Só a logo, com o Téra de 12u, no centro: abre e fecha sequências, telas em repouso."]].map(([g, s], k) => (
-        <Tela key={g} num={String(k + 2).padStart(2, "0")} rotulo={`As composições · ${g}`} pagina="22">
+        <Tela key={g} num={String(k + 1).padStart(2, "0")} rotulo={`As composições · ${g}`} pagina="22">
           <div className="w-full max-w-[1400px]">
             <Revela><p className="mx-auto mb-12 max-w-[760px] text-center font-univers text-[17px] font-light leading-relaxed text-branco/60 [text-wrap:balance] md:text-[20px]">{s}</p></Revela>
             <Grupo pecas={grupo("possibilidades", g)} alvo={3.4} />

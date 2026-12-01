@@ -76,12 +76,12 @@ const BASE: Record<string, () => React.ReactNode> = {
       </Afirmacao>
     </>
   ),
-  "4": () => (
+  "3b": () => (
     <>
-      <Afirmacao num="03" rotulo="A categoria" pagina="4" base="Espetáculo · multidimensional">
+      <Afirmacao num="03" rotulo="A categoria" pagina="3" base="Espetáculo · multidimensional">
         Espetáculo é o ato de olhar.<Q />Multidimensional é poder <Sub>mudar de estado</Sub>.
       </Afirmacao>
-      <Tela num="04" rotulo="O conceito" pagina="4">
+      <Tela num="04" rotulo="O conceito" pagina="3">
         <div className="text-center">
           <Revela><p className={`${frase} text-[48px] leading-[1.04] md:text-[104px]`}>Da matéria à luz.</p></Revela>
           <Revela atraso={500}><p className={`${frase} text-[48px] leading-[1.04] text-branco/40 md:text-[104px]`}>Da luz à matéria.</p></Revela>
@@ -89,16 +89,16 @@ const BASE: Record<string, () => React.ReactNode> = {
       </Tela>
     </>
   ),
-  "5": () => (
-    <Tela num="05" rotulo="A fusão" pagina="5">
+  "3c": () => (
+    <Tela num="05" rotulo="A fusão" pagina="3">
       <div className="mx-auto max-w-[1040px] text-center">
         <Revela><p className={`${frase} text-[40px] leading-[1.08] md:text-[84px]`}>Matéria é a moldura.<br />Luz é o que a preenche.</p></Revela>
         <Revela atraso={450}><p className="mx-auto mt-12 max-w-[600px] font-univers text-[17px] font-light leading-relaxed text-branco/55 [text-wrap:balance] md:text-[20px]">A sala é uma matriz de quadrados vista de um ponto só. A marca é essa matriz vista de frente.</p></Revela>
       </div>
     </Tela>
   ),
-  "6": () => (
-    <Tela rotulo="Manifesto" pagina="6" claro>
+  "4": () => (
+    <Tela rotulo="Manifesto" pagina="4" claro>
       <div className="w-full max-w-[1180px]">
         <Revela><p className={`${frase} max-w-[1000px] text-[40px] leading-[1.05] md:text-[86px]`}>Uma identidade para espetáculos que ainda não existem.</p></Revela>
         <Revela atraso={400}>
@@ -112,34 +112,34 @@ const BASE: Record<string, () => React.ReactNode> = {
   ),
 
   /* A logo */
-  "7": () => (
+  "5": () => (
     <>
-      <Tela num="01" rotulo="A logo oficial · horizontal" pagina="7">
+      <Tela num="01" rotulo="A logo oficial · horizontal" pagina="5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <Revela className="w-full"><img loading="lazy" src={`${LOGO}horizontal_branco.svg`} alt="Téra Bradesco, horizontal" className="mx-auto w-[74%] max-w-[1060px]" /></Revela>
       </Tela>
-      <Tela num="02" rotulo="A logo oficial · vertical" pagina="7" claro>
+      <Tela num="02" rotulo="A logo oficial · vertical" pagina="5" claro>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <Revela className="w-full"><img loading="lazy" src={`${LOGO}vertical_preto.svg`} alt="Téra Bradesco, vertical" className="mx-auto w-[42%] max-w-[580px]" /></Revela>
       </Tela>
       <TelaArquivosLogo />
     </>
   ),
-  "11": () => (
+  "9": () => (
     <>
-      <Tela nome="A logo em movimento · o motion da logo" pagina="11" cheia>
+      <Tela nome="A logo em movimento · o motion da logo" pagina="9" cheia>
         <MotionDaLogo className="h-[calc(100vh-72px)] w-full" />
       </Tela>
       {[["pontos-crescimento", "Pontos · crescimento", "object-cover"], ["pontos-areia", "Pontos · areia", "object-cover"], ["pontos-convergencia", "Pontos · convergência", "object-cover"],
         ["chapas", "Chapas", "object-contain"], ["materia", "Matéria", "object-contain"], ["aparecimento", "Aparecimento", "object-contain"]].map(([id, nome, ajuste]) => (
-        <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="11" cheia>
+        <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="9" cheia>
           <VideoVisivel src={`${MO}${id}-vertical_16x9.mp4`} className={`h-[calc(100vh-72px)] w-full ${ajuste}`} />
         </Tela>
       ))}
     </>
   ),
   /* Paleta: as cores apresentadas na Entrega 1 */
-  "18": () => (
+  "16": () => (
     <>
       <Tela nome="Matéria" cheia>
         <Rotulo escuro>Matéria</Rotulo>
@@ -158,24 +158,24 @@ const BASE: Record<string, () => React.ReactNode> = {
     </>
   ),
 
-  "19": () => <TelaCodigos />,
+  "17": () => <TelaCodigos />,
 
   /* Grid e composição: a matriz, nas frases da defesa (Entrega 2) */
-  "20": () => (
+  "18": () => (
     <>
-      <Afirmacao num="01" rotulo="Onde ela está" pagina="20" base="A tela de fundo · 32 × 17 quadrados de 48 cm">
+      <Afirmacao num="01" rotulo="Onde ela está" pagina="18" base="A tela de fundo · 32 × 17 quadrados de 48 cm">
         Toda superfície da sala<Q />é uma grade de quadrados.
       </Afirmacao>
       <FiguraTela num="02" />
-      <Afirmacao num="03" rotulo="Como ela é vista" pagina="20" base="As quatro arestas encontram o ponto dentro da tela">
+      <Afirmacao num="03" rotulo="Como ela é vista" pagina="18" base="As quatro arestas encontram o ponto dentro da tela">
         A sala inteira converge<Q />para <Sub>um ponto</Sub>.
       </Afirmacao>
       <FiguraPerspectiva num="04" />
-      <Afirmacao num="05" rotulo="O que a diagonal faz" pagina="20" base="Cada cruzamento com a diagonal é uma profundidade">
+      <Afirmacao num="05" rotulo="O que a diagonal faz" pagina="18" base="Cada cruzamento com a diagonal é uma profundidade">
         Numa grade 1:1, o 45°<Q />é o que dá profundidade.
       </Afirmacao>
       <FiguraDiagonal num="06" />
-      <Afirmacao num="07" rotulo="O fecho" pagina="20">
+      <Afirmacao num="07" rotulo="O fecho" pagina="18">
         O quadrado dá a regra.<Q />A diagonal dá a exceção.
       </Afirmacao>
     </>
@@ -202,7 +202,9 @@ const BASE: Record<string, () => React.ReactNode> = {
 /* as telas de todas as páginas: as daqui, as da logo medida, as do grid e as da aplicação */
 export const TELAS: Record<string, () => React.ReactNode> = {
   ...BASE, ...TELAS_LOGO, ...TELAS_TIPO, ...TELAS_GRID, ...TELAS_APLICACAO,
+  /* o conceito: o nome e a obra, a categoria e o conceito, a fusão, numa página só */
+  "3": () => <>{BASE["3"]()}{BASE["3b"]()}{BASE["3c"]()}</>,
   /* os usos corretos, o avatar e o contraste; e o fechamento */
-  "13": () => <>{TELAS_LOGO["13"]()}<TelaAvatarContraste num="02" pagina="13" /></>,
+  "11": () => <>{TELAS_LOGO["11"]()}<TelaAvatarContraste num="02" pagina="11" /></>,
   "30": () => <TelaArquivosCreditos />,
 };

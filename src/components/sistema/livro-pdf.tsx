@@ -18,7 +18,7 @@
 
 import { Folha, Cabeca, MX, BRANCO, PRETO, rotuloEstilo } from "./folhas";
 import { ERROS } from "./telas-logo";
-import { REGRAS } from "./telas-grid";
+import { PASSOS, REGRAS } from "./telas-grid";
 import { REGRAS_GRAFISMO } from "./telas-aplicacao";
 import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
@@ -118,26 +118,11 @@ function Sumario() {
     </Folha>
   );
 }
-/* pp. 3 a 5 · o conceito: as afirmações do livro */
-function Afirmacoes({ n, pares, apoioTexto = false }: { n: string; pares: [React.ReactNode, string][]; apoioTexto?: boolean }) {
-  return (
-    <Pagina n={n}>
-      <div className="grid h-full items-center" style={{ gridTemplateColumns: `repeat(${pares.length}, 1fr)`, columnGap: 96 }}>
-        {pares.map(([f, base], k) => (
-          <div key={k}>
-            <Frase tam={pares.length > 1 ? 58 : 80}>{f}</Frase>
-            {base && (apoioTexto ? <Texto estilo={{ marginTop: 36, fontSize: 26, maxWidth: 980 }}>{base}</Texto> : <Rot estilo={{ marginTop: 36 }}>{base}</Rot>)}
-          </div>
-        ))}
-      </div>
-    </Pagina>
-  );
-}
-/* p. 6 · o manifesto */
+/* p. 4 · o manifesto */
 function Manifesto() {
   return (
-    <Folha n="6" fundo={BRANCO} tinta={PRETO}>
-      <Cabeca num="06" kicker="Manifesto" tinta={PRETO} />
+    <Folha n="4" fundo={BRANCO} tinta={PRETO}>
+      <Cabeca num="04" kicker="Manifesto" tinta={PRETO} />
       <p className="absolute" style={{ left: MX, top: 220, width: 1240, fontSize: 112, fontWeight: 300, lineHeight: 1.04, letterSpacing: "-0.025em" }}>
         Uma identidade para espetáculos que ainda não existem.
       </p>
@@ -155,7 +140,6 @@ const MOVIMENTOS: [string, string, string][] = [
   ["aparecimento", "Aparecimento · 3,6 s", "Cada letra sobe da linha de base, na ordem da leitura, e assenta."],
   ["pontos-crescimento", "Pontos · 4,6 s", "A logo feita de grãos, com câmera de cinema."],
 ];
-const PASSOS = ["O módulo", "A margem", "Os campos", "A régua", "O serviço", "O título", "A logo", "A imagem", "A peça"];
 
 const PAGINAS: Record<string, () => React.ReactNode> = {
   /* 1 · a capa: o último quadro do vídeo da capa do livro (Pontos · crescimento), a logo feita de grãos */
@@ -168,19 +152,31 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Folha>
   ),
   "2": () => <Sumario />,
-  "3": () => <Afirmacoes n="3" pares={[
-    [<>Terra, prodígio, escala.<br />O nome já diz o que o lugar é.</>, "Terra · Teras · Tera"],
-    [<>A terra saiu.<br />No lugar dela, <Sub>entrou luz</Sub>.</>, "O subsolo escavado · as quatro faces de LED"]]} />,
-  "4": () => <Afirmacoes n="4" pares={[
-    [<>Espetáculo é o ato de olhar.<br />Multidimensional é poder <Sub>mudar de estado</Sub>.</>, "Espetáculo · multidimensional"],
-    [<>Da matéria à luz.<br /><span style={{ opacity: 0.45 }}>Da luz à matéria.</span></>, "O conceito"]]} />,
-  "5": () => <Afirmacoes n="5" pares={[
-    [<>Matéria é a moldura.<br />Luz é o que a preenche.</>, "A sala é uma matriz de quadrados vista de um ponto só. A marca é essa matriz vista de frente."]]} apoioTexto />,
-  "6": () => <Manifesto />,
+  /* 3 · o conceito, numa página: as cinco afirmações do livro */
+  "3": () => (
+    <Pagina n="3">
+      <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96, gridTemplateRows: "1fr 1fr auto", rowGap: 28 }}>
+        {([[<>Terra, prodígio, escala.<br />O nome já diz o que o lugar é.</>, "O nome · terra, teras, tera"],
+          [<>A terra saiu.<br />No lugar dela, <Sub>entrou luz</Sub>.</>, "A obra · o subsolo escavado, as quatro faces de LED"],
+          [<>Espetáculo é o ato de olhar.<br />Multidimensional é poder <Sub>mudar de estado</Sub>.</>, "A categoria · espetáculo, multidimensional"],
+          [<>Da matéria à luz.<br /><span style={{ opacity: 0.45 }}>Da luz à matéria.</span></>, "O conceito"]] as [React.ReactNode, string][]).map(([f, base], k) => (
+          <div key={k} style={{ borderTop: "1px solid rgba(247,247,245,.18)", paddingTop: 22 }}>
+            <Rot>{base}</Rot>
+            <Frase tam={38} estilo={{ marginTop: 16 }}>{f}</Frase>
+          </div>
+        ))}
+        <div className="grid items-end" style={{ gridColumn: "1 / 3", gridTemplateColumns: "1fr 1fr", columnGap: 96, borderTop: "1px solid rgba(247,247,245,.5)", paddingTop: 26 }}>
+          <Frase tam={52}>Matéria é a moldura.<br />Luz é o que a preenche.</Frase>
+          <Texto estilo={{ fontSize: 22 }}>A fusão. A sala é uma matriz de quadrados vista de um ponto só; a marca é essa matriz vista de frente.</Texto>
+        </div>
+      </div>
+    </Pagina>
+  ),
+  "4": () => <Manifesto />,
 
-  /* 7 · as duas versões, grandes */
-  "7": () => (
-    <Pagina n="7">
+  /* 5 · as duas versões, grandes */
+  "5": () => (
+    <Pagina n="5">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1.45fr", columnGap: 32 }}>
         {[["vertical", BRANCO, "preto", "56%", "A vertical", "Nas peças com informação, na fachada, na Tela 1 e quando a logo é a peça. O BRADESCO embaixo, na largura do Téra."],
           ["horizontal", "#151514", "branco", "70%", "A horizontal", "Onde a altura é pouca: faixas, rodapés, régua de créditos, papelaria, assinatura de e-mail."]].map(([v, f, c, w, t, s]) => (
@@ -192,9 +188,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 8 · os três desenhos que explicam a logo */
-  "8": () => (
-    <Pagina n="8" claro>
+  /* 6 · os três desenhos que explicam a logo */
+  "6": () => (
+    <Pagina n="6" claro>
       <div className="grid h-full content-center" style={{ gridTemplateColumns: "1fr 1fr 1.3fr", columnGap: 40 }}>
         {[["013f", "O módulo", "O traço do Téra é um sexto da altura dele: u. Tudo na logo, e nas peças, se mede nele."],
           ["014f", "As medidas", "Letras de 4,3u (o T, 4,75u), a 0,65u uma da outra. O acento a 0,65u do Téra; o BRADESCO a 1,5u."],
@@ -204,9 +200,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 9 · preta ou branca */
-  "9": () => (
-    <Pagina n="9">
+  /* 7 · preta ou branca */
+  "7": () => (
+    <Pagina n="7">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 32, gridTemplateRows: "468px 1fr" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${PDF}018.jpg`} alt="As versões" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -217,9 +213,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 10 · a proteção e o mínimo */
-  "10": () => (
-    <Pagina n="10" claro>
+  /* 8 · a proteção e o mínimo */
+  "8": () => (
+    <Pagina n="8" claro>
       <div className="grid h-full content-center" style={{ gridTemplateColumns: "0.8fr 1.25fr 1.15fr", columnGap: 40 }}>
         {[["021f", "A área de proteção", "3u em volta, o acento incluído: meia altura do Téra. Nada entra nessa área."],
           ["022f", "Na horizontal", "A mesma regra: 3u do Téra em volta."],
@@ -229,9 +225,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 11 · os movimentos em quadros */
-  "11": () => (
-    <Pagina n="11">
+  /* 9 · os movimentos em quadros */
+  "9": () => (
+    <Pagina n="9">
       <div className="flex h-full flex-col justify-between">
         {MOVIMENTOS.map(([id, nome, sobre]) => (
           <div key={id} className="grid items-center" style={{ gridTemplateColumns: "330px repeat(5, 1fr)", columnGap: 12 }}>
@@ -248,9 +244,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 12 · com a Casa e com o Bradesco */
-  "12": () => (
-    <Pagina n="12" claro>
+  /* 10 · com a Casa e com o Bradesco */
+  "10": () => (
+    <Pagina n="10" claro>
       <div className="grid h-full content-center" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 56 }}>
         {[["033f", "Com a Casa Bradesco", "Ao lado, na altura do Téra e na faixa dele, a 3u: a área de proteção da logo."],
           ["034f", "Com o Bradesco", "Na mesma altura da logo, pela base, a 1½ h, a distância do manual do banco."]].map(([n, t, s]) => (
@@ -260,9 +256,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 13 · os usos corretos, desenhados aqui */
-  "13": () => (
-    <Pagina n="13">
+  /* 11 · os usos corretos, desenhados aqui */
+  "11": () => (
+    <Pagina n="11">
       <div className="grid h-full" style={{ gridTemplateColumns: "repeat(4, 1fr) 1.15fr", columnGap: 24 }}>
         {[[BRANCO, "preto", "Preta sobre o Branco Cal"], [PRETO, "branco", "Branca sobre o Preto Subsolo"], ["#B8B5AF", "preto", "Preta sobre o Cinza Cimento"], ["imagem", "branco", "Branca sobre a imagem, com véu"]].map(([f, c, t]) => (
           <div key={t} className="flex flex-col justify-end">
@@ -286,9 +282,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 14 · os doze usos incorretos, desenhados aqui */
-  "14": () => (
-    <Pagina n="14" claro>
+  /* 12 · os doze usos incorretos, desenhados aqui */
+  "12": () => (
+    <Pagina n="12" claro>
       <div className="grid h-full content-between" style={{ gridTemplateColumns: "repeat(6, 1fr)", columnGap: 20 }}>
         {ERROS.map(([leg, desenho]) => (
           <div key={leg} className="flex flex-col">
@@ -299,9 +295,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 15 · as três letras e os três papéis */
-  "15": () => (
-    <Pagina n="15">
+  /* 13 · as três letras e os três papéis */
+  "13": () => (
+    <Pagina n="13">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 56 }}>
         {([["O nome", "Tera-VF", <span key="t" style={{ fontFamily: TERA, fontVariationSettings: '"wght" 300', fontSize: 150, lineHeight: 1 }}>TÉRA</span>, "A letra da logo e do movimento. Desenha só o nome; não compõe títulos nem texto. Variável, de peso 100 a 900."],
           ["A voz", "Mundial", <span key="m" style={{ fontFamily: MUNDIAL, fontSize: 54, letterSpacing: "0.02em", lineHeight: 1.15 }}>NOME DO<br />ESPETÁCULO</span>, "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Sempre em caixa-alta."],
@@ -316,9 +312,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 16 · a Mundial e a Indivisible, em uso */
-  "16": () => (
-    <Pagina n="16" claro>
+  /* 14 · a Mundial e a Indivisible, em uso */
+  "14": () => (
+    <Pagina n="14" claro>
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
         <div className="flex flex-col justify-between">
           <div style={{ fontFamily: MUNDIAL, letterSpacing: "0.02em" }}>
@@ -340,9 +336,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 17 · a hierarquia, sobre uma peça */
-  "17": () => (
-    <Pagina n="17">
+  /* 15 · a hierarquia, sobre uma peça */
+  "15": () => (
+    <Pagina n="15">
       <div className="grid h-full" style={{ gridTemplateColumns: "460px 1fr", columnGap: 80 }}>
         <Img src={`${PEC}${peca("28-").a}`} h={ALT} alt="Cartaz série A" />
         <div className="flex flex-col">
@@ -358,9 +354,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 18 · a paleta, desenhada */
-  "18": () => (
-    <Pagina n="18">
+  /* 16 · a paleta, desenhada */
+  "16": () => (
+    <Pagina n="16">
       <div className="grid h-full" style={{ gridTemplateRows: "1fr 200px", rowGap: 40 }}>
         <div className="grid" style={{ gridTemplateColumns: "repeat(6, 1fr)" }}>
           {POSSIBILIDADE_PALETTE.map(c => (
@@ -380,9 +376,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 19 · os códigos */
-  "19": () => (
-    <Pagina n="19">
+  /* 17 · os códigos */
+  "17": () => (
+    <Pagina n="17">
       <div style={{ borderBottom: FIO }}>
         <div className="grid" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr 1fr", columnGap: 20, padding: "0 0 12px" }}>
           {["", "Cor", "HEX", "RGB", "CMYK", "Pantone"].map(h => <span key={h} style={{ ...rotuloEstilo(12), opacity: 0.55 }}>{h}</span>)}
@@ -400,9 +396,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 20 · a matriz: as três figuras e o fecho */
-  "20": () => (
-    <Pagina n="20">
+  /* 18 · a matriz: as três figuras e o fecho */
+  "18": () => (
+    <Pagina n="18">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 40, gridTemplateRows: "1fr auto" }}>
         {[["056f", "Toda superfície da sala é uma grade de quadrados.", CAPITULOS[0].legendas[0]],
           ["058f", "A sala inteira converge para um ponto.", CAPITULOS[1].legendas[0]],
@@ -417,53 +413,71 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 21 · a construção de uma peça e as regras do grid */
-  "21": () => (
-    <Pagina n="21">
-      <div className="flex h-full flex-col justify-between">
-        <div className="grid" style={{ gridTemplateColumns: "repeat(9, 1fr)", columnGap: 10 }}>
-          {PASSOS.map((p, i) => (
-            <div key={p}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/sistema/oficial/construcao/passo-${String(i + 1).padStart(2, "0")}.jpg`} alt={p} style={{ width: "100%", display: "block" }} />
-              <p style={{ marginTop: 8, fontSize: 16 }}><span style={{ opacity: 0.45, marginRight: 6 }}>{i + 1}</span>{p}</p>
-            </div>
-          ))}
-        </div>
-        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 56 }}>
-          <Regras colunas="110px 170px 1fr" tam={16} linhas={REGRAS.slice(0, 5)} />
-          <Regras colunas="110px 170px 1fr" tam={16} linhas={REGRAS.slice(5)} />
+  /* 19 · a construção de uma peça: os nove passos, grandes */
+  "19": () => (
+    <Pagina n="19">
+      <div className="grid h-full content-between" style={{ gridTemplateColumns: "repeat(5, 1fr)", columnGap: 24 }}>
+        {PASSOS.map(([t, m], i) => (
+          <div key={t}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/sistema/oficial/construcao/passo-${String(i + 1).padStart(2, "0")}.jpg`} alt={t} style={{ height: 262, display: "block" }} />
+            <p style={{ marginTop: 8, fontSize: 17 }}><span style={{ opacity: 0.45, marginRight: 8 }}>{i + 1}</span>{t}<span style={{ opacity: 0.55 }}>{m ? ` · ${m}` : ""}</span></p>
+          </div>
+        ))}
+        <div className="flex flex-col justify-end">
+          <Texto>Uma peça montada passo a passo: o módulo, a margem e os campos; depois as partes, de baixo para cima, cada uma a uma medida da anterior. A imagem fica com o que sobra.</Texto>
         </div>
       </div>
     </Pagina>
   ),
-  /* 22 · os formatos e as composições */
+  /* 20 · as regras do grid */
+  "20": () => (
+    <Pagina n="20">
+      <div className="grid h-full" style={{ gridTemplateColumns: "0.8fr 1.6fr", columnGap: 96 }}>
+        <div className="flex flex-col justify-between">
+          <Frase tam={44}>O lado menor de qualquer peça tem <Sub>54 módulos</Sub>.</Frase>
+          <Texto>Num post de 1080 px, u vale 20 px e o Téra tem 120 px; num cartaz de 1000 mm, u vale 18,5 mm.</Texto>
+        </div>
+        <Regras colunas="130px 210px 1fr" tam={18} linhas={REGRAS} />
+      </div>
+    </Pagina>
+  ),
+  /* 21 · os formatos: o grid em cada um */
+  "21": () => {
+    const f = (prefixo: string) => PS.find(p => p.c === "formatos" && p.a.startsWith(prefixo))!;
+    const Formato = ({ p, h }: { p: Peca; h: number }) => (
+      <div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${PEC}${p.a}`} alt={p.t} style={{ height: h, display: "block" }} />
+        <p style={{ marginTop: 8, fontSize: 17 }}>{p.t}<span style={{ opacity: 0.55 }}> · {p.s.split(" · ").pop()}</span></p>
+      </div>
+    );
+    return (
+      <Pagina n="21">
+        <div className="flex h-full flex-col justify-between">
+          <div className="flex items-end justify-between">
+            <div className="flex items-end" style={{ gap: 24 }}>{["01-", "02-", "03-", "06-"].map(x => <Formato key={x} p={f(x)} h={380} />)}</div>
+            <div className="flex flex-col" style={{ gap: 18 }}>{["04-", "05-"].map(x => <Formato key={x} p={f(x)} h={170} />)}</div>
+          </div>
+          <Frase tam={34}>Margem de 3u e, por dentro, campos de 6u: a altura do Téra. No lado menor, sempre 8 campos; o que sobra fica em cima, com a imagem.</Frase>
+        </div>
+      </Pagina>
+    );
+  },
+  /* 22 · as composições: os quatro arranjos */
   "22": () => {
-    const formatos = PS.filter(p => p.c === "formatos");
-    const comp = ["08-", "11-", "14-", "17-"].map(peca);
-    const NOMES = [["Evento", "A imagem em cima; a logo, o título e o serviço embaixo."], ["Sobre a imagem", "A imagem cheia, com véu no pé; tudo à esquerda."],
-      ["Tipografia", "Sem imagem: a logo no alto, o título grande."], ["Assinatura", "Só a logo, com o Téra de 12u, no centro."]];
+    const NOMES = [["08-", "Evento", "A imagem em cima; a logo, o título e o serviço embaixo, de baixo para cima."], ["11-", "Sobre a imagem", "A imagem cheia, com véu no pé; a logo, o título e a data à esquerda."],
+      ["14-", "Tipografia", "Sem imagem: a logo no alto, o título grande e a data embaixo."], ["17-", "Assinatura", "Só a logo, com o Téra de 12u, no centro."]];
     return (
       <Pagina n="22">
-        <div className="flex h-full flex-col justify-between">
-          <div className="flex items-end" style={{ gap: 18 }}>
-            {formatos.map(p => (
-              <div key={p.a} style={{ flex: `${p.W / p.H} 1 0` }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${PEC}${p.a}`} alt={p.t} style={{ width: "100%", display: "block" }} />
-                <p style={{ marginTop: 8, fontSize: 16 }}>{p.t}<span style={{ opacity: 0.55 }}> · {p.s.split(" · ").pop()}</span></p>
-              </div>
-            ))}
-          </div>
-          <div className="grid" style={{ gridTemplateColumns: "repeat(4, 1fr)", columnGap: 32 }}>
-            {comp.map((p, k) => (
-              <div key={p.a} className="grid items-end" style={{ gridTemplateColumns: "200px 1fr", columnGap: 18 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${PEC}${p.a}`} alt={NOMES[k][0]} style={{ width: 200, display: "block" }} />
-                <Leg t={NOMES[k][0]} estilo={{ marginTop: 0 }}><span style={{ fontSize: 16 }}>{NOMES[k][1]}</span></Leg>
-              </div>
-            ))}
-          </div>
+        <div className="grid h-full content-center" style={{ gridTemplateColumns: "repeat(4, 1fr)", columnGap: 32 }}>
+          {NOMES.map(([x, t, d]) => (
+            <div key={t}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${PEC}${peca(x).a}`} alt={t} style={{ width: "100%", display: "block" }} />
+              <Leg t={t}>{d}</Leg>
+            </div>
+          ))}
         </div>
       </Pagina>
     );

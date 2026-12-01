@@ -75,10 +75,10 @@ const NIVEIS: { n: string; nome: string; medida: string; regra: string; amostra:
 
 export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
   /* 15 · as três letras e a Tera-VF */
-  "15": () => (
+  "13": () => (
     <>
       <Kit />
-      <Tela num="01" rotulo="Três letras, três papéis" pagina="15">
+      <Tela num="01" rotulo="Três letras, três papéis" pagina="13">
         <div className="grid w-full max-w-[1280px] gap-12 md:grid-cols-3 md:gap-10">
           {PAPEIS.map((p, k) => (
             <Revela key={p.nome} atraso={k * 180}>
@@ -96,10 +96,10 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
   ),
 
   /* 16 · a Mundial e a Indivisible: o papel de cada uma */
-  "16": () => (
+  "14": () => (
     <>
       <Kit />
-      <Tela num="02" rotulo="Mundial · a voz" pagina="16" claro>
+      <Tela num="02" rotulo="Mundial · a voz" pagina="14" claro>
         <div className="grid w-full max-w-[1200px] items-center gap-14 md:grid-cols-[1.3fr_1fr]" style={{ ["--u" as string]: U }}>
           <Revela>
             <p style={{ ...titulo(3.4, 300), lineHeight: 1.1 }}>Nome do artista</p>
@@ -115,7 +115,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           </Revela>
         </div>
       </Tela>
-      <Tela num="03" rotulo="Indivisible · a informação" pagina="16" claro>
+      <Tela num="03" rotulo="Indivisible · a informação" pagina="14" claro>
         <div className="grid w-full max-w-[1200px] items-center gap-14 md:grid-cols-[1.3fr_1fr]" style={{ ["--u" as string]: "clamp(14px, 1.6vw, 22px)" }}>
           <Revela>
             <div className="flex flex-wrap gap-x-[calc(3*var(--u))] gap-y-6">
@@ -138,10 +138,10 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
   ),
 
   /* 17 · composição e hierarquia */
-  "17": () => (
+  "15": () => (
     <>
       <Kit />
-      <Tela num="04" rotulo="A hierarquia das mensagens" pagina="17" claro>
+      <Tela num="04" rotulo="A hierarquia das mensagens" pagina="15" claro>
         <div className="w-full max-w-[1240px] border-b border-preto/10" style={{ ["--u" as string]: U_HIERARQUIA }}>
           {NIVEIS.map((v, k) => (
             <Revela key={v.n} atraso={k * 90}>

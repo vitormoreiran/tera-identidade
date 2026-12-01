@@ -31,7 +31,7 @@ const Nome = ({ children }: { children: React.ReactNode }) => <code className="f
 /* 7 · a logo: quando usar cada versão (os arquivos estão na p. 30) */
 export function TelaArquivosLogo() {
   return (
-    <Tela num="03" rotulo="A logo oficial · quando usar" pagina="7">
+    <Tela num="03" rotulo="A logo oficial · quando usar" pagina="5">
       <div className="grid w-full max-w-[1180px] gap-12 md:grid-cols-2 md:gap-16">
         {[["vertical", "A vertical", "Nas peças com informação, na fachada, na Tela 1 e quando a logo é a peça. O BRADESCO embaixo, na largura do Téra."],
           ["horizontal", "A horizontal", "Onde a altura é pouca: faixas, rodapés, régua de créditos, papelaria, assinatura de e-mail."]].map(([v, n, t], k) => (
@@ -58,7 +58,7 @@ const MOVIMENTOS: [string, string, string][] = [
 ];
 export function TelaMovimentoFicha() {
   return (
-    <Tela rotulo="A logo em movimento · uso e formatos" pagina="11">
+    <Tela rotulo="A logo em movimento · uso e formatos" pagina="9">
       <div className="grid w-full max-w-[1240px] gap-14 md:grid-cols-2">
         <Revela>
           <div className="border-b border-white/10">
@@ -90,7 +90,7 @@ export function TelaMovimentoFicha() {
 export function TelaCodigos() {
   return (
     <>
-      <Tela num="01" rotulo="Os códigos" pagina="19" claro>
+      <Tela num="01" rotulo="Os códigos" pagina="17" claro>
         <div className="w-full max-w-[1240px]">
           <Revela>
             <div className="border-b border-preto/10">
