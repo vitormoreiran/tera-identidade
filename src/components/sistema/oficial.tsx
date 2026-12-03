@@ -2,7 +2,7 @@
 
 /* Seções do sistema que não vêm da apresentação: a logo oficial (23/11/2026)
    sobre o preto e sobre o branco, sem nenhuma alteração nos arquivos, e as
-   famílias do sistema (Mundial e Indivisible, do kit Adobe do laboratório). */
+   famílias do sistema (Gantari e Wix Madefor Text, livres, OFL). */
 
 const L = "/brand/oficial/tera-bradesco_logo_";
 
@@ -49,13 +49,13 @@ function Familia({ nome, familia, papel, pesos }: { nome: string; familia: strin
 function TipoSistema() {
   return (
     <section className="relative min-h-screen w-full border-t border-white/10 bg-preto px-8 py-20 md:px-16">
-      {/* o mesmo kit que o laboratório usa (comum/tera.css) */}
-      <link rel="stylesheet" href="https://use.typekit.net/zwi6dkh.css" />
+      {/* as mesmas fontes que o laboratório usa (comum/tera.css) */}
+      <link rel="stylesheet" href="/fonts/tera-fontes.css" />
       <div className="mx-auto flex max-w-[1400px] flex-col gap-16">
-        <Familia nome="Mundial" familia='"mundial", system-ui, sans-serif' papel="Títulos e texto"
-                 pesos={[{ p: 300, n: "Leve" }, { p: 400, n: "Regular" }]} />
-        <Familia nome="Indivisible" familia='"indivisible", system-ui, sans-serif' papel="Informação: datas, horas, legendas"
-                 pesos={[{ p: 400, n: "Regular" }, { p: 600, n: "Semibold" }]} />
+        <Familia nome="Gantari" familia='"Gantari", "Wix Madefor Text", system-ui, sans-serif' papel="Títulos e texto"
+                 pesos={[{ p: 400, n: "Regular" }, { p: 500, n: "Medium" }]} />
+        <Familia nome="Wix Madefor Text" familia='"Wix Madefor Text", system-ui, sans-serif' papel="Informação: datas, horas, legendas"
+                 pesos={[{ p: 400, n: "Regular" }, { p: 500, n: "Medium" }]} />
       </div>
     </section>
   );

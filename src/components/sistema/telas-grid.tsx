@@ -57,8 +57,8 @@ export const REGRAS: [string, string, string][] = [
   ["Vão", "3u", "entre a imagem, a logo, o título, o serviço e a régua"],
   ["Pé", "6u", "o serviço e a régua ficam a um campo inteiro do título"],
   ["Logo", "Téra de 6u · 12u", "6u nas peças com informação; 12u quando a logo é a peça"],
-  ["Título", "caixa-alta de 2u", "Mundial, entrelinha de 3u; a linha mais longa não passa da largura útil"],
-  ["Texto", "caixa-alta de 1u", "Indivisible, entrelinha de 1½u; rótulos com ¾u"],
+  ["Título", "caixa-alta de 2u", "Gantari, entrelinha de 3u; a linha mais longa não passa da largura útil"],
+  ["Texto", "caixa-alta de 1u", "Wix Madefor Text, entrelinha de 1½u; rótulos com ¾u"],
   ["Régua", "2u", "as marcas na mesma altura, de margem a margem, no pé"],
   ["Cor", "preto e branco", "a logo preta sobre claro e branca sobre escuro ou sobre a imagem, com véu"],
 ];

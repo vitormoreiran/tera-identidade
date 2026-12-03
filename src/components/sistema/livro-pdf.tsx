@@ -28,8 +28,8 @@ import { CREDITOS, LUZES, PACOTE } from "@/lib/sistema/livro-dados";
 
 const PDF = "/sistema/pdf/", LOGO = "/brand/oficial/tera-bradesco_logo_", PEC = "/sistema/oficial/pecas/";
 const COMP = "/sistema/oficial/composicoes/tera-bradesco_composicao_", GRAF = "/sistema/oficial/grafismos/tera-bradesco_grafismo_";
-const KIT = "https://use.typekit.net/zwi6dkh.css";
-const MUNDIAL = '"mundial", system-ui, sans-serif', INDIVISIBLE = '"indivisible", system-ui, sans-serif', TERA = '"Tera VF"';
+const KIT = "/fonts/tera-fontes.css";
+const VOZ = '"Gantari", "Wix Madefor Text", system-ui, sans-serif', INFO = '"Wix Madefor Text", system-ui, sans-serif', TERA = '"Tera VF"';
 const LARG = 1920 - 2 * MX, TOPO = 300, ALT = 650;          // a área útil: 1664 × 650, de 300 a 950
 const FIO = "1px solid rgba(127,127,127,.32)";
 const LUZ_H = "linear-gradient(90deg, #EE2F58 0%, #46A2B7 38%, #FFAE0D 72%, #F93406 100%)";
@@ -300,8 +300,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     <Pagina n="13">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 56 }}>
         {([["O nome", "Tera-VF", <span key="t" style={{ fontFamily: TERA, fontVariationSettings: '"wght" 300', fontSize: 150, lineHeight: 1 }}>TÉRA</span>, "A letra da logo e do movimento. Desenha só o nome; não compõe títulos nem texto. Variável, de peso 100 a 900."],
-          ["A voz", "Mundial", <span key="m" style={{ fontFamily: MUNDIAL, fontSize: 54, letterSpacing: "0.02em", lineHeight: 1.15 }}>NOME DO<br />ESPETÁCULO</span>, "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Sempre em caixa-alta."],
-          ["A informação", "Indivisible", <span key="i" style={{ fontFamily: INDIVISIBLE, fontSize: 50, lineHeight: 1.2 }}>Seg, 14h<br />às 20h</span>, "Onde, quando, como: o serviço, as datas, os horários, os rótulos, os créditos."]] as [string, string, React.ReactNode, string][]).map(([p, nome, amostra, uso]) => (
+          ["A voz", "Gantari", <span key="m" style={{ fontFamily: VOZ, fontWeight: 500, fontSize: 54, letterSpacing: "0.02em", lineHeight: 1.15 }}>NOME DO<br />ESPETÁCULO</span>, "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Sempre em caixa-alta."],
+          ["A informação", "Wix Madefor Text", <span key="i" style={{ fontFamily: INFO, fontSize: 50, lineHeight: 1.2 }}>Seg, 14h<br />às 20h</span>, "Onde, quando, como: o serviço, as datas, os horários, os rótulos, os créditos."]] as [string, string, React.ReactNode, string][]).map(([p, nome, amostra, uso]) => (
           <div key={nome} className="flex flex-col" style={{ borderTop: "1px solid rgba(247,247,245,.25)", paddingTop: 22 }}>
             <Rot>{p}</Rot>
             <p style={{ marginTop: 8, fontSize: 30, fontWeight: 300 }}>{nome}</p>
@@ -312,20 +312,20 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 14 · a Mundial e a Indivisible, em uso */
+  /* 14 · a Gantari e a Wix Madefor Text, em uso */
   "14": () => (
     <Pagina n="14" claro>
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
         <div className="flex flex-col justify-between">
-          <div style={{ fontFamily: MUNDIAL, letterSpacing: "0.02em" }}>
+          <div style={{ fontFamily: VOZ, fontWeight: 500, letterSpacing: "0.02em" }}>
             <p style={{ fontSize: 72, lineHeight: 1.02 }}>NOME DO ARTISTA</p>
             <p style={{ fontSize: 40, marginTop: 14 }}>NOME DO ESPETÁCULO</p>
             <p style={{ fontSize: 22, marginTop: 30, opacity: 0.6, lineHeight: 1.5 }}>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />ÀÁÂÃÉÊÍÓÔÕÚÇ 0123456789</p>
           </div>
-          <Regras colunas="160px 1fr" linhas={[["Caixa", "sempre alta, aberta em 2%"], ["Peso", "Regular até 3u de caixa-alta; acima, Light"], ["Entrelinha", "1½ da caixa-alta"]]} />
+          <Regras colunas="160px 1fr" linhas={[["Caixa", "sempre alta, aberta em 2%"], ["Peso", "Medium até 3u de caixa-alta; acima, Regular"], ["Entrelinha", "1½ da caixa-alta"]]} />
         </div>
         <div className="flex flex-col justify-between">
-          <div className="grid" style={{ fontFamily: INDIVISIBLE, gridTemplateColumns: "1fr 1fr", columnGap: 32, rowGap: 26 }}>
+          <div className="grid" style={{ fontFamily: INFO, gridTemplateColumns: "1fr 1fr", columnGap: 32, rowGap: 26 }}>
             {[["Local", "Casa Bradesco", "Rua Itapeva, 538"], ["Funcionamento", "Seg, 14h às 20h", "Ter a dom, 9h às 20h"], ["Entrada gratuita", "Programação em", "@terasaopaulo"]].map(([r, a, b]) => (
               <div key={r}><p style={{ fontSize: 17, fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase" }}>{r}</p><p style={{ fontSize: 30, lineHeight: 1.35, marginTop: 4 }}>{a}<br />{b}</p></div>
             ))}
@@ -344,9 +344,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
         <div className="flex flex-col">
           <Regras colunas="44px 220px 1fr" tam={19} meioRotulo={false} linhas={[
             ["1", "A logo", "Téra de 6u na peça com informação; 12u quando a logo é a peça. Sempre com 3u livres em volta."],
-            ["2", "O título", "Mundial Regular, caixa-alta de 2u, entrelinha de 3u. A linha mais longa não passa da largura útil."],
-            ["3", "O título grande", "Nas peças só de tipografia, 3u e Light: quanto maior, mais leve."],
-            ["4", "A data", "Indivisible, 1u, logo abaixo do título. Números com ponto: 20.12.2026 · 20h."],
+            ["2", "O título", "Gantari Medium, caixa-alta de 2u, entrelinha de 3u. A linha mais longa não passa da largura útil."],
+            ["3", "O título grande", "Nas peças só de tipografia, 3u e Regular: quanto maior, mais leve."],
+            ["4", "A data", "Wix Madefor Text, 1u, logo abaixo do título. Números com ponto: 20.12.2026 · 20h."],
             ["5", "O serviço", "Em colunas: o rótulo de ¾u é a pergunta, o texto de 1u a resposta."],
             ["6", "A régua", "Realização e patrocínio no pé, de margem a margem, as marcas com 2u."]]} />
           <Texto estilo={{ marginTop: 28 }}>Nas peças de evento, tudo no eixo, montado de baixo para cima em vãos de 3u. Sobre a imagem e na tipografia, tudo apoiado na margem esquerda. Entre o título e o pé, um campo inteiro: 6u.</Texto>

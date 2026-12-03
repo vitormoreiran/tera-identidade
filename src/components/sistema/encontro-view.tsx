@@ -51,7 +51,7 @@ const VEM: { marco: "e2" | "final"; itens: string[] }[] = [
   { marco: "e2", itens: ["Os grafismos e o key visual fechados (p. 23, 25)", "Os mockups fotográficos do painel 32K e do OOH (p. 26–27)", "A paleta revista para a fusão", "O brand book completo, em rascunho"] },
   { marco: "final", itens: ["O brand book em PDF, para tela e impressão", "O pacote: logo, layouts, mockups, movimento, tipografia, paleta, assets", "Arquivos e créditos (p. 30)", "O handoff"] },
 ];
-const DEPENDE = ["A especificação do painel 32K, do cliente, só para confirmar a resolução nativa", "A orientação de naming rights com o Bradesco", "O termo de uso da Tera-VF", "As licenças da Mundial e da Indivisible (Adobe Fonts)"];
+const DEPENDE = ["A especificação do painel 32K, do cliente, só para confirmar a resolução nativa", "A orientação de naming rights com o Bradesco", "O termo de uso da Tera-VF"];
 
 function Lista({ pontos }: { pontos: Ponto[] }) {
   return (

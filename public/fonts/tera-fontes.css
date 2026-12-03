@@ -1,0 +1,5 @@
+/* as duas famílias do sistema, livres (OFL): a licença está ao lado de cada uma */
+@font-face { font-family: "Gantari"; src: url("/fonts/Gantari.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gantari"; src: url("/fonts/Gantari-Italic.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Wix Madefor Text"; src: url("/fonts/WixMadeforText.ttf") format("truetype"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Wix Madefor Text"; src: url("/fonts/WixMadeforText-Italic.ttf") format("truetype"); font-weight: 400 800; font-style: italic; font-display: swap; }

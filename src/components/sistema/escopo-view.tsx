@@ -32,7 +32,7 @@ const maiuscula = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 const DEPENDE = [
   "A especificação do painel 32K, que vem do cliente.",
   "O termo de uso da Tera-VF para o cliente.",
-  "A licença da Mundial e da Indivisible: vêm do Adobe Fonts, e o cliente precisa de licença própria.",
+  "As fontes do sistema são livres (OFL): a Gantari e a Wix Madefor Text vão em arquivo no pacote, com a licença.",
 ];
 
 export function EscopoView() {

@@ -17,8 +17,8 @@ export const PACOTE: [string, string][] = [
   ["03_layouts", "os layouts editáveis, em AI"],
   ["04_mockups", "os mockups, em imagem e em vídeo"],
   ["05_movimento", "os movimentos da logo em MP4, H.264, 30 qps: 16:9, 9:16, 4:5 e 1:1"],
-  ["06_tipografia", "a Tera-VF, com o termo de uso, e a lista de licenças"],
-  ["07_paleta", "o PDF da paleta e a biblioteca de amostras ASE"],
+  ["06_tipografia", "a Tera-VF, com o termo de uso; a Gantari e a Wix Madefor Text, com a licença OFL"],
+  ["07_paleta", "o PDF da paleta e as amostras em ASE e AI"],
   ["08_assets", "grafismos, avatar, composições e imagens, com os créditos"],
   ["Tela 1", "mestre em 7680 × 4080 (32:17, 240 px por quadrado); escala sem recompor para a resolução nativa"],
 ];
@@ -26,6 +26,6 @@ export const PACOTE: [string, string][] = [
 /* p. 30 · os créditos */
 export const CREDITOS: [string, string][] = [
   ["A logo", "a logo oficial Téra Bradesco, nos arquivos recebidos, sem alteração"],
-  ["As letras", "Tera-VF, a letra do nome; Mundial e Indivisible, do Adobe Fonts, com licença própria do cliente"],
+  ["As letras", "Tera-VF, a letra do nome; Gantari e Wix Madefor Text, livres, com a licença OFL no pacote"],
   ["As imagens", "a sala, a partir de fotos de Carol Cerejo"],
 ];
