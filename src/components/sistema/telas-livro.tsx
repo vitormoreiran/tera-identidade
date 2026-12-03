@@ -15,7 +15,8 @@ import { FiguraDiagonal, FiguraPerspectiva, FiguraTela } from "./telas-matriz";
 import { TELAS_TIPO } from "./telas-tipo";
 import { TELAS_APLICACAO, TelaAvatarContraste } from "./telas-aplicacao";
 import { TelaArquivosCreditos, TelaArquivosLogo, TelaCodigos, TelaImagemFicha } from "./telas-diretrizes";
-import { POSSIBILIDADE_PALETTE, LUZ_GRADIENT } from "@/components/deck/blocos";
+import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
+import { LUZES } from "@/lib/sistema/livro-dados";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
@@ -138,7 +139,7 @@ const BASE: Record<string, () => React.ReactNode> = {
       ))}
     </>
   ),
-  /* Paleta: as cores apresentadas na Entrega 1 */
+  /* Paleta: a Matéria, como na Entrega 1, e a Luz, o rosa e o verde */
   "16": () => (
     <>
       <Tela nome="Matéria" cheia>
@@ -149,10 +150,9 @@ const BASE: Record<string, () => React.ReactNode> = {
       </Tela>
       <Tela nome="Luz" cheia>
         <Rotulo escuro>Luz</Rotulo>
-        <div className="grid h-[calc(100vh-72px)] w-full grid-cols-[1fr_1fr_3fr]">
-          <Cor k={0} nome="Branco" papel="Base" hex="#F5F4F0" fundo="#F5F4F0" escuro />
-          <Cor k={1} nome="Preto" papel="Base" hex="#11110F" fundo="#11110F" escuro={false} />
-          <Cor k={2} nome="Luz" papel="Gradiente" fundo={LUZ_GRADIENT} escuro={false} />
+        <div className="grid h-[calc(100vh-72px)] w-full grid-cols-[1fr_1fr_1fr]">
+          {LUZES.map(([nome, hex], k) => <Cor key={nome} k={k} nome={nome} hex={hex} papel="Luz" fundo={hex} escuro />)}
+          <Cor k={2} nome="Os dois juntos" papel="Gradiente" fundo={`linear-gradient(180deg, ${LUZES.map(l => l[1]).join(", ")})`} escuro />
         </div>
       </Tela>
     </>

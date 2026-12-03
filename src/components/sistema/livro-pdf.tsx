@@ -32,7 +32,7 @@ const KIT = "/fonts/tera-fontes.css";
 const VOZ = '"Gantari", "Wix Madefor Text", system-ui, sans-serif', INFO = '"Wix Madefor Text", system-ui, sans-serif', TERA = '"Tera VF"';
 const LARG = 1920 - 2 * MX, TOPO = 300, ALT = 650;          // a área útil: 1664 × 650, de 300 a 950
 const FIO = "1px solid rgba(127,127,127,.32)";
-const LUZ_H = "linear-gradient(90deg, #EE2F58 0%, #46A2B7 38%, #FFAE0D 72%, #F93406 100%)";
+const LUZ_H = "linear-gradient(90deg, #DC9CB9, #B6C08F)";
 type Peca = { a: string; c: string; g: string; t: string; s: string; W: number; H: number };
 const PS = PECAS as Peca[];
 const peca = (prefixo: string) => PS.find(p => p.a.startsWith(prefixo))!;
@@ -178,8 +178,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   "5": () => (
     <Pagina n="5">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1.45fr", columnGap: 32 }}>
-        {[["vertical", BRANCO, "preto", "56%", "A vertical", "Nas peças com informação, na fachada, na Tela 1 e quando a logo é a peça. O BRADESCO embaixo, na largura do Téra."],
-          ["horizontal", "#151514", "branco", "70%", "A horizontal", "Onde a altura é pouca: faixas, rodapés, régua de créditos, papelaria, assinatura de e-mail."]].map(([v, f, c, w, t, s]) => (
+        {[["vertical", BRANCO, "preto", "56%", "A vertical", "Quando a logo é a peça: aberturas, fechos, a fachada e a Tela 1 em repouso. O BRADESCO embaixo, na largura do Téra."],
+          ["horizontal", "#151514", "branco", "70%", "A horizontal", "Nas peças com informação, apoiada na margem esquerda, e onde a altura é pouca: faixas, rodapés, papelaria, assinatura de e-mail."]].map(([v, f, c, w, t, s]) => (
           <div key={v} className="flex flex-col">
             <div className="flex items-center justify-center" style={{ height: 520, background: f }}><Logo v={v as "vertical"} cor={c as "preto"} w={w} /></div>
             <Leg t={t}>{s}</Leg>
@@ -300,7 +300,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     <Pagina n="13">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 56 }}>
         {([["O nome", "Tera-VF", <span key="t" style={{ fontFamily: TERA, fontVariationSettings: '"wght" 300', fontSize: 150, lineHeight: 1 }}>TÉRA</span>, "A letra da logo e do movimento. Desenha só o nome; não compõe títulos nem texto. Variável, de peso 100 a 900."],
-          ["A voz", "Gantari", <span key="m" style={{ fontFamily: VOZ, fontWeight: 500, fontSize: 54, letterSpacing: "0.02em", lineHeight: 1.15 }}>NOME DO<br />ESPETÁCULO</span>, "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Sempre em caixa-alta."],
+          ["A voz", "Gantari", <span key="m" style={{ fontFamily: VOZ, fontWeight: 500, fontSize: 54, lineHeight: 1.15 }}>Nome do<br />espetáculo</span>, "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Em caixa baixa, com a inicial maiúscula."],
           ["A informação", "Wix Madefor Text", <span key="i" style={{ fontFamily: INFO, fontSize: 50, lineHeight: 1.2 }}>Seg, 14h<br />às 20h</span>, "Onde, quando, como: o serviço, as datas, os horários, os rótulos, os créditos."]] as [string, string, React.ReactNode, string][]).map(([p, nome, amostra, uso]) => (
           <div key={nome} className="flex flex-col" style={{ borderTop: "1px solid rgba(247,247,245,.25)", paddingTop: 22 }}>
             <Rot>{p}</Rot>
@@ -317,21 +317,21 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     <Pagina n="14" claro>
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
         <div className="flex flex-col justify-between">
-          <div style={{ fontFamily: VOZ, fontWeight: 500, letterSpacing: "0.02em" }}>
-            <p style={{ fontSize: 72, lineHeight: 1.02 }}>NOME DO ARTISTA</p>
-            <p style={{ fontSize: 40, marginTop: 14 }}>NOME DO ESPETÁCULO</p>
-            <p style={{ fontSize: 22, marginTop: 30, opacity: 0.6, lineHeight: 1.5 }}>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />ÀÁÂÃÉÊÍÓÔÕÚÇ 0123456789</p>
+          <div style={{ fontFamily: VOZ, fontWeight: 500 }}>
+            <p style={{ fontSize: 80, lineHeight: 1.02, fontWeight: 400 }}>Nome do artista</p>
+            <p style={{ fontSize: 46, marginTop: 14 }}>Nome do espetáculo</p>
+            <p style={{ fontSize: 22, marginTop: 30, opacity: 0.6, lineHeight: 1.5 }}>Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm<br />Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz<br />àáâãéêíóôõúç 0123456789</p>
           </div>
-          <Regras colunas="160px 1fr" linhas={[["Caixa", "sempre alta, aberta em 2%"], ["Peso", "Medium até 3u de caixa-alta; acima, Regular"], ["Entrelinha", "1½ da caixa-alta"]]} />
+          <Regras colunas="160px 1fr" linhas={[["Caixa", "baixa, com a inicial maiúscula"], ["Tamanho", "de 2u a 6u, medido na altura da maiúscula"], ["Peso", "Medium até 3u; acima, Regular"], ["Entrelinha", "1½ da altura da maiúscula"]]} />
         </div>
         <div className="flex flex-col justify-between">
           <div className="grid" style={{ fontFamily: INFO, gridTemplateColumns: "1fr 1fr", columnGap: 32, rowGap: 26 }}>
             {[["Local", "Casa Bradesco", "Rua Itapeva, 538"], ["Funcionamento", "Seg, 14h às 20h", "Ter a dom, 9h às 20h"], ["Entrada gratuita", "Programação em", "@terasaopaulo"]].map(([r, a, b]) => (
-              <div key={r}><p style={{ fontSize: 17, fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase" }}>{r}</p><p style={{ fontSize: 30, lineHeight: 1.35, marginTop: 4 }}>{a}<br />{b}</p></div>
+              <div key={r}><p style={{ fontSize: 22, fontWeight: 500 }}>{r}</p><p style={{ fontSize: 30, lineHeight: 1.35, marginTop: 4 }}>{a}<br />{b}</p></div>
             ))}
             <p style={{ gridColumn: "1 / 3", fontSize: 22, opacity: 0.6, lineHeight: 1.5 }}>Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm<br />0123456789 · 20.12.2026 · 20h</p>
           </div>
-          <Regras colunas="160px 1fr" linhas={[["Texto", "Regular, caixa alta e baixa, 1u; entrelinha 1½u"], ["Rótulo", "Medium, caixa-alta, ¾u, aberto em 10%"], ["Regra", "o rótulo é a pergunta, o texto a resposta: sem dois-pontos"]]} />
+          <Regras colunas="160px 1fr" linhas={[["Texto", "Regular, 1u; entrelinha de 1½u no serviço e de 2u no texto longo"], ["Rótulo", "Medium, ¾u, com a inicial maiúscula"], ["Regra", "o rótulo é a pergunta, o texto a resposta: sem dois-pontos"]]} />
         </div>
       </div>
     </Pagina>
@@ -340,16 +340,16 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   "15": () => (
     <Pagina n="15">
       <div className="grid h-full" style={{ gridTemplateColumns: "460px 1fr", columnGap: 80 }}>
-        <Img src={`${PEC}${peca("28-").a}`} h={ALT} alt="Cartaz série A" />
+        <Img src={`${PEC}composicao-evento-a-1-2.jpg`} h={ALT} alt="Cartaz série A" />
         <div className="flex flex-col">
           <Regras colunas="44px 220px 1fr" tam={19} meioRotulo={false} linhas={[
             ["1", "A logo", "Téra de 6u na peça com informação; 12u quando a logo é a peça. Sempre com 3u livres em volta."],
-            ["2", "O título", "Gantari Medium, caixa-alta de 2u, entrelinha de 3u. A linha mais longa não passa da largura útil."],
-            ["3", "O título grande", "Nas peças só de tipografia, 3u e Regular: quanto maior, mais leve."],
-            ["4", "A data", "Wix Madefor Text, 1u, logo abaixo do título. Números com ponto: 20.12.2026 · 20h."],
+            ["2", "O título", "Gantari, em caixa baixa: 2u na programação, 3u no evento, 4u sobre a imagem e no comunicado, 6u quando a peça é só tipografia."],
+            ["3", "O peso", "Medium até 3u, Regular acima: quanto maior, mais leve. Entrelinha de 1½ da altura da maiúscula."],
+            ["4", "A data", "Wix Madefor Text, 1u, a 3u do título. Números com ponto: 20.12.2026 · 20h."],
             ["5", "O serviço", "Em colunas: o rótulo de ¾u é a pergunta, o texto de 1u a resposta."],
-            ["6", "A régua", "Realização e patrocínio no pé, de margem a margem, as marcas com 2u."]]} />
-          <Texto estilo={{ marginTop: 28 }}>Nas peças de evento, tudo no eixo, montado de baixo para cima em vãos de 3u. Sobre a imagem e na tipografia, tudo apoiado na margem esquerda. Entre o título e o pé, um campo inteiro: 6u.</Texto>
+            ["6", "A régua", "Quando há realização e patrocínio: no pé, da esquerda para a direita, as marcas com 2u."]]} />
+          <Texto estilo={{ marginTop: 28 }}>Tudo apoiado na margem esquerda, montado de baixo para cima em vãos de 3u. Entre o bloco do título e o serviço, um campo inteiro: 6u. Só a assinatura fica no centro.</Texto>
         </div>
       </div>
     </Pagina>
@@ -367,11 +367,11 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
           ))}
         </div>
         <div className="grid" style={{ gridTemplateColumns: "1fr 330px", columnGap: 40 }}>
-          <div className="flex flex-col justify-end" style={{ background: LUZ_H, padding: 22 }}>
+          <div className="flex flex-col justify-end" style={{ background: LUZ_H, color: PRETO, padding: 22 }}>
             <p style={{ fontSize: 22, fontWeight: 300 }}>Luz</p>
-            <p style={{ ...rotuloEstilo(12), opacity: 0.85, marginTop: 6 }}>Gradiente · {LUZES.map(l => l[1]).join(" · ")}</p>
+            <p style={{ ...rotuloEstilo(12), opacity: 0.85, marginTop: 6 }}>{LUZES.map(l => `${l[0]} ${l[1]}`).join(" · ")}</p>
           </div>
-          <Texto>Matéria é a base: o fundo, a logo e os campos. Luz é o gradiente que vem de cada obra, na imagem e nas telas; nunca na logo.</Texto>
+          <Texto>Matéria é a base: o fundo, a logo e os campos. Luz são dois tons, o rosa e o verde, na imagem e nas telas; nunca na logo. Sobre eles, o texto é preto.</Texto>
         </div>
       </div>
     </Pagina>
@@ -424,7 +424,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
           </div>
         ))}
         <div className="flex flex-col justify-end">
-          <Texto>Uma peça montada passo a passo: o módulo, a margem e os campos; depois as partes, de baixo para cima, cada uma a uma medida da anterior. A imagem fica com o que sobra.</Texto>
+          <Texto>Uma peça montada passo a passo: o módulo, a margem e os campos; depois as partes, de baixo para cima, cada uma a uma medida da anterior. A imagem fica com o que sobra e para numa linha do grid.</Texto>
         </div>
       </div>
     </Pagina>
@@ -458,22 +458,24 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
             <div className="flex items-end" style={{ gap: 24 }}>{["01-", "02-", "03-", "06-"].map(x => <Formato key={x} p={f(x)} h={380} />)}</div>
             <div className="flex flex-col" style={{ gap: 18 }}>{["04-", "05-"].map(x => <Formato key={x} p={f(x)} h={170} />)}</div>
           </div>
-          <Frase tam={34}>Margem de 3u e, por dentro, campos de 6u: a altura do Téra. No lado menor, sempre 8 campos; o que sobra fica em cima, com a imagem.</Frase>
+          <Frase tam={34}>Margem de 3u e, por dentro, campos de 6u: a altura do Téra. Só campos inteiros, contados de baixo e da esquerda: no lado menor, sempre 8. O que sobra vira margem.</Frase>
         </div>
       </Pagina>
     );
   },
   /* 22 · as composições: os quatro arranjos */
   "22": () => {
-    const NOMES = [["08-", "Evento", "A imagem em cima; a logo, o título e o serviço embaixo, de baixo para cima."], ["11-", "Sobre a imagem", "A imagem cheia, com véu no pé; a logo, o título e a data à esquerda."],
-      ["14-", "Tipografia", "Sem imagem: a logo no alto, o título grande e a data embaixo."], ["17-", "Assinatura", "Só a logo, com o Téra de 12u, no centro."]];
+    const NOMES = [["poster", "4-5", "Sobre a imagem", "A imagem cheia, com véu no pé; a logo no alto, o título de 4u e o serviço embaixo."], ["evento", "4-5", "Evento", "A imagem em cima; a logo, o título de 3u, a data e o serviço, montados de baixo para cima."],
+      ["tipografia", "4-5", "Tipografia", "Sem imagem: a logo no alto e o título de 6u embaixo, com uma linha de texto."], ["comunicado", "a-1-2", "Comunicado", "Uma faixa de imagem, o título de 4u e o texto: rótulo em 2 campos, texto em 6."],
+      ["programacao", "4-5", "Programação", "Uma linha a cada campo e meio: o dia em 2 campos, o nome de 2u no resto."], ["assinatura", "4-5", "Assinatura", "Só a logo, com o Téra de 12u, no centro."]];
     return (
       <Pagina n="22">
-        <div className="grid h-full content-center" style={{ gridTemplateColumns: "repeat(4, 1fr)", columnGap: 32 }}>
-          {NOMES.map(([x, t, d]) => (
+        {/* as seis com a mesma altura: a coluna acompanha a proporção da peça */}
+        <div className="grid h-full content-center" style={{ gridTemplateColumns: NOMES.map(x => x[1] === "4-5" ? ".8fr" : ".7073fr").join(" "), columnGap: 24 }}>
+          {NOMES.map(([a, f, t, d]) => (
             <div key={t}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${PEC}${peca(x).a}`} alt={t} style={{ width: "100%", display: "block" }} />
+              <img src={`${PEC}composicao-${a}-${f}.jpg`} alt={t} style={{ width: "100%", display: "block", outline: "1px solid rgba(247,247,245,.16)" }} />
               <Leg t={t}>{d}</Leg>
             </div>
           ))}

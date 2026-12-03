@@ -33,8 +33,8 @@ export function TelaArquivosLogo() {
   return (
     <Tela num="03" rotulo="A logo oficial · quando usar" pagina="5">
       <div className="grid w-full max-w-[1180px] gap-12 md:grid-cols-2 md:gap-16">
-        {[["vertical", "A vertical", "Nas peças com informação, na fachada, na Tela 1 e quando a logo é a peça. O BRADESCO embaixo, na largura do Téra."],
-          ["horizontal", "A horizontal", "Onde a altura é pouca: faixas, rodapés, régua de créditos, papelaria, assinatura de e-mail."]].map(([v, n, t], k) => (
+        {[["vertical", "A vertical", "Quando a logo é a peça: aberturas, fechos, a fachada e a Tela 1 em repouso. O BRADESCO embaixo, na largura do Téra."],
+          ["horizontal", "A horizontal", "Nas peças com informação, apoiada na margem esquerda, e onde a altura é pouca: faixas, rodapés, papelaria, assinatura de e-mail."]].map(([v, n, t], k) => (
           <Revela key={v} atraso={k * 200}>
             <div className="border-t border-white/12 pt-8">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -108,7 +108,7 @@ export function TelaCodigos() {
           </Revela>
           <Revela atraso={300}>
             <p className="mx-auto mt-10 max-w-[760px] text-center font-univers text-[15px] font-light leading-relaxed text-preto/55 [text-wrap:balance]">
-              Branco Cal e Preto Subsolo são a base: o fundo e a logo. Cimento, Terra, Corten e Ocre são acentos, em campos e na imagem; nunca na logo. A Luz é o gradiente que vem de cada obra, na imagem e nas telas; nunca na logo.
+              Branco Cal e Preto Subsolo são a base: o fundo e a logo. Cimento, Terra, Corten e Ocre são acentos, em campos e na imagem; nunca na logo. A Luz são dois tons, o rosa e o verde, na imagem e nas telas; nunca na logo, e com o texto sempre preto por cima.
             </p>
           </Revela>
         </div>

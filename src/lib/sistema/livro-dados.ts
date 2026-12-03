@@ -1,12 +1,11 @@
 /* Os dados que o livro do site e o PDF mostram iguais: os códigos da Luz, o
    pacote e os créditos. Mudar aqui muda nos dois. */
 
-/* as quatro cores do gradiente Luz, de cima para baixo: nome, HEX, RGB, CMYK */
+/* os dois tons da Luz, rosa e verde: nome, HEX, RGB, CMYK (este, do perfil
+   FOGRA39, papel couché) */
 export const LUZES: [string, string, string, string][] = [
-  ["Rosa", "#EE2F58", "238 / 47 / 88", "0 / 80 / 63 / 7"],
-  ["Ciano", "#46A2B7", "70 / 162 / 183", "62 / 12 / 0 / 28"],
-  ["Amarelo", "#FFAE0D", "255 / 174 / 13", "0 / 32 / 95 / 0"],
-  ["Vermelho", "#F93406", "249 / 52 / 6", "0 / 79 / 98 / 2"],
+  ["Rosa", "#DC9CB9", "220 / 156 / 185", "13 / 49 / 10 / 0"],
+  ["Verde", "#B6C08F", "182 / 192 / 143", "34 / 15 / 51 / 2"],
 ];
 
 /* p. 30 · o pacote: a pasta e o que tem nela */

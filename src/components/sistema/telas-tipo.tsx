@@ -6,11 +6,12 @@
 
      Tera-VF       o nome. A letra da logo e do movimento; não compõe texto
      Gantari       a voz: o que a peça diz (o título, o nome, a sala).
-                   Caixa-alta, abertura +2%; Medium até 3u de caixa-alta,
-                   Regular acima; entrelinha de 1½ caixa-alta
+                   Caixa baixa, com a inicial maiúscula; de 2u a 6u, medidos
+                   na altura da maiúscula; Medium até 3u, Regular acima;
+                   entrelinha de 1½
      Wix Madefor Text   a informação: o serviço, as datas, os rótulos, os créditos.
-                   Texto Regular de 1u, entrelinha 1½u; rótulo Medium,
-                   caixa-alta, ¾u, +10%, sem dois-pontos
+                   Texto Regular de 1u, entrelinha 1½u (2u no texto longo);
+                   rótulo Medium, ¾u, inicial maiúscula, sem dois-pontos
 
    Os exemplos usam um u que acompanha a janela; as proporções entre os
    papéis são as das peças. */
@@ -25,9 +26,9 @@ const U = "clamp(9px, 1.05vw, 15px)";                    // o u dos exemplos
 const U_HIERARQUIA = "clamp(7px, 0.72vw, 11px)";          // menor: as seis mensagens cabem numa tela
 
 /* um papel num tamanho, pela caixa-alta em u */
-const titulo = (c: number, peso = 500): React.CSSProperties => ({ fontFamily: VOZ, fontWeight: peso, fontSize: `calc(${c} * var(--u) / ${CAIXA.voz})`, letterSpacing: "0.02em", textTransform: "uppercase", lineHeight: 1.5 * CAIXA.voz });
+const titulo = (c: number, peso = 500): React.CSSProperties => ({ fontFamily: VOZ, fontWeight: peso, fontSize: `calc(${c} * var(--u) / ${CAIXA.voz})`, lineHeight: 1.5 * CAIXA.voz });
 const texto = (c: number, peso = 400): React.CSSProperties => ({ fontFamily: INFO, fontWeight: peso, fontSize: `calc(${c} * var(--u) / ${CAIXA.info})`, lineHeight: 1.5 * CAIXA.info });
-const rotulo = (c = 0.75): React.CSSProperties => ({ fontFamily: INFO, fontWeight: 500, fontSize: `calc(${c} * var(--u) / ${CAIXA.info})`, letterSpacing: "0.1em", textTransform: "uppercase" });
+const rotulo = (c = 0.75): React.CSSProperties => ({ fontFamily: INFO, fontWeight: 500, fontSize: `calc(${c} * var(--u) / ${CAIXA.info})` });
 
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em]";
 const Kit = () => <link rel="stylesheet" href={KIT} />;
@@ -36,8 +37,8 @@ const Kit = () => <link rel="stylesheet" href={KIT} />;
 const PAPEIS: { nome: string; papel: string; uso: string; amostra: React.ReactNode }[] = [
   { nome: "Tera-VF", papel: "O nome", uso: "A letra da logo e do movimento. Desenha só o nome Téra; não compõe títulos nem texto.",
     amostra: <span style={{ fontFamily: '"Tera VF"', fontVariationSettings: '"wght" 300', fontSize: "clamp(34px, 3.6vw, 56px)" }}>TÉRA</span> },
-  { nome: "Gantari", papel: "A voz", uso: "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Sempre em caixa-alta.",
-    amostra: <span style={{ fontFamily: VOZ, fontWeight: 500, letterSpacing: "0.02em", fontSize: "clamp(22px, 2.3vw, 34px)" }}>NOME DO ESPETÁCULO</span> },
+  { nome: "Gantari", papel: "A voz", uso: "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Em caixa baixa, com a inicial maiúscula.",
+    amostra: <span style={{ fontFamily: VOZ, fontWeight: 500, fontSize: "clamp(22px, 2.3vw, 34px)" }}>Nome do espetáculo</span> },
   { nome: "Wix Madefor Text", papel: "A informação", uso: "Onde, quando, como: o serviço, as datas, os horários, os rótulos, os créditos.",
     amostra: <span style={{ fontFamily: INFO, fontWeight: 400, fontSize: "clamp(18px, 1.8vw, 26px)" }}>Seg, 14h às 20h</span> },
 ];
@@ -46,14 +47,14 @@ const PAPEIS: { nome: string; papel: string; uso: string; amostra: React.ReactNo
 const NIVEIS: { n: string; nome: string; medida: string; regra: string; amostra: React.ReactNode }[] = [
   { n: "1", nome: "A logo", medida: "Téra de 6u · 12u", regra: "Na peça com informação, o Téra tem 6u; quando a logo é a peça, 12u. Sempre com 3u livres em volta.",
     // eslint-disable-next-line @next/next/no-img-element
-    amostra: <img loading="lazy" src={`${LOGO}vertical_preto.svg`} alt="Téra Bradesco" style={{ height: "calc(6 * var(--u) * 666 / 330.52)" }} className="w-auto" /> },
-  { n: "2", nome: "O título", medida: "Gantari · caixa-alta de 2u", regra: "Gantari Medium, caixa-alta, abertura +2%, entrelinha de 3u. A linha mais longa não passa da largura útil: encolhe para caber.",
-    amostra: <p style={titulo(2)}>Nome do artista<br />Nome do espetáculo</p> },
-  { n: "3", nome: "O título grande", medida: "Gantari · 3u, Regular", regra: "Nas peças só de tipografia, o título cresce para 3u e passa ao Regular: quanto maior, mais leve, para o peso que se vê ficar o mesmo.",
-    amostra: <p style={titulo(3, 400)}>Nome do artista</p> },
-  { n: "4", nome: "A data", medida: "Wix Madefor Text · 1u", regra: "Wix Madefor Text Regular, logo abaixo do título (1½u nas peças de tipografia). Números com ponto: 20.12.2026 · 20h.",
+    amostra: <img loading="lazy" src={`${LOGO}horizontal_preto.svg`} alt="Téra Bradesco" style={{ height: "calc(6 * var(--u) * 386 / 283.08)" }} className="w-auto" /> },
+  { n: "2", nome: "O título", medida: "Gantari · 2u a 6u", regra: "Caixa baixa, medida na altura da maiúscula: 2u na programação, 3u no evento, 4u sobre a imagem e no comunicado, 6u só com tipografia. A linha quebra na largura útil.",
+    amostra: <p style={titulo(3)}>Nome do artista<br />Nome do espetáculo</p> },
+  { n: "3", nome: "O peso", medida: "acima de 3u, Regular", regra: "Medium até 3u, Regular acima: quanto maior, mais leve, para o peso que se vê ficar o mesmo. Entrelinha de 1½ da altura da maiúscula.",
+    amostra: <p style={titulo(4, 400)}>Nome do artista</p> },
+  { n: "4", nome: "A data", medida: "Wix Madefor Text · 1u", regra: "Wix Madefor Text Regular, a 3u do título. Números com ponto: 20.12.2026 · 20h.",
     amostra: <p style={texto(1)}>20.12.2026 · 20h</p> },
-  { n: "5", nome: "O serviço", medida: "rótulo ¾u · texto 1u", regra: "Em colunas: o rótulo é a pergunta (Wix Madefor Text Medium, caixa-alta, +10%), sem dois-pontos; o texto é a resposta (Wix Madefor Text Regular, entrelinha 1½u).",
+  { n: "5", nome: "O serviço", medida: "rótulo ¾u · texto 1u", regra: "Em colunas: o rótulo é a pergunta (Wix Madefor Text Medium, com a inicial maiúscula), sem dois-pontos; o texto é a resposta (Wix Madefor Text Regular, entrelinha 1½u).",
     amostra: (
       <div className="flex gap-[calc(3*var(--u))]">
         {[["Local", "Casa Bradesco", "Rua Itapeva, 538"], ["Funcionamento", "Seg, 14h às 20h", "Ter a dom, 9h às 20h"]].map(([r, a, b]) => (
@@ -61,7 +62,7 @@ const NIVEIS: { n: string; nome: string; medida: string; regra: string; amostra:
         ))}
       </div>
     ) },
-  { n: "6", nome: "A régua", medida: "marcas de 2u", regra: "Realização e patrocínio no pé, de margem a margem: as marcas na mesma altura, os rótulos em ¾u.",
+  { n: "6", nome: "A régua", medida: "marcas de 2u", regra: "Quando há realização e patrocínio: no pé, da esquerda para a direita, as marcas na mesma altura, os rótulos em ¾u.",
     amostra: (
       <div className="flex items-center gap-[calc(1*var(--u))]">
         <span style={rotulo()}>Realização</span>
@@ -104,11 +105,11 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           <Revela>
             <p style={{ ...titulo(3.4, 400), lineHeight: 1.1 }}>Nome do artista</p>
             <p className="mt-[calc(1*var(--u))]" style={titulo(2)}>Nome do espetáculo</p>
-            <p className="mt-10 text-preto/55" style={{ fontFamily: VOZ, fontWeight: 500, fontSize: "clamp(15px, 1.4vw, 20px)", letterSpacing: "0.02em" }}>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />ÀÁÂÃÉÊÍÓÔÕÚÇ 0123456789</p>
+            <p className="mt-10 text-preto/55" style={{ fontFamily: VOZ, fontWeight: 500, fontSize: "clamp(15px, 1.4vw, 20px)" }}>Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm<br />Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz<br />àáâãéêíóôõúç 0123456789</p>
           </Revela>
           <Revela atraso={300}>
             <dl className="font-univers text-[15px] font-light leading-relaxed text-preto/70">
-              {[["Diz", "o que a peça é: o título, o nome do artista, do espetáculo, da sala"], ["Caixa", "sempre alta, aberta em 2%"], ["Peso", "Medium até 3u de caixa-alta; acima disso, Regular"], ["Entrelinha", "1½ da caixa-alta"]].map(([a, b]) => (
+              {[["Diz", "o que a peça é: o título, o nome do artista, do espetáculo, da sala"], ["Caixa", "baixa, com a inicial maiúscula"], ["Tamanho", "de 2u a 6u, medido na altura da maiúscula"], ["Peso", "Medium até 3u; acima disso, Regular"], ["Entrelinha", "1½ da altura da maiúscula"]].map(([a, b]) => (
                 <div key={a} className="grid grid-cols-[100px_1fr] gap-4 border-t border-preto/10 py-3"><dt className="text-[12px] uppercase tracking-[0.14em] text-preto/65">{a}</dt><dd>{b}</dd></div>
               ))}
             </dl>
@@ -127,7 +128,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           </Revela>
           <Revela atraso={300}>
             <dl className="font-univers text-[15px] font-light leading-relaxed text-preto/70">
-              {[["Diz", "onde, quando e como: o serviço, as datas, os horários, os créditos"], ["Texto", "Regular, caixa alta e baixa, 1u; entrelinha 1½u"], ["Rótulo", "Medium, caixa-alta, ¾u, aberto em 10%"], ["Regra", "o rótulo é a pergunta, o texto a resposta: sem dois-pontos"]].map(([a, b]) => (
+              {[["Diz", "onde, quando e como: o serviço, as datas, os horários, os créditos"], ["Texto", "Regular, 1u; entrelinha de 1½u no serviço e de 2u no texto longo"], ["Rótulo", "Medium, ¾u, com a inicial maiúscula"], ["Regra", "o rótulo é a pergunta, o texto a resposta: sem dois-pontos"]].map(([a, b]) => (
                 <div key={a} className="grid grid-cols-[100px_1fr] gap-4 border-t border-preto/10 py-3"><dt className="text-[12px] uppercase tracking-[0.14em] text-preto/65">{a}</dt><dd>{b}</dd></div>
               ))}
             </dl>

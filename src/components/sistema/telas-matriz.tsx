@@ -17,7 +17,7 @@ import { CAPITULOS } from "@/lib/defesa-conteudo";
 /* As linhas que marcam (o módulo, as arestas, o ponto, a diagonal) são da Luz, o
    gradiente da paleta, de cima para baixo como na tela: cada linha tem a cor que a
    Luz tem na altura dela. O resto do desenho é a grade, em branco. */
-const LUZ = [[0, "#EE2F58"], [0.38, "#46A2B7"], [0.72, "#FFAE0D"], [1, "#F93406"]] as const;
+const LUZ = [[0, "#DC9CB9"], [1, "#B6C08F"]] as const;
 const W = 1920, H = 1080, CX = W / 2, CY = H / 2;
 const M = 0.48, NX = 32, NY = 17, LX = (NX * M) / 2, LY = (NY * M) / 2; // a tela: 15,36 × 8,16 m
 // a câmera: a parede do fundo a Z0, em 640 × 340 px (o desenho da sala dos grafismos)
@@ -25,7 +25,7 @@ const Z0 = 20, F = (640 / (NX * M)) * Z0;
 const px = (X: number, Y: number, Z: number) => [CX + (F * X) / Z, CY - (F * Y) / Z] as const;
 const ZPERTO = 2.2; // até onde as superfícies vêm (cortadas pela moldura)
 const r = (v: number) => Math.round(v * 10) / 10;
-/* a Luz na altura da figura inteira: no alto o rosa, embaixo o laranja */
+/* a Luz na altura da figura inteira: no alto o rosa, embaixo o verde */
 const LuzVertical = ({ id }: { id: string }) => (
   <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={0} y1={0} x2={0} y2={H}>{LUZ.map(([o, c]) => <stop key={o} offset={o} stopColor={c} />)}</linearGradient>
 );

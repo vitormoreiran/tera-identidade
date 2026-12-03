@@ -127,7 +127,7 @@ for (const [tom, fundo, cor] of [["escuro", C.preto, "branco"], ["claro", C.bran
   const W = 1920, H = 1080, u = 20, l = 30, cols = 32, lins = 17, px = (W - cols * l) / 2, py = (H - lins * l) / 2;
   const L = logoNoCentro("vertical", "branco", W / 2, H / 2, 6 * u);
   const defs = recorte("m", W, H, [L.caixa]) +
-    `<linearGradient id="luz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE2F58"/><stop offset=".38" stop-color="#46A2B7"/><stop offset=".72" stop-color="#FFAE0D"/><stop offset="1" stop-color="#F93406"/></linearGradient>` +
+    `<linearGradient id="luz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DC9CB9"/><stop offset="1" stop-color="#B6C08F"/></linearGradient>` +
     `<radialGradient id="halo" cx="${W / 2}" cy="${H / 2}" r="${W * 0.62}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`;
   const parede = `<rect x="${px}" y="${py}" width="${cols * l}" height="${lins * l}" fill="url(#luz)"/><rect x="${px}" y="${py}" width="${cols * l}" height="${lins * l}" fill="#000" fill-opacity=".35"/>`;
   nova("kv-16x9", "Key visual · a logo acesa na parede", "A sala em perspectiva e a Tela 1 acesa com a luz da paleta; a logo branca no ponto de fuga. A cor está na imagem, não na logo.", W, H,

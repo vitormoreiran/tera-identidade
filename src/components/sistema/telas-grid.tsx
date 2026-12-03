@@ -53,31 +53,32 @@ function Grupo({ pecas, alvo = 3.2 }: { pecas: Peca[]; alvo?: number }) {
 export const REGRAS: [string, string, string][] = [
   ["Módulo", "u = H/6", "o traço do Téra; o lado menor da peça tem 54u (nas finas, a altura tem 18u)"],
   ["Margem", "3u", "em volta de tudo; só a imagem passa dela e sangra até a borda"],
-  ["Campo", "6u", "a altura do Téra e o quadrado da matriz; 8 no lado menor, contados da margem de baixo; a sobra fica em cima, com a imagem"],
-  ["Vão", "3u", "entre a imagem, a logo, o título, o serviço e a régua"],
-  ["Pé", "6u", "o serviço e a régua ficam a um campo inteiro do título"],
+  ["Campo", "6u", "a altura do Téra e o quadrado da matriz; só inteiros: 8 no lado menor, contados de baixo e da esquerda; o que sobra vira margem"],
+  ["Vão", "3u", "entre a logo, o título, o texto dele e a régua; da imagem à logo, 3u ou mais"],
+  ["Pé", "6u", "do bloco do título ao serviço, ou ao texto do comunicado, um campo inteiro"],
   ["Logo", "Téra de 6u · 12u", "6u nas peças com informação; 12u quando a logo é a peça"],
-  ["Título", "caixa-alta de 2u", "Gantari, entrelinha de 3u; a linha mais longa não passa da largura útil"],
-  ["Texto", "caixa-alta de 1u", "Wix Madefor Text, entrelinha de 1½u; rótulos com ¾u"],
-  ["Régua", "2u", "as marcas na mesma altura, de margem a margem, no pé"],
+  ["Título", "2u · 3u · 4u · 6u", "Gantari em caixa baixa, medida na altura da maiúscula, entrelinha de 1½; a linha não passa da largura útil"],
+  ["Texto", "1u · ¾u", "Wix Madefor Text, entrelinha de 1½u no serviço e de 2u no texto longo; rótulos com ¾u"],
+  ["Régua", "2u", "as marcas na mesma altura, da esquerda para a direita, no pé"],
+  ["Lado", "à esquerda", "tudo se apoia na margem esquerda; só a assinatura fica no centro"],
   ["Cor", "preto e branco", "a logo preta sobre claro e branca sobre escuro ou sobre a imagem, com véu"],
 ];
 
 const grupo = (c: string, g?: string) => P.filter(p => p.c === c && (g === undefined || p.g === g));
 
 /* a construção: o cartaz da série A montado passo a passo, com a medida de cada
-   passo em vermelho. As imagens saem do laboratório (comum/grid.js, construcao),
+   passo em vermelho. As imagens saem de scripts/pecas-do-grid,
    todas com a mesma moldura: uma vai sobre a outra e a peça se monta. Quando a
    tela aparece, os passos andam sozinhos; um clique escolhe o passo e para. */
 export const PASSOS: [string, string, string][] = [
   ["O módulo", "54u", "O lado menor tem 54u. Num cartaz de 1000 mm, u vale 18,5 mm."],
   ["A margem", "3u", "3u em volta de tudo."],
-  ["Os campos", "6u", "Campos de 6u, a altura do Téra: 8 no lado menor, contados da margem de baixo. A sobra fica em cima, com a imagem."],
-  ["A régua", "2u", "As marcas com 2u, apoiadas na margem de baixo, de margem a margem."],
+  ["Os campos", "6u", "Campos de 6u, a altura do Téra: só inteiros, 8 no lado menor, contados da margem de baixo. A sobra vira margem."],
+  ["A régua", "2u", "As marcas com 2u, apoiadas na margem de baixo, da esquerda para a direita."],
   ["O serviço", "3u", "A um vão (3u) da régua; texto de 1u, rótulos de ¾u."],
-  ["O título", "6u · 2u", "A um campo inteiro (6u) do serviço: é o pé. Caixa-alta de 2u, entrelinha de 3u."],
-  ["A logo", "3u · 6u", "A um vão (3u) do título, com o Téra de 6u: a altura de um campo."],
-  ["A imagem", "3u", "Fica com o que sobra: sangra até a borda e para a um vão (3u) da logo."],
+  ["O título", "6u · 3u", "A data fica a um campo inteiro (6u) do serviço: é o pé. O título, a 3u da data, com 3u de altura, em caixa baixa."],
+  ["A logo", "3u · 6u", "A um vão (3u) do título, na margem esquerda, com o Téra de 6u: a altura de um campo."],
+  ["A imagem", "3u ou mais", "Fica com o que sobra: sangra até a borda e para na linha do grid que deixa 3u ou mais até a logo."],
   ["A peça", "", "O grid sai; as medidas ficam."],
 ];
 const PASSO = (i: number) => `/sistema/oficial/construcao/passo-${String(i + 1).padStart(2, "0")}.jpg`;
@@ -114,7 +115,7 @@ export function TelaConstrucao({ num, pagina }: { num?: string; pagina: string }
         </div>
         <div>
           <p className="mb-8 font-univers text-[17px] font-light leading-relaxed text-preto/70 [text-wrap:balance] md:text-[19px]">
-            Uma peça montada passo a passo: o módulo, a margem e os campos; depois as partes, de baixo para cima, cada uma a uma medida da anterior. A imagem fica com o que sobra.
+            Uma peça montada passo a passo: o módulo, a margem e os campos; depois as partes, de baixo para cima, cada uma a uma medida da anterior. A imagem fica com o que sobra e para numa linha do grid.
           </p>
           <ol className="border-b border-preto/12">
             {PASSOS.map(([t, m, s], i) => (
@@ -167,7 +168,7 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
     <>
       <Tela num="01" rotulo="Os formatos" pagina="21">
         <div className="w-full max-w-[1400px]">
-          <Revela><p className={`${frase} mb-14 text-center text-[28px] leading-[1.15] md:text-[44px]`}>Margem de 3u e, por dentro, campos de 6u: a altura do Téra.</p></Revela>
+          <Revela><p className={`${frase} mb-14 text-center text-[28px] leading-[1.15] md:text-[44px]`}>Margem de 3u e, por dentro, só campos inteiros de 6u: a altura do Téra.</p></Revela>
           <Grupo pecas={grupo("formatos")} alvo={4.2} />
         </div>
       </Tela>
@@ -177,14 +178,16 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
   /* 22 · as composições */
   "22": () => (
     <>
-      {[["Evento", "A imagem em cima; a logo, o título e o serviço embaixo, de baixo para cima."],
-        ["Sobre a imagem", "A imagem cheia, com um véu no pé; a logo em branco, o título e a data à esquerda."],
-        ["Tipografia", "Sem imagem: a logo no alto, o título grande e a data embaixo."],
+      {[["Sobre a imagem", "A imagem cheia, com um véu no pé; a logo em branco no alto, o título de 4u e o serviço embaixo."],
+        ["Evento", "A imagem em cima; a logo, o título de 3u, a data e o serviço, montados de baixo para cima."],
+        ["Tipografia", "Sem imagem: a logo no alto e o título de 6u embaixo, com uma linha de texto."],
+        ["Comunicado", "Para textos longos, em pé: uma faixa de imagem, o título de 4u e o texto, com o rótulo em 2 campos e o texto em 6."],
+        ["Programação", "Uma linha a cada campo e meio: o dia em 2 campos, o nome de 2u no resto."],
         ["Assinatura", "Só a logo, com o Téra de 12u, no centro: abre e fecha sequências, telas em repouso."]].map(([g, s], k) => (
         <Tela key={g} num={String(k + 1).padStart(2, "0")} rotulo={`As composições · ${g}`} pagina="22">
           <div className="w-full max-w-[1400px]">
             <Revela><p className="mx-auto mb-12 max-w-[760px] text-center font-univers text-[17px] font-light leading-relaxed text-branco/60 [text-wrap:balance] md:text-[20px]">{s}</p></Revela>
-            <Grupo pecas={grupo("possibilidades", g)} alvo={3.4} />
+            <Grupo pecas={grupo("composicoes", g)} alvo={3.4} />
           </div>
         </Tela>
       ))}

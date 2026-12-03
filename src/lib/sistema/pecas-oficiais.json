@@ -1,398 +1,51 @@
 [
- {
-  "a": "01-formatos-9-16.jpg",
-  "c": "formatos",
-  "g": "",
-  "t": "9:16",
-  "s": "Stories e reels · u = 20,0 px · 8 × 15 campos",
-  "W": 1080,
-  "H": 1920
- },
- {
-  "a": "02-formatos-4-5.jpg",
-  "c": "formatos",
-  "g": "",
-  "t": "4:5",
-  "s": "Feed · u = 20,0 px · 8 × 10,3 campos",
-  "W": 1080,
-  "H": 1350
- },
- {
-  "a": "03-formatos-1-1.jpg",
-  "c": "formatos",
-  "g": "",
-  "t": "1:1",
-  "s": "Quadrado · u = 20,0 px · 8 × 8 campos",
-  "W": 1080,
-  "H": 1080
- },
- {
-  "a": "04-formatos-16-9.jpg",
-  "c": "formatos",
-  "g": "",
-  "t": "16:9",
-  "s": "Telão, vídeo, apresentação · u = 20,0 px · 15 × 8 campos",
-  "W": 1920,
-  "H": 1080
- },
- {
-  "a": "05-formatos-32-17.jpg",
-  "c": "formatos",
-  "g": "",
-  "t": "32:17",
-  "s": "Tela 1 da Sala, 32 × 17 módulos de LED · u = 18,9 px · 15,9 × 8 campos",
-  "W": 1920,
-  "H": 1020
- },
- {
-  "a": "06-formatos-a-1-2.jpg",
-  "c": "formatos",
-  "g": "",
-  "t": "A · 1:√2",
-  "s": "Cartaz, A4 a A0 · u = 18,5 px · 8 × 11,7 campos",
-  "W": 1000,
-  "H": 1414
- },
- {
-  "a": "07-possibilidades-evento-1080-1920.jpg",
-  "c": "possibilidades",
-  "g": "Evento",
-  "t": "1080 × 1920",
-  "s": "",
-  "W": 1080,
-  "H": 1920
- },
- {
-  "a": "08-possibilidades-evento-1080-1080.jpg",
-  "c": "possibilidades",
-  "g": "Evento",
-  "t": "1080 × 1080",
-  "s": "",
-  "W": 1080,
-  "H": 1080
- },
- {
-  "a": "09-possibilidades-evento-1920-1080.jpg",
-  "c": "possibilidades",
-  "g": "Evento",
-  "t": "1920 × 1080",
-  "s": "",
-  "W": 1920,
-  "H": 1080
- },
- {
-  "a": "10-possibilidades-sobre-a-imagem-1080-1920.jpg",
-  "c": "possibilidades",
-  "g": "Sobre a imagem",
-  "t": "1080 × 1920",
-  "s": "",
-  "W": 1080,
-  "H": 1920
- },
- {
-  "a": "11-possibilidades-sobre-a-imagem-1080-1080.jpg",
-  "c": "possibilidades",
-  "g": "Sobre a imagem",
-  "t": "1080 × 1080",
-  "s": "",
-  "W": 1080,
-  "H": 1080
- },
- {
-  "a": "12-possibilidades-sobre-a-imagem-1920-1080.jpg",
-  "c": "possibilidades",
-  "g": "Sobre a imagem",
-  "t": "1920 × 1080",
-  "s": "",
-  "W": 1920,
-  "H": 1080
- },
- {
-  "a": "13-possibilidades-tipografia-1080-1920.jpg",
-  "c": "possibilidades",
-  "g": "Tipografia",
-  "t": "1080 × 1920",
-  "s": "",
-  "W": 1080,
-  "H": 1920
- },
- {
-  "a": "14-possibilidades-tipografia-1080-1080.jpg",
-  "c": "possibilidades",
-  "g": "Tipografia",
-  "t": "1080 × 1080",
-  "s": "",
-  "W": 1080,
-  "H": 1080
- },
- {
-  "a": "15-possibilidades-tipografia-1920-1080.jpg",
-  "c": "possibilidades",
-  "g": "Tipografia",
-  "t": "1920 × 1080",
-  "s": "",
-  "W": 1920,
-  "H": 1080
- },
- {
-  "a": "16-possibilidades-assinatura-1080-1920.jpg",
-  "c": "possibilidades",
-  "g": "Assinatura",
-  "t": "1080 × 1920",
-  "s": "",
-  "W": 1080,
-  "H": 1920
- },
- {
-  "a": "17-possibilidades-assinatura-1080-1080.jpg",
-  "c": "possibilidades",
-  "g": "Assinatura",
-  "t": "1080 × 1080",
-  "s": "",
-  "W": 1080,
-  "H": 1080
- },
- {
-  "a": "18-possibilidades-assinatura-1920-1080.jpg",
-  "c": "possibilidades",
-  "g": "Assinatura",
-  "t": "1920 × 1080",
-  "s": "",
-  "W": 1920,
-  "H": 1080
- },
- {
-  "a": "19-aplicacoes-digital-stories-1.jpg",
-  "c": "aplicacoes",
-  "g": "Digital",
-  "t": "Stories · 1",
-  "s": "A abertura, sobre a imagem.",
-  "W": 1080,
-  "H": 1920
- },
- {
-  "a": "20-aplicacoes-digital-stories-2.jpg",
-  "c": "aplicacoes",
-  "g": "Digital",
-  "t": "Stories · 2",
-  "s": "O evento e o serviço.",
-  "W": 1080,
-  "H": 1920
- },
- {
-  "a": "21-aplicacoes-digital-stories-3.jpg",
-  "c": "aplicacoes",
-  "g": "Digital",
-  "t": "Stories · 3",
-  "s": "O fechamento.",
-  "W": 1080,
-  "H": 1920
- },
- {
-  "a": "22-aplicacoes-digital-carrossel-1.jpg",
-  "c": "aplicacoes",
-  "g": "Digital",
-  "t": "Carrossel · 1",
-  "s": "O evento.",
-  "W": 1080,
-  "H": 1350
- },
- {
-  "a": "23-aplicacoes-digital-carrossel-2.jpg",
-  "c": "aplicacoes",
-  "g": "Digital",
-  "t": "Carrossel · 2",
-  "s": "A programação.",
-  "W": 1080,
-  "H": 1350
- },
- {
-  "a": "24-aplicacoes-digital-carrossel-3.jpg",
-  "c": "aplicacoes",
-  "g": "Digital",
-  "t": "Carrossel · 3",
-  "s": "A assinatura.",
-  "W": 1080,
-  "H": 1350
- },
- {
-  "a": "25-aplicacoes-digital-capa-de-video.jpg",
-  "c": "aplicacoes",
-  "g": "Digital",
-  "t": "Capa de vídeo",
-  "s": "YouTube e telão, 16:9.",
-  "W": 1920,
-  "H": 1080
- },
- {
-  "a": "26-aplicacoes-digital-banner-de-site.jpg",
-  "c": "aplicacoes",
-  "g": "Digital",
-  "t": "Banner de site",
-  "s": "1920 × 600; o módulo sai da altura.",
-  "W": 1920,
-  "H": 600
- },
- {
-  "a": "27-aplicacoes-digital-cabecalho-de-e-mail.jpg",
-  "c": "aplicacoes",
-  "g": "Digital",
-  "t": "Cabeçalho de e-mail",
-  "s": "1200 × 400.",
-  "W": 1200,
-  "H": 400
- },
- {
-  "a": "28-aplicacoes-impresso-cartaz-serie-a.jpg",
-  "c": "aplicacoes",
-  "g": "Impresso",
-  "t": "Cartaz · série A",
-  "s": "Com o serviço e a régua.",
-  "W": 1000,
-  "H": 1414
- },
- {
-  "a": "29-aplicacoes-impresso-programa-capa.jpg",
-  "c": "aplicacoes",
-  "g": "Impresso",
-  "t": "Programa · capa",
-  "s": "A5, na tipografia.",
-  "W": 1000,
-  "H": 1414
- },
- {
-  "a": "30-aplicacoes-impresso-programa-verso.jpg",
-  "c": "aplicacoes",
-  "g": "Impresso",
-  "t": "Programa · verso",
-  "s": "A lista dos eventos.",
-  "W": 1000,
-  "H": 1414
- },
- {
-  "a": "31-aplicacoes-impresso-ingresso.jpg",
-  "c": "aplicacoes",
-  "g": "Impresso",
-  "t": "Ingresso",
-  "s": "Com o canhoto picotado.",
-  "W": 1600,
-  "H": 640
- },
- {
-  "a": "32-aplicacoes-impresso-credencial.jpg",
-  "c": "aplicacoes",
-  "g": "Impresso",
-  "t": "Credencial",
-  "s": "A6; a faixa diz o acesso.",
-  "W": 1050,
-  "H": 1480
- },
- {
-  "a": "33-aplicacoes-impresso-convite.jpg",
-  "c": "aplicacoes",
-  "g": "Impresso",
-  "t": "Convite",
-  "s": "A6 deitado, no branco.",
-  "W": 1480,
-  "H": 1050
- },
- {
-  "a": "34-aplicacoes-espaco-fachada.jpg",
-  "c": "aplicacoes",
-  "g": "Espaço",
-  "t": "Fachada",
-  "s": "A assinatura no painel entre os vãos, a 3u das bordas.",
-  "W": 2400,
-  "H": 760
- },
- {
-  "a": "35-aplicacoes-espaco-totem.jpg",
-  "c": "aplicacoes",
-  "g": "Espaço",
-  "t": "Totem",
-  "s": "1:3, com a imagem e a direção.",
-  "W": 600,
-  "H": 1800
- },
- {
-  "a": "36-aplicacoes-espaco-sinalizacao-de-sala.jpg",
-  "c": "aplicacoes",
-  "g": "Espaço",
-  "t": "Sinalização de sala",
-  "s": "A sala grande, a assinatura em linha.",
-  "W": 1200,
-  "H": 600
- },
- {
-  "a": "37-aplicacoes-espaco-tela-1-evento.jpg",
-  "c": "aplicacoes",
-  "g": "Espaço",
-  "t": "Tela 1 · evento",
-  "s": "32:17, sobre a imagem.",
-  "W": 1920,
-  "H": 1020
- },
- {
-  "a": "38-aplicacoes-espaco-tela-1-repouso.jpg",
-  "c": "aplicacoes",
-  "g": "Espaço",
-  "t": "Tela 1 · repouso",
-  "s": "A assinatura sozinha.",
-  "W": 1920,
-  "H": 1020
- },
- {
-  "a": "39-aplicacoes-espaco-backdrop.jpg",
-  "c": "aplicacoes",
-  "g": "Espaço",
-  "t": "Backdrop",
-  "s": "A assinatura repetida, para foto.",
-  "W": 2400,
-  "H": 1600
- },
- {
-  "a": "40-aplicacoes-institucional-apresentacao-capa.jpg",
-  "c": "aplicacoes",
-  "g": "Institucional",
-  "t": "Apresentação · capa",
-  "s": "16:9, na tipografia.",
-  "W": 1920,
-  "H": 1080
- },
- {
-  "a": "41-aplicacoes-institucional-apresentacao-slide.jpg",
-  "c": "aplicacoes",
-  "g": "Institucional",
-  "t": "Apresentação · slide",
-  "s": "Duas colunas de 4 campos.",
-  "W": 1920,
-  "H": 1080
- },
- {
-  "a": "42-aplicacoes-institucional-papelaria.jpg",
-  "c": "aplicacoes",
-  "g": "Institucional",
-  "t": "Papelaria",
-  "s": "A4, a assinatura em linha no alto.",
-  "W": 1240,
-  "H": 1754
- },
- {
-  "a": "43-aplicacoes-institucional-assinatura-de-e-mail.jpg",
-  "c": "aplicacoes",
-  "g": "Institucional",
-  "t": "Assinatura de e-mail",
-  "s": "O nome, a função e a assinatura.",
-  "W": 1200,
-  "H": 360
- },
- {
-  "a": "44-aplicacoes-institucional-regua-de-creditos.jpg",
-  "c": "aplicacoes",
-  "g": "Institucional",
-  "t": "Régua de créditos",
-  "s": "Realização e patrocínio, de margem a margem.",
-  "W": 1920,
-  "H": 360
- }
+ {"a":"01-formatos-9-16.jpg","c":"formatos","g":"","t":"9:16","s":"Stories e reels · 8 × 15 campos","W":1080,"H":1920},
+ {"a":"02-formatos-4-5.jpg","c":"formatos","g":"","t":"4:5","s":"Feed · 8 × 10 campos","W":1080,"H":1350},
+ {"a":"03-formatos-1-1.jpg","c":"formatos","g":"","t":"1:1","s":"Quadrado · 8 × 8 campos","W":1080,"H":1080},
+ {"a":"04-formatos-16-9.jpg","c":"formatos","g":"","t":"16:9","s":"Telão, vídeo, apresentação · 15 × 8 campos","W":1920,"H":1080},
+ {"a":"05-formatos-32-17.jpg","c":"formatos","g":"","t":"32:17","s":"Tela 1 da Sala, 32 × 17 módulos de LED · 15 × 8 campos","W":1920,"H":1020},
+ {"a":"06-formatos-a-1-2.jpg","c":"formatos","g":"","t":"A · 1:√2","s":"Cartaz, A4 a A0 · 8 × 11 campos","W":1080,"H":1527},
+ {"a":"composicao-poster-9-16.jpg","c":"composicoes","g":"Sobre a imagem","t":"9:16","s":"","W":1080,"H":1920},
+ {"a":"composicao-poster-4-5.jpg","c":"composicoes","g":"Sobre a imagem","t":"4:5","s":"","W":1080,"H":1350},
+ {"a":"composicao-poster-16-9.jpg","c":"composicoes","g":"Sobre a imagem","t":"16:9","s":"","W":1920,"H":1080},
+ {"a":"composicao-evento-9-16.jpg","c":"composicoes","g":"Evento","t":"9:16","s":"","W":1080,"H":1920},
+ {"a":"composicao-evento-4-5.jpg","c":"composicoes","g":"Evento","t":"4:5","s":"","W":1080,"H":1350},
+ {"a":"composicao-evento-16-9.jpg","c":"composicoes","g":"Evento","t":"16:9","s":"","W":1920,"H":1080},
+ {"a":"composicao-tipografia-9-16.jpg","c":"composicoes","g":"Tipografia","t":"9:16","s":"","W":1080,"H":1920},
+ {"a":"composicao-tipografia-4-5.jpg","c":"composicoes","g":"Tipografia","t":"4:5","s":"","W":1080,"H":1350},
+ {"a":"composicao-tipografia-16-9.jpg","c":"composicoes","g":"Tipografia","t":"16:9","s":"","W":1920,"H":1080},
+ {"a":"composicao-comunicado-a-1-2.jpg","c":"composicoes","g":"Comunicado","t":"A · 1:√2","s":"","W":1080,"H":1527},
+ {"a":"composicao-programacao-9-16.jpg","c":"composicoes","g":"Programação","t":"9:16","s":"","W":1080,"H":1920},
+ {"a":"composicao-programacao-4-5.jpg","c":"composicoes","g":"Programação","t":"4:5","s":"","W":1080,"H":1350},
+ {"a":"composicao-programacao-16-9.jpg","c":"composicoes","g":"Programação","t":"16:9","s":"","W":1920,"H":1080},
+ {"a":"composicao-assinatura-9-16.jpg","c":"composicoes","g":"Assinatura","t":"9:16","s":"","W":1080,"H":1920},
+ {"a":"composicao-assinatura-4-5.jpg","c":"composicoes","g":"Assinatura","t":"4:5","s":"","W":1080,"H":1350},
+ {"a":"composicao-assinatura-16-9.jpg","c":"composicoes","g":"Assinatura","t":"16:9","s":"","W":1920,"H":1080},
+ {"a":"composicao-evento-a-1-2.jpg","c":"cartaz","g":"Evento","t":"A · 1:√2","s":"","W":1080,"H":1527},
+ {"a":"19-aplicacoes-digital-stories-1.jpg","c":"aplicacoes","g":"Digital","t":"Stories · 1","s":"A abertura, sobre a imagem.","W":1080,"H":1920},
+ {"a":"20-aplicacoes-digital-stories-2.jpg","c":"aplicacoes","g":"Digital","t":"Stories · 2","s":"O evento e o serviço.","W":1080,"H":1920},
+ {"a":"21-aplicacoes-digital-stories-3.jpg","c":"aplicacoes","g":"Digital","t":"Stories · 3","s":"O fechamento.","W":1080,"H":1920},
+ {"a":"22-aplicacoes-digital-carrossel-1.jpg","c":"aplicacoes","g":"Digital","t":"Carrossel · 1","s":"O evento.","W":1080,"H":1350},
+ {"a":"23-aplicacoes-digital-carrossel-2.jpg","c":"aplicacoes","g":"Digital","t":"Carrossel · 2","s":"A programação.","W":1080,"H":1350},
+ {"a":"24-aplicacoes-digital-carrossel-3.jpg","c":"aplicacoes","g":"Digital","t":"Carrossel · 3","s":"A assinatura.","W":1080,"H":1350},
+ {"a":"25-aplicacoes-digital-capa-de-video.jpg","c":"aplicacoes","g":"Digital","t":"Capa de vídeo","s":"YouTube e telão, 16:9.","W":1920,"H":1080},
+ {"a":"26-aplicacoes-digital-banner-de-site.jpg","c":"aplicacoes","g":"Digital","t":"Banner de site","s":"1920 × 600; o módulo sai da altura.","W":1920,"H":600},
+ {"a":"27-aplicacoes-digital-cabecalho-de-e-mail.jpg","c":"aplicacoes","g":"Digital","t":"Cabeçalho de e-mail","s":"1200 × 400.","W":1200,"H":400},
+ {"a":"28-aplicacoes-impresso-cartaz-serie-a.jpg","c":"aplicacoes","g":"Impresso","t":"Cartaz · série A","s":"Com o serviço e a régua.","W":1000,"H":1414},
+ {"a":"29-aplicacoes-impresso-programa-capa.jpg","c":"aplicacoes","g":"Impresso","t":"Programa · capa","s":"A5, na tipografia.","W":1000,"H":1414},
+ {"a":"30-aplicacoes-impresso-programa-verso.jpg","c":"aplicacoes","g":"Impresso","t":"Programa · verso","s":"A lista dos eventos.","W":1000,"H":1414},
+ {"a":"31-aplicacoes-impresso-ingresso.jpg","c":"aplicacoes","g":"Impresso","t":"Ingresso","s":"Com o canhoto picotado.","W":1600,"H":640},
+ {"a":"32-aplicacoes-impresso-credencial.jpg","c":"aplicacoes","g":"Impresso","t":"Credencial","s":"A6; a faixa diz o acesso.","W":1050,"H":1480},
+ {"a":"33-aplicacoes-impresso-convite.jpg","c":"aplicacoes","g":"Impresso","t":"Convite","s":"A6 deitado, no branco.","W":1480,"H":1050},
+ {"a":"34-aplicacoes-espaco-fachada.jpg","c":"aplicacoes","g":"Espaço","t":"Fachada","s":"A assinatura no painel entre os vãos, a 3u das bordas.","W":2400,"H":760},
+ {"a":"35-aplicacoes-espaco-totem.jpg","c":"aplicacoes","g":"Espaço","t":"Totem","s":"1:3, com a imagem e a direção.","W":600,"H":1800},
+ {"a":"36-aplicacoes-espaco-sinalizacao-de-sala.jpg","c":"aplicacoes","g":"Espaço","t":"Sinalização de sala","s":"A sala grande, a assinatura em linha.","W":1200,"H":600},
+ {"a":"37-aplicacoes-espaco-tela-1-evento.jpg","c":"aplicacoes","g":"Espaço","t":"Tela 1 · evento","s":"32:17, sobre a imagem.","W":1920,"H":1020},
+ {"a":"38-aplicacoes-espaco-tela-1-repouso.jpg","c":"aplicacoes","g":"Espaço","t":"Tela 1 · repouso","s":"A assinatura sozinha.","W":1920,"H":1020},
+ {"a":"39-aplicacoes-espaco-backdrop.jpg","c":"aplicacoes","g":"Espaço","t":"Backdrop","s":"A assinatura repetida, para foto.","W":2400,"H":1600},
+ {"a":"40-aplicacoes-institucional-apresentacao-capa.jpg","c":"aplicacoes","g":"Institucional","t":"Apresentação · capa","s":"16:9, na tipografia.","W":1920,"H":1080},
+ {"a":"41-aplicacoes-institucional-apresentacao-slide.jpg","c":"aplicacoes","g":"Institucional","t":"Apresentação · slide","s":"Duas colunas de 4 campos.","W":1920,"H":1080},
+ {"a":"42-aplicacoes-institucional-papelaria.jpg","c":"aplicacoes","g":"Institucional","t":"Papelaria","s":"A4, a assinatura em linha no alto.","W":1240,"H":1754},
+ {"a":"43-aplicacoes-institucional-assinatura-de-e-mail.jpg","c":"aplicacoes","g":"Institucional","t":"Assinatura de e-mail","s":"O nome, a função e a assinatura.","W":1200,"H":360},
+ {"a":"44-aplicacoes-institucional-regua-de-creditos.jpg","c":"aplicacoes","g":"Institucional","t":"Régua de créditos","s":"Realização e patrocínio, de margem a margem.","W":1920,"H":360}
 ]

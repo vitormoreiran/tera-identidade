@@ -42,13 +42,13 @@ const Selo = ({ estado, naPauta = false }: { estado: keyof typeof ESTADO_REGRA; 
 /* p. 10 · as distâncias numa peça                                      */
 /* ------------------------------------------------------------------ */
 /* uma peça 4:5 de evento (1080 × 1350, u = 20 px), montada de baixo para cima
-   pelas regras do grid: o serviço na margem, o título a 6u (um campo), a logo
-   a 3u do título, a imagem a 3u da logo */
+   pelas regras do grid: o serviço na margem, a data a 6u (um campo), o título a
+   3u da data, a logo a 3u do título, a imagem numa linha do grid, a 3u ou mais */
 export function TelaDistancias({ num, pagina }: { num: string; pagina: string }) {
   const W = 1080, H = 1350, u = 20, m = 3 * u;
-  const servico = H - m - u, tituloBase = servico - 6 * u, tituloTopo = tituloBase - 5 * u;
-  const k = (6 * u) / (448.25 - 117.73), lw = 1080 * k, lh = 666 * k, logoBase = tituloTopo - 3 * u, logoTopo = logoBase - lh, teraTopo = logoTopo + 117.73 * k;
-  const imagem = logoTopo - 3 * u;
+  const servico = H - m - 3.75 * u, data = servico - 6 * u, tituloBase = data - 4 * u, tituloTopo = tituloBase - 7.5 * u;
+  const k = (6 * u) / (383.91 - 100.83), lw = 1920 * k, lh = 386 * k, logoBase = tituloTopo - 3 * u, logoTopo = logoBase - lh, teraTopo = logoTopo + 100.83 * k;
+  const imagem = H - m - Math.ceil((H - m - logoTopo + 3 * u) / (6 * u)) * 6 * u;
   return (
     <Tela num={num} rotulo="As distâncias numa peça" pagina={pagina} claro>
       <div className="grid w-full max-w-[1200px] items-center gap-12 md:grid-cols-[1fr_1fr]">
@@ -58,14 +58,16 @@ export function TelaDistancias({ num, pagina }: { num: string; pagina: string })
             <rect x={0} y={0} width={W} height={imagem} fill="#cfcdc8" />
             <text x={W / 2} y={imagem / 2} textAnchor="middle" fontSize={30} fill="#000" fillOpacity={0.4} style={{ fontFamily: "var(--font-univers)", letterSpacing: "0.2em" }}>IMAGEM</text>
             <rect x={m} y={m} width={W - 2 * m} height={H - 2 * m} fill="none" stroke={COTA} strokeWidth={2} strokeDasharray="10 8" />
-            <image href={`${LOGO}vertical_preto.svg`} x={m} y={logoTopo} width={lw} height={lh} />
-            <rect x={m} y={tituloTopo} width={780} height={2 * u} fill="#0A0A0A" />
-            <rect x={m} y={tituloTopo + 3 * u} width={600} height={2 * u} fill="#0A0A0A" />
-            <rect x={m} y={servico} width={380} height={u} fill="#0A0A0A" fillOpacity={0.55} />
-            <CotaV x={W + 50} y1={imagem} y2={logoTopo} rotulo="3u" tam={26} />
+            <image href={`${LOGO}horizontal_preto.svg`} x={m} y={logoTopo} width={lw} height={lh} />
+            <rect x={m} y={tituloTopo} width={600} height={3 * u} fill="#0A0A0A" />
+            <rect x={m} y={tituloTopo + 4.5 * u} width={780} height={3 * u} fill="#0A0A0A" />
+            <rect x={m} y={data - u} width={240} height={u} fill="#0A0A0A" fillOpacity={0.55} />
+            {[0, 1, 2].map(i => <rect key={i} x={m + i * 16 * u} y={servico} width={240} height={3.75 * u} fill="#0A0A0A" fillOpacity={0.35} />)}
+            <CotaV x={W + 50} y1={imagem} y2={logoTopo} rotulo="3u ou mais" tam={26} />
             <CotaV x={W + 50} y1={logoBase} y2={tituloTopo} rotulo="3u" tam={26} />
-            <CotaV x={W + 50} y1={tituloTopo} y2={tituloBase} rotulo="5u" tam={26} />
-            <CotaV x={W + 50} y1={tituloBase} y2={servico} rotulo="6u" tam={26} />
+            <CotaV x={W + 50} y1={tituloTopo} y2={tituloBase} rotulo="7½u" tam={26} />
+            <CotaV x={W + 50} y1={tituloBase} y2={data - u} rotulo="3u" tam={26} />
+            <CotaV x={W + 50} y1={data} y2={servico} rotulo="6u" tam={26} />
             <CotaV x={W + 50} y1={H - m} y2={H} rotulo="3u" tam={26} />
             <CotaV x={-40} y1={teraTopo} y2={teraTopo + 6 * u} rotulo="6u" lado="e" tam={26} />
             <CotaH y={H - 120} x1={0} x2={m} rotulo="3u" tam={22} acima />
@@ -73,8 +75,8 @@ export function TelaDistancias({ num, pagina }: { num: string; pagina: string })
         </Revela>
         <Revela atraso={250}>
           <dl className="border-b border-preto/10">
-            {[["Margem", "3u em volta de tudo; só a imagem cheia passa dela"], ["Imagem → logo", "3u"], ["Logo → título", "3u, da base do BRADESCO ao topo do título"],
-              ["Título", "caixa-alta de 2u, entrelinha de 3u"], ["Título → serviço", "6u: um campo inteiro"], ["Logo", "Téra de 6u nas peças com informação; 12u quando a logo é a peça"]].map(([a, b]) => (
+            {[["Margem", "3u em volta de tudo; só a imagem cheia passa dela"], ["Imagem → logo", "3u ou mais: a imagem para numa linha do grid"], ["Logo → título", "3u, da base da logo ao topo do título"],
+              ["Título", "3u de altura, em caixa baixa, entrelinha de 4½u"], ["Título → data", "3u"], ["Data → serviço", "6u: um campo inteiro"], ["Logo", "Téra de 6u nas peças com informação; 12u quando a logo é a peça"]].map(([a, b]) => (
               <div key={a} className="grid grid-cols-[140px_1fr] gap-4 border-t border-preto/10 py-3">
                 <dt className={`${apoio} pt-1 text-preto/65`}>{a}</dt>
                 <dd className="font-univers text-[15px] font-light leading-snug text-preto/75 md:text-[17px]">{b}</dd>
