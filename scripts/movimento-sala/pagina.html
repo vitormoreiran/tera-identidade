@@ -50,14 +50,14 @@ function sala(f, j) {
   // o teto, em fatias horizontais: cada uma está toda à mesma distância, então a perspectiva é exata
   // recorte liso das bordas; com a sala fechada o teto passa sem recorte por baixo das laterais, para não abrir fio na quina
   const N = P * 10, recorta = ps => { c.save(); c.beginPath(); ps.forEach(([x, y]) => c.lineTo(x, y)); c.closePath(); c.clip(); }, yt = cy - (A / 2 + P * co) * s * k1, lt = L / 2 * s;
-  if (f < .999) recorta([[cx - lt, cy - A / 2 * s], [cx + lt, cy - A / 2 * s], [cx + lt * k1, yt], [cx - lt * k1, yt]]); else c.save();
-  for (let i = N - 1; i >= 0; i--) { const e0 = i / N * P, e1 = (i + 1) / N * P, y = e => cy - (A / 2 + e * co) * s * esc(e * se), y0 = y(e0), y1 = y(e1), w = L * s * esc(e1 * se); if (y0 - y1 > 1e-3) c.drawImage(telas, P * Q, (P - e1) * Q, L * Q, (e1 - e0) * Q, cx - w / 2, y1, w, y0 - y1 + .6); } c.restore();
+  if (f < .999) recorta([[cx - lt, cy - A / 2 * s + 1.5], [cx + lt, cy - A / 2 * s + 1.5], [cx + lt, cy - A / 2 * s], [cx + lt * k1, yt], [cx - lt * k1, yt], [cx - lt, cy - A / 2 * s]]); else c.save();
+  for (let i = N - 1; i >= 0; i--) { const e0 = i / N * P, e1 = (i + 1) / N * P, y = e => cy - (A / 2 + e * co) * s * esc(e * se), y0 = y(e0), y1 = y(e1), w = L * s * esc(e1 * se); if (y0 - y1 > 1e-3) c.drawImage(telas, P * Q, (P - e1) * Q, L * Q, (e1 - e0) * Q, cx - w / 2, y1, w, y0 - y1 + (i ? .6 : 1.5)); } c.restore();
   // as laterais, em fatias verticais
-  for (const l of [-1, 1]) { const xq = cx + l * lt, xf = cx + l * (L / 2 + P * co) * s * k1, ma = A / 2 * s; recorta([[xq, cy - ma], [xf, cy - ma * k1], [xf, cy + ma * k1], [xq, cy + ma]]); for (let i = N - 1; i >= 0; i--) { const e0 = i / N * P, e1 = (i + 1) / N * P, x = e => cx + l * (L / 2 + e * co) * s * esc(e * se), x0 = x(e0), x1 = x(e1), h = A * s * esc(e1 * se), larg = Math.abs(x1 - x0); if (larg > 1e-3) c.drawImage(telas, (l < 0 ? P - e1 : P + L + e0) * Q, P * Q, (e1 - e0) * Q, A * Q, Math.min(x0, x1) - (l > 0 ? .6 : 0), cy - h / 2, larg + .6, h); } c.restore(); }
+  for (const l of [-1, 1]) { const xq = cx + l * lt, xf = cx + l * (L / 2 + P * co) * s * k1, ma = A / 2 * s; recorta([[xq - l * 1.5, cy - ma], [xq, cy - ma], [xf, cy - ma * k1], [xf, cy + ma * k1], [xq, cy + ma], [xq - l * 1.5, cy + ma]]); for (let i = N - 1; i >= 0; i--) { const e0 = i / N * P, e1 = (i + 1) / N * P, x = e => cx + l * (L / 2 + e * co) * s * esc(e * se), x0 = x(e0), x1 = x(e1), h = A * s * esc(e1 * se), larg = Math.abs(x1 - x0); if (larg > 1e-3) c.drawImage(telas, (l < 0 ? P - e1 : P + L + e0) * Q, P * Q, (e1 - e0) * Q, A * Q, Math.min(x0, x1) - (l > 0 ? (i ? .6 : 1.5) : 0), cy - h / 2, larg + (i ? .6 : 1.5), h); } c.restore(); }
 }
-function planta(W, H, t) {
+function planta(W, H, t, min = 0) { // min: até onde as telas abrem (0 = chapadas no papel, 1 = não abrem)
   const u = Math.min(W, H) / 54, m = 3 * u, e = 6 * u / TERA, st = H / W > 1.6, largo = W > H * 1.2, cap = 4 * u, hl = LH * e; t = ((t % DUR_PLANTA) + DUR_PLANTA) % DUR_PLANTA;
-  const i = Math.floor(t / CICLO), q = t - i * CICLO, t1 = PARADA, t2 = t1 + DOBRA, t3 = t2 + SALA, t4 = t3 + DOBRA, f = q < t2 ? EMPURRA((q - t1) / DOBRA) : 1 - EMPURRA((q - t3) / DOBRA);
+  const i = Math.floor(t / CICLO), q = t - i * CICLO, t1 = PARADA, t2 = t1 + DOBRA, t3 = t2 + SALA, t4 = t3 + DOBRA, f = min + (1 - min) * (q < t2 ? EMPURRA((q - t1) / DOBRA) : 1 - EMPURRA((q - t3) / DOBRA));
   c.fillStyle = CAL; c.fillRect(0, 0, W, H); const ini = st ? 15 * u : m; c.drawImage(LP, m, ini, LW * e, hl);
   // a janela da sala e a base do título em cada formato; o último número é o apoio na horizontal (0 esquerda, 1 direita)
   const fim = st ? ini + hl + 6 * u + cap * 2.5 : H - m, j = largo ? [m + LW * e + 3 * u, m, W - 2 * m - LW * e - 3 * u, H - 2 * m, 1] : st ? [m, fim + 5 * u, W - 2 * m, 30 * u, 0] : [m, ini + hl + 3 * u, W - 2 * m, fim - cap * 2.5 - 3 * u - (ini + hl + 3 * u), 0];
@@ -66,7 +66,7 @@ function planta(W, H, t) {
   const escreve = (s, v, sai) => s.split("\n").forEach((l, y, ls) => { const b = fim - (ls.length - 1 - y) * 1.5 * cap, p = sai ? 1 + EMPURRA(lim((v - y * .08) / .6)) : CHEGA(lim((v - y * .12) / .9)); if (p <= 0 || p >= 2) return; c.save(); c.beginPath(); c.rect(0, b - cap * 1.32, W, cap * 1.72); c.clip(); c.fillText(l, m, b + (1 - p) * cap * 1.8); c.restore(); });
   if (troca < .7) escreve(TITULOS[i], troca, true); if (troca > .9) escreve(TITULOS[1 - i], troca - .9, false);
 }
-const FN = { planta };
+const FN = { planta, volume: (W, H, t) => planta(W, H, t, .82) };
 window.QUADRO = (qual, t, W, H) => { if (k.width !== W || k.height !== H) { k.width = W; k.height = H; } c.clearRect(0, 0, W, H); FN[qual](W, H, t); };
-Promise.all([LP.decode(), document.fonts.load("400 40px Gantari", "Aç")]).then(() => { window.PRONTA = { planta: DUR_PLANTA }; });
+Promise.all([LP.decode(), document.fonts.load("400 40px Gantari", "Aç")]).then(() => { window.PRONTA = { planta: DUR_PLANTA, volume: DUR_PLANTA }; });
 </script></body></html>
