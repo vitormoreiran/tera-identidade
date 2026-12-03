@@ -135,10 +135,9 @@ function Manifesto() {
 }
 
 const MOVIMENTOS: [string, string, string][] = [
-  ["chapas", "Chapas · 5,4 s", "O nome cortado em chapas, em planos de profundidade, que se fecham no plano."],
-  ["materia", "Matéria · 6,4 s", "A matéria nasce do escuro, em grãos, e converge no nome."],
-  ["aparecimento", "Aparecimento · 3,6 s", "Cada letra sobe da linha de base, na ordem da leitura, e assenta."],
-  ["pontos-crescimento", "Pontos · 4,6 s", "A logo feita de grãos, com câmera de cinema."],
+  ["barra-de-luz", "Barra de luz · 13,7 s", "Para a sala e as telas em espera. A luz dá a volta nas paredes, apaga e acende a logo, que não sai do lugar."],
+  ["aparecimento", "Aparecimento · 3,6 s", "Para abrir e fechar vídeos. As letras se abrem no próprio lugar, na ordem da leitura."],
+  ["acento-abre", "Acento · Abre · 10,6 s", "Para passar de um conteúdo a outro. O acento cresce, sem mudar de forma, até virar a página seguinte."],
 ];
 
 const PAGINAS: Record<string, () => React.ReactNode> = {
@@ -230,12 +229,12 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     <Pagina n="9">
       <div className="flex h-full flex-col justify-between">
         {MOVIMENTOS.map(([id, nome, sobre]) => (
-          <div key={id} className="grid items-center" style={{ gridTemplateColumns: "330px repeat(5, 1fr)", columnGap: 12 }}>
+          <div key={id} className="grid items-center" style={{ gridTemplateColumns: "330px repeat(4, 1fr)", columnGap: 12 }}>
             <div style={{ paddingRight: 28 }}>
               <p style={{ fontSize: 21 }}>{nome}</p>
               <p style={{ marginTop: 6, fontSize: 16, fontWeight: 300, lineHeight: 1.4, opacity: 0.7 }}>{sobre}</p>
             </div>
-            {[1, 2, 3, 4, 5].map(k => (
+            {[1, 2, 3, 4].map(k => (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={k} src={`${PDF}mov-${id}-${k}.jpg`} alt="" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block", outline: "1px solid rgba(247,247,245,.1)" }} />
             ))}

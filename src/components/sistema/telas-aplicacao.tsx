@@ -412,7 +412,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`${COMP}${palco.a}.jpg`} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full" />
             <div className="absolute overflow-hidden shadow-[0_0_120px_rgba(255,255,255,.12)]" style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%`, height: `${p.h}%` }}>
-              <VideoVisivel src={`${MO}chapas-vertical_16x9.mp4`} className="h-full w-full object-cover" />
+              <VideoVisivel src={`${MO}aparecimento-horizontal_16x9.mp4`} className="h-full w-full object-cover" />
             </div>
           </div>
           <div className="absolute bottom-7 left-6 md:bottom-10 md:left-12"><Selo estado="proposta" /></div>
@@ -432,7 +432,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
         <Tela rotulo="Painel 32K · a Tela 1, de frente" pagina="26" cheia>
           <div className="relative mx-auto aspect-[16/9] max-h-[calc(100vh-72px)] w-full max-w-[calc((100vh-72px)*16/9)] bg-[radial-gradient(ellipse_at_50%_100%,#1d1c1a,#000_70%)]">
             <div className="absolute overflow-hidden" style={{ left: `${px / W * 100}%`, top: `${py / H * 100}%`, width: `${pw / W * 100}%`, height: `${ph / H * 100}%` }}>
-              <VideoVisivel src={`${MO}materia-vertical_16x9.mp4`} className="h-full w-full object-cover" />
+              <VideoVisivel src={`${MO}aparecimento-horizontal_16x9.mp4`} className="h-full w-full object-cover" />
             </div>
             <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden>
               <line x1={0} y1={base} x2={W} y2={base} stroke="#fff" strokeOpacity={0.25} />
@@ -475,10 +475,10 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
       <div className="relative flex h-[calc(100vh-72px)] w-full items-end justify-center gap-[6vw] bg-[linear-gradient(180deg,#000_0%,#0d0d0c_70%,#1a1917_100%)] px-6 pb-[9vh]">
         <Revela className="flex flex-col items-center">
           <div className="rounded-[6px] bg-[#1c1c1b] p-[10px] shadow-[0_30px_80px_rgba(0,0,0,.6)]" style={{ height: "min(54vh, 540px)" }}>
-            <div className="aspect-[9/16] h-full overflow-hidden bg-black"><VideoVisivel src={`${MO}materia-vertical_9x16.mp4`} className="h-full w-full object-cover" /></div>
+            <div className="aspect-[9/16] h-full overflow-hidden bg-black"><VideoVisivel src={`${MO}barra-de-luz_9x16.mp4`} className="h-full w-full object-cover" /></div>
           </div>
           <div className="h-[4vh] w-[22%] bg-[#1c1c1b]" /><div className="h-[8px] w-[60%] bg-[#1c1c1b]" />
-          <Legenda nome="Totem · 1080 × 1920" sobre="O movimento da logo em 9:16, em laço. Nas telas de rua, a logo fica no centro, longe da borda." />
+          <Legenda nome="Totem · 1080 × 1920" sobre="A Barra de luz em 9:16, em ciclo. Nas telas de rua, a logo fica no centro, longe da borda." />
         </Revela>
         <Revela atraso={200} className="hidden flex-col items-center md:flex">
           <div className="rounded-[6px] bg-[#1c1c1b] p-[10px] shadow-[0_30px_80px_rgba(0,0,0,.6)]" style={{ width: "min(46vw, 760px)" }}>
@@ -497,8 +497,8 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
     <Tela num="01" rotulo="Reels e Stories · 9:16" pagina="28">
       <div className="flex w-full max-w-[1300px] flex-wrap items-start justify-center gap-10 md:gap-14">
         <Revela>
-          <Celular><div className="absolute inset-x-0 top-1/2 aspect-[9/16] -translate-y-1/2"><VideoVisivel src={`${MO}chapas-vertical_9x16.mp4`} className="h-full w-full object-cover" /><InterfaceStories /></div></Celular>
-          <Legenda nome="O movimento da logo" sobre="Chapas, em 9:16: abre ou fecha uma sequência de stories." />
+          <Celular><div className="absolute inset-x-0 top-1/2 aspect-[9/16] -translate-y-1/2"><VideoVisivel src={`${MO}aparecimento-vertical_9x16.mp4`} className="h-full w-full object-cover" /><InterfaceStories /></div></Celular>
+          <Legenda nome="O movimento da logo" sobre="Aparecimento, em 9:16: abre ou fecha uma sequência de stories." />
         </Revela>
         <Revela atraso={150}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -520,8 +520,8 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
           <Legenda nome="Estático · carrossel" sobre="A peça 4:5 do grid no carrossel: imagem, logo, título e serviço." />
         </Revela>
         <Revela atraso={200}>
-          <Celular><Feed><VideoVisivel src={`${MO}materia-vertical_4x5.mp4`} className="h-full w-full object-cover" /></Feed></Celular>
-          <Legenda nome="Animado · o movimento da logo" sobre="O movimento da logo em 4:5, 1080 × 1350." />
+          <Celular><Feed><VideoVisivel src={`${MO}acento-abre_4x5.mp4`} className="h-full w-full object-cover" /></Feed></Celular>
+          <Legenda nome="Animado · o movimento da logo" sobre="Acento · Abre em 4:5, 1080 × 1350: passa de um conteúdo a outro." />
         </Revela>
       </div>
     </Tela>

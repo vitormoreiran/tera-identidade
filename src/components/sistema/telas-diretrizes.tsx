@@ -50,10 +50,9 @@ export function TelaArquivosLogo() {
 
 /* 11 · os movimentos: o que cada um faz, os tempos e os formatos */
 const MOVIMENTOS: [string, string, string][] = [
-  ["Chapas", "5,4 s", "O nome cortado em chapas, em planos de profundidade, que se fecham no plano."],
-  ["Matéria", "6,4 s", "A matéria nasce do escuro, em grãos, e converge no nome."],
-  ["Aparecimento", "3,6 s", "Cada letra sobe da linha de base, na ordem da leitura, e assenta."],
-  ["Pontos", "5 s", "A logo feita de grãos, com câmera de cinema: crescimento, areia e convergência. Para aberturas e telas grandes."],
+  ["Barra de luz", "13,7 s", "Para a sala e as telas em espera. A luz dá a volta nas paredes, apaga e acende a logo, que não sai do lugar."],
+  ["Aparecimento", "3,6 s", "Para abrir e fechar vídeos. As letras se abrem no próprio lugar, na ordem da leitura."],
+  ["Acento · Abre", "10,6 s", "Para passar de um conteúdo a outro. O acento cresce, sem mudar de forma, até virar a página seguinte."],
 ];
 export function TelaMovimentoFicha() {
   return (
@@ -72,11 +71,11 @@ export function TelaMovimentoFicha() {
         </Revela>
         <Revela atraso={250}>
           <Ficha linhas={[
-            ["Uso", "abrir e fechar vídeos, vinhetas e sequências; telas em repouso; redes. O movimento termina sempre na logo parada, inteira"],
-            ["Versões", "Chapas, Matéria e Aparecimento na vertical e na horizontal; Pontos na vertical"],
-            ["Formatos", "16:9 (1920 × 1080), 9:16 (1080 × 1920), 4:5 (1080 × 1350) e 1:1 (1080 × 1080); Pontos em 16:9"],
+            ["Uso", "uma animação para cada função. O movimento termina sempre na logo parada, inteira"],
+            ["Versões", "Barra de luz e Acento · Abre na horizontal; Aparecimento na vertical e na horizontal"],
+            ["Formatos", "16:9 (1920 × 1080), 9:16 (1080 × 1920), 4:5 (1080 × 1350) e 1:1 (1080 × 1080)"],
             ["Arquivo", "MP4, H.264, 30 quadros por segundo, sem som"],
-            ["Nome", <Nome key="n">tera-bradesco_movimento_chapas-vertical_16x9.mp4</Nome>],
+            ["Nome", <Nome key="n">tera-bradesco_movimento_barra-de-luz_16x9.mp4</Nome>],
             ["No pacote", "05_movimento"],
           ]} />
         </Revela>

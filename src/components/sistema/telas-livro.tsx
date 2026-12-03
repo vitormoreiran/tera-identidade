@@ -8,7 +8,6 @@
 
 import { Revela, Tela } from "./leitura";
 import { VideoVisivel } from "./linha";
-import { MotionDaLogo } from "./motion-da-logo";
 import { TELAS_LOGO } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
 import { FiguraDiagonal, FiguraPerspectiva, FiguraTela } from "./telas-matriz";
@@ -128,13 +127,9 @@ const BASE: Record<string, () => React.ReactNode> = {
   ),
   "9": () => (
     <>
-      <Tela nome="A logo em movimento · o motion da logo" pagina="9" cheia>
-        <MotionDaLogo className="h-[calc(100vh-72px)] w-full" />
-      </Tela>
-      {[["pontos-crescimento", "Pontos · crescimento", "object-cover"], ["pontos-areia", "Pontos · areia", "object-cover"], ["pontos-convergencia", "Pontos · convergência", "object-cover"],
-        ["chapas", "Chapas", "object-contain"], ["materia", "Matéria", "object-contain"], ["aparecimento", "Aparecimento", "object-contain"]].map(([id, nome, ajuste]) => (
+      {[["barra-de-luz", "Barra de luz"], ["aparecimento-horizontal", "Aparecimento"], ["acento-abre", "Acento · Abre"]].map(([id, nome]) => (
         <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="9" cheia>
-          <VideoVisivel src={`${MO}${id}-vertical_16x9.mp4`} className={`h-[calc(100vh-72px)] w-full ${ajuste}`} />
+          <VideoVisivel src={`${MO}${id}_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-contain" />
         </Tela>
       ))}
     </>
