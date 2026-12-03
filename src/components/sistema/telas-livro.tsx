@@ -20,7 +20,7 @@ import { POSSIBILIDADE_PALETTE, LUZ_GRADIENT } from "@/components/deck/blocos";
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
 
-const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
+const frase = "tera-voz font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:text-[13px]";
 
 /* uma afirmação do conceito: a frase e, embaixo, de onde ela vem */

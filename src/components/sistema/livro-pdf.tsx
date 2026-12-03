@@ -57,7 +57,7 @@ const Rot = ({ children, estilo }: { children: React.ReactNode; estilo?: React.C
   <p style={{ ...rotuloEstilo(13), opacity: 0.55, ...estilo }}>{children}</p>
 );
 const Frase = ({ children, tam = 44, estilo }: { children: React.ReactNode; tam?: number; estilo?: React.CSSProperties }) => (
-  <p style={{ fontSize: tam, fontWeight: 300, lineHeight: 1.12, letterSpacing: "-0.018em", textWrap: "balance", ...estilo }}>{children}</p>
+  <p className={tam >= 28 ? "tera-voz" : undefined} style={{ fontSize: tam, fontWeight: 300, lineHeight: 1.12, letterSpacing: "-0.018em", textWrap: "balance", ...estilo }}>{children}</p>
 );
 const Texto = ({ children, estilo }: { children: React.ReactNode; estilo?: React.CSSProperties }) => (
   <p style={{ fontSize: 18, fontWeight: 300, lineHeight: 1.5, opacity: 0.75, textWrap: "pretty", ...estilo }}>{children}</p>
@@ -103,7 +103,7 @@ function Sumario() {
   return (
     <Folha n="2">
       <Cabeca num="02" kicker="Sumário" />
-      <p className="absolute" style={{ left: MX, top: 190, fontSize: 96, fontWeight: 300, lineHeight: 1, letterSpacing: "-0.025em" }}>Da matéria à luz.</p>
+      <p className="tera-voz absolute" style={{ left: MX, top: 190, fontSize: 96, fontWeight: 300, lineHeight: 1, letterSpacing: "-0.025em" }}>Da matéria à luz.</p>
       <div className="absolute grid" style={{ left: MX, right: MX, top: 470, gridTemplateColumns: "repeat(4, 1fr)", columnGap: 48, rowGap: 110 }}>
         {SECOES.map((s, i) => (
           <a key={s.id} href={`#p${s.paginas[0].n === "1" ? "3" : s.paginas[0].n}`} style={{ borderTop: "1px solid rgba(247,247,245,.18)", paddingTop: 22, color: "inherit", textDecoration: "none" }}>
@@ -111,7 +111,7 @@ function Sumario() {
               <span style={{ fontSize: 15, opacity: 0.45 }}>{String(i + 1).padStart(2, "0")}</span>
               <span style={{ ...rotuloEstilo(13), opacity: 0.45 }}>{paginasDe(s).replace("p. ", "")}</span>
             </div>
-            <p style={{ marginTop: 18, fontSize: 46, fontWeight: 300, lineHeight: 1.05, letterSpacing: "-0.015em" }}>{s.nome}</p>
+            <p className="tera-voz" style={{ marginTop: 18, fontSize: 46, fontWeight: 300, lineHeight: 1.05, letterSpacing: "-0.015em" }}>{s.nome}</p>
           </a>
         ))}
       </div>
@@ -123,7 +123,7 @@ function Manifesto() {
   return (
     <Folha n="4" fundo={BRANCO} tinta={PRETO}>
       <Cabeca num="04" kicker="Manifesto" tinta={PRETO} />
-      <p className="absolute" style={{ left: MX, top: 220, width: 1240, fontSize: 112, fontWeight: 300, lineHeight: 1.04, letterSpacing: "-0.025em" }}>
+      <p className="tera-voz absolute" style={{ left: MX, top: 220, width: 1240, fontSize: 112, fontWeight: 300, lineHeight: 1.04, letterSpacing: "-0.025em" }}>
         Uma identidade para espetáculos que ainda não existem.
       </p>
       <div className="absolute grid" style={{ left: MX, width: 1240, top: 660, gridTemplateColumns: "1fr 1fr", columnGap: 72, fontSize: 25, lineHeight: 1.55, opacity: 0.75 }}>
@@ -289,7 +289,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
         {ERROS.map(([leg, desenho]) => (
           <div key={leg} className="flex flex-col">
             <div className="relative flex items-center justify-center overflow-hidden" style={{ height: 220, background: "#EDEDEA" }}>{desenho()}</div>
-            <p style={{ marginTop: 10, fontSize: 16, lineHeight: 1.3, minHeight: 42 }}><span style={{ color: "#c8322a", marginRight: 6 }}>✕</span>{leg}</p>
+            <p style={{ marginTop: 10, fontSize: 16, lineHeight: 1.3, minHeight: 42 }}><span style={{ color: "#c8322a", marginRight: 6 }}>×</span>{leg}</p>
           </div>
         ))}
       </div>
@@ -304,7 +304,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
           ["A informação", "Wix Madefor Text", <span key="i" style={{ fontFamily: INFO, fontSize: 50, lineHeight: 1.2 }}>Seg, 14h<br />às 20h</span>, "Onde, quando, como: o serviço, as datas, os horários, os rótulos, os créditos."]] as [string, string, React.ReactNode, string][]).map(([p, nome, amostra, uso]) => (
           <div key={nome} className="flex flex-col" style={{ borderTop: "1px solid rgba(247,247,245,.25)", paddingTop: 22 }}>
             <Rot>{p}</Rot>
-            <p style={{ marginTop: 8, fontSize: 30, fontWeight: 300 }}>{nome}</p>
+            <p className="tera-voz" style={{ marginTop: 8, fontSize: 30, fontWeight: 300 }}>{nome}</p>
             <div className="flex flex-1 items-center">{amostra}</div>
             <Texto>{uso}</Texto>
           </div>
@@ -408,7 +408,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
             <Texto estilo={{ marginTop: 18, fontSize: 17 }}>{l}</Texto>
           </div>
         ))}
-        <p style={{ gridColumn: "1 / 4", marginTop: 30, fontSize: 30, fontWeight: 300 }}>O quadrado dá a regra. A diagonal dá a exceção.</p>
+        <p className="tera-voz" style={{ gridColumn: "1 / 4", marginTop: 30, fontSize: 30, fontWeight: 300 }}>O quadrado dá a regra. A diagonal dá a exceção.</p>
       </div>
     </Pagina>
   ),
@@ -619,7 +619,7 @@ export const PAGINAS_PDF = Object.keys(PAGINAS).sort((a, b) => Number(a) - Numbe
 
 export function LivroPdf() {
   return (
-    <main style={{ background: PRETO }}>
+    <main className="tera-letra" style={{ background: PRETO }}>
       <link rel="stylesheet" href={KIT} />
       <style>{`@page { size: 1920px 1080px; margin: 0; } html, body { margin: 0; background: ${PRETO}; } .folha-pdf { width: 1920px; height: 1080px; break-after: page; overflow: hidden; } .folha-pdf:last-child { break-after: auto; } .fixed.bottom-5.right-5 { display: none !important; }`}</style>
       {PAGINAS_PDF.map(n => <div key={n} id={`p${n}`} className="folha-pdf" data-folha={n}>{PAGINAS[n]()}</div>)}

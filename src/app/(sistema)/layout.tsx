@@ -7,7 +7,9 @@ import { AndamentoProvider } from "@/components/sistema/revisao";
 export default function SistemaLayout({ children }: { children: React.ReactNode }) {
   return (
     <AndamentoProvider>
-      <Moldura>{children}</Moldura>
+      {/* as fontes do sistema (public/fonts/tera-fontes.css): valem no site da entrega */}
+      <link rel="stylesheet" href="/fonts/tera-fontes.css" precedence="default" />
+      <div className="tera-letra"><Moldura>{children}</Moldura></div>
     </AndamentoProvider>
   );
 }

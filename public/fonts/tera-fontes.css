@@ -1,5 +1,12 @@
-/* as duas famílias do sistema, livres (OFL): a licença está ao lado de cada uma */
-@font-face { font-family: "Gantari"; src: url("/fonts/Gantari.ttf") format("truetype"); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Gantari"; src: url("/fonts/Gantari-Italic.ttf") format("truetype"); font-weight: 100 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "Wix Madefor Text"; src: url("/fonts/WixMadeforText.ttf") format("truetype"); font-weight: 400 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Wix Madefor Text"; src: url("/fonts/WixMadeforText-Italic.ttf") format("truetype"); font-weight: 400 800; font-style: italic; font-display: swap; }
+/* as duas famílias do sistema, livres (OFL): a licença está ao lado de cada uma.
+   Pesos fixos: é como elas entram no PDF como letra, e não como desenho. */
+@font-face { font-family: "Gantari"; src: url("/fonts/Gantari-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Gantari"; src: url("/fonts/Gantari-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Wix Madefor Text"; src: url("/fonts/WixMadeforText-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Wix Madefor Text"; src: url("/fonts/WixMadeforText-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Wix Madefor Text"; src: url("/fonts/WixMadeforText-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
+/* o livro e o site da entrega: Wix Madefor Text no texto, Gantari nos títulos. A
+   apresentação das Entregas 1 e 2 (/apresentacao) fica como foi mostrada. */
+.tera-letra { --font-univers: "Wix Madefor Text"; font-family: "Wix Madefor Text", Arial, sans-serif; }
+.tera-letra :is(h1, h2), .tera-letra .tera-voz { font-family: "Gantari", "Wix Madefor Text", Arial, sans-serif; }
