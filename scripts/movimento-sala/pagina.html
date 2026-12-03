@@ -1,0 +1,72 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>A sala em movimento</title>
+<!-- As animações em que a sala dobra, feitas em código, sem grão. Por enquanto: "planta".
+     QUADRO(qual, t, W, H) desenha o instante t, em segundos; o mesmo t dá sempre o mesmo quadro.
+     Planta: as telas abertas no papel (esquerda | fundo | direita, e o teto em cima) dobram e viram a sala.
+     Mecanismo: o template original cubo-planta. exportar: PAGINA=movimento-sala node scripts/movimento-logo/exportar.mjs <pasta> -->
+<link rel="stylesheet" href="/fonts/tera-fontes.css"></head><body style="margin:0;background:#444"><canvas id="k"></canvas><script>
+const LP = new Image(); LP.src = "/brand/oficial/tera-bradesco_logo_horizontal_preto.svg"; const LW = 1920, LH = 386, TERA = 383.906 - 100.83;
+const PRETO = "#0A0A0A", CAL = "#F7F7F5", k = document.getElementById("k"), c = k.getContext("2d");
+const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mis = (a, b, t) => a + (b - a) * t;
+const bez = (x1, y1, x2, y2) => x => { x = lim(x); if (x === 0 || x === 1) return x; let a = 0, b = 1, t = x; const f = (p, q, t) => 3 * p * t * (1 - t) ** 2 + 3 * q * t * t * (1 - t) + t ** 3; for (let i = 0; i < 30; i++) { t = (a + b) / 2; if (f(x1, x2, t) < x) a = t; else b = t; } return f(y1, y2, t); };
+const CHEGA = bez(.16, 1, .3, 1), EMPURRA = bez(.76, 0, .18, 1);
+
+/* as medidas, em quadrados de 48 cm: o fundo tem 32 × 17; as laterais e o teto, 30 de fundura (14,4 m; a obra tem
+   14,72 m, e aqui só entram quadrados inteiros). A tira das três paredes tem 92 */
+const L = 32, A = 17, P = 30, TIRA = 2 * P + L, Q = 20, COL = 4, SOBRA = (COL - P % COL) % COL, NCOL = (TIRA + 2 * SOBRA) / COL; // as colunas começam na quina; a que sobra fica na borda livre
+
+/* a imagem de exemplo, por código e sem grão: riscos da matéria (no piso) à luz (no teto) */
+function riscos(sem, terra, r1, r2) {
+  const w = TIRA * Q, h = (A + P) * Q, o = document.createElement("canvas"); o.width = w; o.height = h; const g = o.getContext("2d"), d = g.createImageData(w, h);
+  let z = sem; const r = () => (z = (z * 16807) % 2147483647) / 2147483647, N = p => { const v = Array.from({ length: Math.ceil(w / p) + 3 }, r); return x => { const i = Math.floor(x / p), f = x / p - i, u = f * f * (3 - 2 * f); return mis(v[i], v[i + 1], u); }; };
+  const larga = N(w / 9), meia = N(34), fina = N(5), borda = N(52), cor = N(w / 6);
+  for (let x = 0; x < w; x++) { const b = .62 + .38 * larga(x), f = .6 + .4 * (.6 * meia(x) + .4 * fina(x)), e = .3 + .5 * borda(x) + .16 * meia(x), q = lim((cor(x) - .38) * 4);
+    for (let y = 0; y < h; y++) { const v = (h - y) / (A * Q), luz = lim((v - (1 - e) * .7) * 2.1), s = luz * luz * (3 - 2 * luz), i = 4 * (y * w + x), br = b * f * (.46 + .75 * s) * lim(.3 + v * 1.4) * lim(1.25 - .25 * v, .5);
+      for (let n = 0; n < 3; n++) d.data[i + n] = mis(10, mis(terra[n], mis(r1[n], r2[n], q), s), lim(br * 1.3)); d.data[i + 3] = 255; } }
+  g.putImageData(d, 0, 0); return o;
+}
+const IMGS = [riscos(4242, [110, 74, 48], [199, 149, 93], [165, 78, 31]), riscos(911, [110, 74, 48], [220, 156, 185], [182, 192, 143])];
+const TITULOS = ["Da matéria\nà luz", "A luz é a\npossibilidade"];
+
+const PARADA = 1.6, DOBRA = 1.9, SALA = 2.2, TROCA = 2.2, CICLO = PARADA + DOBRA + SALA + DOBRA + TROCA, DUR_PLANTA = 2 * CICLO;
+/* o que está nas telas, desaberto: de = a imagem que sai, para = a que entra; e(i) = quanto a coluna i já subiu */
+const telas = document.createElement("canvas"); telas.width = TIRA * Q; telas.height = (A + P) * Q; const tc = telas.getContext("2d");
+function pinta(de, para, e) {
+  tc.clearRect(0, 0, telas.width, telas.height);
+  for (let i = 0; i < NCOL; i++) { const x = (i * COL - SOBRA) * Q, w = COL * Q, p = e(i);
+    // as colunas do fundo seguem pelo teto; as das laterais saem pela borda de cima da parede. Nenhuma atravessa a quina
+    for (const [a, b] of [[Math.max(x, 0), Math.min(x + w, P * Q)], [Math.max(x, P * Q), Math.min(x + w, (P + L) * Q)], [Math.max(x, (P + L) * Q), Math.min(x + w, TIRA * Q)]]) { if (b <= a) continue;
+      const teto = a >= P * Q && b <= (P + L) * Q, topo = teto ? 0 : P * Q, h = telas.height - topo; tc.save(); tc.beginPath(); tc.rect(a, topo, b - a, h); tc.clip();
+      if (de >= 0 && p < 1) tc.drawImage(IMGS[de], a, topo, b - a, h, a, topo - p * h, b - a, h); if (para >= 0 && p > 0) tc.drawImage(IMGS[para], a, topo, b - a, h, a, topo + (1 - p) * h, b - a, h); tc.restore(); } }
+  tc.strokeStyle = "rgba(247,247,245,.2)"; tc.lineWidth = 1; tc.beginPath();
+  for (let x = 0; x <= TIRA; x++) { tc.moveTo(x * Q + .5, x >= P && x <= P + L ? 0 : P * Q); tc.lineTo(x * Q + .5, telas.height); }
+  for (let y = 0; y <= A + P; y++) { const t = y < P; tc.moveTo(t ? P * Q : 0, y * Q + .5); tc.lineTo(t ? (P + L) * Q : TIRA * Q, y * Q + .5); } tc.stroke();
+}
+/* a sala, com as telas a `f` (0 aberta no papel, 1 de pé), inteira dentro da janela j = [x, y, w, h] */
+function sala(f, j) {
+  const a = f * Math.PI / 2, co = Math.cos(a), se = Math.sin(a), d = mis(150, 48, f), esc = z => d / (d - z), ponta = P * se, k1 = esc(ponta);
+  const meiaL = Math.max(L / 2, (L / 2 + P * co) * k1, L / 2 * k1), cima = Math.max(A / 2, A / 2 * k1, (A / 2 + P * co) * k1), baixo = A / 2 * k1;
+  const s = Math.min(j[2] / (2 * meiaL), j[3] / (cima + baixo)), cx = j[0] + j[4] * (j[2] - 2 * meiaL * s) + meiaL * s, cy = j[1] + (j[3] - (cima + baixo) * s) / 2 + cima * s;
+  c.imageSmoothingQuality = "high"; c.drawImage(telas, P * Q, P * Q, L * Q, A * Q, cx - L / 2 * s, cy - A / 2 * s, L * s, A * s);
+  // o teto, em fatias horizontais: cada uma está toda à mesma distância, então a perspectiva é exata
+  // recorte liso das bordas; com a sala fechada o teto passa sem recorte por baixo das laterais, para não abrir fio na quina
+  const N = P * 10, recorta = ps => { c.save(); c.beginPath(); ps.forEach(([x, y]) => c.lineTo(x, y)); c.closePath(); c.clip(); }, yt = cy - (A / 2 + P * co) * s * k1, lt = L / 2 * s;
+  if (f < .999) recorta([[cx - lt, cy - A / 2 * s], [cx + lt, cy - A / 2 * s], [cx + lt * k1, yt], [cx - lt * k1, yt]]); else c.save();
+  for (let i = N - 1; i >= 0; i--) { const e0 = i / N * P, e1 = (i + 1) / N * P, y = e => cy - (A / 2 + e * co) * s * esc(e * se), y0 = y(e0), y1 = y(e1), w = L * s * esc(e1 * se); if (y0 - y1 > 1e-3) c.drawImage(telas, P * Q, (P - e1) * Q, L * Q, (e1 - e0) * Q, cx - w / 2, y1, w, y0 - y1 + .6); } c.restore();
+  // as laterais, em fatias verticais
+  for (const l of [-1, 1]) { const xq = cx + l * lt, xf = cx + l * (L / 2 + P * co) * s * k1, ma = A / 2 * s; recorta([[xq, cy - ma], [xf, cy - ma * k1], [xf, cy + ma * k1], [xq, cy + ma]]); for (let i = N - 1; i >= 0; i--) { const e0 = i / N * P, e1 = (i + 1) / N * P, x = e => cx + l * (L / 2 + e * co) * s * esc(e * se), x0 = x(e0), x1 = x(e1), h = A * s * esc(e1 * se), larg = Math.abs(x1 - x0); if (larg > 1e-3) c.drawImage(telas, (l < 0 ? P - e1 : P + L + e0) * Q, P * Q, (e1 - e0) * Q, A * Q, Math.min(x0, x1) - (l > 0 ? .6 : 0), cy - h / 2, larg + .6, h); } c.restore(); }
+}
+function planta(W, H, t) {
+  const u = Math.min(W, H) / 54, m = 3 * u, e = 6 * u / TERA, st = H / W > 1.6, largo = W > H * 1.2, cap = 4 * u, hl = LH * e; t = ((t % DUR_PLANTA) + DUR_PLANTA) % DUR_PLANTA;
+  const i = Math.floor(t / CICLO), q = t - i * CICLO, t1 = PARADA, t2 = t1 + DOBRA, t3 = t2 + SALA, t4 = t3 + DOBRA, f = q < t2 ? EMPURRA((q - t1) / DOBRA) : 1 - EMPURRA((q - t3) / DOBRA);
+  c.fillStyle = CAL; c.fillRect(0, 0, W, H); const ini = st ? 15 * u : m; c.drawImage(LP, m, ini, LW * e, hl);
+  // a janela da sala e a base do título em cada formato; o último número é o apoio na horizontal (0 esquerda, 1 direita)
+  const fim = st ? ini + hl + 6 * u + cap * 2.5 : H - m, j = largo ? [m + LW * e + 3 * u, m, W - 2 * m - LW * e - 3 * u, H - 2 * m, 1] : st ? [m, fim + 5 * u, W - 2 * m, 30 * u, 0] : [m, ini + hl + 3 * u, W - 2 * m, fim - cap * 2.5 - 3 * u - (ini + hl + 3 * u), 0];
+  const troca = q - t4, n = NCOL; pinta(i, 1 - i, x => EMPURRA((troca - x * (TROCA - 1.2) / (n - 1)) / 1.2)); sala(f, j);
+  c.font = `400 ${cap / .672}px Gantari`; c.fillStyle = PRETO;
+  const escreve = (s, v, sai) => s.split("\n").forEach((l, y, ls) => { const b = fim - (ls.length - 1 - y) * 1.5 * cap, p = sai ? 1 + EMPURRA(lim((v - y * .08) / .6)) : CHEGA(lim((v - y * .12) / .9)); if (p <= 0 || p >= 2) return; c.save(); c.beginPath(); c.rect(0, b - cap * 1.32, W, cap * 1.72); c.clip(); c.fillText(l, m, b + (1 - p) * cap * 1.8); c.restore(); });
+  if (troca < .7) escreve(TITULOS[i], troca, true); if (troca > .9) escreve(TITULOS[1 - i], troca - .9, false);
+}
+const FN = { planta };
+window.QUADRO = (qual, t, W, H) => { if (k.width !== W || k.height !== H) { k.width = W; k.height = H; } c.clearRect(0, 0, W, H); FN[qual](W, H, t); };
+Promise.all([LP.decode(), document.fonts.load("400 40px Gantari", "Aç")]).then(() => { window.PRONTA = { planta: DUR_PLANTA }; });
+</script></body></html>
