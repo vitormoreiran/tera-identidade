@@ -1,7 +1,7 @@
 "use client";
 
-/* O brand book em PDF: 31 folhas de 1920 × 1080, uma por página do livro (a 1 é
-   a capa, a 2 o sumário, a 30 os arquivos e créditos) e a contracapa. O contrato
+/* O brand book em PDF: 32 folhas de 1920 × 1080, uma por página do livro (a 1 é
+   a capa, a 2 o sumário, a 31 os arquivos e créditos) e a contracapa. O contrato
    pede de 24 a 32 páginas.
 
    As regras da diagramação, sem exceção:
@@ -12,7 +12,7 @@
      composições); a paleta, as letras e os usos são desenhados aqui; só os
      desenhos cotados e os mockups vêm do livro, recortados sem a legenda
      (public/sistema/pdf);
-   · arquivo e pacote ficam só na p. 30;
+   · arquivo e pacote ficam só na p. 31;
    · nada do processo: o livro diz a regra, não como se chegou nela.
    Abre em /livro-pdf; o PDF sai da impressão dessa página. */
 
@@ -138,6 +138,21 @@ const MOVIMENTOS: [string, string, string][] = [
   ["barra-de-luz", "Barra de luz · 13,7 s", "Para a sala e as telas em espera. A luz dá a volta nas paredes, apaga e acende a logo, que não sai do lugar."],
   ["aparecimento", "Aparecimento · 3,6 s", "Para abrir e fechar vídeos. As letras se abrem no próprio lugar, na ordem da leitura."],
   ["acento-abre", "Acento · Abre · 10,6 s", "Para passar de um conteúdo a outro. O acento cresce, sem mudar de forma, até virar a página seguinte."],
+];
+
+/* p. 23 · as animações da sala, com os quadros parados de cada uma (scripts/movimento-sala) */
+const SALA_MOV: [string, string, string][] = [
+  ["planta-em-volume", "Planta · 19,6 s", "As telas se abrem e voltam a ser sala; a imagem seguinte sobe em colunas. Também plana, aberta como no papel."],
+  ["friso", "Friso · 15 s", "Uma frase por vez no fundo. Na troca, sai pela esquerda e a seguinte chega pela direita, dobrando a quina."],
+  ["letreiro", "Letreiro · 20,3 s", "De dentro da sala, uma frase grande corre pelas três paredes, por cima da imagem."],
+  ["maquete", "Maquete · 23,3 s", "A sala vista de fora. A câmera entra até a parede encher o quadro; a maquete gira para a seguinte."],
+];
+const REGRAS_MOV = [
+  ["O conteúdo", "anda nos quadrados: a imagem entra em colunas, a frase para sempre no mesmo lugar do grid"],
+  ["A sala", "dobra e desdobra: as telas abrem como no papel e voltam a ser sala"],
+  ["A câmera", "muda a vista: de frente, de dentro ou de fora, como maquete"],
+  ["A logo", "assina de frente, inteira; na sala pode andar pelas paredes, sempre inteira e sem distorção"],
+  ["Os formatos", "16:9, 9:16, 4:5 e 1:1, em ciclo e sem som"],
 ];
 
 const PAGINAS: Record<string, () => React.ReactNode> = {
@@ -483,9 +498,34 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </Pagina>
     );
   },
-  /* 23 · os grafismos e as regras */
+  /* 23 · o movimento na sala: as regras e as quatro animações */
   "23": () => (
     <Pagina n="23">
+      <div className="grid h-full" style={{ gridTemplateColumns: "400px 1fr", columnGap: 56 }}>
+        <div className="flex flex-col justify-between">
+          <Frase tam={40}>A sala é o lugar do movimento.</Frase>
+          <Regras colunas="120px 1fr" tam={17} linhas={REGRAS_MOV} />
+        </div>
+        <div className="flex h-full flex-col justify-between">
+          {SALA_MOV.map(([id, nome, sobre]) => (
+            <div key={id} className="grid items-center" style={{ gridTemplateColumns: "250px repeat(4, 1fr)", columnGap: 12 }}>
+              <div style={{ paddingRight: 20 }}>
+                <p style={{ fontSize: 19 }}>{nome}</p>
+                <p style={{ marginTop: 4, fontSize: 16, fontWeight: 300, lineHeight: 1.35, opacity: 0.7 }}>{sobre}</p>
+              </div>
+              {[1, 2, 3, 4].map(k => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={k} src={`${PDF}mov-${id}-${k}.jpg`} alt="" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }} />
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </Pagina>
+  ),
+  /* 24 · os grafismos e as regras */
+  "24": () => (
+    <Pagina n="24">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32, gridTemplateRows: "auto 1fr" }}>
         {[["grade", "A grade"], ["diagonal-45", "A diagonal"], ["sala", "A sala"]].map(([g, t]) => (
           <div key={g}>
@@ -500,9 +540,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 24 · a direção de imagem */
-  "24": () => (
-    <Pagina n="24">
+  /* 25 · a direção de imagem */
+  "25": () => (
+    <Pagina n="25">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1.1fr", columnGap: 64 }}>
         <div className="flex flex-col justify-between">
           <Frase tam={44}>O sistema não escolhe a imagem: abre lugar para ela.</Frase>
@@ -517,9 +557,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 25 · o key visual */
-  "25": () => (
-    <Pagina n="25">
+  /* 26 · o key visual */
+  "26": () => (
+    <Pagina n="26">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 32 }}>
         <div className="flex flex-col">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -534,9 +574,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 26 · o painel 32K */
-  "26": () => (
-    <Pagina n="26">
+  /* 27 · o painel 32K */
+  "27": () => (
+    <Pagina n="27">
       <div className="grid h-full" style={{ gridTemplateColumns: "1.75fr 1fr", columnGap: 48 }}>
         <Img src={`${PDF}089.jpg`} h={ALT} estilo={{ alignItems: "center" }} />
         <div className="flex flex-col justify-center">
@@ -549,9 +589,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 27 · OOH digital */
-  "27": () => (
-    <Pagina n="27">
+  /* 28 · OOH digital */
+  "28": () => (
+    <Pagina n="28">
       <div className="flex h-full flex-col justify-end">
         <Img src={`${PDF}091f.jpg`} h={520} estilo={{ justifyContent: "center", background: "#0d0d0d" }} />
         <div className="grid" style={{ gridTemplateColumns: "1fr 1fr" }}>
@@ -561,9 +601,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 28 · redes: 9:16 e 4:5 */
-  "28": () => (
-    <Pagina n="28">
+  /* 29 · redes: 9:16 e 4:5 */
+  "29": () => (
+    <Pagina n="29">
       <div className="grid h-full" style={{ gridTemplateColumns: "1.5fr 1fr", columnGap: 48 }}>
         <div className="flex flex-col justify-end">
           <Img src={`${PDF}092f.jpg`} h={520} />
@@ -576,8 +616,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 29 · as aplicações */
-  "29": () => {
+  /* 30 · as aplicações */
+  "30": () => {
     const linha1 = ["28-", "29-", "32-", "35-", "42-"].map(peca), linha2 = ["34-", "37-", "40-", "25-"].map(peca);
     const fila = (ps: Peca[], h: number) => (
       <div className="flex items-end" style={{ gap: 22 }}>
@@ -591,14 +631,14 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     );
     return (
-      <Pagina n="29">
+      <Pagina n="30">
         <div className="flex h-full flex-col justify-between">{fila(linha1, 330)}{fila(linha2, 220)}</div>
       </Pagina>
     );
   },
-  /* 30 · arquivos e créditos */
-  "30": () => (
-    <Pagina n="30">
+  /* 31 · arquivos e créditos */
+  "31": () => (
+    <Pagina n="31">
       <div className="grid h-full" style={{ gridTemplateColumns: "1.7fr 1fr", columnGap: 96 }}>
         <Regras colunas="230px 1fr" tam={18} linhas={PACOTE} />
         <div className="flex flex-col" style={{ gap: 36 }}>
@@ -609,8 +649,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 31 · a contracapa */
-  "31": () => (
+  /* 32 · a contracapa */
+  "32": () => (
     <Folha>
       <div className="absolute" style={{ left: "50%", top: "50%", transform: "translate(-50%, -50%)" }}><Logo cor="branco" w={300} /></div>
     </Folha>

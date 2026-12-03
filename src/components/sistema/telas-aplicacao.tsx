@@ -358,15 +358,15 @@ export const REGRAS_GRAFISMO: [string, string, string][] = [
   ["O fio", "u/12", "a grade e a perspectiva em fio fino, de 20 a 35% de opacidade; a diagonal em u/5, inteira"],
   ["A grade", "campos de 6u", "por dentro da margem de 3u; na Tela 1, os 32 × 17 quadrados da parede"],
   ["A proteção", "3u", "o grafismo nunca entra na área de proteção: ali ele é recortado, em quadrados inteiros quando possível"],
-  ["A perspectiva", "o ponto de fuga", "quando há sala, a logo fica no ponto de fuga, na parede do fundo"],
+  ["A perspectiva", "o ponto de fuga", "quando há sala, a logo fica no ponto de fuga, na parede do fundo; em movimento, pode andar pelas paredes, inteira e sem distorção"],
   ["A cor", "a da logo", "preto sobre claro, branco sobre escuro; a cor, quando houver, é a luz da imagem, nunca o fio"],
 ];
 
 export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
-  /* 23 · os grafismos e as regras */
-  "23": () => (
+  /* 24 · os grafismos e as regras */
+  "24": () => (
     <>
-      <Tela num="01" rotulo="Os grafismos" pagina="23">
+      <Tela num="01" rotulo="Os grafismos" pagina="24">
         <div className="grid w-full max-w-[1300px] items-end gap-8 md:grid-cols-[1.78fr_1fr_1.78fr]">
           {[["grade", "A grade", "a parede de 32 × 17 quadrados, 1920 × 1020"], ["diagonal-45", "A diagonal", "o 45° na matriz 1:1, 8 × 8"], ["sala", "A sala", "a perspectiva de um ponto, a parede no fundo"]].map(([f, n, s], k) => (
             <Revela key={f} atraso={k * 150}>
@@ -378,7 +378,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
           ))}
         </div>
       </Tela>
-      <Tela num="02" rotulo="Os grafismos · as regras" pagina="23">
+      <Tela num="02" rotulo="Os grafismos · as regras" pagina="24">
         <div className="w-full max-w-[1180px]">
           <div className="border-b border-white/10">
             {REGRAS_GRAFISMO.map(([o, m, r], k) => (
@@ -396,18 +396,18 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
     </>
   ),
 
-  /* 25 · o key visual, em imagem e animado */
-  "25": () => {
+  /* 26 · o key visual, em imagem e animado */
+  "26": () => {
     const palco = comp("sala-palco-16x9");
     const p = palco.palco!;
     return (
       <>
-        <Tela rotulo="Key visual" pagina="25" cheia>
+        <Tela rotulo="Key visual" pagina="26" cheia>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${COMP}${comp("kv-16x9").a}.jpg`} alt="Key visual: a logo acesa na parede da sala" loading="lazy" className="h-[calc(100vh-72px)] w-full bg-preto object-contain" />
           <div className="absolute bottom-7 left-6 md:bottom-10 md:left-12"><Selo estado="proposta" /></div>
         </Tela>
-        <Tela rotulo="Key visual · animado" pagina="25" cheia>
+        <Tela rotulo="Key visual · animado" pagina="26" cheia>
           <div className="relative mx-auto aspect-video max-h-[calc(100vh-72px)] w-full max-w-[calc((100vh-72px)*16/9)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`${COMP}${palco.a}.jpg`} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full" />
@@ -417,19 +417,19 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
           </div>
           <div className="absolute bottom-7 left-6 md:bottom-10 md:left-12"><Selo estado="proposta" /></div>
         </Tela>
-        <Tela pagina="25">
+        <Tela pagina="26">
           <Revela><Texto>A sala vista de um ponto só e a Tela 1 acesa no fundo, onde as arestas se encontram. Na imagem, a parede leva a luz da paleta e a logo branca; animado, a parede recebe o movimento da logo. A cor está na imagem, nunca na logo.</Texto></Revela>
         </Tela>
       </>
     );
   },
 
-  /* 26 · o painel 32K: a parede de frente, em escala */
-  "26": () => {
+  /* 27 · o painel 32K: a parede de frente, em escala */
+  "27": () => {
     const W = 1600, H = 900, pw = 1280, ph = pw * 17 / 32, px = (W - pw) / 2, py = 70, base = py + ph, pessoa = ph * 1.75 / 8.16;
     return (
       <>
-        <Tela rotulo="Painel 32K · a Tela 1, de frente" pagina="26" cheia>
+        <Tela rotulo="Painel 32K · a Tela 1, de frente" pagina="27" cheia>
           <div className="relative mx-auto aspect-[16/9] max-h-[calc(100vh-72px)] w-full max-w-[calc((100vh-72px)*16/9)] bg-[radial-gradient(ellipse_at_50%_100%,#1d1c1a,#000_70%)]">
             <div className="absolute overflow-hidden" style={{ left: `${px / W * 100}%`, top: `${py / H * 100}%`, width: `${pw / W * 100}%`, height: `${ph / H * 100}%` }}>
               <VideoVisivel src={`${MO}aparecimento-horizontal_16x9.mp4`} className="h-full w-full object-cover" />
@@ -448,7 +448,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
             </svg>
           </div>
         </Tela>
-        <Tela num="02" rotulo="Painel 32K · as medidas" pagina="26">
+        <Tela num="02" rotulo="Painel 32K · as medidas" pagina="27">
           <div className="w-full max-w-[1100px]">
             <dl className="border-b border-white/10">
               {[["Proporção", "32:17, a da parede: 32 × 17 quadrados de 48 cm, 15,36 × 8,16 m"],
@@ -469,9 +469,9 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
     );
   },
 
-  /* 27 · OOH digital: o totem 9:16 e a tela de rua 16:9 */
-  "27": () => (
-    <Tela rotulo="OOH digital" pagina="27" cheia>
+  /* 28 · OOH digital: o totem 9:16 e a tela de rua 16:9 */
+  "28": () => (
+    <Tela rotulo="OOH digital" pagina="28" cheia>
       <div className="relative flex h-[calc(100vh-72px)] w-full items-end justify-center gap-[6vw] bg-[linear-gradient(180deg,#000_0%,#0d0d0c_70%,#1a1917_100%)] px-6 pb-[9vh]">
         <Revela className="flex flex-col items-center">
           <div className="rounded-[6px] bg-[#1c1c1b] p-[10px] shadow-[0_30px_80px_rgba(0,0,0,.6)]" style={{ height: "min(54vh, 540px)" }}>
@@ -491,10 +491,10 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
     </Tela>
   ),
 
-  /* 28 · Reels, Stories e o post 4:5 */
-  "28": () => (
+  /* 29 · Reels, Stories e o post 4:5 */
+  "29": () => (
     <>
-    <Tela num="01" rotulo="Reels e Stories · 9:16" pagina="28">
+    <Tela num="01" rotulo="Reels e Stories · 9:16" pagina="29">
       <div className="flex w-full max-w-[1300px] flex-wrap items-start justify-center gap-10 md:gap-14">
         <Revela>
           <Celular><div className="absolute inset-x-0 top-1/2 aspect-[9/16] -translate-y-1/2"><VideoVisivel src={`${MO}aparecimento-vertical_9x16.mp4`} className="h-full w-full object-cover" /><InterfaceStories /></div></Celular>
@@ -512,7 +512,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
         </Revela>
       </div>
     </Tela>
-    <Tela num="02" rotulo="Post 4:5 · estático e animado" pagina="28">
+    <Tela num="02" rotulo="Post 4:5 · estático e animado" pagina="29">
       <div className="flex w-full max-w-[1100px] flex-wrap items-start justify-center gap-10 md:gap-16">
         <Revela>
           {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -194,11 +194,11 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
     </>
   ),
 
-  /* 29 · as aplicações: as peças do grid, por família */
-  "29": () => (
+  /* 30 · as aplicações: as peças do grid, por família */
+  "30": () => (
     <>
       {[["Digital", 4.2], ["Impresso", 4.4], ["Espaço", 4.6], ["Institucional", 4.6]].map(([g, alvo], k) => (
-        <Tela key={g as string} num={String(k + 1).padStart(2, "0")} rotulo={`Aplicações · ${g}`} pagina="29">
+        <Tela key={g as string} num={String(k + 1).padStart(2, "0")} rotulo={`Aplicações · ${g}`} pagina="30">
           <div className="w-full max-w-[1400px]">
             <Grupo pecas={grupo("aplicacoes", g as string)} alvo={alvo as number} />
           </div>

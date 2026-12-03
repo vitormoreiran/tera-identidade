@@ -19,10 +19,10 @@ const CONTRATO: { item: string; onde: string }[] = [
   { item: "Tipografia", onde: "p. 13–15" },
   { item: "Paleta", onde: "p. 16–17" },
   { item: "Grids e composição", onde: "p. 18–22" },
-  { item: "Grafismos", onde: "p. 23" },
-  { item: "Direção de imagem e KVs", onde: "p. 24–25" },
+  { item: "Grafismos", onde: "p. 24" },
+  { item: "Direção de imagem e KVs", onde: "p. 25–26" },
   { item: "Regras de uso: hierarquia, proporções, proteção, reduções, usos corretos e incorretos", onde: "p. 6–12" },
-  { item: "Mockups: KV, painel 32K, OOH digital, 9:16 e 4:5, em imagem ou vídeo", onde: "p. 25–29" },
+  { item: "Mockups: KV, painel 32K, OOH digital, 9:16 e 4:5, em imagem ou vídeo", onde: "p. 26–30" },
   { item: "Logo em vetor e bitmap; layouts editáveis; paleta com códigos; tipografia e licenças; assets", onde: "o pacote" },
   { item: "Handoff de até 60 minutos", onde: "depois da entrega" },
 ];

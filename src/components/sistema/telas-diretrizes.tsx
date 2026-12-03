@@ -27,7 +27,7 @@ function Ficha({ linhas, claro = false }: { linhas: [string, React.ReactNode][];
 }
 const Nome = ({ children }: { children: React.ReactNode }) => <code className="font-univers text-[14px] tracking-[0.01em] text-current opacity-90">{children}</code>;
 
-/* 7 · a logo: quando usar cada versão (os arquivos estão na p. 30) */
+/* 7 · a logo: quando usar cada versão (os arquivos estão na p. 31) */
 export function TelaArquivosLogo() {
   return (
     <Tela num="03" rotulo="A logo oficial · quando usar" pagina="5">
@@ -115,10 +115,10 @@ export function TelaCodigos() {
   );
 }
 
-/* 24 · a direção de imagem: o que entra, a cor, o véu e os créditos */
+/* 25 · a direção de imagem: o que entra, a cor, o véu e os créditos */
 export function TelaImagemFicha() {
   return (
-    <Tela rotulo="Direção de imagem · as regras" pagina="24">
+    <Tela rotulo="Direção de imagem · as regras" pagina="25">
       <div className="w-full max-w-[1000px]">
         <Revela>
           <Ficha linhas={[
@@ -134,10 +134,10 @@ export function TelaImagemFicha() {
   );
 }
 
-/* 30 · arquivos e créditos: o pacote e os créditos (os mesmos do PDF) */
+/* 31 · arquivos e créditos: o pacote e os créditos (os mesmos do PDF) */
 export function TelaArquivosCreditos() {
   return (
-    <Tela rotulo="Arquivos e créditos" pagina="30">
+    <Tela rotulo="Arquivos e créditos" pagina="31">
       <div className="grid w-full max-w-[1320px] gap-14 md:grid-cols-[1.6fr_1fr] md:gap-20">
         <Revela>
           {/* as pastas com o nome como ele é (sem caixa-alta: nome de arquivo) */}

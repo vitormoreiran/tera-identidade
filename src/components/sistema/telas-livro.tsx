@@ -177,12 +177,12 @@ const BASE: Record<string, () => React.ReactNode> = {
   ),
 
   /* Grafismos e imagem: a sala, como foi apresentada (sem logo) */
-  "24": () => (
+  "25": () => (
     <>
-    <Afirmacao rotulo="Direção de imagem" pagina="24">
+    <Afirmacao rotulo="Direção de imagem" pagina="25">
       O sistema não escolhe a imagem:<Q />abre lugar para ela.
     </Afirmacao>
-    <Tela rotulo="Direção de imagem · a sala" pagina="24">
+    <Tela rotulo="Direção de imagem · a sala" pagina="25">
       <div className="flex w-full items-center justify-center gap-3 md:gap-5">
         {["sala-03", "sala-04"].map((v, k) => (
           <Revela key={v} atraso={k * 200}><VideoVisivel src={`/media/sala/${v}.mp4`} className="h-[46vh] w-auto object-cover md:h-[74vh]" /></Revela>
@@ -201,5 +201,5 @@ export const TELAS: Record<string, () => React.ReactNode> = {
   "3": () => <>{BASE["3"]()}{BASE["3b"]()}{BASE["3c"]()}</>,
   /* os usos corretos, o avatar e o contraste; e o fechamento */
   "11": () => <>{TELAS_LOGO["11"]()}<TelaAvatarContraste num="02" pagina="11" /></>,
-  "30": () => <TelaArquivosCreditos />,
+  "31": () => <TelaArquivosCreditos />,
 };
