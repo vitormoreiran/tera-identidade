@@ -1,12 +1,12 @@
 /* Os MP4 da Barra de luz e do Acento · Abre, quadro a quadro (30 qps, H.264, sem som).
      node scripts/movimento-logo/exportar.mjs <pasta> [barra|acento] [16x9,9x16,4x5,1x1]
-     PAGINA=movimento-sala node …/exportar.mjs <pasta> [planta|volume|friso]    as animações da sala
+     PAGINA=movimento-sala node …/exportar.mjs <pasta> [planta|volume|friso|letreiro]    as animações da sala
      node scripts/movimento-logo/exportar.mjs <pasta> quadros    os quadros parados da p. 9 do livro (mov-<id>-1..4.jpg)
      node scripts/movimento-logo/exportar.mjs <pasta> folha      só uma folha de quadros, para olhar */
 import { spawn } from "node:child_process"; import { createServer } from "node:http"; import { once } from "node:events";
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from "node:fs"; import { tmpdir } from "node:os"; import { join, extname } from "node:path"; import { fileURLToPath } from "node:url";
 const AQUI = fileURLToPath(new URL(".", import.meta.url)), RAIZ = join(AQUI, "../.."), sleep = ms => new Promise(r => setTimeout(r, ms)), [, , saida, quais = process.env.PAGINA === "movimento-sala" ? "planta" : "barra,acento", formatos = "16x9,9x16,4x5,1x1"] = process.argv;
-const F = { "16x9": [1920, 1080], "9x16": [1080, 1920], "4x5": [1080, 1350], "1x1": [1080, 1080] }, PAG = process.env.PAGINA ?? "movimento-logo", NOME = PAG === "movimento-sala" ? { planta: "planta", volume: "planta-em-volume", friso: "friso" } : { barra: "barra-de-luz", acento: "acento-abre" }, FPS = 30; mkdirSync(saida, { recursive: true });
+const F = { "16x9": [1920, 1080], "9x16": [1080, 1920], "4x5": [1080, 1350], "1x1": [1080, 1080] }, PAG = process.env.PAGINA ?? "movimento-logo", NOME = PAG === "movimento-sala" ? { planta: "planta", volume: "planta-em-volume", friso: "friso", letreiro: "letreiro" } : { barra: "barra-de-luz", acento: "acento-abre" }, FPS = 30; mkdirSync(saida, { recursive: true });
 const TIPO = { ".css": "text/css", ".svg": "image/svg+xml", ".ttf": "font/ttf" }, porta = 8800 + process.pid % 90, dep = 9500 + process.pid % 90;
 const srv = createServer((q, r) => { const p = decodeURIComponent(q.url.split("?")[0]); try { const b = readFileSync(p === "/" ? join(AQUI, "..", PAG, "pagina.html") : join(RAIZ, "public", p)); r.writeHead(200, { "content-type": TIPO[extname(p)] ?? "text/html", "cache-control": "no-store" }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(porta, "127.0.0.1");
 const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", `--remote-debugging-port=${dep}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), "mov-"))}`, "about:blank"], { stdio: "ignore" });

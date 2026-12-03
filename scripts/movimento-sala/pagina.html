@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>A sala em movimento</title>
-<!-- As animações em que a sala dobra, feitas em código, sem grão. Por enquanto: "planta", "volume" e "friso".
+<!-- As animações em que a sala dobra, feitas em código, sem grão. Por enquanto: "planta", "volume", "friso" e "letreiro".
      QUADRO(qual, t, W, H) desenha o instante t, em segundos; o mesmo t dá sempre o mesmo quadro.
      Planta: as telas abertas no papel (esquerda | fundo | direita, e o teto em cima) dobram e viram a sala.
      Mecanismo: o template original cubo-planta. exportar: PAGINA=movimento-sala node scripts/movimento-logo/exportar.mjs <pasta> -->
@@ -95,7 +95,50 @@ function friso(W, H, t) {
   const i = Math.floor(t / (PARA_F + PASSA_F)), q = t - i * (PARA_F + PASSA_F);
   frisoTelas(y => i + EMPURRA(lim((q - PARA_F - y * ATRASO_F) / (PASSA_F - ATRASO_F)))); sala(1, j, 84);
 }
-const FN = { friso, planta, volume: (W, H, t) => planta(W, H, t, .82) };
+/* Letreiro: a câmera dentro da sala, perto de uma quina. Uma frase grande corre sem parar pelas três paredes, por cima
+   da imagem: entra pela direita, dobra as duas quinas e sai pela esquerda. A câmera vai de uma quina à outra e volta.
+   Mecanismo: o template original cubo-letreiro. Paredes em fatias verticais (perspectiva exata); teto em células */
+const LETRAS = ["Da matéria à luz", "A terra é a origem", "A luz é a possibilidade"], CAP_L = 4, BASE_L = 13, VEL_L = 9, RECUO_L = 14, LENTE_L = .55;
+let seqL = null; const baseL = document.createElement("canvas");
+function preparaL() {
+  tc.font = `400 ${CAP_L * Q / .672}px Gantari`; const vao = 2.5 * CAP_L * Q; let x = 0; const ps = LETRAS.map(l => { const p = x; x += tc.measureText(l).width + vao; return p; });
+  seqL = { ps, largura: x, dur: x / Q / VEL_L }; baseL.width = telas.width; baseL.height = telas.height; pinta(1, -1, () => 0); baseL.getContext("2d").drawImage(telas, 0, 0);
+}
+function grade(a) { tc.strokeStyle = `rgba(247,247,245,${a})`; tc.lineWidth = 1; tc.beginPath();
+  for (let x = 0; x <= TIRA; x++) { tc.moveTo(x * Q + .5, x >= P && x <= P + L ? 0 : P * Q); tc.lineTo(x * Q + .5, telas.height); }
+  for (let y = 0; y <= A + P; y++) { const t = y < P; tc.moveTo(t ? P * Q : 0, y * Q + .5); tc.lineTo(t ? (P + L) * Q : TIRA * Q, y * Q + .5); } tc.stroke(); }
+// a tira em coordenadas da sala, em quadrados: x da esquerda para a direita, z da boca (0) para o fundo (P)
+const naTira = s => s <= P ? [-L / 2, s] : s <= P + L ? [-L / 2 + s - P, P] : [L / 2, P - (s - P - L)];
+function letreiro(W, H, t) {
+  if (!seqL) preparaL(); const D = seqL.dur; t = ((t % D) + D) % D;
+  const u = Math.min(W, H) / 54, m = 3 * u, e = 6 * u / TERA, st = H / W > 1.6, largo = W > H * 1.2, hl = LH * e;
+  c.fillStyle = CAL; c.fillRect(0, 0, W, H); const ini = st ? 15 * u : m; c.drawImage(LP, m, ini, LW * e, hl);
+  const tx = u, pe = st ? .65 * H : H - m, lin = tx * 1.45;
+  c.font = `400 ${tx / .716}px "Wix Madefor Text"`; c.fillStyle = PRETO; [["Casa Bradesco", "Rua Itapeva, 538"], ["@terasaopaulo"]].forEach((ls, i) => ls.forEach((l, y) => c.fillText(l, m + i * (largo ? 12 * u : (W - 2 * m) / 2), pe - (ls.length - 1 - y) * lin)));
+  const topo = ini + hl + 6 * u, j = largo ? [m + LW * e + 3 * u, m, W - 2 * m - LW * e - 3 * u, H - 2 * m] : [m, topo, W - 2 * m, pe - 2 * lin - 6 * u - topo];
+  // as telas: a imagem parada, a frase correndo por cima, o grid por cima de tudo
+  tc.clearRect(0, 0, telas.width, telas.height); tc.drawImage(baseL, 0, 0); tc.save(); tc.beginPath(); tc.rect(0, P * Q, telas.width, A * Q); tc.clip();
+  tc.font = `400 ${CAP_L * Q / .672}px Gantari`; tc.fillStyle = CAL; const anda = t / D * seqL.largura;
+  for (let v = 0; v < Math.ceil(TIRA * Q / seqL.largura) + 2; v++) seqL.ps.forEach((p, i) => tc.fillText(LETRAS[i], TIRA * Q + p + v * seqL.largura - anda - seqL.largura, (P + BASE_L) * Q));
+  tc.restore(); grade(.16);
+  // a câmera: de olho numa quina, vai até a outra e volta (lado 1 = direita)
+  const lado = Math.cos(2 * Math.PI * t / D), cx = lado * (L / 2 - RECUO_L), cz = P - RECUO_L * (1 - .25 * (1 - Math.abs(lado))), cy = A * .5;
+  let fx = lado * (L / 2 - 1) - cx, fz = P - cz; const n = Math.hypot(fx, fz); fx /= n; fz /= n;
+  const f = LENTE_L * j[2], ox = j[0] + j[2] / 2, oy = j[1] + j[3] / 2, PERTO = .4;
+  const prof = (x, z) => (x - cx) * fx + (z - cz) * fz, tela = (x, y, z) => { const d = prof(x, z); return [ox + f * ((x - cx) * fz - (z - cz) * fx) / d, oy - f * (y - cy) / d]; };
+  c.save(); c.beginPath(); c.rect(j[0], j[1], j[2], j[3]); c.clip(); c.fillStyle = "#141312"; c.fillRect(j[0], j[1], j[2], j[3]); c.imageSmoothingQuality = "high";
+  // as paredes, em fatias verticais: cada fatia está toda à mesma distância. Vêm antes do teto, que cobre a emenda
+  const N = 8; for (let k = 0; k < TIRA * N; k++) { const s0 = k / N, s1 = (k + 1) / N, [x0, z0] = naTira(s0), [x1, z1] = naTira(s1), d0 = prof(x0, z0), d1 = prof(x1, z1); if (Math.min(d0, d1) < PERTO) continue;
+    const p0 = tela(x0, A, z0), p1 = tela(x1, A, z1), q0 = tela(x0, 0, z0), q1 = tela(x1, 0, z1), xa = Math.min(p0[0], p1[0]), larg = Math.abs(p1[0] - p0[0]), ya = Math.min(p0[1], p1[1]), yb = Math.max(q0[1], q1[1]);
+    if (xa > j[0] + j[2] || xa + larg < j[0]) continue; c.drawImage(telas, s0 * Q, P * Q, Q / N, A * Q, xa - .3, ya, larg + .6, yb - ya); }
+  // o teto, em células de meio quadrado
+  const S2 = 2; for (let r = 0; r < P * S2; r++) for (let i = 0; i < L * S2; i++) { const x0 = -L / 2 + i / S2, z0 = r / S2, x1 = x0 + 1 / S2, z1 = z0 + 1 / S2;
+    if (Math.min(prof(x0, z0), prof(x1, z0), prof(x0, z1), prof(x1, z1)) < PERTO) continue; const a = tela(x0, A, z0), b = tela(x1, A, z0), d = tela(x0, A, z1), q = Q / S2;
+    c.setTransform((b[0] - a[0]) / q, (b[1] - a[1]) / q, (d[0] - a[0]) / q, (d[1] - a[1]) / q, a[0], a[1]); c.drawImage(telas, (P + i / S2) * Q, z0 * Q, q, q, -.4, -.4, q + .8, q + .8); }
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.restore();
+}
+const FN = { letreiro, friso, planta, volume: (W, H, t) => planta(W, H, t, .82) };
 window.QUADRO = (qual, t, W, H) => { if (k.width !== W || k.height !== H) { k.width = W; k.height = H; } c.clearRect(0, 0, W, H); FN[qual](W, H, t); };
-Promise.all([LP.decode(), document.fonts.load("400 40px Gantari", "Aç"), document.fonts.load('400 20px "Wix Madefor Text"', "Aç")]).then(() => { window.PRONTA = { planta: DUR_PLANTA, volume: DUR_PLANTA, friso: DUR_FRISO }; });
+Promise.all([LP.decode(), document.fonts.load("400 40px Gantari", "Aç"), document.fonts.load('400 20px "Wix Madefor Text"', "Aç")]).then(() => { window.PRONTA = { planta: DUR_PLANTA, volume: DUR_PLANTA, friso: DUR_FRISO, letreiro: (preparaL(), seqL.dur) }; });
 </script></body></html>
