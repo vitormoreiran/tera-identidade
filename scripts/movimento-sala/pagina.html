@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>A sala em movimento</title>
-<!-- As animações em que a sala dobra, feitas em código, sem grão. Por enquanto: "planta", "volume", "friso" e "letreiro".
+<!-- As animações em que a sala dobra, feitas em código, sem grão. Por enquanto: "planta", "volume", "friso", "letreiro" e "maquete".
      QUADRO(qual, t, W, H) desenha o instante t, em segundos; o mesmo t dá sempre o mesmo quadro.
      Planta: as telas abertas no papel (esquerda | fundo | direita, e o teto em cima) dobram e viram a sala.
      Mecanismo: o template original cubo-planta. exportar: PAGINA=movimento-sala node scripts/movimento-logo/exportar.mjs <pasta> -->
@@ -138,7 +138,49 @@ function letreiro(W, H, t) {
   c.setTransform(1, 0, 0, 1, 0, 0);
   c.restore();
 }
-const FN = { letreiro, friso, planta, volume: (W, H, t) => planta(W, H, t, .82) };
+/* Maquete: a sala vista de fora, solta no papel, como uma maquete de três paredes de imagem. Trocar de conteúdo é
+   entrar: a câmera desce até a parede do fundo encher a janela, fica, recua, e a maquete gira até a parede seguinte
+   virar o fundo. O título só existe com a maquete longe. Mecanismo: o template original cubo-maquete.
+   Cada face é desenhada em células de meio quadrado (perspectiva com mergulho) */
+const PAREDES_M = [["fundo", 0, "Da matéria\nà luz"], ["direita", 90, "A terra é\na origem"], ["esquerda", -90, "A luz é a\npossibilidade"]];
+const LONGE_M = 1.4, AVANCO_M = 1.6, PERTO_M = 2.2, GIRO_M = 1.7, SEG_M = LONGE_M + AVANCO_M + PERTO_M + .55 * AVANCO_M + GIRO_M, DUR_MAQ = 3 * SEG_M;
+let texM = null;
+function texturaM(img, x0, w) { const o = document.createElement("canvas"); o.width = w * Q; o.height = A * Q; const g = o.getContext("2d"); g.drawImage(img, x0 * Q, P * Q, w * Q, A * Q, 0, 0, w * Q, A * Q);
+  g.strokeStyle = "rgba(247,247,245,.2)"; g.lineWidth = 1; g.beginPath(); for (let x = 0; x <= w; x++) { g.moveTo(x * Q + .5, 0); g.lineTo(x * Q + .5, A * Q); } for (let y = 0; y <= A; y++) { g.moveTo(0, y * Q + .5); g.lineTo(w * Q, y * Q + .5); } g.stroke(); return o; }
+function maquete(W, H, t) {
+  if (!texM) { const terceira = riscos(2718, [110, 74, 48], [182, 192, 143], [199, 149, 93]); texM = { fundo: texturaM(IMGS[0], P, L), direita: texturaM(IMGS[1], P + 1, P), esquerda: texturaM(terceira, 1, P) }; }
+  const u = Math.min(W, H) / 54, m = 3 * u, e = 6 * u / TERA, st = H / W > 1.6, largo = W > H * 1.2, cap = 4 * u, hl = LH * e; t = ((t % DUR_MAQ) + DUR_MAQ) % DUR_MAQ;
+  c.fillStyle = CAL; c.fillRect(0, 0, W, H); const ini = st ? 15 * u : m; c.drawImage(LP, m, ini, LW * e, hl);
+  const fim = st ? ini + hl + 6 * u + cap * 2.5 : H - m, j = largo ? [m + LW * e + 3 * u, m, W - 2 * m - LW * e - 3 * u, H - 2 * m] : st ? [m, fim + 5 * u, W - 2 * m, .65 * H - fim - 5 * u] : [m, ini + hl + 3 * u, W - 2 * m, fim - cap * 2.5 - 3 * u - (ini + hl + 3 * u)];
+  // onde está o passeio: i = a parede da vez; perto (0 longe, 1 com a parede enchendo a janela); g = o giro da maquete
+  const i = Math.floor(t / SEG_M), q = t - i * SEG_M, t1 = LONGE_M, t2 = t1 + AVANCO_M, t3 = t2 + PERTO_M, [, g0, titulo] = PAREDES_M[i], g1 = PAREDES_M[(i + 1) % 3][1];
+  const perto = q < t1 ? 0 : q < t2 ? EMPURRA((q - t1) / AVANCO_M) : q < t3 ? 1 : 1 - EMPURRA((q - t3) / AVANCO_M), giro = mis(g0, g1, EMPURRA((q - t3 - .55 * AVANCO_M) / GIRO_M)) * Math.PI / 180;
+  // a câmera: longe, acima e na frente, olhando para baixo; perto, de frente para a parede do fundo, à altura do meio dela
+  const f = 1.05 * Math.min(j[2], j[3] * (st ? 2.3 : 1.5)), meia = i === 0 ? P / 2 : L / 2, larg = i === 0 ? L : P, esc = Math.max(j[3] / A, j[2] / larg) * 1.02;
+  const lz = 58, ly = A / 2 + 22, lp = Math.atan2(22, lz) + .06, cz = mis(lz, -meia + f / esc, perto), cy = mis(ly, A / 2, perto), pit = mis(lp, 0, perto);
+  const sp = Math.sin(pit), cp = Math.cos(pit), ox = j[0] + j[2] / 2, oy = j[1] + j[3] / 2, gc = Math.cos(giro), gs = Math.sin(giro), PERTINHO = .5;
+  const gira = (x, z) => [x * gc + z * gs, -x * gs + z * gc];
+  const proj = (x, y, z) => { const [a, b] = gira(x, z), dx = a, dy = y - cy, dz = b - cz, prof = -dy * sp - dz * cp; return [prof, ox + f * dx / prof, oy - f * (dy * cp - dz * sp) / prof]; };
+  // as faces, por dentro: origem, direção da textura em x e em y (um quadrado por passo), largura, normal de dentro
+  const FACES = { fundo: [[-L / 2, A, -P / 2], [1, 0, 0], L, [0, 0, 1]], direita: [[L / 2, A, -P / 2], [0, 0, 1], P, [-1, 0, 0]], esquerda: [[-L / 2, A, P / 2], [0, 0, -1], P, [1, 0, 0]] };
+  c.save(); c.beginPath(); c.rect(j[0], j[1], j[2], j[3]); c.clip(); c.imageSmoothingQuality = "high";
+  // o piso, só como chão: um cinza claro, sem tela
+  const pis = [[-L / 2, -P / 2], [L / 2, -P / 2], [L / 2, P / 2], [-L / 2, P / 2]].map(([x, z]) => proj(x, 0, z)); if (pis.every(p => p[0] > PERTINHO)) { c.fillStyle = "#E6E5E0"; c.beginPath(); pis.forEach(p => c.lineTo(p[1], p[2])); c.closePath(); c.fill(); }
+  for (const [nome, [o, du, w, n]] of Object.entries(FACES)) {
+    const [nx, nz] = gira(n[0], n[2]), [px, pz] = gira(o[0], o[2]); if ((0 - px) * nx + (cz - pz) * nz <= 0) continue; // a face de costas não aparece
+    const S2 = 2, tx = texM[nome], qq = Q / S2;
+    for (let a = 0; a < w * S2; a++) for (let b = 0; b < A * S2; b++) { const pt = (s, r) => proj(o[0] + du[0] * s, o[1] - r, o[2] + du[2] * s), s0 = a / S2, r0 = b / S2, p00 = pt(s0, r0), p10 = pt(s0 + 1 / S2, r0), p01 = pt(s0, r0 + 1 / S2), p11 = pt(s0 + 1 / S2, r0 + 1 / S2);
+      if (Math.min(p00[0], p10[0], p01[0], p11[0]) < PERTINHO) continue; const xs = [p00[1], p10[1], p01[1], p11[1]], ys = [p00[2], p10[2], p01[2], p11[2]];
+      if (Math.max(...xs) < j[0] || Math.min(...xs) > j[0] + j[2] || Math.max(...ys) < j[1] || Math.min(...ys) > j[1] + j[3]) continue;
+      c.setTransform((p10[1] - p00[1]) / qq, (p10[2] - p00[2]) / qq, (p01[1] - p00[1]) / qq, (p01[2] - p00[2]) / qq, p00[1], p00[2]); c.drawImage(tx, a * qq, b * qq, qq, qq, -.45, -.45, qq + .9, qq + .9); } }
+  c.setTransform(1, 0, 0, 1, 0, 0); c.restore();
+  // o título: sai quando a câmera entra, o da parede seguinte chega quando ela já saiu
+  c.font = `400 ${cap / .672}px Gantari`; c.fillStyle = PRETO;
+  const escreve = (s, v, sai) => s.split("\n").forEach((l, y, ls) => { const b = fim - (ls.length - 1 - y) * 1.5 * cap, p = sai ? 1 + EMPURRA(lim((v - y * .08) / .6)) : CHEGA(lim((v - y * .12) / .9)); if (p <= 0 || p >= 2) return; c.save(); c.beginPath(); c.rect(0, b - cap * 1.32, W, cap * 1.72); c.clip(); c.fillText(l, m, b + (1 - p) * cap * 1.8); c.restore(); });
+  const chega = t3 + .8 * AVANCO_M; if (q < chega) escreve(titulo, q - t1, true); else escreve(PAREDES_M[(i + 1) % 3][2], q - chega, false);
+  if (i === 0 && q < t1) escreve(titulo, 9, false);
+}
+const FN = { maquete, letreiro, friso, planta, volume: (W, H, t) => planta(W, H, t, .82) };
 window.QUADRO = (qual, t, W, H) => { if (k.width !== W || k.height !== H) { k.width = W; k.height = H; } c.clearRect(0, 0, W, H); FN[qual](W, H, t); };
-Promise.all([LP.decode(), document.fonts.load("400 40px Gantari", "Aç"), document.fonts.load('400 20px "Wix Madefor Text"', "Aç")]).then(() => { window.PRONTA = { planta: DUR_PLANTA, volume: DUR_PLANTA, friso: DUR_FRISO, letreiro: (preparaL(), seqL.dur) }; });
+Promise.all([LP.decode(), document.fonts.load("400 40px Gantari", "Aç"), document.fonts.load('400 20px "Wix Madefor Text"', "Aç")]).then(() => { window.PRONTA = { planta: DUR_PLANTA, volume: DUR_PLANTA, friso: DUR_FRISO, letreiro: (preparaL(), seqL.dur), maquete: DUR_MAQ }; });
 </script></body></html>
