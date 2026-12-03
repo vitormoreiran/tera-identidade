@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>A sala em movimento</title>
-<!-- As animações em que a sala dobra, feitas em código, sem grão. Por enquanto: "planta".
+<!-- As animações em que a sala dobra, feitas em código, sem grão. Por enquanto: "planta", "volume" e "friso".
      QUADRO(qual, t, W, H) desenha o instante t, em segundos; o mesmo t dá sempre o mesmo quadro.
      Planta: as telas abertas no papel (esquerda | fundo | direita, e o teto em cima) dobram e viram a sala.
      Mecanismo: o template original cubo-planta. exportar: PAGINA=movimento-sala node scripts/movimento-logo/exportar.mjs <pasta> -->
@@ -42,8 +42,8 @@ function pinta(de, para, e) {
   for (let y = 0; y <= A + P; y++) { const t = y < P; tc.moveTo(t ? P * Q : 0, y * Q + .5); tc.lineTo(t ? (P + L) * Q : TIRA * Q, y * Q + .5); } tc.stroke();
 }
 /* a sala, com as telas a `f` (0 aberta no papel, 1 de pé), inteira dentro da janela j = [x, y, w, h] */
-function sala(f, j) {
-  const a = f * Math.PI / 2, co = Math.cos(a), se = Math.sin(a), d = mis(150, 48, f), esc = z => d / (d - z), ponta = P * se, k1 = esc(ponta);
+function sala(f, j, longe = 48) { // longe: a distância da câmera com a sala de pé, em quadrados (maior = lente mais longa, o fundo maior)
+  const a = f * Math.PI / 2, co = Math.cos(a), se = Math.sin(a), d = mis(150, longe, f), esc = z => d / (d - z), ponta = P * se, k1 = esc(ponta);
   const meiaL = Math.max(L / 2, (L / 2 + P * co) * k1, L / 2 * k1), cima = Math.max(A / 2, A / 2 * k1, (A / 2 + P * co) * k1), baixo = A / 2 * k1;
   const s = Math.min(j[2] / (2 * meiaL), j[3] / (cima + baixo)), cx = j[0] + j[4] * (j[2] - 2 * meiaL * s) + meiaL * s, cy = j[1] + (j[3] - (cima + baixo) * s) / 2 + cima * s;
   c.imageSmoothingQuality = "high"; c.drawImage(telas, P * Q, P * Q, L * Q, A * Q, cx - L / 2 * s, cy - A / 2 * s, L * s, A * s);
@@ -66,7 +66,36 @@ function planta(W, H, t, min = 0) { // min: até onde as telas abrem (0 = chapad
   const escreve = (s, v, sai) => s.split("\n").forEach((l, y, ls) => { const b = fim - (ls.length - 1 - y) * 1.5 * cap, p = sai ? 1 + EMPURRA(lim((v - y * .08) / .6)) : CHEGA(lim((v - y * .12) / .9)); if (p <= 0 || p >= 2) return; c.save(); c.beginPath(); c.rect(0, b - cap * 1.32, W, cap * 1.72); c.clip(); c.fillText(l, m, b + (1 - p) * cap * 1.8); c.restore(); });
   if (troca < .7) escreve(TITULOS[i], troca, true); if (troca > .9) escreve(TITULOS[1 - i], troca - .9, false);
 }
-const FN = { planta, volume: (W, H, t) => planta(W, H, t, .82) };
+/* Friso: a sala de pé, escura; uma frase por vez mora na parede do fundo, parada para ser lida. Na troca ela sai pela
+   lateral esquerda e a seguinte chega pela direita, dobrando a quina, na tira esquerda | fundo | direita.
+   Mecanismo: o template original cubo-friso. A frase anda em quadrados inteiros e para sempre no mesmo lugar */
+const FRASES = ["Da matéria\nà luz", "A terra é\na origem", "A luz é a\npossibilidade"], PARA_F = 2.4, PASSA_F = 2.6, ATRASO_F = .16, DUR_FRISO = FRASES.length * (PARA_F + PASSA_F);
+const VAO = L + P, FUNDO_F = "#0A0A0A", LADO_F = "#1C1B19";
+let corpoF = 0;
+function frisoTelas(s) {
+  const ws = telas.width, hs = telas.height; tc.fillStyle = LADO_F; tc.fillRect(0, 0, ws, hs); tc.fillStyle = FUNDO_F; tc.fillRect(P * Q, P * Q, L * Q, A * Q);
+  // o corpo: a maior altura de maiúscula, em quadrados inteiros (até 3), em que a linha mais comprida cabe no fundo com 2 quadrados de folga de cada lado
+  if (!corpoF) for (let c = 3; c >= 1 && !corpoF; c--) { tc.font = `400 ${c * Q / .672}px Gantari`; if (Math.max(...FRASES.flatMap(f => f.split("\n")).map(l => tc.measureText(l).width)) <= (L - 4) * Q) corpoF = c; }
+  const c = corpoF, passo = Math.ceil(1.5 * c), b1 = Math.round((A - c - passo) / 2) + c; tc.font = `400 ${c * Q / .672}px Gantari`; tc.fillStyle = CAL;
+  tc.save(); tc.beginPath(); tc.rect(0, P * Q, ws, A * Q); tc.clip();
+  for (let y = 0; y < 2; y++) { const sl = s(y); for (let k = Math.floor(sl) - 1; k <= Math.floor(sl) + 2; k++) { const l = FRASES[((k % FRASES.length) + FRASES.length) % FRASES.length].split("\n")[y]; if (!l) continue;
+    tc.fillText(l, (P + 2 - (sl - k) * VAO) * Q, (P + b1 + y * passo) * Q); } }
+  tc.restore();
+  tc.strokeStyle = "rgba(247,247,245,.13)"; tc.lineWidth = 1; tc.beginPath();
+  for (let x = 0; x <= TIRA; x++) { tc.moveTo(x * Q + .5, x >= P && x <= P + L ? 0 : P * Q); tc.lineTo(x * Q + .5, hs); }
+  for (let y = 0; y <= A + P; y++) { const t = y < P; tc.moveTo(t ? P * Q : 0, y * Q + .5); tc.lineTo(t ? (P + L) * Q : TIRA * Q, y * Q + .5); } tc.stroke();
+}
+function friso(W, H, t) {
+  const u = Math.min(W, H) / 54, m = 3 * u, e = 6 * u / TERA, st = H / W > 1.6, largo = W > H * 1.2, hl = LH * e; t = ((t % DUR_FRISO) + DUR_FRISO) % DUR_FRISO;
+  c.fillStyle = CAL; c.fillRect(0, 0, W, H); const ini = st ? 15 * u : m; c.drawImage(LP, m, ini, LW * e, hl);
+  // o pé: onde e como achar, em texto de 1u; nos formatos em pé ele fecha a área de informação (65% no 9:16)
+  const tx = u, pe = st ? .65 * H : H - m, lin = tx * 1.45;
+  c.font = `400 ${tx / .716}px "Wix Madefor Text"`; c.fillStyle = PRETO; [["Casa Bradesco", "Rua Itapeva, 538"], ["@terasaopaulo"]].forEach((ls, i) => ls.forEach((l, y) => c.fillText(l, m + i * (largo ? 12 * u : (W - 2 * m) / 2), pe - (ls.length - 1 - y) * lin)));
+  const topo = ini + hl + 6 * u, j = largo ? [m + LW * e + 3 * u, m, W - 2 * m - LW * e - 3 * u, H - 2 * m, 1] : [m, topo, W - 2 * m, pe - 2 * lin - 6 * u - topo, 0]; // deitado, a sala à direita na altura toda; em pé, embaixo da logo
+  const i = Math.floor(t / (PARA_F + PASSA_F)), q = t - i * (PARA_F + PASSA_F);
+  frisoTelas(y => i + EMPURRA(lim((q - PARA_F - y * ATRASO_F) / (PASSA_F - ATRASO_F)))); sala(1, j, 84);
+}
+const FN = { friso, planta, volume: (W, H, t) => planta(W, H, t, .82) };
 window.QUADRO = (qual, t, W, H) => { if (k.width !== W || k.height !== H) { k.width = W; k.height = H; } c.clearRect(0, 0, W, H); FN[qual](W, H, t); };
-Promise.all([LP.decode(), document.fonts.load("400 40px Gantari", "Aç")]).then(() => { window.PRONTA = { planta: DUR_PLANTA, volume: DUR_PLANTA }; });
+Promise.all([LP.decode(), document.fonts.load("400 40px Gantari", "Aç"), document.fonts.load('400 20px "Wix Madefor Text"', "Aç")]).then(() => { window.PRONTA = { planta: DUR_PLANTA, volume: DUR_PLANTA, friso: DUR_FRISO }; });
 </script></body></html>
