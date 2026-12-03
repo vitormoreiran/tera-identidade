@@ -1,6 +1,17 @@
 /* Os dados que o livro do site e o PDF mostram iguais: os códigos da Luz, o
    pacote e os créditos. Mudar aqui muda nos dois. */
 
+import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
+
+/* a Matéria no livro: as cores da Entrega 1 (blocos.tsx, que fica como foi mostrada),
+   com o CMYK do perfil FOGRA39, papel couché, no lugar do da fórmula simples */
+const CMYK_MATERIA: Record<string, string> = {
+  "Branco Cal": "3 / 3 / 5 / 0", "Preto Subsolo": "81 / 74 / 62 / 92", "Cinza Cimento": "30 / 24 / 28 / 5",
+  "Marrom Terra": "37 / 60 / 75 / 48", "Aço Corten": "25 / 74 / 96 / 20", "Ocre Iluminado": "19 / 42 / 67 / 8",
+};
+export const MATERIA = POSSIBILIDADE_PALETTE.map(c => ({ ...c, cmyk: CMYK_MATERIA[c.name] }));
+export const NOTA_CMYK = "CMYK no perfil FOGRA39, papel couché. Em texto pequeno, só o preto: 0 / 0 / 0 / 100.";
+
 /* os dois tons da Luz, rosa e verde: nome, HEX, RGB, CMYK (este, do perfil
    FOGRA39, papel couché) */
 export const LUZES: [string, string, string, string][] = [

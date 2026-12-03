@@ -7,8 +7,7 @@
    medidas dos vídeos foram lidas dos arquivos de 05_movimento. */
 
 import { Revela, Tela } from "./leitura";
-import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
-import { CREDITOS, LUZES, PACOTE } from "@/lib/sistema/livro-dados";
+import { CREDITOS, LUZES, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
 
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em]";
 
@@ -97,7 +96,7 @@ export function TelaCodigos() {
               <div className={`grid grid-cols-[1.4fr_repeat(3,1fr)] gap-4 pb-3 ${apoio} text-preto/65 md:grid-cols-[56px_1.4fr_repeat(3,1fr)]`}>
                 <span className="hidden md:block" /><span>Cor</span><span>HEX</span><span>RGB</span><span>CMYK</span>
               </div>
-              {[...POSSIBILIDADE_PALETTE.map(c => [c.name, c.role, c.hex, c.rgb, c.cmyk]), ...LUZES.map(([nome, hex, rgb, cmyk]) => [nome, "Luz", hex, rgb, cmyk])].map(([nome, papel, hex, rgb, cmyk]) => (
+              {[...MATERIA.map(c => [c.name, c.role, c.hex, c.rgb, c.cmyk]), ...LUZES.map(([nome, hex, rgb, cmyk]) => [nome, "Luz", hex, rgb, cmyk])].map(([nome, papel, hex, rgb, cmyk]) => (
                 <div key={nome} className="grid grid-cols-[1.4fr_repeat(3,1fr)] items-center gap-4 border-t border-preto/10 py-3 font-univers text-[14px] font-light text-preto/80 md:grid-cols-[56px_1.4fr_repeat(3,1fr)] md:text-[15px]">
                   <span className="hidden h-9 w-9 border border-preto/10 md:block" style={{ background: hex }} />
                   <span>{nome}<span className="ml-2 text-[11px] uppercase tracking-[0.14em] text-preto/65">{papel}</span></span>
@@ -108,7 +107,7 @@ export function TelaCodigos() {
           </Revela>
           <Revela atraso={300}>
             <p className="mx-auto mt-10 max-w-[760px] text-center font-univers text-[15px] font-light leading-relaxed text-preto/55 [text-wrap:balance]">
-              Branco Cal e Preto Subsolo são a base: o fundo e a logo. Cimento, Terra, Corten e Ocre são acentos, em campos e na imagem; nunca na logo. A Luz são dois tons, o rosa e o verde, na imagem e nas telas; nunca na logo, e com o texto sempre preto por cima.
+              Branco Cal e Preto Subsolo são a base: o fundo e a logo. Cimento, Terra, Corten e Ocre são acentos, em campos e na imagem; nunca na logo. A Luz são dois tons, o rosa e o verde, na imagem e nas telas; nunca na logo, e com o texto sempre preto por cima. {NOTA_CMYK}
             </p>
           </Revela>
         </div>

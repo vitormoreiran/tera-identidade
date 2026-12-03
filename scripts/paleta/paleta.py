@@ -2,9 +2,9 @@
 # Depois: python gerar_amostras.py <grupos.json> (escreve amostras.jsx ao lado) e rodar no Illustrator.
 import struct, sys, json, fitz
 D = sys.argv[1]
-MATERIA = [("Branco Cal", "#F7F7F5", "247 / 247 / 245", "0 / 0 / 1 / 3"), ("Preto Subsolo", "#0A0A0A", "10 / 10 / 10", "0 / 0 / 0 / 96"),
-  ("Cinza Cimento", "#B8B5AF", "184 / 181 / 175", "0 / 2 / 5 / 28"), ("Marrom Terra", "#6E4A30", "110 / 74 / 48", "0 / 33 / 56 / 57"),
-  ("Aço Corten", "#A54E1F", "165 / 78 / 31", "0 / 53 / 81 / 35"), ("Ocre Iluminado", "#C7955D", "199 / 149 / 93", "0 / 25 / 53 / 22")]
+MATERIA = [("Branco Cal", "#F7F7F5", "247 / 247 / 245", "3 / 3 / 5 / 0"), ("Preto Subsolo", "#0A0A0A", "10 / 10 / 10", "81 / 74 / 62 / 92"),
+  ("Cinza Cimento", "#B8B5AF", "184 / 181 / 175", "30 / 24 / 28 / 5"), ("Marrom Terra", "#6E4A30", "110 / 74 / 48", "37 / 60 / 75 / 48"),
+  ("Aço Corten", "#A54E1F", "165 / 78 / 31", "25 / 74 / 96 / 20"), ("Ocre Iluminado", "#C7955D", "199 / 149 / 93", "19 / 42 / 67 / 8")]
 LUZ = [("Rosa", "#DC9CB9", "220 / 156 / 185", "13 / 49 / 10 / 0"), ("Verde", "#B6C08F", "182 / 192 / 143", "34 / 15 / 51 / 2")]
 GRUPOS = [("Téra Bradesco · Matéria", MATERIA), ("Téra Bradesco · Luz", [(f"Luz {n}", *r) for n, *r in LUZ])]
 nums = lambda s: [float(x) for x in s.split("/")]

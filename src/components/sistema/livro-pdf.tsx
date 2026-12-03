@@ -24,7 +24,7 @@ import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import { CAPITULOS } from "@/lib/defesa-conteudo";
 import PECAS from "@/lib/sistema/pecas-oficiais.json";
-import { CREDITOS, LUZES, PACOTE } from "@/lib/sistema/livro-dados";
+import { CREDITOS, LUZES, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
 
 const PDF = "/sistema/pdf/", LOGO = "/brand/oficial/tera-bradesco_logo_", PEC = "/sistema/oficial/pecas/";
 const COMP = "/sistema/oficial/composicoes/tera-bradesco_composicao_", GRAF = "/sistema/oficial/grafismos/tera-bradesco_grafismo_";
@@ -383,7 +383,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
         <div className="grid" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr", columnGap: 20, padding: "0 0 12px" }}>
           {["", "Cor", "HEX", "RGB", "CMYK"].map(h => <span key={h} style={{ ...rotuloEstilo(12), opacity: 0.55 }}>{h}</span>)}
         </div>
-        {[...POSSIBILIDADE_PALETTE.map(c => [c.hex, `${c.name} · ${c.role.toLowerCase()}`, c.hex, c.rgb, c.cmyk]), ...LUZES.map(([nome, hex, rgb, cmyk]) => [hex, `${nome} · luz`, hex, rgb, cmyk])].map(([cor, nome, hex, rgb, cmyk]) => (
+        {[...MATERIA.map(c => [c.hex, `${c.name} · ${c.role.toLowerCase()}`, c.hex, c.rgb, c.cmyk]), ...LUZES.map(([nome, hex, rgb, cmyk]) => [hex, `${nome} · luz`, hex, rgb, cmyk])].map(([cor, nome, hex, rgb, cmyk]) => (
           <div key={nome} className="grid items-center" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr", columnGap: 20, borderTop: FIO, padding: "11px 0" }}>
             <span style={{ width: 30, height: 30, background: cor, outline: "1px solid rgba(247,247,245,.2)" }} />
             <span style={{ fontSize: 19 }}>{nome}</span>
@@ -393,6 +393,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
           </div>
         ))}
       </div>
+      <Texto estilo={{ marginTop: 28 }}>{NOTA_CMYK}</Texto>
     </Pagina>
   ),
   /* 18 · a matriz: as três figuras e o fecho */
