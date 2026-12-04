@@ -475,10 +475,10 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
       <div className="relative flex h-[calc(100vh-72px)] w-full items-end justify-center gap-[6vw] bg-[linear-gradient(180deg,#000_0%,#0d0d0c_70%,#1a1917_100%)] px-6 pb-[9vh]">
         <Revela className="flex flex-col items-center">
           <div className="rounded-[6px] bg-[#1c1c1b] p-[10px] shadow-[0_30px_80px_rgba(0,0,0,.6)]" style={{ height: "min(54vh, 540px)" }}>
-            <div className="aspect-[9/16] h-full overflow-hidden bg-black"><VideoVisivel src={`${MO}barra-de-luz_9x16.mp4`} className="h-full w-full object-cover" /></div>
+            <div className="aspect-[9/16] h-full overflow-hidden bg-black"><VideoVisivel src={`${MO}logo-pelo-espaco_9x16.mp4`} className="h-full w-full object-cover" /></div>
           </div>
           <div className="h-[4vh] w-[22%] bg-[#1c1c1b]" /><div className="h-[8px] w-[60%] bg-[#1c1c1b]" />
-          <Legenda nome="Totem · 1080 × 1920" sobre="A Barra de luz em 9:16, em ciclo. Nas telas de rua, a logo fica no centro, longe da borda." />
+          <Legenda nome="Totem · 1080 × 1920" sobre="A Logo pelo espaço em 9:16, em ciclo. Nas telas de rua, a logo fica no centro, longe da borda." />
         </Revela>
         <Revela atraso={200} className="hidden flex-col items-center md:flex">
           <div className="rounded-[6px] bg-[#1c1c1b] p-[10px] shadow-[0_30px_80px_rgba(0,0,0,.6)]" style={{ width: "min(46vw, 760px)" }}>

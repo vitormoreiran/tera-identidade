@@ -50,7 +50,7 @@ export function TelaArquivosLogo() {
 
 /* 11 · os movimentos: o que cada um faz, os tempos e os formatos */
 const MOVIMENTOS: [string, string, string][] = [
-  ["Barra de luz", "13,7 s", "Para a sala e as telas em espera. A luz dá a volta nas paredes, apaga e acende a logo, que não sai do lugar."],
+  ["Logo pelo espaço", "12,8 s", "Para a sala e as telas em espera. A logo entra pela parede, para no centro, reta e inteira, e sai pela outra parede. A curva é só a perspectiva do espaço: a logo não se deforma."],
   ["Aparecimento", "3,6 s", "Para abrir e fechar vídeos. As letras se abrem no próprio lugar, na ordem da leitura."],
   ["Acento · Abre", "10,6 s", "Para passar de um conteúdo a outro. O acento cresce, sem mudar de forma, até virar a página seguinte."],
 ];
@@ -72,10 +72,10 @@ export function TelaMovimentoFicha() {
         <Revela atraso={250}>
           <Ficha linhas={[
             ["Uso", "uma animação para cada função. O movimento termina sempre na logo parada, inteira"],
-            ["Versões", "Barra de luz e Acento · Abre na horizontal; Aparecimento na vertical e na horizontal"],
+            ["Versões", "Logo pelo espaço em 16:9 e 9:16; Acento · Abre na horizontal; Aparecimento na vertical e na horizontal"],
             ["Formatos", "16:9 (1920 × 1080), 9:16 (1080 × 1920), 4:5 (1080 × 1350) e 1:1 (1080 × 1080)"],
             ["Arquivo", "MP4, H.264, 30 quadros por segundo, sem som"],
-            ["Nome", <Nome key="n">tera-bradesco_movimento_barra-de-luz_16x9.mp4</Nome>],
+            ["Nome", <Nome key="n">tera-bradesco_movimento_logo-pelo-espaco_16x9.mp4</Nome>],
             ["No pacote", "05_movimento"],
           ]} />
         </Revela>

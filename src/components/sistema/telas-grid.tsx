@@ -141,13 +141,16 @@ export const GRID_FIXO: string[][] = [["Campo", "135 · 120 px", "um número int
 
 /* as composições oficiais (scripts/grid-novo): a imagem grande, até a borda */
 const G = "/sistema/pdf/grid/";
-function Peca({ a, t, d, num, rotulo, pagina, larga = false }: { a: string; t: string; d: string; num: string; rotulo: string; pagina: string; larga?: boolean }) {
+function Peca({ a, t, d, num, rotulo, pagina, larga = false, video = false }: { a: string; t: string; d: string; num: string; rotulo: string; pagina: string; larga?: boolean; video?: boolean }) {
+  const cls = `block h-auto outline outline-1 outline-white/15 ${larga ? "max-h-[70vh] w-full object-contain" : "max-h-[78vh] w-auto max-w-full"}`;
   return (
     <Tela num={num} rotulo={rotulo} pagina={pagina}>
       <div className={`flex w-full max-w-[1500px] items-end justify-center gap-10 ${larga ? "flex-col items-start" : "flex-col md:flex-row"}`}>
         <Revela>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${G}comp-${a}.jpg`} alt={t} className={`block h-auto outline outline-1 outline-white/15 ${larga ? "max-h-[70vh] w-full object-contain" : "max-h-[78vh] w-auto max-w-full"}`} />
+          {video
+            ? <video src={`${G}video-${a}.mp4`} poster={`${G}comp-${a}.jpg`} muted loop autoPlay playsInline aria-label={t} className={cls} />
+            // eslint-disable-next-line @next/next/no-img-element
+            : <img src={`${G}comp-${a}.jpg`} alt={t} className={cls} />}
         </Revela>
         <Revela atraso={150} className="md:max-w-[360px]">
           <p className="font-univers text-[20px] font-light text-branco">{t}</p>
@@ -229,7 +232,7 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
     <>
       <Peca num="01" rotulo="O elemento sozinho · Tipografia" pagina="21" a="tipo" t="Tipografia" d="Só o título, grande, no claro. A logo pequena no cabeçalho." />
       <Peca num="02" rotulo="O elemento sozinho · Comunicado" pagina="21" a="comunicado" t="Comunicado" d="Título e texto no claro, separados por fios." />
-      <Peca num="03" rotulo="Tela · 16:9" pagina="21" a="tela" t="Tela · 16:9" d="A imagem na tela inteira; a logo e a informação embaixo." larga />
+      <Peca num="03" rotulo="Tela · 16:9" pagina="21" a="tela" t="Tela · 16:9" d="O vídeo na tela inteira; a logo e a informação embaixo." larga video />
     </>
   ),
 
@@ -237,7 +240,7 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
   "22": () => (
     <>
       <Peca num="01" rotulo="A marca expandida · Carrossel" pagina="22" a="carrossel" t="Carrossel · três páginas, um grid só" d="O título e a imagem atravessam as páginas; o texto, não. Cada página tem o seu cabeçalho." larga />
-      <Peca num="02" rotulo="A marca expandida · Story" pagina="22" a="story" t="Story · 9:16" d="A imagem até o meio; o título embaixo." />
+      <Peca num="02" rotulo="A marca expandida · Story" pagina="22" a="story" t="Story · 9:16" d="O vídeo até o meio; o título embaixo." video />
     </>
   ),
 

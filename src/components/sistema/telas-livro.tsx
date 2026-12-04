@@ -49,18 +49,12 @@ function Cor({ nome, hex, fundo, escuro, papel, k }: { nome: string; hex?: strin
     </div>
   );
 }
-const Rotulo = ({ children, escuro = false }: { children: React.ReactNode; escuro?: boolean }) => (
-  <p className={`absolute left-6 top-7 z-10 font-univers text-[12px] uppercase tracking-[0.14em] md:left-12 md:top-10 ${escuro ? "text-preto/65" : "text-branco/65"}`}>{children}</p>
-);
-
 const BASE: Record<string, () => React.ReactNode> = {
-  /* a capa: a logo oficial feita de grãos, de frente (Pontos · crescimento): cada
-     letra nasce do meio do traço até o contorno, com a câmera se aproximando.
-     Em screen, o preto do vídeo some e fica só a luz; por isso cabe inteiro
-     (contain) em qualquer tela, sem faixa. */
+  /* a capa: o movimento aprovado (04/12/2026), a logo oficial pelo espaço da sala;
+     sai a logo feita de grãos */
   "1": () => (
-    <Tela nome="A capa · Pontos, crescimento" cheia>
-      <VideoVisivel src={`${MO}pontos-crescimento-vertical_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-contain mix-blend-screen" />
+    <Tela nome="A capa · Logo pelo espaço" cheia>
+      <VideoVisivel src={`${MO}logo-pelo-espaco_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-contain" />
     </Tela>
   ),
   /* o sumário fica no PDF; na leitura, o índice é a navegação */
@@ -126,7 +120,7 @@ const BASE: Record<string, () => React.ReactNode> = {
   ),
   "9": () => (
     <>
-      {[["barra-de-luz", "Barra de luz"], ["aparecimento-horizontal", "Aparecimento"], ["acento-abre", "Acento · Abre"]].map(([id, nome]) => (
+      {[["logo-pelo-espaco", "Logo pelo espaço"], ["aparecimento-horizontal", "Aparecimento"], ["acento-abre", "Acento · Abre"]].map(([id, nome]) => (
         <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="9" cheia>
           <VideoVisivel src={`${MO}${id}_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-contain" />
         </Tela>
@@ -136,18 +130,16 @@ const BASE: Record<string, () => React.ReactNode> = {
   /* Paleta: a Matéria domina e tem os códigos; os acontecimentos são a linha do espectro da luz, sem código (04/12/2026) */
   "16": () => (
     <>
-      <Tela nome="Matéria" cheia>
-        <Rotulo escuro>Matéria</Rotulo>
-        <div className="grid h-[calc(100vh-72px)] w-full grid-cols-2 grid-rows-3 md:grid-cols-6 md:grid-rows-1">
-          {POSSIBILIDADE_PALETTE.map((c, k) => <Cor key={c.name} k={k} nome={c.name} hex={c.hex} papel={c.role} fundo={c.hex} escuro={c.text === "text-preto"} />)}
-        </div>
-      </Tela>
-      <Tela nome="Acontecimentos" rotulo="Acontecimentos" pagina="16">
+      <Tela num="01" rotulo="A paleta" pagina="16">
         <div className="w-full max-w-[1400px]">
-          <Revela><div className="h-[4px] w-full" style={{ background: `linear-gradient(90deg, ${ACONTECIMENTOS_FAIXA.join(", ")})` }} /></Revela>
-          <div className="mt-14 grid gap-10 font-univers text-[16px] font-light leading-relaxed text-branco/75 md:grid-cols-3 md:gap-16 md:text-[18px]">
+          <div className="grid grid-cols-2 outline outline-1 outline-white/10 md:grid-cols-6">
+            {POSSIBILIDADE_PALETTE.map((c, k) => <div key={c.name} className="h-[22vh] md:h-[44vh]"><Cor k={k} nome={c.name} hex={c.hex} papel={c.role} fundo={c.hex} escuro={c.text === "text-preto"} /></div>)}
+          </div>
+          <Revela><div className="mt-5 h-[4px] w-full" style={{ background: `linear-gradient(90deg, ${ACONTECIMENTOS_FAIXA.join(", ")})` }} /></Revela>
+          <p className="mt-3 font-univers text-[11px] uppercase tracking-[0.14em] text-branco/55">Acontecimentos</p>
+          <div className="mt-8 grid gap-8 font-univers text-[15px] font-light leading-relaxed text-branco/75 md:grid-cols-3 md:gap-14 md:text-[16px]">
             <Revela atraso={200}><p><b className="font-normal text-branco">Da matéria à luz.</b> A paleta segue o conceito: a matéria dá a forma, a luz dá a cor. Por isso ela tem duas partes, e uma domina a outra. A matéria é a moldura; a luz é o que acontece nela.</p></Revela>
-            <Revela atraso={350}><p><b className="font-normal text-branco">Matéria</b> é a paleta da marca. As seis cores têm nome de material: cal, subsolo, cimento, terra, aço corten, ocre. Branco Cal e Preto Subsolo são a base; os outros quatro, os acentos. Ela domina: o fundo, a logo, os campos e o texto. Só ela tem código.</p></Revela>
+            <Revela atraso={350}><p><b className="font-normal text-branco">Matéria</b> é a paleta da marca. As seis cores têm nome de material: cal, subsolo, cimento, terra, aço corten, ocre. Branco Cal e Preto Subsolo são a base; os outros quatro, os acentos. Ela domina: o fundo, a logo, os campos e o texto. Só ela tem código (p. 17).</p></Revela>
             <Revela atraso={500}><p><b className="font-normal text-branco">Acontecimentos</b> são as cores que a luz faz quando encontra a matéria: azuis, verdes, rosas, a interferência, a irradiação. A linha mostra o espectro, não especifica cores: não há código. Aparecem na imagem, como detalhe; nunca predominam, nunca na logo nem no texto.</p></Revela>
           </div>
         </div>

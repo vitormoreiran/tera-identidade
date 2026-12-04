@@ -135,13 +135,27 @@ export function MovimentosView() {
           depois tudo o que já saiu delas em vídeo, {total} peças em {RODADAS.length} rodadas, cada uma uma vez só, com fica ou sai em cada uma.
         </p>
         <nav className="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-univers text-[13px] uppercase tracking-[0.14em] text-branco/60">
+          <a href="#aprovado" className="underline decoration-white/20 underline-offset-[8px] hover:text-branco">O aprovado</a>
           <a href="#ferramentas" className="underline decoration-white/20 underline-offset-[8px] hover:text-branco">O motion da logo</a>
           <a href="#videos" className="underline decoration-white/20 underline-offset-[8px] hover:text-branco">Os vídeos · {total}</a>
         </nav>
       </section>
 
+      {/* o aprovado primeiro (04/12/2026): a logo oficial, inteira; os grãos ficam só como processo, abaixo */}
+      <section id="aprovado" className="scroll-mt-[72px] border-b border-white/10 px-5 py-14 md:px-10 md:py-20">
+        <p className="font-univers text-[12px] text-branco/40">O aprovado · no brand book, p. 9</p>
+        <h2 className="mt-3 max-w-[900px] font-univers text-[34px] font-light leading-tight tracking-[-0.02em] md:text-[52px]">Logo pelo espaço</h2>
+        <p className="mt-4 max-w-[800px] font-univers text-[16px] font-light leading-relaxed text-branco/55 md:text-[18px]">
+          A logo entra pela parede, para no centro, reta e inteira, e sai pela outra parede. A curva é só a perspectiva do espaço: a logo não se deforma. 12,8 s, em 16:9 e 9:16.
+        </p>
+        <div className="mt-12 flex flex-col gap-6 md:flex-row md:items-end">
+          <video src="/media/movimento-oficial/tera-bradesco_movimento_logo-pelo-espaco_16x9.mp4" muted loop autoPlay playsInline className="w-full bg-black md:w-auto md:max-h-[70vh] md:min-w-0 md:flex-1" />
+          <video src="/media/movimento-oficial/tera-bradesco_movimento_logo-pelo-espaco_9x16.mp4" muted loop autoPlay playsInline className="mx-auto h-[70vh] w-auto bg-black" />
+        </div>
+      </section>
+
       <section id="ferramentas" className="scroll-mt-[72px] border-b border-white/10 px-5 py-14 md:px-10 md:py-20">
-        <p className="font-univers text-[12px] text-branco/40">O motion da logo</p>
+        <p className="font-univers text-[12px] text-branco/40">O motion da logo · processo, fora do brand book</p>
         <h2 className="mt-3 max-w-[900px] font-univers text-[34px] font-light leading-tight tracking-[-0.02em] md:text-[52px]">Quatro modos, uma ferramenta</h2>
         <p className="mt-4 max-w-[800px] font-univers text-[16px] font-light leading-relaxed text-branco/55 md:text-[18px]">
           Areia: os grãos enchem a logo. Pontos: a assinatura em milhões de grãos, com espessura e cinema. Câmera: a logo no espaço, nas seis entradas, vista por uma câmera que você move. Vetor: a malha corre dentro das letras, nos oito filmes. Cada modo com todas as funções da ferramenta dele, num painel só; todos com a logo oficial.

@@ -215,7 +215,7 @@ window.FIGURAS = () => { const out = [], L = (W) => Math.max(2.5, W / 300);
   return JSON.stringify(out); };
 </script><script>
 /* as composições oficiais: a imagem grande, sangrando até a borda (enquadrada pelo centro), nunca num quadradinho */
-const COVER = (c, k, x, y, w, h) => { const im = MAT[k - 1], r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh = h / r; c.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, x, y, w, h); };
+let COVER = (c, k, x, y, w, h) => { const im = MAT[k - 1], r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh = h / r; c.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, x, y, w, h); };
 const VEU = (c, y0, y1, W, a = .85) => { const v = c.createLinearGradient(0, y0, 0, y1); v.addColorStop(0, "rgba(10,10,10,0)"); v.addColorStop(1, `rgba(10,10,10,${a})`); c.fillStyle = v; c.fillRect(0, y0, W, y1 - y0); };
 const SERV2 = (c, g, base, cor, rot) => servico(c, g.X(0), base, 7 * g.f, g.u, cor, rot);
 function peca(W, H, f, fundo) { const k = document.createElement("canvas"); k.width = W; k.height = H; const c = k.getContext("2d"); c.fillStyle = fundo; c.fillRect(0, 0, W, H); return [k, c, G(W, H, f)]; }
@@ -245,4 +245,9 @@ const C2 = {
 window.FIGURAS2 = () => { const out = []; for (const n of Object.keys(C2)) { const [k, g] = C2[n](); out.push([`comp-${n}`, jpg(k)]); const c = k.getContext("2d"); grade(c, g, { a: .45, l: Math.max(2.5, g.f / 40) }); out.push([`comp-${n}-grid`, jpg(k)]); }
   { const [k, c, g] = quadro(1080, 1350, 135); const [p] = C2.sobre(); c.drawImage(p, 0, 0); grade(c, g, { a: .8, l: 3.5 }); caixa(c, g.X(0), g.Y(0), 5 * g.f, g.f, AZ, 6); out.push(["construcao", jpg(k)]); }
   return JSON.stringify(out); };
+</script><script>
+/* as camadas para o vídeo: a mesma peça, com o lugar da imagem transparente (o vídeo da sala de LED entra por baixo) */
+window.CAMADAS = () => { const velho = COVER; COVER = (c, k, x, y, w, h) => c.clearRect(x, y, w, h); const out = [];
+  for (const n of ["tela", "story"]) { const [k] = C2[n](); out.push([`video-${n}-camada`, k.toDataURL("image/png")]); }
+  COVER = velho; return JSON.stringify(out); };
 </script></body></html>
