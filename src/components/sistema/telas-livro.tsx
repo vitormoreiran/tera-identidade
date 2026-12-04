@@ -10,7 +10,6 @@ import { Revela, Tela } from "./leitura";
 import { VideoVisivel } from "./linha";
 import { TELAS_LOGO } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
-import { FiguraDiagonal, FiguraPerspectiva, FiguraTela } from "./telas-matriz";
 import { TELAS_TIPO } from "./telas-tipo";
 import { TELAS_APLICACAO, TelaAvatarContraste } from "./telas-aplicacao";
 import { TelaArquivosCreditos, TelaArquivosLogo, TelaCodigos, TelaImagemFicha } from "./telas-diretrizes";
@@ -157,27 +156,6 @@ const BASE: Record<string, () => React.ReactNode> = {
   ),
 
   "17": () => <TelaCodigos />,
-
-  /* Grid e composição: a matriz, nas frases da defesa (Entrega 2) */
-  "18": () => (
-    <>
-      <Afirmacao num="01" rotulo="Onde ela está" pagina="18" base="A tela de fundo · 32 × 17 quadrados de 48 cm">
-        Toda superfície da sala<Q />é uma grade de quadrados.
-      </Afirmacao>
-      <FiguraTela num="02" />
-      <Afirmacao num="03" rotulo="Como ela é vista" pagina="18" base="As quatro arestas encontram o ponto dentro da tela">
-        A sala inteira converge<Q />para <Sub>um ponto</Sub>.
-      </Afirmacao>
-      <FiguraPerspectiva num="04" />
-      <Afirmacao num="05" rotulo="O que a diagonal faz" pagina="18" base="Cada cruzamento com a diagonal é uma profundidade">
-        Numa grade 1:1, o 45°<Q />é o que dá profundidade.
-      </Afirmacao>
-      <FiguraDiagonal num="06" />
-      <Afirmacao num="07" rotulo="O fecho" pagina="18">
-        O quadrado dá a regra.<Q />A diagonal dá a exceção.
-      </Afirmacao>
-    </>
-  ),
 
   /* Grafismos e imagem: a sala, como foi apresentada (sem logo) */
   "25": () => (
