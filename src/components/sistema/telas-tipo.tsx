@@ -37,9 +37,9 @@ const Kit = () => <link rel="stylesheet" href={KIT} />;
 const PAPEIS: { nome: string; papel: string; uso: string; amostra: React.ReactNode }[] = [
   { nome: "Tera-VF", papel: "O nome", uso: "A letra da logo e do movimento. Desenha só o nome Téra; não compõe títulos nem texto.",
     amostra: <span style={{ fontFamily: '"Tera VF"', fontVariationSettings: '"wght" 300', fontSize: "clamp(34px, 3.6vw, 56px)" }}>TÉRA</span> },
-  { nome: "Gantari", papel: "A voz", uso: "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Em caixa baixa, com a inicial maiúscula.",
+  { nome: "Téra Voz", papel: "A voz", uso: "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Em caixa baixa, com a inicial maiúscula.",
     amostra: <span style={{ fontFamily: VOZ, fontWeight: 500, fontSize: "clamp(22px, 2.3vw, 34px)" }}>Nome do espetáculo</span> },
-  { nome: "Wix Madefor Text", papel: "A informação", uso: "Onde, quando, como: o serviço, as datas, os horários, os rótulos, os créditos.",
+  { nome: "Téra Texto", papel: "A informação", uso: "Onde, quando, como: o serviço, as datas, os horários, os rótulos, os créditos.",
     amostra: <span style={{ fontFamily: INFO, fontWeight: 400, fontSize: "clamp(18px, 1.8vw, 26px)" }}>Seg, 14h às 20h</span> },
 ];
 
@@ -48,13 +48,13 @@ const NIVEIS: { n: string; nome: string; medida: string; regra: string; amostra:
   { n: "1", nome: "A logo", medida: "Téra de 6u · 12u", regra: "Na peça com informação, o Téra tem 6u; quando a logo é a peça, 12u. Sempre com 3u livres em volta.",
     // eslint-disable-next-line @next/next/no-img-element
     amostra: <img loading="lazy" src={`${LOGO}horizontal_preto.svg`} alt="Téra Bradesco" style={{ height: "calc(6 * var(--u) * 386 / 283.08)" }} className="w-auto" /> },
-  { n: "2", nome: "O título", medida: "Gantari · 2u a 6u", regra: "Caixa baixa, medida na altura da maiúscula: 2u na programação, 3u no evento, 4u sobre a imagem e no comunicado, 6u só com tipografia. A linha quebra na largura útil.",
+  { n: "2", nome: "O título", medida: "Téra Voz · 2u a 6u", regra: "Caixa baixa, medida na altura da maiúscula: 2u na programação, 3u no evento, 4u sobre a imagem e no comunicado, 6u só com tipografia. A linha quebra na largura útil.",
     amostra: <p style={titulo(3)}>Nome do artista<br />Nome do espetáculo</p> },
   { n: "3", nome: "O peso", medida: "acima de 3u, Regular", regra: "Medium até 3u, Regular acima: quanto maior, mais leve, para o peso que se vê ficar o mesmo. Entrelinha de 1½ da altura da maiúscula.",
     amostra: <p style={titulo(4, 400)}>Nome do artista</p> },
-  { n: "4", nome: "A data", medida: "Wix Madefor Text · 1u", regra: "Wix Madefor Text Regular, a 3u do título. Números com ponto: 20.12.2026 · 20h.",
+  { n: "4", nome: "A data", medida: "Téra Texto · 1u", regra: "Téra Texto Regular, a 3u do título. Números com ponto: 20.12.2026 · 20h.",
     amostra: <p style={texto(1)}>20.12.2026 · 20h</p> },
-  { n: "5", nome: "O serviço", medida: "rótulo ¾u · texto 1u", regra: "Em colunas: o rótulo é a pergunta (Wix Madefor Text Medium, com a inicial maiúscula), sem dois-pontos; o texto é a resposta (Wix Madefor Text Regular, entrelinha 1½u).",
+  { n: "5", nome: "O serviço", medida: "rótulo ¾u · texto 1u", regra: "Em colunas: o rótulo é a pergunta (Téra Texto Medium, com a inicial maiúscula), sem dois-pontos; o texto é a resposta (Téra Texto Regular, entrelinha 1½u).",
     amostra: (
       <div className="flex gap-[calc(3*var(--u))]">
         {[["Local", "Casa Bradesco", "Rua Itapeva, 538"], ["Funcionamento", "Seg, 14h às 20h", "Ter a dom, 9h às 20h"]].map(([r, a, b]) => (
@@ -100,7 +100,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
   "14": () => (
     <>
       <Kit />
-      <Tela num="02" rotulo="Gantari · a voz" pagina="14" claro>
+      <Tela num="02" rotulo="Téra Voz · a voz" pagina="14" claro>
         <div className="grid w-full max-w-[1200px] items-center gap-14 md:grid-cols-[1.3fr_1fr]" style={{ ["--u" as string]: U }}>
           <Revela>
             <p style={{ ...titulo(3.4, 400), lineHeight: 1.1 }}>Nome do artista</p>
@@ -116,7 +116,7 @@ export const TELAS_TIPO: Record<string, () => React.ReactNode> = {
           </Revela>
         </div>
       </Tela>
-      <Tela num="03" rotulo="Wix Madefor Text · a informação" pagina="14" claro>
+      <Tela num="03" rotulo="Téra Texto · a informação" pagina="14" claro>
         <div className="grid w-full max-w-[1200px] items-center gap-14 md:grid-cols-[1.3fr_1fr]" style={{ ["--u" as string]: "clamp(14px, 1.6vw, 22px)" }}>
           <Revela>
             <div className="flex flex-wrap gap-x-[calc(3*var(--u))] gap-y-6">

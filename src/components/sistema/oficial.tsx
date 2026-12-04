@@ -52,9 +52,9 @@ function TipoSistema() {
       {/* as mesmas fontes que o laboratório usa (comum/tera.css) */}
       <link rel="stylesheet" href="/fonts/tera-fontes.css" />
       <div className="mx-auto flex max-w-[1400px] flex-col gap-16">
-        <Familia nome="Gantari" familia='"Gantari", "Wix Madefor Text", system-ui, sans-serif' papel="Títulos e texto"
+        <Familia nome="Téra Voz" familia='"Gantari", "Wix Madefor Text", system-ui, sans-serif' papel="Títulos e texto"
                  pesos={[{ p: 400, n: "Regular" }, { p: 500, n: "Medium" }]} />
-        <Familia nome="Wix Madefor Text" familia='"Wix Madefor Text", system-ui, sans-serif' papel="Informação: datas, horas, legendas"
+        <Familia nome="Téra Texto" familia='"Wix Madefor Text", system-ui, sans-serif' papel="Informação: datas, horas, legendas"
                  pesos={[{ p: 400, n: "Regular" }, { p: 500, n: "Medium" }]} />
       </div>
     </section>

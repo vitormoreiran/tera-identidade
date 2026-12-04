@@ -314,8 +314,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     <Pagina n="13">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 56 }}>
         {([["O nome", "Tera-VF", <span key="t" style={{ fontFamily: TERA, fontVariationSettings: '"wght" 300', fontSize: 150, lineHeight: 1 }}>TÉRA</span>, "A letra da logo e do movimento. Desenha só o nome; não compõe títulos nem texto. Variável, de peso 100 a 900."],
-          ["A voz", "Gantari", <span key="m" style={{ fontFamily: VOZ, fontWeight: 500, fontSize: 54, lineHeight: 1.15 }}>Nome do<br />espetáculo</span>, "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Em caixa baixa, com a inicial maiúscula."],
-          ["A informação", "Wix Madefor Text", <span key="i" style={{ fontFamily: INFO, fontSize: 50, lineHeight: 1.2 }}>Seg, 14h<br />às 20h</span>, "Onde, quando, como: o serviço, as datas, os horários, os rótulos, os créditos."]] as [string, string, React.ReactNode, string][]).map(([p, nome, amostra, uso]) => (
+          ["A voz", "Téra Voz", <span key="m" style={{ fontFamily: VOZ, fontWeight: 500, fontSize: 54, lineHeight: 1.15 }}>Nome do<br />espetáculo</span>, "O que a peça diz: o título, o nome do artista, do espetáculo, da sala. Em caixa baixa, com a inicial maiúscula."],
+          ["A informação", "Téra Texto", <span key="i" style={{ fontFamily: INFO, fontSize: 50, lineHeight: 1.2 }}>Seg, 14h<br />às 20h</span>, "Onde, quando, como: o serviço, as datas, os horários, os rótulos, os créditos."]] as [string, string, React.ReactNode, string][]).map(([p, nome, amostra, uso]) => (
           <div key={nome} className="flex flex-col" style={{ borderTop: "1px solid rgba(247,247,245,.25)", paddingTop: 22 }}>
             <Rot>{p}</Rot>
             <p className="tera-voz" style={{ marginTop: 8, fontSize: 30, fontWeight: 300 }}>{nome}</p>
@@ -326,7 +326,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 14 · a Gantari e a Wix Madefor Text, em uso */
+  /* 14 · a Téra Voz (Gantari) e a Téra Texto (Wix Madefor Text), em uso */
   "14": () => (
     <Pagina n="14" claro>
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
@@ -358,9 +358,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
         <div className="flex flex-col">
           <Regras colunas="44px 220px 1fr" tam={19} meioRotulo={false} linhas={[
             ["1", "A logo", "Téra de 6u na peça com informação; 12u quando a logo é a peça. Sempre com 3u livres em volta."],
-            ["2", "O título", "Gantari, em caixa baixa: 2u na programação, 3u no evento, 4u sobre a imagem e no comunicado, 6u quando a peça é só tipografia."],
+            ["2", "O título", "Téra Voz, em caixa baixa: 2u na programação, 3u no evento, 4u sobre a imagem e no comunicado, 6u quando a peça é só tipografia."],
             ["3", "O peso", "Medium até 3u, Regular acima: quanto maior, mais leve. Entrelinha de 1½ da altura da maiúscula."],
-            ["4", "A data", "Wix Madefor Text, 1u, a 3u do título. Números com ponto: 20.12.2026 · 20h."],
+            ["4", "A data", "Téra Texto, 1u, a 3u do título. Números com ponto: 20.12.2026 · 20h."],
             ["5", "O serviço", "Em colunas: o rótulo de ¾u é a pergunta, o texto de 1u a resposta."],
             ["6", "A régua", "Quando há realização e patrocínio: no pé, da esquerda para a direita, as marcas com 2u."]]} />
           <Texto estilo={{ marginTop: 28 }}>Tudo apoiado na margem esquerda, montado de baixo para cima em vãos de 3u. Entre o bloco do título e o serviço, um campo inteiro: 6u. Só a assinatura fica no centro.</Texto>

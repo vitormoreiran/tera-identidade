@@ -153,7 +153,7 @@ export const SECOES: Secao[] = [
   },
   {
     id: "tipografia", nome: "Tipografia",
-    sobre: "A Tera-VF, a fonte criada para o Téra, e as famílias do sistema, Gantari e Wix Madefor Text.",
+    sobre: "A Tera-VF, a fonte criada para o Téra, e as famílias do sistema, Téra Voz e Téra Texto.",
     paginas: [
       { n: "13", titulo: "Três letras, três papéis",
         temos: [
@@ -161,9 +161,9 @@ export const SECOES: Secao[] = [
           { id: "poster-lab", titulo: "Poster Lab · cartazes com a Tera-VF", origem: A2, abrir: { pagina: "/manual/lab/index.html" }, previa: `${P}e2-tera-vf.jpg` },
         ],
         tarefas: [t("t-tera-vf-termo", "Confirmar o termo de uso da Tera-VF para o cliente", "e1")] },
-      { n: "14", titulo: "Gantari e Wix Madefor Text",
-        temos: [{ ...sec("tipo-sistema", "As famílias do sistema", ["tipo-sistema"], BL, "Gantari nos títulos; Wix Madefor Text na informação.", true), naLeitura: true }],
-        tarefas: [t("t-licencas", "A Gantari e a Wix Madefor Text em arquivo, com a licença OFL", "final", "As duas são livres: podem ir no pacote, no site e em aplicativo.")] },
+      { n: "14", titulo: "Téra Voz e Téra Texto",
+        temos: [{ ...sec("tipo-sistema", "As famílias do sistema", ["tipo-sistema"], BL, "Téra Voz nos títulos; Téra Texto na informação.", true), naLeitura: true }],
+        tarefas: [t("t-licencas", "A Téra Voz (Gantari) e a Téra Texto (Wix Madefor Text) em arquivo, com a licença OFL", "final", "As duas são livres: podem ir no pacote, no site e em aplicativo.")] },
       { n: "15", titulo: "A hierarquia das mensagens",
         temos: [mov("tipografica")],
         tarefas: [t("t-composicao", "A composição tipográfica e os usos: hierarquia, escala, convívio com a logo", "e1")] },
@@ -344,7 +344,7 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "11": "Os usos corretos: os fundos, o contraste medido sobre cada cor da paleta (4,5:1) e as circunstâncias: sobre o vídeo, sobre a imagem clara, no avatar, na Tela 1, na régua e em movimento. O avatar: a vertical com 72% do diâmetro, com os arquivos no pacote.",
   "12": "Os usos incorretos, doze casos com a logo oficial; e as condições de uso, regra por regra, com o estado de cada uma: aprovada, medida, proposta ou pendente.",
   "13": "A Tera-VF, a fonte criada para o Téra, inteira: a construção, as versões e os caracteres. Aprovada na Entrega 2.",
-  "14": "As famílias do sistema: Gantari nos títulos; Wix Madefor Text na informação.",
+  "14": "As famílias do sistema: Téra Voz nos títulos; Téra Texto na informação.",
   "15": "Como compor: a hierarquia, os tamanhos de 2u a 6u, a entrelinha e as distâncias, tudo apoiado na margem esquerda.",
   "16": "A paleta: a Matéria, como foi apresentada na Entrega 1, e a Luz em dois tons, o rosa e o verde.",
   "17": "Os códigos de cada cor: HEX, RGB e CMYK.",
