@@ -135,8 +135,8 @@ function Manifesto() {
   );
 }
 
-const MOVIMENTOS: [string, string, string][] = [
-  ["barra-de-luz", "Barra de luz · 13,7 s", "Para a sala e as telas em espera. A luz dá a volta nas paredes, apaga e acende a logo, que não sai do lugar."],
+const MOVIMENTOS: [string, string, string, string[]?][] = [
+  ["logo-pelo-espaco", "Logo pelo espaço · 12,8 s", "A logo entra pela parede, para no centro, reta e inteira, e sai pela outra parede. A curva é só a perspectiva do espaço: a logo não se deforma.", ["Entrada", "Fixo", "Saída"]],
   ["aparecimento", "Aparecimento · 3,6 s", "Para abrir e fechar vídeos. As letras se abrem no próprio lugar, na ordem da leitura."],
   ["acento-abre", "Acento · Abre · 10,6 s", "Para passar de um conteúdo a outro. O acento cresce, sem mudar de forma, até virar a página seguinte."],
 ];
@@ -243,15 +243,18 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   "9": () => (
     <Pagina n="9">
       <div className="flex h-full flex-col justify-between">
-        {MOVIMENTOS.map(([id, nome, sobre]) => (
+        {MOVIMENTOS.map(([id, nome, sobre, fases]) => (
           <div key={id} className="grid items-center" style={{ gridTemplateColumns: "330px repeat(4, 1fr)", columnGap: 12 }}>
             <div style={{ paddingRight: 28 }}>
               <p style={{ fontSize: 21 }}>{nome}</p>
               <p style={{ marginTop: 6, fontSize: 16, fontWeight: 300, lineHeight: 1.4, opacity: 0.7 }}>{sobre}</p>
             </div>
-            {[1, 2, 3, 4].map(k => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={k} src={`${PDF}mov-${id}-${k}.jpg`} alt="" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block", outline: "1px solid rgba(247,247,245,.1)" }} />
+            {(fases ?? ["", "", "", ""]).map((fase, i) => (
+              <div key={i}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`${PDF}mov-${id}-${i + 1}.jpg`} alt="" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block", outline: "1px solid rgba(247,247,245,.1)" }} />
+                {fase && <p style={{ marginTop: 8, fontSize: 16, opacity: 0.7 }}>{fase}</p>}
+              </div>
             ))}
           </div>
         ))}
