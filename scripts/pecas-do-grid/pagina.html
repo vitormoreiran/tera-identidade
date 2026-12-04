@@ -12,12 +12,12 @@ function escreve(c, s, x, base, cap, { fam = WX, peso = 400, cor = CAL, ls = 0, 
 function quebra(s, larg, cap, fam = WX, peso = 400) { med.font = `${peso} ${cap / capDe(fam, peso)}px "${fam}"`; const out = []; let l = ""; for (const p of s.split(" ")) { const n = l ? l + " " + p : p; if (med.measureText(n).width > larg && l) { out.push(l); l = p; } else l = n; } return out.concat(l); }
 
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), tom = h => ({ h, rgb: rgb(h) });
-const PAR = { rosa: tom("#DC9CB9"), verde: tom("#B6C08F") };
+const PAR = { ocre: tom("#C7955D"), cimento: tom("#B8B5AF") };   // a luz da imagem de prova, da Matéria (04/12: o rosa e o verde saíram)
 // a imagem da prova: riscos verticais, da matéria (embaixo) à luz (em cima); sem grão
 function riscos(w, h, sem) {
   const k = document.createElement("canvas"); k.width = w; k.height = h; const g = k.getContext("2d"), d = g.createImageData(w, h);
   let z = sem; const r = () => (z = (z * 16807) % 2147483647) / 2147483647, N = p => { const v = Array.from({ length: Math.ceil(w / p) + 3 }, r); return x => { const i = Math.floor(x / p), f = x / p - i, u = f * f * (3 - 2 * f); return mis(v[i], v[i + 1], u); }; };
-  const larga = N(w / 5), meia = N(26), fina = N(3.2), borda = N(40), cor = N(w / 3.5), T = [110, 74, 48], R = PAR.rosa.rgb, V = PAR.verde.rgb;
+  const larga = N(w / 5), meia = N(26), fina = N(3.2), borda = N(40), cor = N(w / 3.5), T = [110, 74, 48], R = PAR.ocre.rgb, V = PAR.cimento.rgb;
   for (let x = 0; x < w; x++) { const b = .25 + .75 * larga(x), f = .35 + .65 * (.55 * meia(x) + .45 * fina(x)), e = .3 + .5 * borda(x) + .16 * meia(x), q = lim((cor(x) - .38) * 4);
     for (let y = 0; y < h; y++) { const v = 1 - y / h, luz = lim((v - (1 - e) * .7) * 2.1), s = luz * luz * (3 - 2 * luz), i = 4 * (y * w + x), br = b * f * (.42 + .75 * s) * lim(.25 + v * 1.4);
       for (let c = 0; c < 3; c++) d.data[i + c] = 10 + mis(T[c], mis(R[c], V[c], q), s) * lim(br * 1.22); d.data[i + 3] = 255; } }
