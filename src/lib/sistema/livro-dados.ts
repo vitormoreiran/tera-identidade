@@ -23,9 +23,11 @@ export const LUZES: [string, string, string, string][] = [
 /* os acontecimentos (04/12/2026): as cores que a luz faz quando encontra a
    matéria - azuis, verdes, rosas, a interferência, a irradiação. Não são cores
    de aplicação: não têm código nem Pantone; aparecem na imagem, como detalhe.
-   O rosa e o verde medidos nos templates passam a ser parte deles. A faixa da
-   p. 16 só os ilustra, com a saturação abaixo da cor mais viva da terra. */
-export const ACONTECIMENTOS_FAIXA = ["#DC9CB9", "#46A2B7", "#B6C08F", "#E5B87A"];
+   O rosa e o verde medidos nos templates passam a ser parte deles. A linha da
+   p. 16 só os ilustra: o espectro inteiro da luz, em volta completa (do rosa ao
+   rosa), com a mesma claridade e croma em todo o giro (OKLCH L 0,74, C 0,13,
+   a mesma vivacidade do Aço Corten). Não são códigos. */
+export const ACONTECIMENTOS_FAIXA = ["#EA86AF", "#D48DD8", "#B199F4", "#82A8FD", "#47B7F1", "#0DC1D0", "#2DC5A6", "#73C076", "#A8B44B", "#D0A43A", "#E99355", "#F28881", "#EA86AF"];
 
 /* p. 31 · o pacote: a pasta e o que tem nela */
 export const PACOTE: [string, string][] = [

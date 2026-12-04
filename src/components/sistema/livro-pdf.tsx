@@ -371,8 +371,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   /* 16 · a paleta, desenhada */
   "16": () => (
     <Pagina n="16">
-      {/* a terra domina; os acontecimentos são uma faixa estreita, sem códigos */}
-      <div className="grid h-full" style={{ gridTemplateRows: "1fr 64px auto", rowGap: 24 }}>
+      {/* a terra domina; os acontecimentos são uma linha, o espectro da luz, sem códigos */}
+      <div className="grid h-full" style={{ gridTemplateRows: "1fr 40px auto", rowGap: 24 }}>
         <div className="grid" style={{ gridTemplateColumns: "repeat(6, 1fr)" }}>
           {POSSIBILIDADE_PALETTE.map(c => (
             <div key={c.name} className="flex flex-col justify-end" style={{ background: c.hex, color: c.text === "text-preto" ? PRETO : BRANCO, padding: 22, outline: c.hex === "#0A0A0A" ? "1px solid rgba(247,247,245,.16)" : undefined }}>
@@ -381,9 +381,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
             </div>
           ))}
         </div>
-        <div className="grid" style={{ gridTemplateColumns: "repeat(6, 1fr)" }}>
-          <div style={{ background: ACONTECE_H }} />
-          <p className="flex items-center" style={{ gridColumn: "span 2", paddingLeft: 14, ...rotuloEstilo(12), opacity: 0.6 }}>Acontecimentos</p>
+        <div className="flex flex-col">
+          <div style={{ height: 4, background: ACONTECE_H }} />
+          <p style={{ marginTop: 14, ...rotuloEstilo(12), opacity: 0.6 }}>Acontecimentos</p>
         </div>
         <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
           <Texto><b style={{ fontWeight: 500 }}>Matéria</b> é a paleta da marca e domina: o fundo, a logo, os campos e o texto. Os códigos estão na página seguinte.</Texto>
