@@ -70,7 +70,63 @@ function acento(W, H, t) {
     if (p <= 0) return; c.save(); c.beginPath(); AC.forEach(([x, y], j) => c[j ? "lineTo" : "moveTo"](cx + (x - MIOLO.x) * s, cy + (y - MIOLO.y) * s)); c.closePath(); c.clip(); pagina(B, 0, lim((q - PARADA - ABRE + .45) / 1.0)); c.restore(); return; }
   const d = q - PARADA - ABRE; pagina(B, CHEGA(lim((d - ESPERA) / NASCE)), (d + .45) / 1.0);
 }
-const DUR = { barra: DUR_BARRA, acento: DUR_ACENTO }, FN = { barra, acento };
+/* ------------------------------------------------ 3 · A logo pela luz (proposta de 04/12/2026)
+   A dinâmica da Barra de luz vira a entrada da logo: ela chega com a luz pela parede da esquerda,
+   passa para o fundo e para no meio; depois sai pelo fundo e pela parede da direita, com a luz.
+   A logo é a oficial, inteira: a distorção é só a perspectiva da parede onde ela está, calculada
+   fatia por fatia (cada coluna da logo é desenhada na profundidade em que está), nunca uma
+   deformação do desenho. No fundo, de frente, ela não tem distorção nenhuma. */
+const L_U = 8.16 / 54, L_TH = 12 * L_U, L_W = L_TH / TERA * LW, L_H = L_W * LH / LW, L_M = 3 * L_U;   // o Téra de 12u; a logo e a margem em metros
+const L_ENTRA = [.4, 5.4], L_FICA = 3.2, L_SAI = 3.8, L_LUZ = .7, L_CHEGA = bez(.25, .3, .25, 1), L_VAI = bez(.4, 0, .8, .55);
+const L_T1 = L_ENTRA[1] + L_FICA, DUR_LUZ = L_T1 + L_SAI + .4;
+function luz(W, H, t, so = false) {   // so: só a logo, sem sala, grade nem luz
+  const f = (W > H ? .8 : W === H ? .72 : H / W > 1.6 ? .41 : .58) * H, Zb = 13.94, cx = .9 * Math.sin(t / DUR_LUZ * 2 * Math.PI), perto = .5;
+  const px = (X, Y, Z) => [W / 2 + f * ((X - cx) / Z + cx / Zb), H / 2 - f * Y / Z];
+  const poli = (pts, cor) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = px(...p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); if (cor) { c.fillStyle = cor; c.fill(); } };
+  const fio = (a, b, o, l = 1) => { c.strokeStyle = `rgba(247,247,245,${o})`; c.lineWidth = l * Math.min(W, H) / 1080; c.beginPath(); c.moveTo(...px(...a)); c.lineTo(...px(...b)); c.stroke(); };
+  // a tira das três paredes: u em metros, da quina perto da câmera à esquerda até a da direita
+  const fx = so && W < H ? L_W / 2 + 1.5 * L_M : FX;   // na tela vertical, só a logo: as paredes chegam perto dela, para as curvas caírem dentro da tela
+  const mundo = u => u < PROF ? [-fx, Zb - PROF + u] : u < PROF + 2 * fx ? [u - PROF - fx, Zb] : [fx, Zb - (u - PROF - 2 * fx)];
+  const zv = Math.max(perto, 2 * f * (fx + .9) / W), MEIO = PROF + fx, INI = PROF - Zb + zv - L_W / 2 - L_M - .4, FIM = PROF + 2 * fx + Zb - zv + L_W / 2 + L_M + .4;   // zv: onde a parede lateral sai do quadro
+  let uc, acesa;   // onde está o centro da logo; quanto da luz ela traz
+  const apaga = L_ENTRA[1] - .3 * L_LUZ, volta = L_T1 - L_LUZ;
+  acesa = t < apaga ? 1 : t < volta ? 1 - lim((t - apaga) / L_LUZ) : 1 - (1 - lim((t - volta) / L_LUZ));
+  if (t < L_ENTRA[1]) uc = INI + (MEIO - INI) * L_CHEGA(lim((t - L_ENTRA[0]) / (L_ENTRA[1] - L_ENTRA[0])));
+  else if (t < L_T1) uc = MEIO;
+  else uc = MEIO + (FIM - MEIO) * L_VAI(lim((t - L_T1) / L_SAI));
+  const vis = t >= L_ENTRA[0] - .01;
+  // a sala, muito baixa, como na Barra de luz
+  c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
+  if (!so) {
+  const K = f / Zb, x0 = W / 2 - FX * K, y0 = H / 2 - FY * K;
+  c.fillStyle = "#101010"; c.fillRect(x0, y0, 2 * FX * K, 2 * FY * K);
+  for (const l of [-1, 1]) poli([[l * FX, FY, Zb], [l * FX, FY, perto], [l * FX, -FY, perto], [l * FX, -FY, Zb]], "#0c0c0c");
+  poli([[-FX, -FY, Zb], [FX, -FY, Zb], [FX, -FY, perto], [-FX, -FY, perto]], "#080808");
+  for (let i = 0; i <= 32; i++) { fio([-FX + i * M, FY, Zb], [-FX + i * M, -FY, Zb], .13); fio([-FX + i * M, -FY, Zb], [-FX + i * M, -FY, perto], .09); }
+  for (let j = 0; j <= 17; j++) { fio([-FX, FY - j * M, Zb], [FX, FY - j * M, Zb], .13); for (const l of [-1, 1]) fio([l * FX, FY - j * M, Zb], [l * FX, FY - j * M, perto], .1); }
+  for (let z = Zb - M; z > perto; z -= M) { fio([-FX, -FY, z], [FX, -FY, z], .09); for (const l of [-1, 1]) fio([l * FX, FY, z], [l * FX, -FY, z], .1); }
+  }
+  if (!vis) return;
+  // a logo e a luz dela, fatia por fatia na tira; Y da logo: o Téra no meio da parede, como na Barra de luz
+  const yTopo = L_H / 2 + 100.83 / LH * L_H * .5, N = Math.ceil(W / 2);
+  const fatias = (u0, u1, desenha) => { const du = (u1 - u0) / N; for (let i = 0; i < N; i++) { const a = u0 + i * du, b = a + du, [Xa, Za] = mundo(a), [Xb, Zb2] = mundo(b); if (Za < perto || Zb2 < perto) continue; desenha(i, a, b, Xa, Za, Xb, Zb2); } };
+  // a luz: um campo de luz em volta da logo, com uma barra cheia na frente, no sentido em que ela anda
+  const frente = uc + L_W / 2 + L_M;   // a barra vai na frente, no sentido em que ela anda
+  if (acesa > 0 && !so) {
+    const ya = yTopo + L_M, yb = yTopo - L_H - L_M;
+    const faixa = (u0, u1, yA, yB, cor) => { const pts = [], n = 160; for (let k = 0; k <= n; k++) { const u = u0 + (u1 - u0) * k / n, [X, Z] = mundo(u); if (Z >= perto) pts.push([X, Z]); } if (pts.length < 2) return;
+      c.beginPath(); pts.forEach(([X, Z], k) => c[k ? "lineTo" : "moveTo"](...px(X, yA, Z))); for (let k = pts.length - 1; k >= 0; k--) c.lineTo(...px(pts[k][0], yB, pts[k][1])); c.closePath(); c.fillStyle = cor; c.fill(); };
+    faixa(uc - L_W / 2 - L_M, uc + L_W / 2 + L_M, ya, yb, `rgba(247,247,245,${.16 * acesa})`);
+    faixa(frente, frente + BARRA * .5, FY, -FY, `rgba(247,247,245,${acesa})`);
+    const [gX, gZ] = mundo(uc), [gx, gy] = px(gX, 0, Math.max(gZ, 1.2)), R = 1.3 * FX * f / Math.max(gZ, 3), g = c.createRadialGradient(gx, gy, 0, gx, gy, R);
+    g.addColorStop(0, `rgba(247,247,245,${.16 * acesa})`); g.addColorStop(.5, `rgba(247,247,245,${.05 * acesa})`); g.addColorStop(1, "rgba(247,247,245,0)"); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+  }
+  // a logo: cada coluna da imagem na profundidade da parede em que está
+  const u0 = uc - L_W / 2;
+  fatias(u0, u0 + L_W, (i, a, b, Xa, Za, Xb, Zb2) => { const [x1, t1] = px(Xa, yTopo, Za), [, b1] = px(Xa, yTopo - L_H, Za), [x2] = px(Xb, yTopo, Zb2); const sx = i / N * LW, sw = LW / N; c.drawImage(LB, sx, 0, sw, LH, Math.min(x1, x2), t1, Math.abs(x2 - x1) + .6, b1 - t1); });
+}
+const so = (W, H, t) => luz(W, H, t, true);
+const DUR = { barra: DUR_BARRA, acento: DUR_ACENTO, luz: DUR_LUZ, so: DUR_LUZ }, FN = { barra, acento, luz, so };
 window.QUADRO = (qual, t, W, H) => { if (k.width !== W || k.height !== H) { k.width = W; k.height = H; } c.clearRect(0, 0, W, H); FN[qual](W, H, t); };
 Promise.all([LB.decode(), LP.decode(), document.fonts.load('400 40px Gantari', "Aç")]).then(() => { window.PRONTA = DUR; });
 </script></body></html>
