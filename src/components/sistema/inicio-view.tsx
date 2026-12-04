@@ -1,29 +1,28 @@
 "use client";
 
-/* O início, em telas: a entrada (a assinatura em pontos, ao vivo e
-   navegável, com os caminhos), o que é a entrega, o calendário e o livro,
+/* O início, em telas: a entrada (a logo oficial,
+   com os caminhos), o que é a entrega, o calendário e o livro,
    seção por seção. Uma coisa por tela. */
 
 import Link from "next/link";
 import { SECOES, paginasDe, rotaSecao } from "@/lib/sistema/itens";
 import { Revela, Tela, useEncaixe } from "./leitura";
 import { Calendario } from "./calendario";
-import { AssinaturaViva } from "./assinatura-viva";
 import { LABORATORIO } from "@/lib/sistema/laboratorio";
 
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
 const caminho = "font-univers text-[13px] uppercase tracking-[0.14em] text-branco/60 underline decoration-white/20 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white";
 
-/* a entrada: a assinatura em pontos acontecendo ao vivo, como no laboratório,
-   e depois parada para girar; os caminhos embaixo, desde o começo */
+/* a entrada: a logo oficial no centro; os caminhos embaixo, desde o começo */
 function Entrada() {
   return (
     <Tela cheia>
       <div className="flex h-[calc(100vh-72px)] w-full flex-col items-center justify-center">
-        <AssinaturaViva className="h-[min(64vh,700px)] w-full" />
-        <p className="mt-1 px-6 text-center font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65">arraste para girar<span className="hidden md:inline"> · dois cliques, de novo</span></p>
-        <nav aria-label="Caminhos" className="mt-10 flex flex-wrap items-baseline justify-center gap-x-10 gap-y-5">
+        {/* a logo oficial, inteira e parada (04/12/2026: sai a assinatura em pontos, granulada) */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/oficial/tera-bradesco_logo_vertical_branco.svg" alt="Téra Bradesco" className="w-[min(72vw,560px)]" />
+        <nav aria-label="Caminhos" className="mt-16 flex flex-wrap items-baseline justify-center gap-x-10 gap-y-5">
           <Link href={rotaSecao(SECOES[0])} className={caminho}>Brand book →</Link>
           <Link href="/encontro" className={caminho}>Encontro 1 →</Link>
           <a href="/inicio/" target="_blank" rel="noreferrer" className={caminho}>Laboratório ↗</a>
