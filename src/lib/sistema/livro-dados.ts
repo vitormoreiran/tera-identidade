@@ -19,6 +19,17 @@ export const LUZES: [string, string, string, string][] = [
   ["Verde", "#B6C08F", "182 / 192 / 143", "34 / 15 / 51 / 2"],
 ];
 
+/* os acontecimentos (04/12/2026): as cores que a luz faz quando encontra a
+   matéria - a interferência, a irradiação. São as quatro do gradiente Luz da
+   Entrega 2; entram como detalhe, nunca predominam. CMYK do perfil FOGRA39,
+   papel couché (o vermelho fica fora do alcance da impressão e chega mais fechado). */
+export const ACONTECIMENTOS: [string, string, string, string][] = [
+  ["Rosa", "#EE2F58", "238 / 47 / 88", "0 / 94 / 51 / 0"],
+  ["Ciano", "#46A2B7", "70 / 162 / 183", "71 / 18 / 25 / 2"],
+  ["Amarelo", "#FFAE0D", "255 / 174 / 13", "0 / 38 / 97 / 0"],
+  ["Vermelho", "#F93406", "249 / 52 / 6", "0 / 89 / 100 / 0"],
+];
+
 /* p. 31 · o pacote: a pasta e o que tem nela */
 export const PACOTE: [string, string][] = [
   ["00_leia.pdf", "o índice do pacote e a regra de nomes"],

@@ -24,7 +24,7 @@ import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import { CAPITULOS } from "@/lib/defesa-conteudo";
 import PECAS from "@/lib/sistema/pecas-oficiais.json";
-import { CREDITOS, LUZES, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
+import { ACONTECIMENTOS, CREDITOS, LUZES, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
 
 const PDF = "/sistema/pdf/", LOGO = "/brand/oficial/tera-bradesco_logo_", PEC = "/sistema/oficial/pecas/";
 const COMP = "/sistema/oficial/composicoes/tera-bradesco_composicao_", GRAF = "/sistema/oficial/grafismos/tera-bradesco_grafismo_";
@@ -33,6 +33,8 @@ const VOZ = '"Gantari", "Wix Madefor Text", system-ui, sans-serif', INFO = '"Wix
 const LARG = 1920 - 2 * MX, TOPO = 300, ALT = 650;          // a área útil: 1664 × 650, de 300 a 950
 const FIO = "1px solid rgba(127,127,127,.32)";
 const LUZ_H = "linear-gradient(90deg, #DC9CB9, #B6C08F)";
+/* os acontecimentos: o gradiente Luz da Entrega 2, na ordem em que foi mostrado */
+const ACONTECE_H = "linear-gradient(90deg, #EE2F58 0%, #46A2B7 38%, #FFAE0D 72%, #F93406 100%)";
 type Peca = { a: string; c: string; g: string; t: string; s: string; W: number; H: number };
 const PS = PECAS as Peca[];
 const peca = (prefixo: string) => PS.find(p => p.a.startsWith(prefixo))!;
@@ -370,7 +372,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   /* 16 · a paleta, desenhada */
   "16": () => (
     <Pagina n="16">
-      <div className="grid h-full" style={{ gridTemplateRows: "1fr 200px", rowGap: 40 }}>
+      <div className="grid h-full" style={{ gridTemplateRows: "1fr 150px auto", rowGap: 28 }}>
         <div className="grid" style={{ gridTemplateColumns: "repeat(6, 1fr)" }}>
           {POSSIBILIDADE_PALETTE.map(c => (
             <div key={c.name} className="flex flex-col justify-end" style={{ background: c.hex, color: c.text === "text-preto" ? PRETO : BRANCO, padding: 22, outline: c.hex === "#0A0A0A" ? "1px solid rgba(247,247,245,.16)" : undefined }}>
@@ -379,12 +381,20 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
             </div>
           ))}
         </div>
-        <div className="grid" style={{ gridTemplateColumns: "1fr 330px", columnGap: 40 }}>
+        <div className="grid" style={{ gridTemplateColumns: "2fr 1fr", columnGap: 20 }}>
           <div className="flex flex-col justify-end" style={{ background: LUZ_H, color: PRETO, padding: 22 }}>
             <p style={{ fontSize: 22, fontWeight: 300 }}>Luz</p>
             <p style={{ ...rotuloEstilo(12), opacity: 0.85, marginTop: 6 }}>{LUZES.map(l => `${l[0]} ${l[1]}`).join(" · ")}</p>
           </div>
-          <Texto>Matéria é a base: o fundo, a logo e os campos. Luz são dois tons, o rosa e o verde, na imagem e nas telas; nunca na logo. Sobre eles, o texto é preto.</Texto>
+          <div className="flex flex-col justify-end" style={{ background: ACONTECE_H, color: PRETO, padding: 22 }}>
+            <p style={{ fontSize: 22, fontWeight: 300 }}>Acontecimentos</p>
+            <p style={{ ...rotuloEstilo(11), opacity: 0.85, marginTop: 6, lineHeight: 1.6 }}>{ACONTECIMENTOS.map(l => l[1]).join(" · ")}</p>
+          </div>
+        </div>
+        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 40 }}>
+          <Texto><b style={{ fontWeight: 500 }}>Matéria</b> é a base e domina: o fundo, a logo, os campos e o texto.</Texto>
+          <Texto><b style={{ fontWeight: 500 }}>Luz</b> são dois tons, o rosa e o verde, na imagem e nas telas; nunca na logo. Sobre eles, o texto é preto.</Texto>
+          <Texto><b style={{ fontWeight: 500 }}>Acontecimentos</b> são as cores que a luz faz quando encontra a matéria: a interferência, a irradiação. Aparecem na imagem, como detalhe; nunca predominam, nunca na logo nem no texto.</Texto>
         </div>
       </div>
     </Pagina>
@@ -396,9 +406,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
         <div className="grid" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr", columnGap: 20, padding: "0 0 12px" }}>
           {["", "Cor", "HEX", "RGB", "CMYK"].map(h => <span key={h} style={{ ...rotuloEstilo(12), opacity: 0.55 }}>{h}</span>)}
         </div>
-        {[...MATERIA.map(c => [c.hex, `${c.name} · ${c.role.toLowerCase()}`, c.hex, c.rgb, c.cmyk]), ...LUZES.map(([nome, hex, rgb, cmyk]) => [hex, `${nome} · luz`, hex, rgb, cmyk])].map(([cor, nome, hex, rgb, cmyk]) => (
-          <div key={nome} className="grid items-center" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr", columnGap: 20, borderTop: FIO, padding: "11px 0" }}>
-            <span style={{ width: 30, height: 30, background: cor, outline: "1px solid rgba(247,247,245,.2)" }} />
+        {[...MATERIA.map(c => [c.hex, `${c.name} · ${c.role.toLowerCase()}`, c.hex, c.rgb, c.cmyk]), ...LUZES.map(([nome, hex, rgb, cmyk]) => [hex, `${nome} · luz`, hex, rgb, cmyk]), ...ACONTECIMENTOS.map(([nome, hex, rgb, cmyk]) => [hex, `${nome} · acontecimento`, hex, rgb, cmyk])].map(([cor, nome, hex, rgb, cmyk]) => (
+          <div key={nome} className="grid items-center" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr", columnGap: 20, borderTop: FIO, padding: "7px 0" }}>
+            <span style={{ width: 28, height: 28, background: cor, outline: "1px solid rgba(247,247,245,.2)" }} />
             <span style={{ fontSize: 19 }}>{nome}</span>
             <span style={{ fontSize: 19, fontWeight: 300 }}>{hex}</span>
             <span style={{ fontSize: 19, fontWeight: 300 }}>{rgb}</span>
@@ -406,7 +416,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
           </div>
         ))}
       </div>
-      <Texto estilo={{ marginTop: 28 }}>{NOTA_CMYK}</Texto>
+      <Texto estilo={{ marginTop: 20 }}>{NOTA_CMYK}</Texto>
     </Pagina>
   ),
   /* 18 · a matriz: as três figuras e o fecho */
