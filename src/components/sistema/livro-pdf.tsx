@@ -385,9 +385,10 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
           <div style={{ height: 4, background: ACONTECE_H }} />
           <p style={{ marginTop: 14, ...rotuloEstilo(12), opacity: 0.6 }}>Acontecimentos</p>
         </div>
-        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
-          <Texto><b style={{ fontWeight: 500 }}>Matéria</b> é a paleta da marca e domina: o fundo, a logo, os campos e o texto. Os códigos estão na página seguinte.</Texto>
-          <Texto><b style={{ fontWeight: 500 }}>Acontecimentos</b> são as cores que a luz faz quando encontra a matéria: azuis, verdes, rosas, a interferência, a irradiação. Não são cores de aplicação e não têm código: aparecem na imagem, como detalhe. Nunca predominam, nunca na logo nem no texto.</Texto>
+        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 64 }}>
+          <Texto><b style={{ fontWeight: 500 }}>Da matéria à luz.</b> A paleta segue o conceito: a matéria dá a forma, a luz dá a cor. Por isso ela tem duas partes, e uma domina a outra. A matéria é a moldura; a luz é o que acontece nela.</Texto>
+          <Texto><b style={{ fontWeight: 500 }}>Matéria</b> é a paleta da marca. As seis cores têm nome de material: cal, subsolo, cimento, terra, aço corten, ocre. Branco Cal e Preto Subsolo são a base; os outros quatro, os acentos. Ela domina: o fundo, a logo, os campos e o texto. Só ela tem código (p. 17).</Texto>
+          <Texto><b style={{ fontWeight: 500 }}>Acontecimentos</b> são as cores que a luz faz quando encontra a matéria: azuis, verdes, rosas, a interferência, a irradiação. A linha mostra o espectro, não especifica cores: não há código. Aparecem na imagem, como detalhe; nunca predominam, nunca na logo nem no texto.</Texto>
         </div>
       </div>
     </Pagina>
