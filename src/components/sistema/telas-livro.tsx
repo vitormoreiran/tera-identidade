@@ -15,7 +15,7 @@ import { TELAS_TIPO } from "./telas-tipo";
 import { TELAS_APLICACAO, TelaAvatarContraste } from "./telas-aplicacao";
 import { TelaArquivosCreditos, TelaArquivosLogo, TelaCodigos, TelaImagemFicha } from "./telas-diretrizes";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
-import { LUZES } from "@/lib/sistema/livro-dados";
+import { ACONTECIMENTOS_FAIXA } from "@/lib/sistema/livro-dados";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
@@ -134,7 +134,7 @@ const BASE: Record<string, () => React.ReactNode> = {
       ))}
     </>
   ),
-  /* Paleta: a Matéria, como na Entrega 1, e a Luz, o rosa e o verde */
+  /* Paleta: a Matéria domina e tem os códigos; os acontecimentos são a linha do espectro da luz, sem código (04/12/2026) */
   "16": () => (
     <>
       <Tela nome="Matéria" cheia>
@@ -143,11 +143,14 @@ const BASE: Record<string, () => React.ReactNode> = {
           {POSSIBILIDADE_PALETTE.map((c, k) => <Cor key={c.name} k={k} nome={c.name} hex={c.hex} papel={c.role} fundo={c.hex} escuro={c.text === "text-preto"} />)}
         </div>
       </Tela>
-      <Tela nome="Luz" cheia>
-        <Rotulo escuro>Luz</Rotulo>
-        <div className="grid h-[calc(100vh-72px)] w-full grid-cols-[1fr_1fr_1fr]">
-          {LUZES.map(([nome, hex], k) => <Cor key={nome} k={k} nome={nome} hex={hex} papel="Luz" fundo={hex} escuro />)}
-          <Cor k={2} nome="Os dois juntos" papel="Gradiente" fundo={`linear-gradient(180deg, ${LUZES.map(l => l[1]).join(", ")})`} escuro />
+      <Tela nome="Acontecimentos" rotulo="Acontecimentos" pagina="16">
+        <div className="w-full max-w-[1400px]">
+          <Revela><div className="h-[4px] w-full" style={{ background: `linear-gradient(90deg, ${ACONTECIMENTOS_FAIXA.join(", ")})` }} /></Revela>
+          <div className="mt-14 grid gap-10 font-univers text-[16px] font-light leading-relaxed text-branco/75 md:grid-cols-3 md:gap-16 md:text-[18px]">
+            <Revela atraso={200}><p><b className="font-normal text-branco">Da matéria à luz.</b> A paleta segue o conceito: a matéria dá a forma, a luz dá a cor. Por isso ela tem duas partes, e uma domina a outra. A matéria é a moldura; a luz é o que acontece nela.</p></Revela>
+            <Revela atraso={350}><p><b className="font-normal text-branco">Matéria</b> é a paleta da marca. As seis cores têm nome de material: cal, subsolo, cimento, terra, aço corten, ocre. Branco Cal e Preto Subsolo são a base; os outros quatro, os acentos. Ela domina: o fundo, a logo, os campos e o texto. Só ela tem código.</p></Revela>
+            <Revela atraso={500}><p><b className="font-normal text-branco">Acontecimentos</b> são as cores que a luz faz quando encontra a matéria: azuis, verdes, rosas, a interferência, a irradiação. A linha mostra o espectro, não especifica cores: não há código. Aparecem na imagem, como detalhe; nunca predominam, nunca na logo nem no texto.</p></Revela>
+          </div>
         </div>
       </Tela>
     </>

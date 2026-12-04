@@ -17,7 +17,7 @@ import { CAPITULOS } from "@/lib/defesa-conteudo";
 /* As linhas que marcam (o módulo, as arestas, o ponto, a diagonal) são da Luz, o
    gradiente da paleta, de cima para baixo como na tela: cada linha tem a cor que a
    Luz tem na altura dela. O resto do desenho é a grade, em branco. */
-const LUZ = [[0, "#DC9CB9"], [1, "#B6C08F"]] as const;
+const LUZ = [[0, "#C7955D"], [1, "#B8B5AF"]] as const;   // da Matéria, Ocre e Cimento (04/12/2026: o rosa e o verde saíram)
 const W = 1920, H = 1080, CX = W / 2, CY = H / 2;
 const M = 0.48, NX = 32, NY = 17, LX = (NX * M) / 2, LY = (NY * M) / 2; // a tela: 15,36 × 8,16 m
 // a câmera: a parede do fundo a Z0, em 640 × 340 px (o desenho da sala dos grafismos)

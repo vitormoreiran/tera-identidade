@@ -12,14 +12,6 @@ const CMYK_MATERIA: Record<string, string> = {
 export const MATERIA = POSSIBILIDADE_PALETTE.map(c => ({ ...c, cmyk: CMYK_MATERIA[c.name] }));
 export const NOTA_CMYK = "CMYK no perfil FOGRA39, papel couché. Em texto pequeno, só o preto: 0 / 0 / 0 / 100.";
 
-/* os dois tons da antiga Luz, rosa e verde: saíram do livro em 04/12/2026 (viraram
-   parte dos acontecimentos); só o site ainda os usa, até o passo 9. Nome, HEX, RGB, CMYK (este, do perfil
-   FOGRA39, papel couché) */
-export const LUZES: [string, string, string, string][] = [
-  ["Rosa", "#DC9CB9", "220 / 156 / 185", "13 / 49 / 10 / 0"],
-  ["Verde", "#B6C08F", "182 / 192 / 143", "34 / 15 / 51 / 2"],
-];
-
 /* os acontecimentos (04/12/2026): as cores que a luz faz quando encontra a
    matéria - azuis, verdes, rosas, a interferência, a irradiação. Não são cores
    de aplicação: não têm código nem Pantone; aparecem na imagem, como detalhe.
