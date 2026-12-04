@@ -566,7 +566,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
         <div className="flex flex-col">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`${PDF}085.jpg`} alt="Key visual" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }} />
-          <Leg t="A logo acesa na parede">A sala vista de um ponto só e a Tela 1 acesa no fundo, onde as arestas se encontram. A parede leva a luz da paleta e a logo branca.</Leg>
+          <Leg t="A logo acesa na parede">A sala vista de um ponto só e a Tela 1 acesa no fundo, onde as arestas se encontram. A parede leva a luz, em ocre e cimento, e a logo branca.</Leg>
         </div>
         <div className="flex flex-col">
           {/* eslint-disable-next-line @next/next/no-img-element */}
