@@ -6,11 +6,9 @@ MATERIA = [("Branco Cal", "#F7F7F5", "247 / 247 / 245", "3 / 3 / 5 / 0"), ("Pret
   ("Cinza Cimento", "#B8B5AF", "184 / 181 / 175", "30 / 24 / 28 / 5"), ("Marrom Terra", "#6E4A30", "110 / 74 / 48", "37 / 60 / 75 / 48"),
   ("Aço Corten", "#A54E1F", "165 / 78 / 31", "25 / 74 / 96 / 20"), ("Ocre Iluminado", "#C7955D", "199 / 149 / 93", "19 / 42 / 67 / 8")]
 LUZ = [("Rosa", "#DC9CB9", "220 / 156 / 185", "13 / 49 / 10 / 0"), ("Verde", "#B6C08F", "182 / 192 / 143", "34 / 15 / 51 / 2")]
-# os acontecimentos (04/12/2026): o gradiente Luz da Entrega 2, como detalhe; CMYK FOGRA39
-ACONTECIMENTOS = [("Rosa", "#EE2F58", "238 / 47 / 88", "0 / 94 / 51 / 0"), ("Ciano", "#46A2B7", "70 / 162 / 183", "71 / 18 / 25 / 2"),
-  ("Amarelo", "#FFAE0D", "255 / 174 / 13", "0 / 38 / 97 / 0"), ("Vermelho", "#F93406", "249 / 52 / 6", "0 / 89 / 100 / 0")]
-GRUPOS = [("Téra Bradesco · Matéria", MATERIA), ("Téra Bradesco · Luz", [(f"Luz {n}", *r) for n, *r in LUZ]),
-  ("Téra Bradesco · Acontecimentos", [(f"Acontecimento {n}", *r) for n, *r in ACONTECIMENTOS])]
+# 04/12/2026: a paleta do pacote é só a Matéria. O rosa e o verde da antiga Luz
+# viraram parte dos acontecimentos, que não têm código (vêm da luz, na imagem).
+GRUPOS = [("Téra Bradesco · Matéria", MATERIA)]
 nums = lambda s: [float(x) for x in s.split("/")]
 
 def nome(s): s += "\0"; return struct.pack(">H", len(s)) + s.encode("utf-16-be")

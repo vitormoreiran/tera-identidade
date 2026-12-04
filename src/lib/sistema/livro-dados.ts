@@ -12,7 +12,8 @@ const CMYK_MATERIA: Record<string, string> = {
 export const MATERIA = POSSIBILIDADE_PALETTE.map(c => ({ ...c, cmyk: CMYK_MATERIA[c.name] }));
 export const NOTA_CMYK = "CMYK no perfil FOGRA39, papel couché. Em texto pequeno, só o preto: 0 / 0 / 0 / 100.";
 
-/* os dois tons da Luz, rosa e verde: nome, HEX, RGB, CMYK (este, do perfil
+/* os dois tons da antiga Luz, rosa e verde: saíram do livro em 04/12/2026 (viraram
+   parte dos acontecimentos); só o site ainda os usa, até o passo 9. Nome, HEX, RGB, CMYK (este, do perfil
    FOGRA39, papel couché) */
 export const LUZES: [string, string, string, string][] = [
   ["Rosa", "#DC9CB9", "220 / 156 / 185", "13 / 49 / 10 / 0"],
@@ -20,15 +21,11 @@ export const LUZES: [string, string, string, string][] = [
 ];
 
 /* os acontecimentos (04/12/2026): as cores que a luz faz quando encontra a
-   matéria - a interferência, a irradiação. São as quatro do gradiente Luz da
-   Entrega 2; entram como detalhe, nunca predominam. CMYK do perfil FOGRA39,
-   papel couché (o vermelho fica fora do alcance da impressão e chega mais fechado). */
-export const ACONTECIMENTOS: [string, string, string, string][] = [
-  ["Rosa", "#EE2F58", "238 / 47 / 88", "0 / 94 / 51 / 0"],
-  ["Ciano", "#46A2B7", "70 / 162 / 183", "71 / 18 / 25 / 2"],
-  ["Amarelo", "#FFAE0D", "255 / 174 / 13", "0 / 38 / 97 / 0"],
-  ["Vermelho", "#F93406", "249 / 52 / 6", "0 / 89 / 100 / 0"],
-];
+   matéria - azuis, verdes, rosas, a interferência, a irradiação. Não são cores
+   de aplicação: não têm código nem Pantone; aparecem na imagem, como detalhe.
+   O rosa e o verde medidos nos templates passam a ser parte deles. A faixa da
+   p. 16 só os ilustra, com a saturação abaixo da cor mais viva da terra. */
+export const ACONTECIMENTOS_FAIXA = ["#DC9CB9", "#46A2B7", "#B6C08F", "#E5B87A"];
 
 /* p. 31 · o pacote: a pasta e o que tem nela */
 export const PACOTE: [string, string][] = [
