@@ -156,11 +156,10 @@ const REGRAS_MOV = [
 ];
 
 const PAGINAS: Record<string, () => React.ReactNode> = {
-  /* 1 · a capa: o último quadro do vídeo da capa do livro (Pontos · crescimento), a logo feita de grãos */
+  /* 1 · a capa: a logo oficial, vertical, branca, sobre o preto (sem a logo de grãos) */
   "1": () => (
     <Folha>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`${PDF}capa.jpg`} alt="Téra Bradesco" className="absolute inset-0 h-full w-full object-cover" />
+      <div className="absolute" style={{ left: "50%", top: "50%", transform: "translate(-50%, -50%)" }}><Logo cor="branco" w={640} /></div>
       <p className="absolute text-center" style={{ left: 0, right: 0, top: 112, ...rotuloEstilo(15), opacity: 0.6 }}>Brand book</p>
       <p className="absolute text-center" style={{ left: 0, right: 0, bottom: 112, ...rotuloEstilo(13), opacity: 0.55 }}>Identidade visual · 2026</p>
     </Folha>
