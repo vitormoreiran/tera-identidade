@@ -18,14 +18,15 @@
 
 import { Folha, Cabeca, MX, BRANCO, PRETO, rotuloEstilo } from "./folhas";
 import { ERROS } from "./telas-logo";
-import { PASSOS, REGRAS } from "./telas-grid";
 import { REGRAS_GRAFISMO } from "./telas-aplicacao";
 import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
-import { CAPITULOS } from "@/lib/defesa-conteudo";
 import PECAS from "@/lib/sistema/pecas-oficiais.json";
 import { ACONTECIMENTOS_FAIXA, CREDITOS, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
 
+const G18 = "/sistema/pdf/grid/";   // as figuras do grid (scripts/grid-novo)
+/* o que fica fixo no grid */
+const GRID_FIXO = [["Campo", "f", "cada formato tem um número inteiro de campos; u é um sexto do campo"], ["Margem", "½ campo", "igual nos quatro lados"], ["Logo", "5 × 1 · 2½ × ½", "encostada nas linhas do grid, nunca entre elas"], ["Imagem", "3 × 2 · 6 × 4", "inteira, em 3:2, sem corte"], ["Informação", "½ campo", "a linha de cima e a de baixo: rótulo, contagem, endereço"], ["Lista", "½ campo", "uma linha por item; as colunas nas linhas do grid"], ["Título", "2u a 12u", "começa numa linha; entrelinha de 1½"], ["Texto", "u", "entrelinha de 2u; nunca menor que 16 px na tela"], ["Cor", "preto e branco", "a logo preta sobre claro e branca sobre escuro"]];
 const PDF = "/sistema/pdf/", LOGO = "/brand/oficial/tera-bradesco_logo_", PEC = "/sistema/oficial/pecas/";
 const COMP = "/sistema/oficial/composicoes/tera-bradesco_composicao_", GRAF = "/sistema/oficial/grafismos/tera-bradesco_grafismo_";
 const KIT = "/fonts/tera-fontes.css";
@@ -416,94 +417,81 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       <Texto estilo={{ marginTop: 28 }}>{NOTA_CMYK} Os acontecimentos não têm código: vêm da luz, na imagem.</Texto>
     </Pagina>
   ),
-  /* 18 · a matriz: as três figuras e o fecho */
+  /* 18 · o campo: a peça em campos inteiros, e a logo em 5 × 1 */
   "18": () => (
     <Pagina n="18">
-      <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 40, gridTemplateRows: "1fr auto" }}>
-        {[["056f", "Toda superfície da sala é uma grade de quadrados.", CAPITULOS[0].legendas[0]],
-          ["058f", "A sala inteira converge para um ponto.", CAPITULOS[1].legendas[0]],
-          ["060f", "Numa grade 1:1, o 45° é o que dá profundidade.", CAPITULOS[2].legendas[0].replace(" em vermelho", "")]].map(([n, f, l]) => (
-          <div key={n} className="flex flex-col">
-            <Frase tam={30} estilo={{ minHeight: 72 }}>{f}</Frase>
-            <Img src={`${PDF}${n}.jpg`} h={300} estilo={{ marginTop: 24, alignItems: "center" }} />
-            <Texto estilo={{ marginTop: 18, fontSize: 17 }}>{l}</Texto>
-          </div>
-        ))}
-        <p className="tera-voz" style={{ gridColumn: "1 / 4", marginTop: 30, fontSize: 30, fontWeight: 300 }}>O quadrado dá a regra. A diagonal dá a exceção.</p>
+      <div className="grid h-full" style={{ gridTemplateColumns: "1fr 480px 620px", columnGap: 64 }}>
+        <div className="flex flex-col justify-between">
+          <Frase tam={40}>Tudo parte do campo. A logo e a imagem ocupam campos inteiros.</Frase>
+          <Texto>Cada formato tem um número inteiro de campos, e a margem é meio campo, igual nos quatro lados. Num post de 1080 × 1350 px são 8 × 10 campos de 135 px: ficam 7 × 9 por dentro da margem. O u, a medida do texto, é um sexto do campo.</Texto>
+        </div>
+        <Img src={`${G18}campo.jpg`} h={650} />
+        <div className="flex flex-col justify-end">
+          <Img src={`${G18}logo-detalhe.jpg`} h={221} />
+          <Leg t="A logo em 5 × 1 campos">A logo oficial tem 1920 × 386 px, quase 5:1. Ocupa cinco campos de largura e um de altura e encosta nas linhas dos quatro lados. No cabeçalho, ocupa 2½ × ½.</Leg>
+        </div>
       </div>
     </Pagina>
   ),
-  /* 19 · a construção de uma peça: os nove passos, grandes */
+  /* 19 · a construção: os quatro passos */
   "19": () => (
     <Pagina n="19">
-      <div className="grid h-full content-between" style={{ gridTemplateColumns: "repeat(5, 1fr)", columnGap: 24 }}>
-        {PASSOS.map(([t, m], i) => (
-          <div key={t}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/sistema/oficial/construcao/passo-${String(i + 1).padStart(2, "0")}.jpg`} alt={t} style={{ height: 262, display: "block" }} />
-            <p style={{ marginTop: 8, fontSize: 17 }}><span style={{ opacity: 0.45, marginRight: 8 }}>{i + 1}</span>{t}<span style={{ opacity: 0.55 }}>{m ? ` · ${m}` : ""}</span></p>
-          </div>
+      <div className="grid h-full content-end" style={{ gridTemplateColumns: "repeat(4, 1fr)", columnGap: 40 }}>
+        {[["campo", "1  O campo", "Campos inteiros e margem de meio campo."], ["logo", "2  A logo", "Em 5 × 1 campos, encostada nas linhas."], ["imagem", "3  A imagem", "Inteira, em 3:2: em 3 × 2 ou em 6 × 4 campos."], ["texto", "4  O texto", "O título começa numa linha; o serviço termina na margem de baixo; entre os blocos, meio campo ou mais."]].map(([a, t, d]) => (
+          <div key={a}><Img src={`${G18}${a}.jpg`} h={470} /><Leg t={t}>{d}</Leg></div>
         ))}
-        <div className="flex flex-col justify-end">
-          <Texto>Uma peça montada passo a passo: o módulo, a margem e os campos; depois as partes, de baixo para cima, cada uma a uma medida da anterior. A imagem fica com o que sobra e para numa linha do grid.</Texto>
-        </div>
       </div>
     </Pagina>
   ),
-  /* 20 · as regras do grid */
+  /* 20 · o que fica e o que muda: as regras e a mesma peça de quatro jeitos */
   "20": () => (
     <Pagina n="20">
-      <div className="grid h-full" style={{ gridTemplateColumns: "0.8fr 1.6fr", columnGap: 96 }}>
+      <div className="grid h-full" style={{ gridTemplateColumns: "640px 1fr", columnGap: 64 }}>
+        <Regras colunas="130px 170px 1fr" tam={17} linhas={GRID_FIXO} />
         <div className="flex flex-col justify-between">
-          <Frase tam={44}>O lado menor de qualquer peça tem <Sub>54 módulos</Sub>.</Frase>
-          <Texto>Num post de 1080 px, u vale 20 px e o Téra tem 120 px; num cartaz de 1000 mm, u vale 18,5 mm.</Texto>
+          <div className="grid" style={{ gridTemplateColumns: "repeat(4, 1fr)", columnGap: 16 }}>
+            {["a", "b", "c", "d"].map(x => <Img key={x} src={`${G18}peca-${x}.jpg`} h={300} />)}
+          </div>
+          <div>
+            <Frase tam={30}>O que muda é a montagem.</Frase>
+            <Texto estilo={{ marginTop: 14 }}>A mesma peça, de quatro jeitos, no mesmo grid: onde a logo, a imagem e o título entram, quantas imagens, o tamanho do título, o fundo claro ou escuro, uma página ou uma tira de várias.</Texto>
+          </div>
         </div>
-        <Regras colunas="130px 210px 1fr" tam={18} linhas={REGRAS} />
       </div>
     </Pagina>
   ),
-  /* 21 · os formatos: o grid em cada um */
-  "21": () => {
-    const f = (prefixo: string) => PS.find(p => p.c === "formatos" && p.a.startsWith(prefixo))!;
-    const Formato = ({ p, h }: { p: Peca; h: number }) => (
-      <div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${PEC}${p.a}`} alt={p.t} style={{ height: h, display: "block" }} />
-        <p style={{ marginTop: 8, fontSize: 17 }}>{p.t}<span style={{ opacity: 0.55 }}> · {p.s.split(" · ").pop()}</span></p>
-      </div>
-    );
-    return (
-      <Pagina n="21">
-        <div className="flex h-full flex-col justify-between">
-          <div className="flex items-end justify-between">
-            <div className="flex items-end" style={{ gap: 24 }}>{["01-", "02-", "03-", "06-"].map(x => <Formato key={x} p={f(x)} h={380} />)}</div>
-            <div className="flex flex-col" style={{ gap: 18 }}>{["04-", "05-"].map(x => <Formato key={x} p={f(x)} h={170} />)}</div>
+  /* 21 · os formatos: o campo de cada um */
+  "21": () => (
+    <Pagina n="21">
+      <div className="flex h-full justify-between">
+        <div className="flex flex-col justify-between">
+          <div className="flex items-end" style={{ gap: 28 }}>
+            {[["9x16", "9:16 · 1080 × 1920", "9 × 16 campos de 120 px"], ["4x5", "4:5 · 1080 × 1350", "8 × 10 campos de 135 px"], ["1x1", "1:1 · 1080 × 1080", "8 × 8 campos de 135 px"]].map(([a, t, d]) => (
+              <div key={a}><Img src={`${G18}formato-${a}.jpg`} h={a === "1x1" ? 368 : 460} /><Leg t={t}>{d}</Leg></div>
+            ))}
           </div>
-          <Frase tam={34}>Margem de 3u e, por dentro, campos de 6u: a altura do Téra. Só campos inteiros, contados de baixo e da esquerda: no lado menor, sempre 8. O que sobra vira margem.</Frase>
+          <Texto>O campo de cada formato divide a largura e a altura sem sobra.</Texto>
         </div>
-      </Pagina>
-    );
-  },
-  /* 22 · as composições: os quatro arranjos */
-  "22": () => {
-    const NOMES = [["poster", "4-5", "Sobre a imagem", "A imagem cheia, com véu no pé; a logo no alto, o título de 4u e o serviço embaixo."], ["evento", "4-5", "Evento", "A imagem em cima; a logo, o título de 3u, a data e o serviço, montados de baixo para cima."],
-      ["tipografia", "4-5", "Tipografia", "Sem imagem: a logo no alto e o título de 6u embaixo, com uma linha de texto."], ["comunicado", "a-1-2", "Comunicado", "Uma faixa de imagem, o título de 4u e o texto: rótulo em 2 campos, texto em 6."],
-      ["programacao", "4-5", "Programação", "Uma linha a cada campo e meio: o dia em 2 campos, o nome de 2u no resto."], ["assinatura", "4-5", "Assinatura", "Só a logo, com o Téra de 12u, no centro."]];
-    return (
-      <Pagina n="22">
-        {/* as seis com a mesma altura: a coluna acompanha a proporção da peça */}
-        <div className="grid h-full content-center" style={{ gridTemplateColumns: NOMES.map(x => x[1] === "4-5" ? ".8fr" : ".7073fr").join(" "), columnGap: 24 }}>
-          {NOMES.map(([a, f, t, d]) => (
-            <div key={t}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${PEC}composicao-${a}-${f}.jpg`} alt={t} style={{ width: "100%", display: "block", outline: "1px solid rgba(247,247,245,.16)" }} />
-              <Leg t={t}>{d}</Leg>
-            </div>
+        <div className="flex flex-col justify-between" style={{ width: 480 }}>
+          {[["16x9", "16:9 · 1920 × 1080", "16 × 9 campos de 120 px"], ["sala", "A sala · a parede de LED", "32 × 17 módulos de 48 cm: o campo é o módulo"]].map(([a, t, d]) => (
+            <div key={a}><Img src={`${G18}formato-${a}.jpg`} h={a === "sala" ? 255 : 270} /><Leg t={t} estilo={{ marginTop: 10 }}>{d}</Leg></div>
           ))}
         </div>
-      </Pagina>
-    );
-  },
+      </div>
+    </Pagina>
+  ),
+  /* 22 · a marca expandida: o carrossel, a lista e o story */
+  "22": () => (
+    <Pagina n="22">
+      <div className="flex h-full items-end justify-between">
+        {[["carrossel", 1000, "Carrossel · três páginas, um grid só", "O título e a imagem atravessam as páginas; o texto, não. Cada página tem o seu cabeçalho."],
+          ["programacao", 334, "Programação · a lista", "Linhas de meio campo, com as colunas nas linhas do grid."],
+          ["story", 235, "Story · 9:16", "A logo e o texto fora das faixas que a interface cobre."]].map(([a, w, t, d]) => (
+          <div key={a as string} style={{ width: w as number }}><Img src={`${G18}aplicacao-${a}.jpg`} h={417} /><Leg t={t as string}>{d}</Leg></div>
+        ))}
+      </div>
+    </Pagina>
+  ),
   /* 23 · o movimento na sala: as regras e as quatro animações */
   "23": () => (
     <Pagina n="23">
