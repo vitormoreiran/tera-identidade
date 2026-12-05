@@ -250,4 +250,72 @@ window.FIGURAS2 = () => { const out = []; for (const n of Object.keys(C2)) { con
 window.CAMADAS = () => { const velho = COVER; COVER = (c, k, x, y, w, h) => c.clearRect(x, y, w, h); const out = [];
   for (const n of ["tela", "story"]) { const [k] = C2[n](); out.push([`video-${n}-camada`, k.toDataURL("image/png")]); }
   COVER = velho; return JSON.stringify(out); };
-</script></body></html>
+</script></body></html><script>
+/* a apresentação do grid em movimento: a peça montada passo a passo sobre a foto do espaço (m/saguao-pb.jpg, a i-6 do passo 7, sem retoque).
+   Duas composições oficiais: a tela 16:9 e o post 4:5 sobre a imagem. window.QUADRO(i) devolve o quadro i (30 por segundo). */
+const FOTO = marca("/m/saguao-pb.jpg"), FPS = 30;
+const suave = x => { x = lim(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const fase = (t, a, b) => suave((t - a) / (b - a));
+const cobre = (c, x, y, w, h, z = 1) => { const im = FOTO, r = Math.max(w / im.naturalWidth, h / im.naturalHeight) * z, sw = w / r, sh = h / r; c.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, x, y, w, h); };
+const VEUT = (c, y1, W, a) => { const v = c.createLinearGradient(0, 0, 0, y1); v.addColorStop(0, `rgba(10,10,10,${a})`); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, y1); };   // o véu de cima, para a logo e a informação no alto
+const com = (c, a, fn) => { if (a <= .001) return; c.save(); c.globalAlpha *= Math.min(1, a); fn(); c.restore(); };
+function gradeViva(c, g, p, a) { if (p <= 0 || a <= 0) return; const N = g.nx + g.ny + 2, L = Math.max(2.5, g.f / 40); c.save(); c.strokeStyle = VERM2; c.globalAlpha = a; c.lineWidth = L; c.beginPath();
+  let k = 0; for (let i = 0; i <= g.nx; i++, k++) { const q = lim((p - k / N * .55) / .45); if (q > 0) { c.moveTo(g.X(i), g.m); c.lineTo(g.X(i), g.m + q * (g.H - 2 * g.m)); } }
+  for (let j = 0; j <= g.ny; j++, k++) { const q = lim((p - k / N * .55) / .45); if (q > 0) { c.moveTo(g.m, g.Y(j)); c.lineTo(g.m + q * (g.W - 2 * g.m), g.Y(j)); } } c.stroke(); c.restore(); }
+const margemViva = (c, g, a) => com(c, a, () => { c.fillStyle = "rgba(229,53,43,.3)"; c.fillRect(0, 0, g.W, g.m); c.fillRect(0, g.H - g.m, g.W, g.m); c.fillRect(0, g.m, g.m, g.H - 2 * g.m); c.fillRect(g.W - g.m, g.m, g.m, g.H - 2 * g.m); });
+const caixaViva = (c, x, y, w, h, p, a, l) => com(c, a, () => { if (p <= 0) return; c.strokeStyle = AZ; c.lineWidth = l; c.beginPath(); const per = 2 * (w + h); let r = p * per; const seg = [[x, y, x + w, y], [x + w, y, x + w, y + h], [x + w, y + h, x, y + h], [x, y + h, x, y]];
+  for (const [x1, y1, x2, y2] of seg) { const d = Math.hypot(x2 - x1, y2 - y1), q = Math.min(1, r / d); if (q <= 0) break; c.moveTo(x1, y1); c.lineTo(x1 + (x2 - x1) * q, y1 + (y2 - y1) * q); r -= d; } c.stroke(); });
+const linhaAz = (c, g, y, a) => com(c, a, () => { c.strokeStyle = AZ; c.lineWidth = Math.max(3, g.f / 30); c.beginPath(); c.moveTo(0, y); c.lineTo(g.W, y); c.stroke(); });
+const sobe = (c, a, d, fn) => com(c, a, () => { c.translate(0, d * (1 - a)); fn(); });
+
+/* cada parte: a peça, a escala no palco e os passos [início, nome, medida] */
+const PARTES = [
+  { W: 1920, H: 1080, f: 120, dur: 11.5, nome: "Tela 16:9 · 1920 × 1080",
+    passos: [[0, "O campo", "120 px · 16 × 9 campos"], [1.8, "A margem", "½ campo, nos quatro lados"], [3.2, "A imagem", "até a borda"], [5, "O véu", "escurece de baixo para cima"], [6.2, "A logo", "5 × 1 campos, nas linhas"], [8, "A informação", "½ campo, em cima e embaixo"], [9.4, "A peça", "o grid sai, as medidas ficam"]],
+    desenha(c, g, t) { c.fillStyle = PRETO; c.fillRect(0, 0, g.W, g.H);
+      com(c, fase(t, 3.2, 4.6), () => cobre(c, 0, 0, g.W, g.H, 1 + .05 * (1 - fase(t, 3.2, 5.4))));
+      com(c, fase(t, 5, 6), () => { VEU(c, g.Y(3), g.H, g.W, .7); VEUT(c, g.Y(2), g.W, .55); });
+      margemViva(c, g, fase(t, 1.8, 2.4) * (1 - fase(t, 3, 3.6)));
+      gradeViva(c, g, fase(t, .2, 1.8), .85 * (1 - fase(t, 9.4, 10.4)));
+      caixaViva(c, g.X(0), g.Y(6), 5 * g.f, g.f, fase(t, 6.2, 6.9), 1 - fase(t, 7.6, 8.2), 5);
+      com(c, fase(t, 6.8, 7.6), () => LOGO(c, g, 0, 6, 5, "b"));
+      com(c, fase(t, 8, 8.5), () => info(c, g, "Sala Téra", 15, g.Y(0), CAL, "right"));
+      com(c, fase(t, 8.3, 8.8), () => infoB(c, g, "Entrada", 0, g.Y(8), CAL));
+      com(c, fase(t, 8.6, 9.1), () => infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 15, g.Y(8), CAL, "right")); } },
+  { W: 1080, H: 1350, f: 135, dur: 12, nome: "Post 4:5 · 1080 × 1350",
+    passos: [[0, "O campo", "135 px · 8 × 10 campos"], [1.8, "A margem", "½ campo, nos quatro lados"], [3.2, "A imagem", "a peça inteira"], [5, "O véu", "escurece de baixo para cima"], [6.2, "A logo", "5 × 1 campos, no alto"], [8, "O texto", "de baixo para cima, a ½ campo"], [9.9, "A peça", "o grid sai, as medidas ficam"]],
+    desenha(c, g, t) { c.fillStyle = PRETO; c.fillRect(0, 0, g.W, g.H);
+      com(c, fase(t, 3.2, 4.6), () => cobre(c, 0, 0, g.W, g.H, 1 + .05 * (1 - fase(t, 3.2, 5.4))));
+      com(c, fase(t, 5, 6), () => { VEU(c, g.Y(3), g.H, g.W, .92); VEUT(c, g.Y(2.5), g.W, .7); });
+      margemViva(c, g, fase(t, 1.8, 2.4) * (1 - fase(t, 3, 3.6)));
+      gradeViva(c, g, fase(t, .2, 1.8), .85 * (1 - fase(t, 9.9, 10.9)));
+      caixaViva(c, g.X(0), g.Y(0), 5 * g.f, g.f, fase(t, 6.2, 6.9), 1 - fase(t, 7.6, 8.2), 5);
+      com(c, fase(t, 6.8, 7.6), () => LOGO(c, g, 0, 0, 5, "b"));
+      linhaAz(c, g, g.Y(9), fase(t, 8, 8.3) * (1 - fase(t, 9.6, 10)));
+      // as posições são as da peça pronta (C2.sobre): o serviço termina na linha de baixo; texto e título sobem a meio campo
+      const m = document.createElement("canvas").getContext("2d"); m.canvas.width = 1; let s = SERV2(m, g, g.Y(9), CAL, CINZA), p = paragrafo(m, TXT, g.X(0), s - g.f / 2, 5 * g.f, g.u, CAL);
+      sobe(c, fase(t, 8.1, 8.7), g.u * 2, () => SERV2(c, g, g.Y(9), CAL, CINZA));
+      sobe(c, fase(t, 8.6, 9.2), g.u * 2, () => paragrafo(c, TXT, g.X(0), s - g.f / 2, 5 * g.f, g.u, CAL));
+      sobe(c, fase(t, 9.1, 9.7), g.u * 2, () => titulo(c, FRASE, g.X(0), p - g.f / 2, 7 * g.f, 4 * g.u, g.u, CAL)); } },
+];
+const SW = 1920, SH = 1080, palco = document.createElement("canvas"); palco.width = SW; palco.height = SH; const S = palco.getContext("2d");
+const pecas = PARTES.map(P => { const k = document.createElement("canvas"); k.width = P.W; k.height = P.H; return [k, k.getContext("2d"), G(P.W, P.H, P.f)]; });
+const lugar = P => { const h = P.W > P.H ? 852 : 876, w = h * P.W / P.H; return { x: (SW - w) / 2, y: 54, w, h }; };
+const TROCA = .5;   // o escuro entre uma parte e outra
+window.NQUADROS = Math.round(PARTES.reduce((a, P) => a + P.dur, 0) * FPS);
+function quadroEm(T) { let i = 0, t = T; while (i < PARTES.length - 1 && t >= PARTES[i].dur) { t -= PARTES[i].dur; i++; }
+  const P = PARTES[i], [k, c, g] = pecas[i]; P.desenha(c, g, t); const L = lugar(P);
+  S.fillStyle = PRETO; S.fillRect(0, 0, SW, SH); S.drawImage(k, L.x, L.y, L.w, L.h); S.strokeStyle = "rgba(247,247,245,.14)"; S.lineWidth = 1; S.strokeRect(L.x - .5, L.y - .5, L.w + 1, L.h + 1);
+  // a legenda: o passo, a medida e a contagem, embaixo da peça
+  let n = 0; while (n < P.passos.length - 1 && t >= P.passos[n + 1][0]) n++; const [t0, nome, med] = P.passos[n], ap = fase(t, t0, t0 + .45), yb = L.y + L.h + 76;
+  com(S, ap, () => { escreve(S, String(n + 1).padStart(2, "0"), L.x, yb, 15, { cor: VERM2, peso: 500 }); escreve(S, nome, L.x + 46, yb, 21, { fam: GA, cor: CAL }); S.font = `400 ${21 / capDe(GA, 400)}px "${GA}"`; escreve(S, med, L.x + 46 + S.measureText(nome).width + 22, yb, 15, { cor: VERM2 }); });
+  escreve(S, P.nome, L.x + L.w, yb, 15, { cor: CINZA, alinha: "right" });
+  // a troca: escurece no fim de uma parte e clareia no começo da outra
+  const esc = Math.max(i > 0 ? 1 - fase(t, 0, TROCA) : 0, i < PARTES.length - 1 ? fase(t, P.dur - TROCA, P.dur) : 0); if (esc > 0) { S.fillStyle = `rgba(10,10,10,${esc})`; S.fillRect(0, 0, SW, SH); }
+  return palco; }
+window.QUADRO = i => quadroEm(i / FPS).toDataURL("image/jpeg", .93);
+window.QUADROT = T => quadroEm(T).toDataURL("image/jpeg", .93);
+/* a peça sozinha num instante (para o livro) */
+window.PECAT = (i, t) => { const P = PARTES[i], [k, c, g] = pecas[i]; P.desenha(c, g, t); return k.toDataURL("image/jpeg", .9); };
+FOTO.decode().then(() => { window.MOTION_PRONTA = true; });
+</script>

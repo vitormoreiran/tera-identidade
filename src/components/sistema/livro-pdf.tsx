@@ -426,7 +426,15 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
           <Frase tam={40}>Tudo parte do campo. A logo ocupa campos inteiros; a imagem vai até a borda.</Frase>
           <Texto>Cada formato tem um número inteiro de campos, e a margem é meio campo, igual nos quatro lados. Num post de 1080 × 1350 px são 8 × 10 campos de 135 px. O u, a medida do texto, é um sexto do campo. O texto se empilha de baixo para cima, a meio campo de distância.</Texto>
         </div>
-        <Img src={`${G18}construcao.jpg`} h={650} />
+        <div className="flex flex-col justify-end">
+          <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", gap: 10, width: 420 }}>
+            {["1-campo", "2-imagem", "3-logo", "4-peca"].map(q => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={q} src={`${G18}apresentacao-sobre-${q}.jpg`} alt="" style={{ display: "block", width: "100%" }} />
+            ))}
+          </div>
+          <Leg t="A construção, em movimento">O campo, a imagem, a logo e a peça pronta. O vídeo está no site, na p. 18.</Leg>
+        </div>
         <div className="flex flex-col justify-end">
           <Img src={`${G18}logo-detalhe.jpg`} h={200} />
           <Leg t="A logo em 5 × 1 campos">A logo oficial tem 1920 × 386 px, quase 5:1. Ocupa cinco campos de largura e um de altura e encosta nas linhas dos quatro lados. No cabeçalho, ocupa 2½ × ½.</Leg>

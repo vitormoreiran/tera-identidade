@@ -177,7 +177,15 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
           </Revela>
         </div>
       </Tela>
-      <Tela num="02" rotulo="A logo em 5 × 1 campos" pagina="18">
+      <Tela num="02" rotulo="A construção, em movimento" pagina="18">
+        <div className="w-full max-w-[1500px]">
+          <Revela>
+            <video src={`${G}apresentacao.mp4`} poster={`${G}apresentacao.jpg`} muted loop autoPlay playsInline aria-label="A construção de duas peças sobre a imagem do espaço: o campo, a margem, a imagem, o véu, a logo, o texto e a peça pronta" className="block h-auto max-h-[78vh] w-full object-contain" />
+          </Revela>
+          <Revela atraso={150}><p className="mx-auto mt-8 max-w-[760px] text-center font-univers text-[15px] font-light leading-relaxed text-branco/60 md:text-[17px]">Duas peças montadas passo a passo sobre a imagem do espaço: a tela 16:9 e o post 4:5. Primeiro o campo e a margem; depois a imagem até a borda, o véu, a logo em 5 × 1 campos e o texto, de baixo para cima. No fim o grid sai e as medidas ficam.</p></Revela>
+        </div>
+      </Tela>
+      <Tela num="03" rotulo="A logo em 5 × 1 campos" pagina="18">
         <div className="w-full max-w-[1100px]">
           <Revela>
             {/* eslint-disable-next-line @next/next/no-img-element */}
