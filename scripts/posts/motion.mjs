@@ -6,7 +6,7 @@ import { spawn } from "node:child_process"; import { createServer } from "node:h
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from "node:fs"; import { tmpdir } from "node:os"; import { join, extname } from "node:path"; import { fileURLToPath } from "node:url";
 const AQUI = fileURLToPath(new URL(".", import.meta.url)), RAIZ = join(AQUI, "../.."), sleep = ms => new Promise(r => setTimeout(r, ms));
 const SAIDA = join(RAIZ, "../0-briefing-documentacao/passo-a-passo-2026-12-03/posts-em-movimento"); mkdirSync(SAIDA, { recursive: true });
-const args = process.argv.slice(2), TIRAS = args[0] === "tiras", LS = TIRAS ? ["A", "B", "C"] : (args.length ? args : ["A", "B", "C"]), FPS = 30;
+const args = process.argv.slice(2), TIRAS = args[0] === "tiras", LS = TIRAS || /nuvem/.test(args[0] ?? "") ? ["A", "B", "C"] : (args.length ? args : ["A", "B", "C"]), FPS = 30;
 const TIPO = { ".html": "text/html", ".css": "text/css", ".svg": "image/svg+xml", ".ttf": "font/ttf", ".webp": "image/webp", ".jpg": "image/jpeg" };
 const srv = createServer((q, r) => { const c = decodeURIComponent(q.url.split("?")[0]); try { const b = readFileSync(c === "/" ? join(AQUI, "motion.html") : c.startsWith("/m/") ? join(AQUI, c) : join(RAIZ, "public", c)); r.writeHead(200, { "content-type": TIPO[extname(c)] ?? "text/html", "cache-control": "no-store" }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(8797, "127.0.0.1");
 const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--remote-debugging-port=9483", `--user-data-dir=${mkdtempSync(join(tmpdir(), "postsm-"))}`, "about:blank"], { stdio: "ignore" });
@@ -20,7 +20,17 @@ function ffmpeg(a) { return new Promise((ok, ruim) => { const f = spawn("ffmpeg"
 try { await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Page.navigate", { url: "http://127.0.0.1:8797/" });
   for (let i = 0; i < 80 && !(await js("!!window.PRONTA")); i++) await sleep(250);
   const POSTS = JSON.parse(await js("LISTA()")), DUR = await js("DUR");
-  if (TIRAS) { const d = join(SAIDA, "_prova"); mkdirSync(d, { recursive: true });
+  if (args[0] === "nuvem-tiras") { const d = join(SAIDA, "_prova"); mkdirSync(d, { recursive: true });
+    for (const [pi, [id, , np]] of POSTS.entries()) for (let k = 0; k < np; k++) writeFileSync(join(d, `nuvem_${id}_${k + 1}.jpg`), b64(await js(`TIRA_NUVEM(${pi}, ${k})`)));
+    console.log("tiras da nuvem em", d);
+  } else if (args[0] === "nuvem") { const d = join(SAIDA, "nuvem"); mkdirSync(d, { recursive: true });
+    const video = async (nome, n, expr) => { const f = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", nome], { stdio: ["pipe", "inherit", "inherit"] });
+      const feito = new Promise(ok => f.on("close", ok)); for (let q = 0; q < n; q++) { const buf = b64(await js(expr(q / FPS))); if (!f.stdin.write(buf)) await new Promise(r => f.stdin.once("drain", r)); } f.stdin.end(); await feito; console.log(nome); };
+    for (const [pi, [id, , np]] of POSTS.entries()) {
+      await video(join(d, `tera-bradesco_post-${id}_video-4x5.mp4`), Math.round((await js(`DUR_POST(${pi})`)) * FPS), t => `JPG_POST(${pi}, ${t})`);
+      if (args[1] !== "so-video") for (let k = 0; k < np; k++) await video(join(d, `tera-bradesco_post-${id}_${k + 1}.mp4`), DUR * FPS, t => `JPG_PECA(${pi}, ${k}, ${t})`);
+    }
+  } else if (TIRAS) { const d = join(SAIDA, "_prova"); mkdirSync(d, { recursive: true });
     for (const l of LS) POSTS.forEach(([id, , np], pi) => { for (let k = 0; k < np; k++) p; });
     for (const l of LS) for (const [pi, [id, , np]] of POSTS.entries()) for (let k = 0; k < np; k++) writeFileSync(join(d, `${l}_${id}_${k + 1}.jpg`), b64(await js(`TIRA("${l}", ${pi}, ${k})`)));
     console.log("tiras em", d);
