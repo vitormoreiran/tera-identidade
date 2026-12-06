@@ -1,0 +1,66 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Os três primeiros posts</title>
+<!-- Os três primeiros posts do Instagram (direção do cliente, 05/12/2026): POR QUÊ, O QUÊ, PRA ONDE.
+     Carrosséis 4:5 (1080 × 1350) no grid novo: campos de 135 px, margem de meio campo, u = f/6,
+     a logo oficial em 5 × 1 campos. Sem fundo preto: o fundo é sempre imagem, as texturas da
+     Matéria ou as fotos de Carol Cerejo, com véu de preto só sob o texto.
+     Os textos são os aprovados (o conceito, p. 3, e o manifesto, p. 4) e os números que o cliente deu.
+     exportar.mjs abre esta página e grava. -->
+<link rel="stylesheet" href="/fonts/tera-fontes.css"></head><body style="margin:0;background:#222"><script>
+const O = "/brand/oficial/tera-bradesco_logo_", CAL = "#F7F7F5", CIM = "#B8B5AF", GA = "Gantari", WX = "Wix Madefor Text";
+const W = 1080, H = 1350, f = 135, m = f / 2, u = f / 6, X = i => m + i * f, Y = j => m + j * f;
+const med = document.createElement("canvas").getContext("2d"), caps = {};
+const capDe = (fam, peso) => caps[fam + peso] ??= (med.font = `${peso} 1000px "${fam}"`, med.measureText("H").actualBoundingBoxAscent / 1000);
+const fonte = (fam, peso, cap) => `${peso} ${cap / capDe(fam, peso)}px "${fam}"`;
+function linhas(s, larg, fam, peso, cap, ls = 0) { med.font = fonte(fam, peso, cap); med.letterSpacing = ls + "px"; const out = [];
+  for (const par of s.split("\n")) { let l = ""; for (const p of par.split(" ")) { const n = l ? l + " " + p : p; if (med.measureText(n).width > larg && l) { out.push(l); l = p; } else l = n; } out.push(l); } return out; }
+function escreve(c, s, x, base, cap, { fam = WX, peso = 400, cor = CAL, ls = 0, alinha = "left" } = {}) { c.font = fonte(fam, peso, cap); c.letterSpacing = ls + "px"; c.fillStyle = cor; c.textAlign = alinha; c.textBaseline = "alphabetic"; c.fillText(s, x, base); }
+// um bloco de texto com a ÚLTIMA linha em `base` (o grid empilha de baixo para cima); devolve o topo das maiúsculas
+function bloco(c, s, x, base, larg, cap, ent, op = {}) { const L = linhas(s, larg, op.fam ?? WX, op.peso ?? 400, cap, op.ls ?? 0); L.forEach((t, i) => escreve(c, t, x, base - (L.length - 1 - i) * ent, cap, op)); return base - (L.length - 1) * ent - cap; }
+const img = s => { const i = new Image(); i.src = s; return i; };
+const LB = img(O + "horizontal_branco.svg");
+const F = { t1: img("/m/textura-1.jpg"), t2: img("/m/textura-2.jpg"), t3: img("/m/textura-3.jpg"), sala: img("/m/i-1-sala-de-led.jpg"), salapb: img("/m/i-2-sala-de-led-pb.jpg"), saguao: img("/m/i-5-saguao.jpg") };
+// a imagem cobre a peça, sem bordas; `fx` escolhe onde cortar na horizontal (0 esquerda, .5 centro, 1 direita)
+function cobre(c, i, fx = .5, fy = .5) { const k = Math.max(W / i.naturalWidth, H / i.naturalHeight), w = i.naturalWidth * k, h = i.naturalHeight * k; c.drawImage(i, (W - w) * fx, (H - h) * fy, w, h); }
+// o véu: preto do pé para cima, sob o texto; e um leve no alto, sob a logo
+function veuPe(c, de, a = .88) { const v = c.createLinearGradient(0, de, 0, H); v.addColorStop(0, "rgba(10,10,10,0)"); v.addColorStop(.55, `rgba(10,10,10,${a * .8})`); v.addColorStop(1, `rgba(10,10,10,${a})`); c.fillStyle = v; c.fillRect(0, de, W, H - de); }
+function veuTopo(c, ate, a = .55) { const v = c.createLinearGradient(0, 0, 0, ate); v.addColorStop(0, `rgba(10,10,10,${a})`); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, ate); }
+const logo = c => c.drawImage(LB, X(0), Y(0), 5 * f, 5 * f * 386 / 1920);   // 5 × 1 campos, no canto de cima
+// a linha de informação, meio campo no pé: o capítulo à esquerda, o crédito e a página à direita
+function pe(c, cap, n, de, credito) { const b = Y(9), k = .75 * u; escreve(c, cap.toUpperCase(), X(0), b, k, { peso: 500, ls: k * .16 });
+  escreve(c, `${n}/${de}`, X(7), b, k, { peso: 500, ls: k * .16, alinha: "right" }); if (credito) escreve(c, credito, X(7) - 1.5 * f, b, k, { cor: CIM, alinha: "right" }); }
+// o título: se uma palavra não cabe nos 7 campos, o corpo encolhe (nunca passa da margem)
+const largura = (s, cap) => { med.font = fonte(GA, 400, cap); med.letterSpacing = "0px"; return Math.max(...s.split(/[ \n]+/).map(w => med.measureText(w).width)); };
+const TIT = (c, s, base, cap) => { let k = cap; while (largura(s, k) > 7 * f) k *= .97; return bloco(c, s, X(0), base, 7 * f, k, k * 1.25, { fam: GA, peso: 400 }); };
+const TXT = (c, s, base, larg = 6 * f) => bloco(c, s, X(0), base, larg, u, 2 * u, { cor: CAL });
+
+const POSTS = [
+  { id: "1-por-que", cap: "Por quê", peças: [
+    c => { cobre(c, F.t1, .5); veuTopo(c, Y(2)); veuPe(c, Y(3.5)); logo(c); TIT(c, "Um lugar para espetáculos que ainda não existem.", Y(8) + .5 * u, 4 * u); },
+    c => { cobre(c, F.t3, .5); veuTopo(c, Y(2)); veuPe(c, Y(3)); logo(c);
+      const t = TXT(c, "Por isso, sua identidade não define uma estética fechada: estabelece um sistema reconhecível, capaz de se transformar a cada espetáculo.", Y(8) + .5 * u);
+      TIT(c, "Téra nasce para receber artistas, linguagens e obras de diferentes naturezas.", t - 3 * u, 3 * u); },
+  ] },
+  { id: "2-o-que", cap: "O quê", peças: [
+    c => { cobre(c, F.t2, .5); veuTopo(c, Y(2)); veuPe(c, Y(3.5)); logo(c); const t = TXT(c, "O nome já diz o que o lugar é.", Y(8) + .5 * u); TIT(c, "Terra, prodígio, escala.", t - 3 * u, 6 * u); },
+    c => { cobre(c, F.saguao, .62); veuTopo(c, Y(2)); veuPe(c, Y(4)); logo(c); TIT(c, "A terra saiu.\nNo lugar dela, entrou luz.", Y(8) + .5 * u, 4 * u); },
+    c => { cobre(c, F.t3, .5); veuTopo(c, Y(2)); veuPe(c, Y(2.5), .9); logo(c);
+      const t = TXT(c, "A matéria vem da arquitetura: as grades da sala, os painéis de LED, a terra que ficou nos pilares. Ela dá a forma. A luz vem da obra que muda a cada espetáculo, e dá a cor.", Y(8) + .5 * u);
+      TIT(c, "Da matéria à luz.", t - 3 * u, 6 * u); },
+  ] },
+  { id: "3-pra-onde", cap: "Pra onde", peças: [
+    c => { cobre(c, F.sala, .5); veuTopo(c, Y(2)); veuPe(c, Y(4.5)); logo(c); const t = TXT(c, "de LED. Três paredes e o teto são imagem.", Y(8) + .5 * u, 5 * f); TIT(c, "600\u00A0m²", t - 3 * u, 10 * u); },
+    c => { cobre(c, F.salapb, .5); veuTopo(c, Y(2)); veuPe(c, Y(4.5)); logo(c); const t = TXT(c, "pessoas. Espetáculo é o ato de olhar.", Y(8) + .5 * u, 5 * f); TIT(c, "1.000", t - 3 * u, 10 * u); },
+    c => { cobre(c, F.t2, .5); veuTopo(c, Y(2)); veuPe(c, Y(3.5)); logo(c); TIT(c, "Um lugar para espetáculos que ainda não existem.", Y(8) + .5 * u, 4 * u); },
+  ] },
+];
+const CREDITO = { "2-o-que": [null, "Foto: Carol Cerejo", null], "3-pra-onde": ["Foto: Carol Cerejo", "Foto: Carol Cerejo", null] };
+window.PECA = (p, k, grade = false) => { const P = POSTS[p], cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
+  c.fillStyle = "#3A2E24"; c.fillRect(0, 0, W, H); P.peças[k](c); pe(c, P.cap, k + 1, P.peças.length, CREDITO[P.id]?.[k]);
+  if (grade) { c.strokeStyle = "rgba(229,53,43,.6)"; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i <= 7; i++) { c.moveTo(X(i), m); c.lineTo(X(i), H - m); } for (let j = 0; j <= 9; j++) { c.moveTo(m, Y(j)); c.lineTo(W - m, Y(j)); } c.stroke(); }
+  return cv; };
+window.TODAS = (grade = false) => JSON.stringify(POSTS.flatMap((P, p) => P.peças.map((_, k) => [`tera-bradesco_post-${P.id}_${k + 1}`, window.PECA(p, k, grade).toDataURL("image/png")])));
+// a folha de prova: os três carrosséis, um por linha
+window.FOLHA = (grade = false) => { const s = .3, g = 24, cw = W * s, ch = H * s, k = document.createElement("canvas"); k.width = g + 3 * (cw + g); k.height = g + 3 * (ch + g); const c = k.getContext("2d"); c.fillStyle = "#1A1A1A"; c.fillRect(0, 0, k.width, k.height);
+  POSTS.forEach((P, p) => P.peças.forEach((_, i) => c.drawImage(window.PECA(p, i, grade), g + i * (cw + g), g + p * (ch + g), cw, ch))); return k.toDataURL("image/jpeg", .9); };
+Promise.all([LB, ...Object.values(F)].map(i => i.decode()).concat(["400 40px Gantari", "500 40px Gantari", `400 40px "${WX}"`, `500 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => window.PRONTA = true);
+</script></body></html>

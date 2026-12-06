@@ -375,6 +375,15 @@ export const REGRAS_TEXTURA: [string, string, string][] = [
   ["Novas bases", "Guardar cena", "toda textura guardada na Matéria entra no gerador"],
 ];
 
+/* os três primeiros posts (direção do cliente, 05/12): carrosséis 4:5 no grid novo, sem fundo preto;
+   saem de scripts/posts/exportar.mjs */
+export const POSTS: [string, string, string, number][] = [
+  ["1-por-que", "Por quê", "O propósito: o manifesto.", 2],
+  ["2-o-que", "O quê", "A origem: o nome, a matéria e a luz.", 3],
+  ["3-pra-onde", "Pra onde", "A sala: as telas e os números.", 3],
+];
+export const postSrc = (id: string, k: number) => `/sistema/pdf/posts/tera-bradesco_post-${id}_${k}.png`;
+
 export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
   /* 24 · os grafismos e as regras */
   "24": () => (
@@ -550,7 +559,23 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
         </Revela>
       </div>
     </Tela>
-    <Tela num="02" rotulo="Post 4:5 · estático e animado" pagina="29">
+    <Tela num="02" rotulo="Os três primeiros posts · 4:5" pagina="29">
+      <div className="w-full max-w-[1300px] space-y-14">
+        {POSTS.map(([id, nome, sobre, n]) => (
+          <Revela key={id}>
+            <p className="font-univers text-[17px] font-light">{nome}<span className="ml-4 text-branco/50">{sobre}</span></p>
+            <div className="mt-4 grid grid-cols-3 gap-3">
+              {Array.from({ length: n }, (_, k) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={k} src={postSrc(id, k + 1)} alt={`${nome}, ${k + 1} de ${n}`} loading="lazy" className="block aspect-[4/5] h-auto w-full" />
+              ))}
+            </div>
+          </Revela>
+        ))}
+        <Texto>O fundo é sempre imagem: as texturas da Matéria ou as fotos da sala, com o véu só sob o texto. A logo em 5 × 1 campos no alto; o título empilhado de baixo para cima; no pé, o capítulo, o crédito e a página.</Texto>
+      </div>
+    </Tela>
+    <Tela num="03" rotulo="Post 4:5 · estático e animado" pagina="29">
       <div className="flex w-full max-w-[1100px] flex-wrap items-start justify-center gap-10 md:gap-16">
         <Revela>
           {/* eslint-disable-next-line @next/next/no-img-element */}

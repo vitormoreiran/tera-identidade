@@ -18,7 +18,7 @@
 
 import { Folha, Cabeca, MX, BRANCO, PRETO, rotuloEstilo } from "./folhas";
 import { ERROS } from "./telas-logo";
-import { GERADOR, REGRAS_TEXTURA, TEXTURAS } from "./telas-aplicacao";
+import { GERADOR, POSTS, REGRAS_TEXTURA, TEXTURAS, postSrc } from "./telas-aplicacao";
 import { GRID_FIXO } from "./telas-grid";
 import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
@@ -594,14 +594,22 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   /* 29 · redes: 9:16 e 4:5 */
   "29": () => (
     <Pagina n="29">
-      <div className="grid h-full" style={{ gridTemplateColumns: "1.5fr 1fr", columnGap: 48 }}>
+      <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1.25fr", columnGap: 48 }}>
         <div className="flex flex-col justify-end">
-          <Img src={`${PDF}092f.jpg`} h={520} />
+          <Img src={`${PDF}092f.jpg`} h={470} />
           <Leg t="9:16">O movimento da logo abre ou fecha a sequência; no story de evento, a informação fica entre as faixas que a interface cobre (14% em cima, 35% embaixo).</Leg>
         </div>
-        <div className="flex flex-col justify-end">
-          <Img src={`${PDF}093f.jpg`} h={520} />
-          <Leg t="4:5">A peça do grid no carrossel; animado, o movimento da logo em 1080 × 1350.</Leg>
+        <div className="flex flex-col justify-end" style={{ gap: 14 }}>
+          {POSTS.map(([id, nome, , n]) => (
+            <div key={id} className="flex items-end" style={{ gap: 10 }}>
+              {Array.from({ length: n }, (_, k) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img key={k} src={postSrc(id, k + 1)} alt={`${nome}, ${k + 1} de ${n}`} style={{ height: 165, aspectRatio: "4 / 5", display: "block" }} />
+              ))}
+              <p style={{ fontSize: 17, marginLeft: 8, opacity: .75 }}>{nome}</p>
+            </div>
+          ))}
+          <Leg t="4:5 · os três primeiros posts" estilo={{ marginTop: 4 }}>Carrosséis no grid; o fundo é sempre imagem, nunca o preto.</Leg>
         </div>
       </div>
     </Pagina>
