@@ -354,7 +354,7 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "21": "O elemento sozinho no claro: tipografia e comunicado; e a tela 16:9.",
   "22": "A marca expandida: o carrossel em um grid só e o story.",
   "23": "O movimento na sala: as regras (o conteúdo anda nos quadrados, a sala dobra, a câmera muda a vista, a logo assina inteira e pode andar pelas paredes) e as quatro animações: Planta, Friso, Letreiro e Maquete. No pacote, em 16:9, 9:16, 4:5 e 1:1.",
-  "24": "Os grafismos da matriz: a grade, a diagonal de 45° e a sala em perspectiva; as regras (o fio, os campos, o recorte na área de proteção) e as composições com a logo oficial, nos formatos. Proposta para validar.",
+  "24": "Os grafismos: as texturas feitas na Matéria e o gerador que faz outras perto de uma base, sem repetir (06/12). No site seguem também os grafismos da matriz (a grade, a diagonal de 45° e a sala), como registro.",
   "25": "A direção de imagem: a matéria em relevo, a sala, a luz. As peças “Da matéria à luz” mostram o tratamento de imagem apresentado na Entrega 2.",
   "26": "O key visual: a sala em perspectiva e a Tela 1 acesa no fundo, com a logo no ponto de fuga; em imagem e animado. Proposta para validar.",
   "27": "O painel 32K de frente, em escala (15,36 × 8,16 m), com o movimento da logo. E o formato de entrega: 32:17, com o mestre em 7680 × 4080 (240 px por quadrado de 48 cm); a especificação do cliente só confirma a resolução nativa.",

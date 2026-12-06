@@ -18,7 +18,7 @@
 
 import { Folha, Cabeca, MX, BRANCO, PRETO, rotuloEstilo } from "./folhas";
 import { ERROS } from "./telas-logo";
-import { REGRAS_GRAFISMO } from "./telas-aplicacao";
+import { GERADOR, REGRAS_TEXTURA, TEXTURAS } from "./telas-aplicacao";
 import { GRID_FIXO } from "./telas-grid";
 import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
@@ -511,19 +511,21 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 24 · os grafismos e as regras */
+  /* 24 · os grafismos: as texturas da Matéria e o gerador (06/12) */
   "24": () => (
     <Pagina n="24">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32, gridTemplateRows: "auto 1fr" }}>
-        {[["grade", "A grade"], ["diagonal-45", "A diagonal"], ["sala", "A sala"]].map(([g, t]) => (
-          <div key={g}>
+        {TEXTURAS.map((src, k) => (
+          <div key={src}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${GRAF}${g}_branco.svg`} alt={t} style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "contain", background: "#111110", display: "block" }} />
-            <Leg t={t} />
+            <img src={src} alt="Textura feita na Matéria" style={{ width: "100%", aspectRatio: "2 / 1", objectFit: "cover", display: "block" }} />
+            {k === 0 && <Leg t="As texturas">A matéria da sala em relevo, desfeita em pontos e luz.</Leg>}
+            {k === 1 && <Leg t="O gerador">Faz outra a cada vez, perto de uma base, sem repetir.</Leg>}
+            {k === 2 && <Leg t="Onde">{GERADOR.replace("https://", "").replace("/webapp", " /webapp")}</Leg>}
           </div>
         ))}
         <div style={{ gridColumn: "1 / 4", alignSelf: "end" }}>
-          <Regras colunas="180px 190px 1fr" tam={17} linhas={REGRAS_GRAFISMO} />
+          <Regras colunas="180px 250px 1fr" tam={17} linhas={REGRAS_TEXTURA} />
         </div>
       </div>
     </Pagina>

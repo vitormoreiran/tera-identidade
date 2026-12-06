@@ -13,6 +13,7 @@ import { COTA, CotaH, CotaV } from "./telas-logo";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import { CONDICOES, ESTADO_REGRA } from "@/lib/sistema/condicoes";
 import COMPOSICOES from "@/lib/sistema/composicoes.json";
+import { LAB } from "@/lib/sistema/itens";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const PECAS = "/sistema/oficial/pecas/";
@@ -362,11 +363,48 @@ export const REGRAS_GRAFISMO: [string, string, string][] = [
   ["A cor", "a da logo", "preto sobre claro, branco sobre escuro; a cor, quando houver, é a luz da imagem, nunca o fio"],
 ];
 
+/* as texturas (06/12): o grafismo que a marca usa vem da Matéria. São as do
+   usuário, feitas lá em 04/12; o gerador faz outras perto delas, sem repetir */
+export const TEXTURAS = ["/sistema/pdf/texturas/textura-1.jpg", "/sistema/pdf/texturas/textura-2.jpg", "/sistema/pdf/texturas/textura-3.jpg"];
+export const GERADOR = `${LAB}/webapp/?gerador`;
+export const REGRAS_TEXTURA: [string, string, string][] = [
+  ["A base", "uma cena da Matéria", "a imagem, a câmera, os pontos e o movimento, guardados juntos com Guardar cena"],
+  ["A variação", "poucos ajustes", "o gerador sorteia câmera, pontos e brilho perto da base; cada número dá sempre a mesma textura"],
+  ["Os formatos", "4:5 · 9:16 · 1:1 · 16:9", "em PNG, na resolução de saída"],
+  ["A cor", "a terrosa", "a matéria domina; verde, rosa e azul só como acontecimento, dentro da imagem"],
+  ["Novas bases", "Guardar cena", "toda textura guardada na Matéria entra no gerador"],
+];
+
 export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
   /* 24 · os grafismos e as regras */
   "24": () => (
     <>
-      <Tela num="01" rotulo="Os grafismos" pagina="24">
+      <Tela num="01" rotulo="As texturas" pagina="24">
+        <div className="w-full max-w-[1300px]">
+          <div className="grid gap-4 md:grid-cols-3">
+            {TEXTURAS.map((src, k) => (
+              <Revela key={src} atraso={k * 150}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt="Textura feita na Matéria" loading="lazy" className="block aspect-[3/2] h-auto w-full object-cover" />
+              </Revela>
+            ))}
+          </div>
+          <Texto className="mt-10">O grafismo da marca é a matéria da sala em textura: a imagem em relevo, desfeita em pontos e luz, feita na Matéria. Para não repetir a mesma, o gerador faz outra a cada vez, perto de uma base.</Texto>
+          <p className="mt-6 text-center"><a href={GERADOR} target="_blank" rel="noreferrer" className={`${apoio} inline-block border border-white/30 px-5 py-3 text-branco/80 hover:border-white hover:text-branco`}>Abrir o gerador de texturas</a></p>
+          <div className="mx-auto mt-10 max-w-[1180px] border-b border-white/10">
+            {REGRAS_TEXTURA.map(([o, m, r], k) => (
+              <Revela key={o} atraso={k * 50}>
+                <div className="grid grid-cols-[120px_1fr] gap-x-6 gap-y-1 border-t border-white/10 py-3.5 md:grid-cols-[150px_220px_1fr]">
+                  <span className="font-univers text-[16px] font-light md:text-[18px]">{o}</span>
+                  <span className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:pt-1.5">{m}</span>
+                  <span className="col-span-2 font-univers text-[14px] font-light leading-snug text-branco/60 md:col-span-1 md:text-[15px]">{r}</span>
+                </div>
+              </Revela>
+            ))}
+          </div>
+        </div>
+      </Tela>
+      <Tela num="02" rotulo="Os grafismos da matriz" pagina="24">
         <div className="grid w-full max-w-[1300px] items-end gap-8 md:grid-cols-[1.78fr_1fr_1.78fr]">
           {[["grade", "A grade", "a parede de 32 × 17 quadrados, 1920 × 1020"], ["diagonal-45", "A diagonal", "o 45° na matriz 1:1, 8 × 8"], ["sala", "A sala", "a perspectiva de um ponto, a parede no fundo"]].map(([f, n, s], k) => (
             <Revela key={f} atraso={k * 150}>
@@ -378,7 +416,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
           ))}
         </div>
       </Tela>
-      <Tela num="02" rotulo="Os grafismos · as regras" pagina="24">
+      <Tela num="03" rotulo="Os grafismos da matriz · as regras" pagina="24">
         <div className="w-full max-w-[1180px]">
           <div className="border-b border-white/10">
             {REGRAS_GRAFISMO.map(([o, m, r], k) => (
