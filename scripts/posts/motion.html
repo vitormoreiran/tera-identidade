@@ -1,0 +1,117 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Os três primeiros posts, em movimento</title>
+<!-- Motion first: os três primeiros posts (POR QUÊ, O QUÊ, PRA ONDE) animados, em três linguagens.
+     A · Campo   o conteúdo anda nos quadrados: a imagem entra em colunas de campo, o texto sobe linha a linha
+                 dentro da sua faixa do grid; a câmera desce devagar pela textura.
+     B · Luz     a luz revela: uma faixa de luz sobe pela peça e acende a textura, o texto e a logo por onde passa
+                 (na sala, o preto e branco vira cor quando a luz chega).
+     C · Câmera  a câmera muda a vista: avança devagar na textura; as palavras entram uma a uma, no ritmo da leitura.
+   Nas três os números contam até o valor. As imagens são as do usuário (texturas da Matéria, fotos de Carol
+   Cerejo), sem retoque: o movimento é de câmera, de máscara e de luz por cima. A logo oficial não se deforma.
+   motion.mjs abre esta página e grava os quadros. -->
+<link rel="stylesheet" href="/fonts/tera-fontes.css"></head><body style="margin:0;background:#222"><script>
+const O = "/brand/oficial/tera-bradesco_logo_", CAL = "#F7F7F5", CIM = "#B8B5AF", OCRE = [199, 149, 93], GA = "Gantari", WX = "Wix Madefor Text";
+const W = 1080, H = 1350, f = 135, m = f / 2, u = f / 6, X = i => m + i * f, Y = j => m + j * f, DUR = 6;
+const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mis = (a, b, t) => a + (b - a) * t;
+const sai = t => 1 - Math.pow(1 - lim(t), 3), suave = t => { t = lim(t); return t * t * (3 - 2 * t); }, ioe = t => { t = lim(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const med = document.createElement("canvas").getContext("2d"), caps = {};
+const capDe = (fam, peso) => caps[fam + peso] ??= (med.font = `${peso} 1000px "${fam}"`, med.measureText("H").actualBoundingBoxAscent / 1000);
+const fonte = (fam, peso, cap) => `${peso} ${cap / capDe(fam, peso)}px "${fam}"`;
+function linhas(s, larg, fam, peso, cap) { med.font = fonte(fam, peso, cap); med.letterSpacing = "0px"; const out = [];
+  for (const par of s.split("\n")) { let l = ""; for (const p of par.split(" ")) { const n = l ? l + " " + p : p; if (med.measureText(n).width > larg && l) { out.push(l); l = p; } else l = n; } out.push(l); } return out; }
+const largura = (s, cap) => { med.font = fonte(GA, 400, cap); return Math.max(...s.split(/[ \n]+/).map(w => med.measureText(w).width)); };
+function escreve(c, s, x, base, cap, { fam = WX, peso = 400, cor = CAL, ls = 0, alinha = "left" } = {}) { c.font = fonte(fam, peso, cap); c.letterSpacing = ls + "px"; c.fillStyle = cor; c.textAlign = alinha; c.textBaseline = "alphabetic"; c.fillText(s, x, base); }
+const img = s => { const i = new Image(); i.src = s; return i; };
+const LB = img(O + "horizontal_branco.svg");
+const F = { t1: img("/m/textura-1.jpg"), t2: img("/m/textura-2.jpg"), t3: img("/m/textura-3.jpg"), sala: img("/m/i-1-sala-de-led.jpg"), salapb: img("/m/i-2-sala-de-led-pb.jpg"), saguao: img("/m/i-5-saguao.jpg") };
+// a imagem cobre a peça; z > 1 aproxima; (fx, fy) é o ponto do enquadramento
+function cobre(c, i, fx = .5, fy = .5, z = 1) { const k = Math.max(W / i.naturalWidth, H / i.naturalHeight) * z, w = i.naturalWidth * k, h = i.naturalHeight * k; c.drawImage(i, (W - w) * fx, (H - h) * fy, w, h); }
+function veuPe(c, de, a = .88) { const v = c.createLinearGradient(0, de, 0, H); v.addColorStop(0, "rgba(10,10,10,0)"); v.addColorStop(.55, `rgba(10,10,10,${a * .8})`); v.addColorStop(1, `rgba(10,10,10,${a})`); c.fillStyle = v; c.fillRect(0, de, W, H - de); }
+function veuTopo(c, ate, a = .55) { const v = c.createLinearGradient(0, 0, 0, ate); v.addColorStop(0, `rgba(10,10,10,${a})`); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, ate); }
+const logo = c => c.drawImage(LB, X(0), Y(0), 5 * f, 5 * f * 386 / 1920);
+
+/* as peças: o fundo, o véu, o título (corpo em u), o texto pequeno e, quando há, o número que conta */
+const POSTS = [
+  { id: "1-por-que", cap: "Por quê", pecas: [
+    { bg: "t1", veu: 3.5, tit: "Um lugar para espetáculos que ainda não existem.", k: 4 },
+    { bg: "t3", veu: 3, tit: "Téra nasce para receber artistas, linguagens e obras de diferentes naturezas.", k: 3, txt: "Por isso, sua identidade não define uma estética fechada: estabelece um sistema reconhecível, capaz de se transformar a cada espetáculo." },
+  ] },
+  { id: "2-o-que", cap: "O quê", pecas: [
+    { bg: "t2", veu: 3.5, tit: "Terra, prodígio, escala.", k: 6, txt: "O nome já diz o que o lugar é." },
+    { bg: "saguao", fx: .62, veu: 4, tit: "A terra saiu.\nNo lugar dela, entrou luz.", k: 4, credito: "Foto: Carol Cerejo" },
+    { bg: "t3", veu: 2.5, a: .9, tit: "Da matéria à luz.", k: 6, txt: "A matéria vem da arquitetura: as grades da sala, os painéis de LED, a terra que ficou nos pilares. Ela dá a forma. A luz vem da obra que muda a cada espetáculo, e dá a cor." },
+  ] },
+  { id: "3-pra-onde", cap: "Pra onde", pecas: [
+    { bg: "sala", antes: "salapb", veu: 4.5, num: 600, suf: " m²", k: 10, txt: "de LED. Três paredes e o teto são imagem.", larg: 5, credito: "Foto: Carol Cerejo" },
+    { bg: "salapb", veu: 4.5, num: 1000, suf: "", k: 10, txt: "pessoas. Espetáculo é o ato de olhar.", larg: 5, credito: "Foto: Carol Cerejo" },
+    { bg: "t2", veu: 3.5, tit: "Um lugar para espetáculos que ainda não existem.", k: 4 },
+  ] },
+];
+const fmt = n => Math.round(n).toLocaleString("pt-BR");
+// a diagramação da peça (igual à estática): devolve as linhas com a base de cada uma
+function diagrama(p) {
+  const out = { tit: [], txt: [] }; let base = Y(8) + .5 * u;
+  if (p.txt) { const L = linhas(p.txt, (p.larg ?? 6) * f, WX, 400, u); L.forEach((s, i) => out.txt.push({ s, x: X(0), base: base - (L.length - 1 - i) * 2 * u, cap: u })); base = base - (L.length - 1) * 2 * u - u - 3 * u; }
+  const final = p.num ? fmt(p.num) + p.suf : p.tit; let k = p.k * u; while (largura(final, k) > 7 * f) k *= .97;
+  const L = p.num ? [final] : linhas(final, 7 * f, GA, 400, k), ent = k * 1.25;
+  L.forEach((s, i) => out.tit.push({ s, x: X(0), base: base - (L.length - 1 - i) * ent, cap: k }));
+  out.k = k; return out;
+}
+
+/* ------------------------------------------------------------ as três linguagens */
+// o texto do título, palavra por palavra (C) ou inteiro; `numero` troca o valor pelo que está contando
+function tituloLinha(c, L, op = {}) { escreve(c, L.s, L.x, L.base, L.cap, { fam: GA, peso: 400, cor: op.cor ?? CAL }); }
+const contagem = (p, t, de = .4, ate = 2.6) => p.num ? fmt(p.num * sai((t - de) / (ate - de))) + p.suf : null;
+
+const LING = {
+  A: { nome: "Campo", sobre: "o conteúdo anda nos quadrados",
+    fundo(c, p, t) { const i = F[p.bg]; cobre(c, i, p.fx ?? .5, mis(.15, .85, t / DUR), 1.1);
+      // a imagem entra em colunas de um campo (8 × 135 px), da esquerda para a direita
+      for (let k = 0; k < 8; k++) { const a = 1 - sai((t - .05 - k * .07) / .6); if (a > 0) { c.fillStyle = `rgba(10,10,10,${.92 * a})`; c.fillRect(k * f, 0, f, H); } } },
+    logo(c, t) { c.globalAlpha = sai((t - .5) / .6); logo(c); c.globalAlpha = 1; },
+    texto(c, p, D, t) { const ls = [...D.tit, ...D.txt]; ls.forEach((L, i) => { const e = sai((t - .7 - i * .11) / .85), dy = (1 - e) * L.cap * 1.6;
+        c.save(); c.beginPath(); c.rect(0, L.base - L.cap * 1.45, W, L.cap * 1.85); c.clip(); c.translate(0, dy);
+        if (D.tit.includes(L)) { const s = contagem(p, t, .7, 2.6); tituloLinha(c, s ? { ...L, s } : L); } else escreve(c, L.s, L.x, L.base, L.cap); c.restore(); });
+      return 1.4 + ls.length * .11; } },
+  B: { nome: "Luz", sobre: "a luz revela",
+    faixa: t => mis(H + 200, -420, ioe((t - .05) / 3.0)),
+    fundo(c, p, t) { const y = this.faixa(t), i = F[p.bg]; cobre(c, F[p.antes ?? p.bg], p.fx ?? .5, .5, 1.04);
+      if (p.antes) { c.save(); c.beginPath(); c.rect(0, y, W, H - y); c.clip(); cobre(c, i, p.fx ?? .5, .5, 1.04); c.restore(); }
+      // onde a luz ainda não passou, a matéria fica no escuro
+      const v = c.createLinearGradient(0, y - 40, 0, y + 220); v.addColorStop(0, "rgba(10,10,10,.55)"); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, Math.min(H, y + 220));
+      // a faixa de luz: ocre, somada à imagem
+      c.save(); c.globalCompositeOperation = "screen"; const g = c.createLinearGradient(0, y - 160, 0, y + 160); g.addColorStop(0, "rgba(199,149,93,0)"); g.addColorStop(.5, "rgba(214,170,118,.42)"); g.addColorStop(1, "rgba(199,149,93,0)"); c.fillStyle = g; c.fillRect(0, y - 160, W, 320); c.restore(); },
+    acesa(y, base) { return suave((base + 60 - y) / 220); },
+    logo(c, t) { c.globalAlpha = this.acesa(this.faixa(t), Y(1)); logo(c); c.globalAlpha = 1; },
+    texto(c, p, D, t) { const y = this.faixa(t); [...D.tit, ...D.txt].forEach(L => { const a = this.acesa(y, L.base); if (a <= 0) return; const perto = lim(1 - Math.abs(L.base - y) / 200);
+        const cor = `rgb(${[247, 247, 245].map((v, k) => Math.round(mis(v, [232, 196, 150][k], perto))).join(",")})`;
+        c.globalAlpha = a; if (D.tit.includes(L)) { const s = contagem(p, t, .3, 2.8); tituloLinha(c, s ? { ...L, s } : L, { cor }); } else escreve(c, L.s, L.x, L.base, L.cap, { cor }); c.globalAlpha = 1; });
+      return 3.2; } },
+  C: { nome: "Câmera", sobre: "a câmera muda a vista",
+    fundo(c, p, t) { const e = ioe(t / DUR); cobre(c, F[p.bg], mis(p.fx ?? .5, (p.fx ?? .5) + .08, e), mis(.45, .6, e), mis(1.0, 1.16, e)); },
+    logo(c, t) { c.globalAlpha = sai((t - .2) / .8); logo(c); c.globalAlpha = 1; },
+    texto(c, p, D, t) { let k = 0; const t0 = .6;
+      for (const L of D.tit) { if (p.num) { const e = sai((t - t0) / .5), s = contagem(p, t, t0, 2.8); c.globalAlpha = e; tituloLinha(c, { ...L, s, base: L.base + (1 - e) * L.cap * .3 }); c.globalAlpha = 1; k += 3; continue; }
+        // palavra por palavra, cada uma no seu lugar final (a linha já está composta)
+        c.font = fonte(GA, 400, L.cap); let x = L.x; for (const w of L.s.split(" ")) { const e = sai((t - t0 - k * .13) / .5);
+          if (e > 0) { c.globalAlpha = e; escreve(c, w, x, L.base + (1 - e) * L.cap * .35, L.cap, { fam: GA, peso: 400 }); c.globalAlpha = 1; }
+          c.font = fonte(GA, 400, L.cap); x += c.measureText(w + " ").width; k++; } }
+      const ini = t0 + k * .13 + .2; D.txt.forEach((L, i) => { const e = sai((t - ini - i * .08) / .6); c.globalAlpha = e; escreve(c, L.s, L.x, L.base + (1 - e) * 8, L.cap); c.globalAlpha = 1; });
+      return ini + .6; } },
+};
+
+function pe(c, P, n, de, credito, a) { if (a <= 0) return; c.globalAlpha = a; const b = Y(9), k = .75 * u; escreve(c, P.cap.toUpperCase(), X(0), b, k, { peso: 500, ls: k * .16 });
+  escreve(c, `${n}/${de}`, X(7), b, k, { peso: 500, ls: k * .16, alinha: "right" }); if (credito) escreve(c, credito, X(7) - 1.5 * f, b, k, { cor: CIM, alinha: "right" }); c.globalAlpha = 1; }
+
+const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const ctx = cv.getContext("2d");
+window.QUADRO = (l, p, k, t) => { const L = LING[l], P = POSTS[p], peca = P.pecas[k], D = diagrama(peca), c = ctx;
+  c.fillStyle = "#3A2E24"; c.fillRect(0, 0, W, H); L.fundo(c, peca, t); veuTopo(c, Y(2)); veuPe(c, Y(peca.veu), peca.a ?? .88); L.logo(c, t);
+  const fim = L.texto(c, peca, D, t); pe(c, P, k + 1, P.pecas.length, peca.credito, l === "B" ? L.acesa(L.faixa(t), Y(9)) : sai((t - fim) / .6)); return cv; };
+window.JPG = (l, p, k, t) => QUADRO(l, p, k, t).toDataURL("image/jpeg", .93);
+window.LISTA = () => JSON.stringify(POSTS.map(P => [P.id, P.cap, P.pecas.length]));
+window.LINGS = () => JSON.stringify(Object.entries(LING).map(([k, v]) => [k, v.nome, v.sobre]));
+window.DUR = DUR;
+/* a folha de prova: uma peça em 6 instantes, para conferir o movimento */
+window.TIRA = (l, p, k) => { const s = .25, ts = [.3, .9, 1.5, 2.2, 3.2, 5.5], g = 12, k2 = document.createElement("canvas"); k2.width = ts.length * (W * s + g) + g; k2.height = H * s + 2 * g; const c = k2.getContext("2d"); c.fillStyle = "#1A1A1A"; c.fillRect(0, 0, k2.width, k2.height);
+  ts.forEach((t, i) => c.drawImage(QUADRO(l, p, k, t), g + i * (W * s + g), g, W * s, H * s)); return k2.toDataURL("image/jpeg", .9); };
+Promise.all([LB, ...Object.values(F)].map(i => i.decode()).concat(["400 40px Gantari", "500 40px Gantari", `400 40px "${WX}"`, `500 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => window.PRONTA = true);
+</script></body></html>
