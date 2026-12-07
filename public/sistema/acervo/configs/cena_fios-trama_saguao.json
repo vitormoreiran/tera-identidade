@@ -1,0 +1,1031 @@
+{
+ "id": "fios-trama_saguao",
+ "base": "textura-fios-trama",
+ "n": 1,
+ "sala": "saguao",
+ "dur": 10,
+ "sobre": "A base textura-fios-trama (variação 1), guardada na Matéria sobre a Sala de LED, aplicada à foto saguao de Carol Cerejo: só a foto muda. Para reabrir: abra o endereço, escolha a foto saguao em Sala e aplique a variação de novo.",
+ "abrir": "https://tera-ferramentas-ns-projects-0fd36b52.vercel.app/webapp/?gerador&base=textura-fios-trama&n=1",
+ "materia": {
+  "16x9": {
+   "v": 2,
+   "P": {
+    "relevo": 2.4,
+    "curva": 0.3,
+    "fundoZ": 0.34500000000000003,
+    "pivo": 0.3,
+    "camDesloc": 0.26,
+    "camSuav": 0,
+    "camForca": 1,
+    "camEsc": 0.3,
+    "camPanX": -0.18593419347889723,
+    "camPanY": 0.0845706103136763,
+    "camCiclos": 1.25,
+    "irid": 0,
+    "limiar": 1,
+    "corte": 0.1,
+    "matiz": 0,
+    "franjas": 0,
+    "planoFr": 0,
+    "angulo": 0,
+    "normalRaio": 6,
+    "banda": 0.20500000000000002,
+    "largura": 0.5,
+    "suavidade": 0.6,
+    "inclX": 0,
+    "inclY": 0,
+    "temp": 0.75,
+    "revelacao": 0,
+    "joelho": 1,
+    "nitidez": 0,
+    "saturacao": 1,
+    "contraste": 1,
+    "grao": 0,
+    "graoEscala": 600,
+    "amp": 0.025,
+    "zoom": 1.7466907737882436,
+    "fov": 72,
+    "avanco": 8.211082175192274,
+    "giro": -0.10152292599901556,
+    "panX": 0.9280255801432127,
+    "panY": -5.10406422590518,
+    "alvoZ": 0.28801307392271785,
+    "fatias": 10,
+    "splatTam": 1.209542059113942,
+    "splatCorte": 0.48,
+    "splatSuav": 1.8,
+    "splatOpac": 0.67292,
+    "splatDesf": 1,
+    "splatDisp": 0.2336585113429299,
+    "splatVib": 0.28313571942131965,
+    "splatVibCiclos": 3,
+    "splatRaro": 0.47339980920776725,
+    "splatTamProf": 0,
+    "splatExp": 1.2666401107236742,
+    "splatFrente": 0.035,
+    "splatFundo": 0,
+    "splatBrilho": 1.480424,
+    "splatTinta": 0,
+    "splatMatiz": 0,
+    "octree": 9,
+    "podar": 0.06,
+    "suavizacao": 2,
+    "luz_piso": 0.24,
+    "luz_ganho": 1.55
+   },
+   "MOD": {
+    "relevo": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "curva": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "fundoZ": {
+     "on": false,
+     "forma": "seno",
+     "quant": 1,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "pivo": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camDesloc": {
+     "on": true,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camSuav": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camForca": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camEsc": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camPanX": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camPanY": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camCiclos": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "irid": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "limiar": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "corte": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "matiz": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "franjas": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "planoFr": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "angulo": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "normalRaio": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "banda": {
+     "on": true,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "largura": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "suavidade": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "inclX": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "inclY": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "temp": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "revelacao": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "joelho": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "nitidez": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "saturacao": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "contraste": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "grao": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "graoEscala": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "amp": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "zoom": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "fov": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "avanco": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "giro": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "panX": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "panY": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "alvoZ": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "fatias": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatTam": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatCorte": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatSuav": {
+     "on": true,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatOpac": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatDesf": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatDisp": {
+     "on": true,
+     "forma": "seno",
+     "quant": 1,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatVib": {
+     "on": true,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatVibCiclos": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatRaro": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatTamProf": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatExp": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatFrente": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatFundo": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatBrilho": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatTinta": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatMatiz": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "octree": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "podar": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "suavizacao": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    }
+   },
+   "estado": {
+    "modo": 0,
+    "quadro": "16:9",
+    "iridModo": 0,
+    "camProj": 1,
+    "camPapel": 1,
+    "camMist": 2,
+    "perfil": 0,
+    "mov": "parado",
+    "duracao": 10,
+    "velocidade": 1,
+    "escalaSaida": 1,
+    "ladoModelo": 1036,
+    "densidade": 0.5,
+    "fundo": true,
+    "comoSplat": 1,
+    "previaLeve": false,
+    "splatForma": 2,
+    "splatMistura": 0,
+    "tintaModo": 0
+   }
+  },
+  "9x16": {
+   "v": 2,
+   "P": {
+    "relevo": 2.4,
+    "curva": 0.3,
+    "fundoZ": 0.34500000000000003,
+    "pivo": 0.3,
+    "camDesloc": 0.26,
+    "camSuav": 0,
+    "camForca": 1,
+    "camEsc": 0.3,
+    "camPanX": -0.18593419347889723,
+    "camPanY": 0.0845706103136763,
+    "camCiclos": 1.25,
+    "irid": 0,
+    "limiar": 1,
+    "corte": 0.1,
+    "matiz": 0,
+    "franjas": 0,
+    "planoFr": 0,
+    "angulo": 0,
+    "normalRaio": 6,
+    "banda": 0.20500000000000002,
+    "largura": 0.5,
+    "suavidade": 0.6,
+    "inclX": 0,
+    "inclY": 0,
+    "temp": 0.75,
+    "revelacao": 0,
+    "joelho": 1,
+    "nitidez": 0,
+    "saturacao": 1,
+    "contraste": 1,
+    "grao": 0,
+    "graoEscala": 600,
+    "amp": 0.025,
+    "zoom": 1.7466907737882436,
+    "fov": 72,
+    "avanco": 8.211082175192274,
+    "giro": -0.10152292599901556,
+    "panX": 0.9280255801432127,
+    "panY": -5.10406422590518,
+    "alvoZ": 0.28801307392271785,
+    "fatias": 10,
+    "splatTam": 1.209542059113942,
+    "splatCorte": 0.48,
+    "splatSuav": 1.8,
+    "splatOpac": 0.67292,
+    "splatDesf": 1,
+    "splatDisp": 0.2336585113429299,
+    "splatVib": 0.28313571942131965,
+    "splatVibCiclos": 3,
+    "splatRaro": 0.47339980920776725,
+    "splatTamProf": 0,
+    "splatExp": 1.2666401107236742,
+    "splatFrente": 0.035,
+    "splatFundo": 0,
+    "splatBrilho": 1.480424,
+    "splatTinta": 0,
+    "splatMatiz": 0,
+    "octree": 9,
+    "podar": 0.06,
+    "suavizacao": 2,
+    "luz_piso": 0.24,
+    "luz_ganho": 1.55
+   },
+   "MOD": {
+    "relevo": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "curva": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "fundoZ": {
+     "on": false,
+     "forma": "seno",
+     "quant": 1,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "pivo": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camDesloc": {
+     "on": true,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camSuav": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camForca": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camEsc": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camPanX": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camPanY": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "camCiclos": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "irid": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "limiar": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "corte": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "matiz": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "franjas": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "planoFr": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "angulo": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "normalRaio": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "banda": {
+     "on": true,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "largura": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "suavidade": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "inclX": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "inclY": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "temp": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "revelacao": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "joelho": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "nitidez": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "saturacao": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "contraste": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "grao": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "graoEscala": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "amp": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "zoom": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "fov": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "avanco": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "giro": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "panX": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "panY": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "alvoZ": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "fatias": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatTam": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatCorte": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatSuav": {
+     "on": true,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatOpac": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatDesf": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatDisp": {
+     "on": true,
+     "forma": "seno",
+     "quant": 1,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatVib": {
+     "on": true,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatVibCiclos": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatRaro": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatTamProf": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatExp": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatFrente": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatFundo": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatBrilho": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatTinta": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "splatMatiz": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "octree": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "podar": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    },
+    "suavizacao": {
+     "on": false,
+     "forma": "seno",
+     "quant": 0.25,
+     "ciclos": 1,
+     "fase": 0
+    }
+   },
+   "estado": {
+    "modo": 0,
+    "quadro": "9:16",
+    "iridModo": 0,
+    "camProj": 1,
+    "camPapel": 1,
+    "camMist": 2,
+    "perfil": 0,
+    "mov": "parado",
+    "duracao": 10,
+    "velocidade": 1,
+    "escalaSaida": 1,
+    "ladoModelo": 1036,
+    "densidade": 0.5,
+    "fundo": true,
+    "comoSplat": 1,
+    "previaLeve": false,
+    "splatForma": 2,
+    "splatMistura": 0,
+    "tintaModo": 0
+   }
+  }
+ }
+}

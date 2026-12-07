@@ -7,7 +7,8 @@
    medidas dos vídeos foram lidas dos arquivos de 05_movimento. */
 
 import { Revela, Tela } from "./leitura";
-import { CREDITOS, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
+import { CREDITOS_SITE, MATERIA, NOTA_CMYK, PACOTE_SITE } from "@/lib/sistema/livro-dados";
+import { REGRAS_IMAGEM } from "@/lib/sistema/acervo";
 
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em]";
 
@@ -115,19 +116,13 @@ export function TelaCodigos() {
   );
 }
 
-/* 25 · a direção de imagem: o que entra, a cor, o véu e os créditos */
+/* 25 · a direção de imagem: as regras (lib/sistema/acervo.ts, as mesmas do livro) */
 export function TelaImagemFicha() {
   return (
     <Tela rotulo="Direção de imagem · as regras" pagina="25">
       <div className="w-full max-w-[1000px]">
         <Revela>
-          <Ficha linhas={[
-            ["O que entra", "a sala e a obra: a arquitetura do subsolo e o que acontece dentro dela"],
-            ["A cor", "vem da obra e da luz da sala; nas peças de serviço, a sala em preto e branco deixa a cor para o evento. A logo é sempre preta ou branca"],
-            ["Sob o texto", "um véu de preto, do pé para cima, para a logo e o título em branco serem lidos"],
-            ["Na peça", "a imagem cheia ou no alto, cortada para cobrir o campo, sem bordas nem molduras"],
-            ["Créditos", "sempre junto da imagem"],
-          ]} />
+          <Ficha linhas={REGRAS_IMAGEM} />
         </Revela>
       </div>
     </Tela>
@@ -142,7 +137,7 @@ export function TelaArquivosCreditos() {
         <Revela>
           {/* as pastas com o nome como ele é (sem caixa-alta: nome de arquivo) */}
           <dl className="border-b border-white/10">
-            {PACOTE.map(([a, b]) => (
+            {PACOTE_SITE.map(([a, b]) => (
               <div key={a} className="grid grid-cols-1 gap-1 border-t border-white/10 py-3.5 md:grid-cols-[190px_1fr] md:gap-6">
                 <dt className="font-univers text-[16px] text-branco/90">{a}</dt>
                 <dd className="font-univers text-[16px] font-light leading-relaxed text-branco/70">{b}</dd>
@@ -152,7 +147,7 @@ export function TelaArquivosCreditos() {
         </Revela>
         <Revela atraso={250}>
           <div className="grid gap-9">
-            {CREDITOS.map(([r, t]) => (
+            {CREDITOS_SITE.map(([r, t]) => (
               <div key={r}><p className={`${apoio} text-branco/65`}>{r}</p><p className="mt-2 font-univers text-[17px] font-light leading-relaxed text-branco/80">{t}</p></div>
             ))}
           </div>

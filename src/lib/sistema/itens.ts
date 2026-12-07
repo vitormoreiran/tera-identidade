@@ -231,7 +231,7 @@ export const SECOES: Secao[] = [
   },
   {
     id: "aplicacoes", nome: "Aplicações",
-    sobre: "Os mockups que o contrato pede, em imagem e em vídeo.",
+    sobre: "As peças que o contrato pede, em imagem e em vídeo: a parede, a rua e as redes.",
     paginas: [
       { n: "27", titulo: "Painel 32K · a Tela 1",
         temos: [cap("lab-aplicacoes", "A Tela 1 e a sala, no laboratório", "/identidade/#aplicacoes")],
@@ -240,8 +240,8 @@ export const SECOES: Secao[] = [
           t("t-32k", "O mockup animado do painel 32K", "e2"),
         ] },
       { n: "28", titulo: "OOH digital", tarefas: [t("t-ooh", "O mockup animado do OOH digital", "e2")] },
-      { n: "29", titulo: "Reels, Stories e post 4:5", tarefas: [t("t-916", "O mockup animado 9:16", "e2")] },
-      { n: "30", titulo: "Aplicações",
+      { n: "29", titulo: "As redes · Reels, Stories e post 4:5", tarefas: [t("t-916", "O mockup animado 9:16", "e2")] },
+      { n: "30", titulo: "O conjunto",
         temos: [{ ...sec("mockups-logo1", "Porta, boné e gradiente (Logo 1)", ["v0-mockups"], A2), foraDaLeitura: true }],
         tarefas: [t("t-45", "O mockup 4:5, estático e animado", "e2")] },
     ],
@@ -331,7 +331,7 @@ export const HISTORICO: Historico = [
 /* O texto de cada página do livro: o que ela diz e o que precisa       */
 /* ------------------------------------------------------------------ */
 export const TEXTO_DA_PAGINA: Record<string, string> = {
-  "1": "A capa: a sala, com os véus da capa da Entrega 1, e a logo oficial no centro.",
+  "1": "A capa: a Assinatura (1A) do acervo, a logo oficial atravessando a sala num movimento só.",
   "2": "O sumário: as oito seções do livro, com as páginas.",
   "3": "O conceito, numa página: o nome e a obra, a categoria e o conceito, da matéria à luz e da luz à matéria, e a fusão.",
   "4": "O manifesto, na folha branca, como na Entrega 1. O segundo parágrafo troca “dois caminhos” pela fusão, mantendo as frases aprovadas: é o único texto para validar.",
@@ -339,7 +339,7 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "6": "Como a logo é construída: o módulo, as medidas, o 1,5u e o acento, que vem da Casa Bradesco: o contorno do ícone dela, reduzido a 30% (1,5u).",
   "7": "As versões, horizontal e vertical, e as cores da logo: preto, branco e sobre imagem. A base é a cor estudada no laboratório, com a assinatura anterior.",
   "8": "A área de proteção (3u), as reduções e o tamanho mínimo, medidos na logo oficial; as distâncias numa peça (margem 3u, vãos de 3u, pé de 6u) e a zona da interface nas telas 9:16: a informação fica fora dos 14% de cima e dos 35% de baixo, e as peças 9:16 do grid já saem assim.",
-  "9": "A logo em movimento: três animações, uma para cada função. Logo pelo espaço, para a sala e as telas em espera; Aparecimento, para abrir e fechar vídeos; Acento · Abre, para passar de um conteúdo a outro. No pacote, em 16:9, 9:16, 4:5 e 1:1.",
+  "9": "A logo em movimento: as três da prancha Logo do acervo. Assinatura, a logo pela sala; Luz, uma faixa de luz a revela e a leva; Matéria, a logo se condensa da névoa da cena. Em 16:9 e 9:16.",
   "10": "O convívio com a Casa Bradesco e o Bradesco. O laboratório tem a base; revisar com a logo oficial.",
   "11": "Os usos corretos: os fundos, o contraste medido sobre cada cor da paleta (4,5:1) e as circunstâncias: sobre o vídeo, sobre a imagem clara, no avatar, na Tela 1, na régua e em movimento. O avatar: a vertical com 72% do diâmetro, com os arquivos no pacote.",
   "12": "Os usos incorretos, doze casos com a logo oficial; e as condições de uso, regra por regra, com o estado de cada uma: aprovada, medida, proposta ou pendente.",
@@ -354,14 +354,14 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "21": "O elemento sozinho no claro: tipografia e comunicado; e a tela 16:9.",
   "22": "A marca expandida: o carrossel em um grid só e o story.",
   "23": "O acervo de movimento: as regras (o fundo é a cena da Matéria, a logo inteira, o texto no grid, um movimento só e contínuo, a cena troca sem corte) e quatro pranchas com três variantes cada: logo (Assinatura, Luz, Matéria), texto com entrada, transição e saída (Palavra, Campo, Letreiro), transição de cena (Nuvem, Frente, Travessia) e cena (Linhas, Leque, Luz). No pacote, em 16:9 e 9:16.",
-  "24": "Os grafismos: as texturas feitas na Matéria e o gerador que faz outras perto de uma base, sem repetir (06/12). No site seguem também os grafismos da matriz (a grade, a diagonal de 45° e a sala), como registro.",
-  "25": "A direção de imagem: o que entra, a cor, o véu, o corte e os créditos; e a cena da Matéria (a base trama 22626) com as três câmeras, as regras de geração e as configurações que reabrem cada cena no gerador.",
-  "26": "O key visual: a sala em perspectiva e a Tela 1 acesa no fundo, com a logo no ponto de fuga; em imagem e animado. Proposta para validar.",
-  "27": "O painel 32K de frente, em escala (15,36 × 8,16 m), com o movimento da logo. E o formato de entrega: 32:17, com o mestre em 7680 × 4080 (240 px por quadrado de 48 cm); a especificação do cliente só confirma a resolução nativa.",
-  "28": "O OOH digital: o totem 9:16 e a tela de rua 16:9, com os movimentos. Os dois formatos da mídia digital de rua saem prontos; outros seguem o grid.",
-  "29": "Reels e Stories em 9:16, no celular: o movimento, o story de evento e a zona da interface.",
-  "30": "O post 4:5 no feed, estático (o carrossel do grid) e animado (o movimento em 4:5, 1080 × 1350, que também está no pacote).",
-  "31": "A página final: o pacote de arquivos e os créditos.",
+  "24": "Os grafismos: as texturas feitas na Matéria e o gerador que faz outras perto de uma base, sem repetir (06/12). As mesmas texturas no Subsolo, o escuro, e no Cal, o claro.",
+  "25": "A direção de imagem: toda imagem passa pela Matéria. A receita (a foto da sala + a configuração guardada = a cena) nas três fotos de Carol Cerejo; as duas bases (Subsolo e Cal); as regras; e a cena da Matéria com as configurações que reabrem cada cena.",
+  "26": "O key visual: a peça-base, feita só com o acervo de movimento. A textura da Matéria, a logo no grid e a informação nos cantos, em 16:9 e 9:16, parado e animado. Proposta para validar.",
+  "27": "O painel 32K de frente, em escala (15,36 × 8,16 m), com o key visual em 32:17. E o formato de entrega: 32:17, com o mestre em 7680 × 4080 (240 px por quadrado de 48 cm); a especificação do cliente só confirma a resolução nativa.",
+  "28": "O OOH digital: o totem 9:16 (o key visual) e a tela de rua 16:9 (a tela de evento do grid), sem aparelho nem moldura. Os dois formatos da mídia digital de rua saem prontos; outros seguem o grid.",
+  "29": "As redes: Reels e Stories em 9:16 (o story do grid, a frase e a cena) e os três primeiros posts 4:5, parados e em movimento.",
+  "30": "O conjunto: as peças do sistema juntas, da parede ao post, e a tabela dos formatos.",
+  "31": "A página final: o pacote de arquivos e os créditos. E o fim: a câmera entra na luz.",
 };
 
 /* a premissa da etapa, combinada em 25/11 */

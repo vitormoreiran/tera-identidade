@@ -6,7 +6,7 @@
 
 import { Revela, Tela } from "./leitura";
 import { VideoVisivel } from "./linha";
-import { ACERVO_CONFIGS, ACERVO_QUADRO, ACERVO_VIDEO, CENA_BASE, CONFIGS_CENA, PRANCHAS, REGRAS_CENA, REGRAS_MOVIMENTO } from "@/lib/sistema/acervo";
+import { ACERVO_CONFIGS, ACERVO_QUADRO, ACERVO_VIDEO, BASES_IMAGEM, CENA_BASE, cenaDe, CONFIGS_CENA, fotoDe, PRANCHAS, RECEITA_IMAGEM, REGRAS_CENA, REGRAS_MOVIMENTO, videoDe } from "@/lib/sistema/acervo";
 
 const frase = "tera-voz font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const rotulo = "font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:text-[13px]";
@@ -63,6 +63,51 @@ function Acervo() {
   );
 }
 
+/* p. 25 · a receita da imagem: a foto da sala + a configuração guardada = a cena; e as duas bases */
+export function TelaReceitaImagem() {
+  return (
+    <>
+      <Tela rotulo="Direção de imagem · a receita" pagina="25">
+        <div className="w-full max-w-[1400px]">
+          <Revela>
+            <p className={`${frase} text-[26px] leading-[1.15] md:text-[34px]`}>A foto + a configuração guardada = a cena.</p>
+            <p className="mt-4 max-w-[760px] font-univers text-[15px] font-light leading-relaxed text-branco/60">A mesma base do gerador (trama) nas três fotos da sala de Carol Cerejo. A câmera, a camada e o movimento ficam; muda só a foto e a variação.</p>
+          </Revela>
+          <div className="mt-10 grid gap-8 md:gap-5">
+            {RECEITA_IMAGEM.map((R, k) => (
+              <Revela key={R.id} atraso={k * 120}>
+                <div className="grid grid-cols-[1fr_24px_2fr] items-center gap-3 md:grid-cols-[220px_32px_400px_1fr] md:gap-5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={fotoDe(R)} alt={`${R.foto}, foto de Carol Cerejo`} loading="lazy" className="block aspect-[3/2] h-auto w-full object-cover" />
+                  <span className="text-center font-univers text-[20px] font-light text-branco/50">→</span>
+                  <VideoVisivel src={videoDe(R)} cartaz={cenaDe(R)} className="block aspect-video h-auto w-full object-cover" />
+                  <div className="col-span-3 md:col-span-1">
+                    <p className="font-univers text-[18px] font-light">{R.foto} <span className="text-[14px] text-branco/45">· {R.credito}</span></p>
+                    <p className={`${rotulo} mt-2`}>trama · {R.n} · {R.tom}</p>
+                    <p className="mt-2 font-univers text-[14px] font-light leading-snug text-branco/60 md:text-[15px]">{R.sobre}</p>
+                  </div>
+                </div>
+              </Revela>
+            ))}
+          </div>
+        </div>
+      </Tela>
+      <Tela rotulo="Direção de imagem · as duas bases" pagina="25">
+        <div className="grid w-full max-w-[1400px] gap-8 md:grid-cols-2 md:gap-6">
+          {BASES_IMAGEM.map(([nome, img, sobre], k) => (
+            <Revela key={nome} atraso={k * 120}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={img} alt={`A textura no ${nome}`} loading="lazy" className="block aspect-video h-auto w-full object-cover" />
+              <p className="mt-4 font-univers text-[18px] font-light">{nome}</p>
+              <p className="mt-1 font-univers text-[14px] font-light leading-snug text-branco/60 md:text-[15px]">{sobre}</p>
+            </Revela>
+          ))}
+        </div>
+      </Tela>
+    </>
+  );
+}
+
 /* p. 25 · a cena da Matéria: as três câmeras, as regras de geração e as configurações */
 export function TelaCenaMateria() {
   const cenas = PRANCHAS.find(P => P.id === "cena")!.vars;
@@ -102,6 +147,23 @@ export function TelaCenaMateria() {
         </div>
       </Tela>
     </>
+  );
+}
+
+/* a última tela (p. 31): a câmera entra na luz (Cena C) e o conceito fecha o livro */
+export function TelaFim() {
+  return (
+    <Tela nome="Da matéria à luz" cheia>
+      <div className="relative h-[calc(100vh-72px)] w-full overflow-hidden bg-preto">
+        <VideoVisivel src={`${ACERVO_VIDEO}cena-c-luz_16x9.mp4`} cartaz={`${ACERVO_QUADRO}cena-c-luz_16x9.jpg`} className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.72) 100%)" }} />
+        <div className="absolute inset-x-6 bottom-[9%] md:inset-x-12">
+          <Revela><p className={`${frase} text-[48px] leading-[1.04] md:text-[104px]`}>Da matéria à luz.</p></Revela>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <Revela atraso={500}><img src="/brand/oficial/tera-bradesco_logo_horizontal_branco.svg" alt="Téra Bradesco" className="mt-10 w-[min(64vw,440px)]" /></Revela>
+        </div>
+      </div>
+    </Tela>
   );
 }
 

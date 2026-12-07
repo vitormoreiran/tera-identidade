@@ -1,54 +1,12 @@
 "use client";
 
-/* O grid das peças com a logo oficial: as regras, os formatos, as composições
-   e as aplicações. As peças são as do laboratório (comum/grid.js), montadas
-   com os vetores oficiais e exportadas em imagem (pecas-oficiais.json);
-   o grid só muda de assinatura: o u = H/6 da logo oficial é o mesmo. */
+/* O grid das peças com a logo oficial: as regras, os formatos e
+   as composições. As aplicações (p. 30) estão em telas-aplicacao. */
 
 import { useEffect, useRef, useState } from "react";
 import { Revela, Tela } from "./leitura";
-import PECAS from "@/lib/sistema/pecas-oficiais.json";
 
-type Peca = { a: string; c: string; g: string; t: string; s: string; W: number; H: number };
-const P = PECAS as Peca[];
-const DIR = "/sistema/oficial/pecas/";
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
-
-/* as fileiras: as peças em grupos cuja soma das proporções fica perto de `alvo` */
-function fileiras(ps: Peca[], alvo: number) {
-  const out: Peca[][] = [];
-  let atual: Peca[] = [], soma = 0;
-  for (const p of ps) {
-    const r = p.W / p.H;
-    if (atual.length && soma + r > alvo * 1.15) { out.push(atual); atual = []; soma = 0; }
-    atual.push(p); soma += r;
-  }
-  if (atual.length) out.push(atual);
-  return out;
-}
-/* as peças em fileiras de mesma altura: cada uma cresce na proporção dela */
-function Grupo({ pecas, alvo = 3.2 }: { pecas: Peca[]; alvo?: number }) {
-  return (
-    <div className="flex w-full flex-col gap-10">
-      {fileiras(pecas, alvo).map((f, i) => (
-        // a fileira não passa de ~34% da altura da tela: com poucas peças ela não cresce demais
-        <div key={i} className="mx-auto flex w-full items-start gap-3 md:gap-5" style={{ maxWidth: `calc(${f.reduce((a, p) => a + p.W / p.H, 0).toFixed(3)} * 34vh + ${(f.length - 1) * 20}px)` }}>
-          {f.map((p, k) => (
-            <div key={p.a} className="min-w-0" style={{ flex: `${p.W / p.H} 1 0` }}>
-              <Revela atraso={k * 90}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={DIR + p.a} alt={`${p.t}${p.s ? `, ${p.s}` : ""}`} loading="lazy" className="block h-auto w-full" style={{ aspectRatio: `${p.W} / ${p.H}` }} />
-                <p className="mt-3 font-univers text-[11px] leading-snug text-branco/45">
-                  <span className="uppercase tracking-[0.14em] text-branco/70">{p.t}</span>{p.s ? ` · ${p.s}` : ""}
-                </p>
-              </Revela>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export const REGRAS: [string, string, string][] = [
   ["Módulo", "u = H/6", "o traço do Téra; o lado menor da peça tem 54u (nas finas, a altura tem 18u)"],
@@ -64,7 +22,6 @@ export const REGRAS: [string, string, string][] = [
   ["Cor", "preto e branco", "a logo preta sobre claro e branca sobre escuro ou sobre a imagem, com véu"],
 ];
 
-const grupo = (c: string, g?: string) => P.filter(p => p.c === c && (g === undefined || p.g === g));
 
 /* a construção: o cartaz da série A montado passo a passo, com a medida de cada
    passo em vermelho. As imagens saem de scripts/pecas-do-grid,
@@ -249,19 +206,6 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
     <>
       <Peca num="01" rotulo="A marca expandida · Carrossel" pagina="22" a="carrossel" t="Carrossel · três páginas, um grid só" d="O título e a imagem atravessam as páginas; o texto, não. Cada página tem o seu cabeçalho." larga />
       <Peca num="02" rotulo="A marca expandida · Story" pagina="22" a="story" t="Story · 9:16" d="O vídeo até o meio; o título embaixo." video />
-    </>
-  ),
-
-  /* 30 · as aplicações: as peças do grid, por família */
-  "30": () => (
-    <>
-      {[["Digital", 4.2], ["Impresso", 4.4], ["Espaço", 4.6], ["Institucional", 4.6]].map(([g, alvo], k) => (
-        <Tela key={g as string} num={String(k + 1).padStart(2, "0")} rotulo={`Aplicações · ${g}`} pagina="30">
-          <div className="w-full max-w-[1400px]">
-            <Grupo pecas={grupo("aplicacoes", g as string)} alvo={alvo as number} />
-          </div>
-        </Tela>
-      ))}
     </>
   ),
 };

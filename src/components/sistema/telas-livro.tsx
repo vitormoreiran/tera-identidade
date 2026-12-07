@@ -12,13 +12,13 @@ import { TELAS_LOGO } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
 import { TELAS_TIPO } from "./telas-tipo";
 import { TELAS_APLICACAO, TelaAvatarContraste } from "./telas-aplicacao";
-import { TELAS_ACERVO, TelaCenaMateria } from "./telas-acervo";
+import { TELAS_ACERVO, TelaReceitaImagem, TelaCenaMateria, TelaFim } from "./telas-acervo";
+import { ACERVO_QUADRO, ACERVO_VIDEO, PRANCHAS } from "@/lib/sistema/acervo";
 import { TelaArquivosCreditos, TelaArquivosLogo, TelaCodigos, TelaImagemFicha } from "./telas-diretrizes";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import { ACONTECIMENTOS_FAIXA } from "@/lib/sistema/livro-dados";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
-const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
 
 const frase = "tera-voz font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:text-[13px]";
@@ -52,11 +52,10 @@ function Cor({ nome, hex, fundo, escuro, papel, k }: { nome: string; hex?: strin
   );
 }
 const BASE: Record<string, () => React.ReactNode> = {
-  /* a capa: o movimento aprovado (04/12/2026), a logo oficial pelo espaço da sala;
-     sai a logo feita de grãos */
+  /* a capa: a Assinatura (1A) do acervo, a evolução do movimento aprovado em 04/12 (a logo pelo espaço da sala) */
   "1": () => (
-    <Tela nome="A capa · Logo pelo espaço" cheia>
-      <VideoVisivel src={`${MO}logo-pelo-espaco_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-contain" />
+    <Tela nome="A capa · Assinatura" cheia>
+      <VideoVisivel src={`${ACERVO_VIDEO}logo-a-assinatura_16x9.mp4`} cartaz={`${ACERVO_QUADRO}logo-a-assinatura_16x9.jpg`} className="h-[calc(100vh-72px)] w-full object-contain" />
     </Tela>
   ),
   /* o sumário fica no PDF; na leitura, o índice é a navegação */
@@ -120,11 +119,21 @@ const BASE: Record<string, () => React.ReactNode> = {
       <TelaArquivosLogo />
     </>
   ),
+  /* a logo em movimento: as três da prancha Logo do acervo (p. 23), em 16:9 e 9:16 */
   "9": () => (
     <>
-      {[["logo-pelo-espaco", "Logo pelo espaço"], ["aparecimento-horizontal", "Aparecimento"], ["acento-abre", "Acento · Abre"]].map(([id, nome]) => (
-        <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="9" cheia>
-          <VideoVisivel src={`${MO}${id}_16x9.mp4`} className="h-[calc(100vh-72px)] w-full object-contain" />
+      {PRANCHAS[0].vars.map(V => (
+        <Tela key={V.id} rotulo={`A logo em movimento · ${V.nome}`} pagina="9">
+          <div className="flex w-full max-w-[1500px] flex-col gap-8 md:flex-row md:items-end md:gap-6">
+            <div className="grid w-full grid-cols-[16fr_5.06fr] items-start gap-2">
+              <VideoVisivel src={`${ACERVO_VIDEO}${V.id}_16x9.mp4`} cartaz={`${ACERVO_QUADRO}${V.id}_16x9.jpg`} className="block h-auto w-full" />
+              <VideoVisivel src={`${ACERVO_VIDEO}${V.id}_9x16.mp4`} cartaz={`${ACERVO_QUADRO}${V.id}_9x16.jpg`} className="block h-auto w-full" />
+            </div>
+            <Revela className="shrink-0 md:w-[300px]">
+              <p className="font-univers text-[20px] font-light"><span className="text-branco/50">1{V.letra} · </span>{V.nome} <span className="text-[14px] text-branco/45">· {V.dur}</span></p>
+              <p className="mt-2 font-univers text-[15px] font-light leading-snug text-branco/60">{V.sobre}</p>
+            </Revela>
+          </div>
         </Tela>
       ))}
     </>
@@ -151,19 +160,13 @@ const BASE: Record<string, () => React.ReactNode> = {
 
   "17": () => <TelaCodigos />,
 
-  /* Grafismos e imagem: a sala, como foi apresentada (sem logo) */
+  /* 25 · a direção de imagem (07/12): toda imagem passa pela Matéria. A receita (foto + configuração = cena), as regras e a cena */
   "25": () => (
     <>
     <Afirmacao rotulo="Direção de imagem" pagina="25">
-      O sistema não escolhe a imagem:<Q />abre lugar para ela.
+      Toda imagem passa<Q />pela Matéria.
     </Afirmacao>
-    <Tela rotulo="Direção de imagem · a sala" pagina="25">
-      <div className="flex w-full items-center justify-center gap-3 md:gap-5">
-        {["sala-03", "sala-04"].map((v, k) => (
-          <Revela key={v} atraso={k * 200}><VideoVisivel src={`/media/sala/${v}.mp4`} className="h-[46vh] w-auto object-cover md:h-[74vh]" /></Revela>
-        ))}
-      </div>
-    </Tela>
+    <TelaReceitaImagem />
     <TelaImagemFicha />
     <TelaCenaMateria />
     </>
@@ -177,5 +180,5 @@ export const TELAS: Record<string, () => React.ReactNode> = {
   "3": () => <>{BASE["3"]()}{BASE["3b"]()}{BASE["3c"]()}</>,
   /* os usos corretos, o avatar e o contraste; e o fechamento */
   "11": () => <>{TELAS_LOGO["11"]()}<TelaAvatarContraste num="02" pagina="11" /></>,
-  "31": () => <TelaArquivosCreditos />,
+  "31": () => <><TelaArquivosCreditos /><TelaFim /></>,
 };

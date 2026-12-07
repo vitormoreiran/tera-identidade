@@ -42,3 +42,18 @@ export const CREDITOS: [string, string][] = [
   ["As letras", "Tera-VF, a letra do nome; Téra Voz e Téra Texto, que são a Gantari e a Wix Madefor Text, livres, com a licença OFL no pacote"],
   ["As imagens", "a sala, a partir de fotos de Carol Cerejo"],
 ];
+
+/* o fechamento do site (07/12): o pacote e os créditos com o acervo, o key visual e as cenas.
+   Só o site lê daqui; o PDF continua com PACOTE e CREDITOS até ser revisto. */
+const NO_SITE: Record<string, string> = {
+  "04_mockups": "as aplicações em imagem e em vídeo: o key visual (16:9, 9:16 e 32:17), os posts 4:5 e as peças do grid",
+  "05_movimento": "o acervo de movimento (logo, texto, transição e cena, três de cada), o key visual e as cenas das fotos da sala, em MP4, H.264, 30 qps, em 16:9 e 9:16",
+  "05_movimento/configs": "as configurações das cenas em JSON: base, variação, câmera e movimento, e as receitas (a foto + a configuração); reabrem na Matéria",
+  "08_assets": "as texturas da Matéria, no Subsolo e no Cal; avatar, composições e imagens, com os créditos",
+};
+export const PACOTE_SITE: [string, string][] = PACOTE.map(([a, b]) => [a, NO_SITE[a] ?? b]);
+export const CREDITOS_SITE: [string, string][] = [
+  CREDITOS[0], CREDITOS[1],
+  ["As fotos", "a sala, por Carol Cerejo: a Sala de LED, o Saguão e a Escada"],
+  ["As imagens", "feitas na Matéria a partir dessas fotos: as cenas, as texturas e o acervo de movimento"],
+];

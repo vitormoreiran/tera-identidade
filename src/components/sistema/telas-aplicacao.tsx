@@ -14,12 +14,13 @@ import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import { CONDICOES, ESTADO_REGRA } from "@/lib/sistema/condicoes";
 import COMPOSICOES from "@/lib/sistema/composicoes.json";
 import { LAB } from "@/lib/sistema/itens";
+import { ACERVO_QUADRO, ACERVO_VIDEO, cenaDe, KV, RECEITA_IMAGEM, REGRAS_KV, videoDe } from "@/lib/sistema/acervo";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const PECAS = "/sistema/oficial/pecas/";
-const GRAF = "/sistema/oficial/grafismos/tera-bradesco_grafismo_";
 const COMP = "/sistema/oficial/composicoes/";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
+const GRID = "/sistema/pdf/grid/";
 const SALA = "/sistema/oficial/sala.jpg";
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em]";
 
@@ -299,39 +300,8 @@ export function TelaCondicoes({ num, pagina }: { num?: string; pagina: string })
 }
 
 /* ------------------------------------------------------------------ */
-/* os mockups: o celular, as telas de rua, a parede                     */
+/* as aplicações: a parede, a rua e as redes, sem aparelho              */
 /* ------------------------------------------------------------------ */
-function Celular({ children, altura = "min(64vh, 580px)" }: { children: React.ReactNode; altura?: string }) {
-  return (
-    <div className="relative aspect-[9/19.5] rounded-[clamp(22px,3.6vh,40px)] bg-[#1c1c1b] p-[clamp(6px,0.9vh,10px)] shadow-[0_40px_90px_rgba(0,0,0,.55)]" style={{ height: altura }}>
-      <div className="relative h-full w-full overflow-hidden rounded-[clamp(16px,2.8vh,32px)] bg-black">{children}</div>
-      <div className="absolute left-1/2 top-[2.2%] h-[2.4%] w-[26%] -translate-x-1/2 rounded-full bg-black" />
-    </div>
-  );
-}
-/* a interface dos stories, por cima do 9:16: as barras, o perfil, a caixa de resposta */
-function InterfaceStories() {
-  return (
-    <>
-      <div className="absolute inset-x-[3%] top-[6%] flex gap-1">{[1, 0.5, 0.3].map((o, i) => <div key={i} className="h-[2px] flex-1 rounded bg-white" style={{ opacity: o }} />)}</div>
-      <div className="absolute left-[4%] top-[8%] flex items-center gap-2"><div className="h-[clamp(14px,2.4vh,24px)] w-[clamp(14px,2.4vh,24px)] rounded-full bg-white/80" /><div className="h-[6px] w-[60px] rounded bg-white/80" /></div>
-      <div className="absolute inset-x-[4%] bottom-[3.5%] h-[5%] rounded-full border border-white/70" />
-    </>
-  );
-}
-function Feed({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="absolute inset-0 flex flex-col bg-black pt-[11%]">
-      <div className="flex items-center gap-2 px-[4%] py-[3%]">
-        <div className="flex aspect-square w-[9%] items-center justify-center rounded-full bg-preto ring-1 ring-white/30"><Logo cor="branco" className="w-[72%]" /></div>
-        <div className="h-[6px] w-[34%] rounded bg-white/80" />
-      </div>
-      <div className="relative aspect-[4/5] w-full overflow-hidden">{children}</div>
-      <div className="flex gap-3 px-[4%] py-[3%]">{[0, 1, 2].map(i => <div key={i} className="aspect-square w-[7%] rounded-full border-2 border-white/80" />)}</div>
-      <div className="space-y-2 px-[4%]"><div className="h-[6px] w-[70%] rounded bg-white/50" /><div className="h-[6px] w-[50%] rounded bg-white/30" /></div>
-    </div>
-  );
-}
 const Legenda = ({ nome, sobre, estado }: { nome: string; sobre: string; estado?: "proposta" | "pendente" }) => (
   <div className="mt-6 max-w-[270px]">
     <p className="font-univers text-[16px] font-light">{nome}</p>
@@ -382,6 +352,23 @@ export const POSTS: [string, string, string, number][] = [
   ["2-o-que", "O quê", "A origem: o nome, a matéria e a luz.", 3],
   ["3-pra-onde", "Pra onde", "A sala: as telas e os números.", 3],
 ];
+/* as texturas no Cal (06/12): as mesmas fios, com o preto virado cal; vêm de passo-a-passo-2026-12-03/fundo-cal */
+const TEXTURAS_CAL = [1, 2, 3, 4, 5, 6].map(k => `/sistema/pdf/cal/textura-cal-${k}.jpg`);
+
+/* p. 30 · o conjunto, em fileiras de mesma altura: [quadro, proporção, nome, vídeo?] */
+const CONJUNTO: [string, number, string, string?][][] = [
+  [[`${KV.quadro}32x17.jpg`, 32 / 17, "Painel 32K · 32:17", `${KV.video}32x17.mp4`], [`${KV.quadro}9x16.jpg`, 9 / 16, "Totem · 9:16", `${KV.video}9x16.mp4`], [`${GRID}comp-tela.jpg`, 16 / 9, "Tela de rua · 16:9", `${GRID}video-tela.mp4`]],
+  [[`${GRID}comp-sobre.jpg`, 0.8, "Sobre a imagem"], [`${GRID}comp-emcima.jpg`, 0.8, "Imagem em cima"], [`${GRID}comp-programacao.jpg`, 0.8, "Programação"], [`${GRID}comp-comunicado.jpg`, 0.8, "Comunicado"], [`${GRID}comp-tipo.jpg`, 0.8, "Tipografia"]],
+  [[`${GRID}comp-carrossel.jpg`, 2.4, "Carrossel · 3 × 4:5"], [`${GRID}comp-story.jpg`, 9 / 16, "Story · 9:16", `${GRID}video-story.mp4`], [`/media/posts/post-2-o-que_4x5.jpg`, 0.8, "Post · 4:5", "/media/posts/post-2-o-que_4x5.mp4"]],
+];
+const FORMATOS: [string, string, string][] = [
+  ["Painel 32K", "32:17 · 1920 × 1020", "o key visual; o mestre em 7680 × 4080 (p. 27)"],
+  ["Totem", "9:16 · 1080 × 1920", "o key visual em 9:16 (p. 26 e 28)"],
+  ["Tela de rua e tela", "16:9 · 1920 × 1080", "o key visual e a tela de evento do grid (p. 21 e 28)"],
+  ["Reels e Stories", "9:16 · 1080 × 1920", "o story do grid, o texto e a cena do acervo (p. 22 e 29)"],
+  ["Feed", "4:5 · 1080 × 1350", "as peças do grid e os carrosséis, parados e em movimento (p. 20 a 22 e 29)"],
+  ["Movimento", "16:9 · 9:16", "o acervo: logo, texto, transição e cena (p. 23)"],
+];
 export const postSrc = (id: string, k: number) => `/sistema/pdf/posts/tera-bradesco_post-${id}_${k}.png`;
 
 export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
@@ -413,65 +400,53 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
           </div>
         </div>
       </Tela>
-      <Tela num="02" rotulo="Os grafismos da matriz" pagina="24">
-        <div className="grid w-full max-w-[1300px] items-end gap-8 md:grid-cols-[1.78fr_1fr_1.78fr]">
-          {[["grade", "A grade", "a parede de 32 × 17 quadrados, 1920 × 1020"], ["diagonal-45", "A diagonal", "o 45° na matriz 1:1, 8 × 8"], ["sala", "A sala", "a perspectiva de um ponto, a parede no fundo"]].map(([f, n, s], k) => (
-            <Revela key={f} atraso={k * 150}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${GRAF}${f}_branco.svg`} alt={n} loading="lazy" className="block h-auto w-full opacity-70" />
-              <p className="mt-4 font-univers text-[17px] font-light">{n}</p>
-              <p className="mt-1 font-univers text-[13px] font-light text-branco/50">{s}</p>
-            </Revela>
-          ))}
-        </div>
-      </Tela>
-      <Tela num="03" rotulo="Os grafismos da matriz · as regras" pagina="24">
-        <div className="w-full max-w-[1180px]">
-          <div className="border-b border-white/10">
-            {REGRAS_GRAFISMO.map(([o, m, r], k) => (
-              <Revela key={o} atraso={k * 50}>
-                <div className="grid grid-cols-[120px_1fr] gap-x-6 gap-y-1 border-t border-white/10 py-3.5 md:grid-cols-[150px_180px_1fr]">
-                  <span className="font-univers text-[16px] font-light md:text-[18px]">{o}</span>
-                  <span className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:pt-1.5">{m}</span>
-                  <span className="col-span-2 font-univers text-[14px] font-light leading-snug text-branco/60 md:col-span-1 md:text-[15px]">{r}</span>
-                </div>
+      <Tela num="02" rotulo="As texturas · no Cal" pagina="24" claro>
+        <div className="w-full max-w-[1300px]">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+            {TEXTURAS_CAL.map((src, k) => (
+              <Revela key={src} atraso={k * 100}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt="Textura no Cal, feita na Matéria" loading="lazy" className="block aspect-[3/2] h-auto w-full object-cover" />
               </Revela>
             ))}
           </div>
+          <Texto claro className="mt-10">A mesma matéria, iluminada. No Cal, o preto vira cal e cada fio mantém o seu matiz: é o fundo das redes. O Subsolo, o escuro, é o fundo do movimento.</Texto>
         </div>
       </Tela>
     </>
   ),
 
-  /* 26 · o key visual, em imagem e animado */
-  "26": () => {
-    const palco = comp("sala-palco-16x9");
-    const p = palco.palco!;
-    return (
-      <>
-        <Tela rotulo="Key visual" pagina="26" cheia>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`${COMP}${comp("kv-16x9").a}.jpg`} alt="Key visual: a logo acesa na parede da sala" loading="lazy" className="h-[calc(100vh-72px)] w-full bg-preto object-contain" />
-          <div className="absolute bottom-7 left-6 md:bottom-10 md:left-12"><Selo estado="proposta" /></div>
-        </Tela>
-        <Tela rotulo="Key visual · animado" pagina="26" cheia>
-          <div className="relative mx-auto aspect-video max-h-[calc(100vh-72px)] w-full max-w-[calc((100vh-72px)*16/9)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${COMP}${palco.a}.jpg`} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full" />
-            <div className="absolute overflow-hidden shadow-[0_0_120px_rgba(255,255,255,.12)]" style={{ left: `${p.x}%`, top: `${p.y}%`, width: `${p.w}%`, height: `${p.h}%` }}>
-              <VideoVisivel src={`${MO}aparecimento-horizontal_16x9.mp4`} className="h-full w-full object-cover" />
+  /* 26 · o key visual (06/12): a peça-base, feita só com o acervo de movimento, em 16:9 e 9:16 */
+  "26": () => (
+    <>
+      <Tela rotulo="Key visual · 16:9" pagina="26" cheia>
+        <div className="relative mx-auto aspect-video max-h-[calc(100vh-72px)] w-full max-w-[calc((100vh-72px)*16/9)]">
+          <VideoVisivel src={`${KV.video}16x9.mp4`} cartaz={`${KV.quadro}16x9.jpg`} className="block h-full w-full object-cover" />
+        </div>
+        <div className="absolute bottom-7 left-6 md:bottom-10 md:left-12"><Selo estado="proposta" /></div>
+      </Tela>
+      <Tela rotulo="Key visual · 9:16" pagina="26">
+        <div className="flex w-full max-w-[1400px] flex-col gap-12 md:flex-row md:items-end">
+          <Revela className="mx-auto w-[min(100%,360px)] shrink-0 md:mx-0">
+            <VideoVisivel src={`${KV.video}9x16.mp4`} cartaz={`${KV.quadro}9x16.jpg`} className="block aspect-[9/16] h-auto w-full object-cover" />
+          </Revela>
+          <Revela className="w-full">
+            <p className="tera-voz font-univers text-[30px] font-light leading-[1.12] tracking-[-0.022em] md:text-[44px]">A logo é a peça; a matéria, o fundo.</p>
+            <div className="mt-10 border-b border-white/10">
+              {REGRAS_KV.map(([a, b]) => (
+                <div key={a} className="grid grid-cols-[110px_1fr] gap-x-6 border-t border-white/10 py-3.5 md:grid-cols-[150px_1fr]">
+                  <span className="font-univers text-[16px] font-light md:text-[18px]">{a}</span>
+                  <span className="font-univers text-[14px] font-light leading-snug text-branco/60 md:text-[15px]">{b}</span>
+                </div>
+              ))}
             </div>
-          </div>
-          <div className="absolute bottom-7 left-6 md:bottom-10 md:left-12"><Selo estado="proposta" /></div>
-        </Tela>
-        <Tela pagina="26">
-          <Revela><Texto>A sala vista de um ponto só e a Tela 1 acesa no fundo, onde as arestas se encontram. Na imagem, a parede leva a luz da paleta e a logo branca; animado, a parede recebe o movimento da logo. A cor está na imagem, nunca na logo.</Texto></Revela>
-        </Tela>
-      </>
-    );
-  },
+          </Revela>
+        </div>
+      </Tela>
+    </>
+  ),
 
-  /* 27 · o painel 32K: a parede de frente, em escala */
+  /* 27 · o painel 32K: a parede de frente, em escala, com o key visual em 32:17 */
   "27": () => {
     const W = 1600, H = 900, pw = 1280, ph = pw * 17 / 32, px = (W - pw) / 2, py = 70, base = py + ph, pessoa = ph * 1.75 / 8.16;
     return (
@@ -479,7 +454,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
         <Tela rotulo="Painel 32K · a Tela 1, de frente" pagina="27" cheia>
           <div className="relative mx-auto aspect-[16/9] max-h-[calc(100vh-72px)] w-full max-w-[calc((100vh-72px)*16/9)] bg-[radial-gradient(ellipse_at_50%_100%,#1d1c1a,#000_70%)]">
             <div className="absolute overflow-hidden" style={{ left: `${px / W * 100}%`, top: `${py / H * 100}%`, width: `${pw / W * 100}%`, height: `${ph / H * 100}%` }}>
-              <VideoVisivel src={`${MO}aparecimento-horizontal_16x9.mp4`} className="h-full w-full object-cover" />
+              <VideoVisivel src={`${KV.video}32x17.mp4`} cartaz={`${KV.quadro}32x17.jpg`} className="h-full w-full object-cover" />
             </div>
             <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" aria-hidden>
               <line x1={0} y1={base} x2={W} y2={base} stroke="#fff" strokeOpacity={0.25} />
@@ -497,11 +472,13 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
         </Tela>
         <Tela num="02" rotulo="Painel 32K · as medidas" pagina="27">
           <div className="w-full max-w-[1100px]">
-            <dl className="border-b border-white/10">
+            <Revela><p className="tera-voz font-univers text-[30px] font-light leading-[1.12] tracking-[-0.022em] md:text-[44px]">A parede é a maior tela da marca.</p></Revela>
+            <dl className="mt-10 border-b border-white/10">
               {[["Proporção", "32:17, a da parede: 32 × 17 quadrados de 48 cm, 15,36 × 8,16 m"],
-                ["A logo", "o Téra de 12u (1,81 m) quando ela é a peça; 6u (91 cm) com informação"],
-                ["O grid", "u = 15,1 cm; as peças da Tela 1 seguem o grid, em 32:17"],
-                ["Movimento", "em laço; termina sempre na logo inteira"]].map(([a, b], k) => (
+                ["A peça", "o key visual em 32:17 (1920 × 1020): o grid do 16:9, com 7½ campos de altura; a imagem, a informação e o movimento iguais"],
+                ["A logo", "a horizontal em 10 × 2 campos, assentada na linha 4½: na parede, 9,6 × 1,9 m"],
+                ["O mestre", "7680 × 4080, 240 px por quadrado; escala para a resolução nativa sem recompor"],
+                ["Movimento", "o laço do key visual, 11,2 s; termina sempre na logo inteira"]].map(([a, b], k) => (
                 <Revela key={a} atraso={k * 60}>
                   <div className="grid grid-cols-1 gap-1 border-t border-white/10 py-3.5 md:grid-cols-[200px_1fr] md:gap-6">
                     <dt className={`${apoio} text-branco/65 md:pt-1`}>{a}</dt>
@@ -516,47 +493,41 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
     );
   },
 
-  /* 28 · OOH digital: o totem 9:16 e a tela de rua 16:9 */
+  /* 28 · OOH digital: o totem 9:16 e a tela de rua 16:9. A peça, sem aparelho nem moldura */
   "28": () => (
-    <Tela rotulo="OOH digital" pagina="28" cheia>
-      <div className="relative flex h-[calc(100vh-72px)] w-full items-end justify-center gap-[6vw] bg-[linear-gradient(180deg,#000_0%,#0d0d0c_70%,#1a1917_100%)] px-6 pb-[9vh]">
-        <Revela className="flex flex-col items-center">
-          <div className="rounded-[6px] bg-[#1c1c1b] p-[10px] shadow-[0_30px_80px_rgba(0,0,0,.6)]" style={{ height: "min(54vh, 540px)" }}>
-            <div className="aspect-[9/16] h-full overflow-hidden bg-black"><VideoVisivel src={`${MO}logo-pelo-espaco_9x16.mp4`} className="h-full w-full object-cover" /></div>
-          </div>
-          <div className="h-[4vh] w-[22%] bg-[#1c1c1b]" /><div className="h-[8px] w-[60%] bg-[#1c1c1b]" />
-          <Legenda nome="Totem · 1080 × 1920" sobre="A Logo pelo espaço em 9:16, em ciclo. Nas telas de rua, a logo fica no centro, longe da borda." />
-        </Revela>
-        <Revela atraso={200} className="hidden flex-col items-center md:flex">
-          <div className="rounded-[6px] bg-[#1c1c1b] p-[10px] shadow-[0_30px_80px_rgba(0,0,0,.6)]" style={{ width: "min(46vw, 760px)" }}>
-            <div className="aspect-video w-full overflow-hidden bg-black"><VideoVisivel src={`${MO}aparecimento-horizontal_16x9.mp4`} className="h-full w-full object-cover" /></div>
-          </div>
-          <div className="flex w-[70%] justify-between"><div className="h-[18vh] w-[10px] bg-[#1c1c1b]" /><div className="h-[18vh] w-[10px] bg-[#1c1c1b]" /></div>
-          <Legenda nome="Tela de rua · 1920 × 1080" sobre="A horizontal onde a tela é larga. Os dois formatos da mídia digital de rua, 9:16 e 16:9, saem prontos; outros seguem o grid." />
-        </Revela>
+    <Tela rotulo="OOH digital" pagina="28">
+      <div className="w-full max-w-[1400px]">
+        <div className="flex flex-col items-center gap-12 md:flex-row md:items-end md:justify-center">
+          <Revela className="w-[min(100%,300px)] shrink-0">
+            <VideoVisivel src={`${KV.video}9x16.mp4`} cartaz={`${KV.quadro}9x16.jpg`} className="block aspect-[9/16] h-auto w-full object-cover" />
+            <Legenda nome="Totem · 1080 × 1920" sobre="O key visual em 9:16: a logo é a peça, em laço." />
+          </Revela>
+          <Revela atraso={200} className="w-full md:max-w-[860px]">
+            <VideoVisivel src={`${GRID}video-tela.mp4`} cartaz={`${GRID}comp-tela.jpg`} className="block aspect-video h-auto w-full object-cover" />
+            <Legenda nome="Tela de rua · 1920 × 1080" sobre="A tela de evento do grid (p. 21): a cena cheia, a logo e a informação no pé." />
+          </Revela>
+        </div>
+        <Texto className="mt-14">Na rua, a peça é a mesma da sala e das redes: só muda o formato. A tela é a peça, sem moldura e sem aparelho. Os dois formatos da mídia digital de rua saem prontos; outros seguem o grid.</Texto>
       </div>
     </Tela>
   ),
 
-  /* 29 · Reels, Stories e o post 4:5 */
+  /* 29 · as redes: Reels e Stories em 9:16, os três primeiros posts 4:5, parados e em movimento */
   "29": () => (
     <>
     <Tela num="01" rotulo="Reels e Stories · 9:16" pagina="29">
-      <div className="flex w-full max-w-[1300px] flex-wrap items-start justify-center gap-10 md:gap-14">
-        <Revela>
-          <Celular><div className="absolute inset-x-0 top-1/2 aspect-[9/16] -translate-y-1/2"><VideoVisivel src={`${MO}aparecimento-vertical_9x16.mp4`} className="h-full w-full object-cover" /><InterfaceStories /></div></Celular>
-          <Legenda nome="O movimento da logo" sobre="Aparecimento, em 9:16: abre ou fecha uma sequência de stories." />
-        </Revela>
-        <Revela atraso={150}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <Celular><div className="absolute inset-x-0 top-1/2 aspect-[9/16] -translate-y-1/2"><img src={`${PECAS}20-aplicacoes-digital-stories-2.jpg`} alt="Story de evento" loading="lazy" className="h-full w-full object-cover" /><InterfaceStories /></div></Celular>
-          <Legenda nome="O story de evento" sobre="A peça do grid: a imagem em cima e a informação acima da caixa de resposta." />
-        </Revela>
-        <Revela atraso={300}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <Celular><div className="absolute inset-x-0 top-1/2 aspect-[9/16] -translate-y-1/2"><img src={`${PECAS}19-aplicacoes-digital-stories-1.jpg`} alt="Story sobre a imagem, com as faixas da interface" loading="lazy" className="h-full w-full object-cover" /><Zonas /></div></Celular>
-          <Legenda nome="A zona da interface" sobre="As faixas que a interface cobre: a logo, o título e a data ficam entre elas." />
-        </Revela>
+      <div className="w-full max-w-[1200px]">
+        <div className="grid grid-cols-3 gap-4 md:gap-10">
+          {[[`${GRID}video-story.mp4`, `${GRID}comp-story.jpg`, "O story de evento", "A peça do grid em movimento: a cena até o meio, o título embaixo."],
+            [`${ACERVO_VIDEO}texto-a-palavra_9x16.mp4`, `${ACERVO_QUADRO}texto-a-palavra_9x16.jpg`, "A frase", "O texto pela Palavra (2A): cada palavra sobe na faixa da sua linha."],
+            [videoDe(RECEITA_IMAGEM[1], "9x16"), cenaDe(RECEITA_IMAGEM[1], "9x16"), "A cena", "O Saguão pela Matéria (p. 25): o fundo de um Reels, sozinho ou sob o texto."]].map(([v, c, nome, sobre], k) => (
+            <Revela key={nome} atraso={k * 150}>
+              <VideoVisivel src={v} cartaz={c} className="block aspect-[9/16] h-auto w-full object-cover" />
+              <Legenda nome={nome} sobre={sobre} />
+            </Revela>
+          ))}
+        </div>
+        <Texto className="mt-12">Nas telas 9:16, a informação fica longe das bordas de cima e de baixo, onde a interface cobre. A imagem pode passar por baixo da interface; a informação, não.</Texto>
       </div>
     </Tela>
     <Tela num="02" rotulo="Os três primeiros posts · 4:5" pagina="29">
@@ -575,17 +546,61 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
         <Texto>O fundo é sempre imagem: as texturas da Matéria ou as fotos da sala, com o véu só sob o texto. A logo em 5 × 1 campos no alto; o título empilhado de baixo para cima; no pé, o capítulo, o crédito e a página.</Texto>
       </div>
     </Tela>
-    <Tela num="03" rotulo="Post 4:5 · estático e animado" pagina="29">
-      <div className="flex w-full max-w-[1100px] flex-wrap items-start justify-center gap-10 md:gap-16">
-        <Revela>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <Celular><Feed><img src={`${PECAS}22-aplicacoes-digital-carrossel-1.jpg`} alt="Post 4:5 de evento" loading="lazy" className="h-full w-full object-cover" /></Feed></Celular>
-          <Legenda nome="Estático · carrossel" sobre="A peça 4:5 do grid no carrossel: imagem, logo, título e serviço." />
-        </Revela>
-        <Revela atraso={200}>
-          <Celular><Feed><VideoVisivel src={`${MO}acento-abre_4x5.mp4`} className="h-full w-full object-cover" /></Feed></Celular>
-          <Legenda nome="Animado · o movimento da logo" sobre="Acento · Abre em 4:5, 1080 × 1350: passa de um conteúdo a outro." />
-        </Revela>
+    <Tela num="03" rotulo="Os posts em movimento · 4:5" pagina="29">
+      <div className="w-full max-w-[1300px]">
+        <div className="grid grid-cols-3 gap-4 md:gap-6">
+          {POSTS.map(([id, nome], k) => (
+            <Revela key={id} atraso={k * 150}>
+              <VideoVisivel src={`/media/posts/post-${id}_4x5.mp4`} cartaz={`/media/posts/post-${id}_4x5.jpg`} className="block aspect-[4/5] h-auto w-full object-cover" />
+              <p className="mt-4 font-univers text-[16px] font-light">{nome}</p>
+            </Revela>
+          ))}
+        </div>
+        <Texto className="mt-12">Da imagem à nuvem, da nuvem à imagem. A imagem vira nuvem de pontos com profundidade e se monta na seguinte, como na Nuvem (3A). O texto sai antes e entra depois, palavra por palavra; a logo fica inteira e parada, e uma faixa de luz a atravessa. Cada post é um vídeo 4:5 em ciclo.</Texto>
+      </div>
+    </Tela>
+    </>
+  ),
+
+  /* 30 · o conjunto: as peças do sistema novo juntas, da parede ao post */
+  "30": () => (
+    <>
+    <Tela num="01" rotulo="Aplicações · o conjunto" pagina="30">
+      <div className="w-full max-w-[1500px]">
+        <Revela><p className="tera-voz font-univers text-[30px] font-light leading-[1.12] tracking-[-0.022em] md:text-[44px]">Uma marca só, em todos os formatos.</p></Revela>
+        <div className="mt-10 flex flex-col gap-3 md:gap-4">
+          {CONJUNTO.map((fileira, i) => (
+            <div key={i} className="flex items-start gap-3 md:gap-4">
+              {fileira.map(([src, r, nome, video], k) => (
+                <div key={src} className="min-w-0" style={{ flex: `${r} 1 0` }}>
+                  <Revela atraso={k * 80}>
+                    {video
+                      ? <div style={{ aspectRatio: String(r) }}><VideoVisivel src={video} cartaz={src} className="block h-full w-full object-cover" /></div>
+                      // eslint-disable-next-line @next/next/no-img-element
+                      : <img src={src} alt={nome} loading="lazy" className="block h-auto w-full" style={{ aspectRatio: String(r) }} />}
+                    <p className="mt-2 font-univers text-[11px] uppercase leading-snug tracking-[0.14em] text-branco/55">{nome}</p>
+                  </Revela>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <Texto className="mt-12">A matéria no fundo, a logo e a informação no grid, a luz como acontecimento. Do painel de 15 metros ao post de 1080 px, a mesma construção.</Texto>
+      </div>
+    </Tela>
+    <Tela num="02" rotulo="Aplicações · os formatos" pagina="30">
+      <div className="w-full max-w-[1100px]">
+        <dl className="border-b border-white/10">
+          {FORMATOS.map(([a, b, c], k) => (
+            <Revela key={a} atraso={k * 50}>
+              <div className="grid grid-cols-[1fr_auto] gap-x-6 gap-y-1 border-t border-white/10 py-3.5 md:grid-cols-[220px_200px_1fr]">
+                <dt className="font-univers text-[16px] font-light md:text-[18px]">{a}</dt>
+                <dd className={`${apoio} text-branco/65 md:pt-1.5`}>{b}</dd>
+                <dd className="col-span-2 font-univers text-[14px] font-light leading-snug text-branco/60 md:col-span-1 md:text-[15px]">{c}</dd>
+              </div>
+            </Revela>
+          ))}
+        </dl>
       </div>
     </Tela>
     </>
