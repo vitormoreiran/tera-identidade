@@ -13,12 +13,12 @@ import { TELAS_GRID } from "./telas-grid";
 import { TELAS_TIPO } from "./telas-tipo";
 import { TELAS_APLICACAO, TelaAvatarContraste } from "./telas-aplicacao";
 import { TELAS_ACERVO, TelaReceitaImagem, TelaCenaMateria, TelaFim } from "./telas-acervo";
-import { ACERVO_QUADRO, ACERVO_VIDEO, PRANCHAS } from "@/lib/sistema/acervo";
 import { TelaArquivosCreditos, TelaArquivosLogo, TelaCodigos, TelaImagemFicha } from "./telas-diretrizes";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import { ACONTECIMENTOS_FAIXA } from "@/lib/sistema/livro-dados";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
+const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
 
 const frase = "tera-voz font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:text-[13px]";
@@ -52,10 +52,11 @@ function Cor({ nome, hex, fundo, escuro, papel, k }: { nome: string; hex?: strin
   );
 }
 const BASE: Record<string, () => React.ReactNode> = {
-  /* a capa: a Assinatura (1A) do acervo, a evolução do movimento aprovado em 04/12 (a logo pelo espaço da sala) */
+  /* a capa (07/12): só a logo oficial, sem nada no fundo */
   "1": () => (
-    <Tela nome="A capa · Assinatura" cheia>
-      <VideoVisivel src={`${ACERVO_VIDEO}logo-a-assinatura_16x9.mp4`} cartaz={`${ACERVO_QUADRO}logo-a-assinatura_16x9.jpg`} className="h-[calc(100vh-72px)] w-full object-contain" />
+    <Tela nome="A capa">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={`${LOGO}horizontal_branco.svg`} alt="Téra Bradesco" className="mx-auto w-[64%] max-w-[900px]" />
     </Tela>
   ),
   /* o sumário fica no PDF; na leitura, o índice é a navegação */
@@ -119,19 +120,21 @@ const BASE: Record<string, () => React.ReactNode> = {
       <TelaArquivosLogo />
     </>
   ),
-  /* a logo em movimento: as três da prancha Logo do acervo (p. 23), em 16:9 e 9:16 */
+  /* a logo em movimento (07/12): a prancha Logo do acervo foi descartada; ficam dois dos movimentos feitos com os
+     vetores oficiais, no fundo preto, que terminam na logo parada e inteira (Acento · Abre e Barra de luz saem) */
   "9": () => (
     <>
-      {PRANCHAS[0].vars.map(V => (
-        <Tela key={V.id} rotulo={`A logo em movimento · ${V.nome}`} pagina="9">
+      {[["aparecimento", "Aparecimento", "3,6 s", "As letras se abrem no próprio lugar, na ordem da leitura. Para abrir e fechar vídeos."],
+        ["chapas", "Chapas", "5,4 s", "O nome em chapas de profundidade que se fecham até a logo inteira."]].map(([id, nome, dur, sobre]) => (
+        <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="9">
           <div className="flex w-full max-w-[1500px] flex-col gap-8 md:flex-row md:items-end md:gap-6">
             <div className="grid w-full grid-cols-[16fr_5.06fr] items-start gap-2">
-              <VideoVisivel src={`${ACERVO_VIDEO}${V.id}_16x9.mp4`} cartaz={`${ACERVO_QUADRO}${V.id}_16x9.jpg`} className="block h-auto w-full" />
-              <VideoVisivel src={`${ACERVO_VIDEO}${V.id}_9x16.mp4`} cartaz={`${ACERVO_QUADRO}${V.id}_9x16.jpg`} className="block h-auto w-full" />
+              <VideoVisivel src={`${MO}${id}-horizontal_16x9.mp4`} className="block aspect-video h-auto w-full object-cover" />
+              <VideoVisivel src={`${MO}${id}-vertical_9x16.mp4`} className="block aspect-[9/16] h-auto w-full object-cover" />
             </div>
             <Revela className="shrink-0 md:w-[300px]">
-              <p className="font-univers text-[20px] font-light"><span className="text-branco/50">1{V.letra} · </span>{V.nome} <span className="text-[14px] text-branco/45">· {V.dur}</span></p>
-              <p className="mt-2 font-univers text-[15px] font-light leading-snug text-branco/60">{V.sobre}</p>
+              <p className="font-univers text-[20px] font-light">{nome} <span className="text-[14px] text-branco/45">· {dur}</span></p>
+              <p className="mt-2 font-univers text-[15px] font-light leading-snug text-branco/60">{sobre}</p>
             </Revela>
           </div>
         </Tela>

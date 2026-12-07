@@ -39,6 +39,12 @@ export const PRANCHAS: Prancha[] = [
     ] },
 ];
 
+/* descartadas (07/12): a prancha Logo inteira. A Assinatura (1A) vai e volta pelas paredes; Luz (1B) e
+   Matéria (1C), pouca qualidade, parecidas entre si e com mau uso da textura. O site não as mostra;
+   o PDF ainda lê PRANCHAS inteiras, até ser revisto */
+export const DESCARTADAS = new Set(["logo-a-assinatura", "logo-b-luz", "logo-c-materia"]);
+export const PRANCHAS_SITE: Prancha[] = PRANCHAS.map(P => ({ ...P, vars: P.vars.filter(V => !DESCARTADAS.has(V.id)) })).filter(P => P.vars.length > 0);
+
 /* as regras do movimento (p. 23) */
 export const REGRAS_MOVIMENTO: [string, string][] = [
   ["O fundo", "é sempre a cena da Matéria, nunca uma cor chapada; escuro, sem passar pelo branco"],
@@ -84,6 +90,11 @@ export const REGRAS_KV: [string, string][] = [
   ["A informação", "a frase no alto, à direita; Sala Téra e o endereço no pé. Téra Texto, na linha de informação"],
   ["O movimento", "só o acervo: a imagem se monta pela Nuvem (3A), a logo entra pela Luz (1B), o texto pela Palavra (2A). A câmera avança devagar, num movimento só; laço de 11,2 s, parado e animado"],
 ];
+
+/* no site (07/12): a logo do KV entra e sai pelo Aparecimento, no lugar da Logo B (descartada). O PDF segue com REGRAS_KV até ser revisto */
+export const REGRAS_KV_SITE: [string, string][] = REGRAS_KV.map(([a, b]) => [a, a === "O movimento"
+  ? "a imagem se monta pela Nuvem (3A); a logo se abre letra a letra, na ordem da leitura (o Aparecimento, p. 9), e se fecha do mesmo jeito; o texto entra pela Palavra (2A). A câmera avança devagar, num movimento só; laço de 11,2 s, parado e animado"
+  : b]);
 
 /* a direção de imagem (p. 25, 07/12): toda imagem passa pela Matéria. A receita: a foto da sala + a configuração guardada = a cena.
    As três fotos da Sala Abaixo são de Carol Cerejo (4, 6 e 7). A configuração é a mesma base do gerador (textura-fios-trama);

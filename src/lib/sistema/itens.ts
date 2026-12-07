@@ -331,7 +331,7 @@ export const HISTORICO: Historico = [
 /* O texto de cada página do livro: o que ela diz e o que precisa       */
 /* ------------------------------------------------------------------ */
 export const TEXTO_DA_PAGINA: Record<string, string> = {
-  "1": "A capa: a Assinatura (1A) do acervo, a logo oficial atravessando a sala num movimento só.",
+  "1": "A capa: só a logo oficial, sem nada no fundo.",
   "2": "O sumário: as oito seções do livro, com as páginas.",
   "3": "O conceito, numa página: o nome e a obra, a categoria e o conceito, da matéria à luz e da luz à matéria, e a fusão.",
   "4": "O manifesto, na folha branca, como na Entrega 1. O segundo parágrafo troca “dois caminhos” pela fusão, mantendo as frases aprovadas: é o único texto para validar.",
@@ -339,7 +339,7 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "6": "Como a logo é construída: o módulo, as medidas, o 1,5u e o acento, que vem da Casa Bradesco: o contorno do ícone dela, reduzido a 30% (1,5u).",
   "7": "As versões, horizontal e vertical, e as cores da logo: preto, branco e sobre imagem. A base é a cor estudada no laboratório, com a assinatura anterior.",
   "8": "A área de proteção (3u), as reduções e o tamanho mínimo, medidos na logo oficial; as distâncias numa peça (margem 3u, vãos de 3u, pé de 6u) e a zona da interface nas telas 9:16: a informação fica fora dos 14% de cima e dos 35% de baixo, e as peças 9:16 do grid já saem assim.",
-  "9": "A logo em movimento: as três da prancha Logo do acervo. Assinatura, a logo pela sala; Luz, uma faixa de luz a revela e a leva; Matéria, a logo se condensa da névoa da cena. Em 16:9 e 9:16.",
+  "9": "A logo em movimento: Aparecimento, as letras se abrem no lugar; Chapas, o nome em chapas de profundidade que se fecham. Feitos com os vetores oficiais, no fundo preto, em 16:9 e 9:16.",
   "10": "O convívio com a Casa Bradesco e o Bradesco. O laboratório tem a base; revisar com a logo oficial.",
   "11": "Os usos corretos: os fundos, o contraste medido sobre cada cor da paleta (4,5:1) e as circunstâncias: sobre o vídeo, sobre a imagem clara, no avatar, na Tela 1, na régua e em movimento. O avatar: a vertical com 72% do diâmetro, com os arquivos no pacote.",
   "12": "Os usos incorretos, doze casos com a logo oficial; e as condições de uso, regra por regra, com o estado de cada uma: aprovada, medida, proposta ou pendente.",
@@ -354,7 +354,7 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "21": "O elemento sozinho no claro: tipografia e comunicado; e a tela 16:9.",
   "22": "A marca expandida: o carrossel em um grid só e o story.",
   "23": "O acervo de movimento: as regras (o fundo é a cena da Matéria, a logo inteira, o texto no grid, um movimento só e contínuo, a cena troca sem corte) e quatro pranchas com três variantes cada: logo (Assinatura, Luz, Matéria), texto com entrada, transição e saída (Palavra, Campo, Letreiro), transição de cena (Nuvem, Frente, Travessia) e cena (Linhas, Leque, Luz). No pacote, em 16:9 e 9:16.",
-  "24": "Os grafismos: as texturas feitas na Matéria e o gerador que faz outras perto de uma base, sem repetir (06/12). As mesmas texturas no Subsolo, o escuro, e no Cal, o claro.",
+  "24": "Os grafismos: as texturas feitas na Matéria e o gerador que faz outras perto de uma base, sem repetir (06/12). Os grafismos da matriz (a grade, a diagonal de 45° e a sala) e as regras deles. E as mesmas texturas no Cal, o claro.",
   "25": "A direção de imagem: toda imagem passa pela Matéria. A receita (a foto da sala + a configuração guardada = a cena) nas três fotos de Carol Cerejo; as duas bases (Subsolo e Cal); as regras; e a cena da Matéria com as configurações que reabrem cada cena.",
   "26": "O key visual: a peça-base, feita só com o acervo de movimento. A textura da Matéria, a logo no grid e a informação nos cantos, em 16:9 e 9:16, parado e animado. Proposta para validar.",
   "27": "O painel 32K de frente, em escala (15,36 × 8,16 m), com o key visual em 32:17. E o formato de entrega: 32:17, com o mestre em 7680 × 4080 (240 px por quadrado de 48 cm); a especificação do cliente só confirma a resolução nativa.",

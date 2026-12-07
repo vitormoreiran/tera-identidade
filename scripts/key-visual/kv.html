@@ -4,7 +4,8 @@
      · a imagem: a textura 2 da Matéria, a luz laranja rompendo a matéria escura; a câmera avança devagar, num movimento só;
        ela se monta e se desfaz pela Transição A (Nuvem);
      · a logo: inteira, no grid (16:9 a horizontal em 10 × 2 campos; 9:16 a vertical em 6 campos de largura); entra e sai
-       pela Logo B (Luz): a faixa ocre atravessa e deixa a logo atrás dela; outra faixa a leva;
+       pelo Aparecimento (07/12, no lugar da Logo B, descartada): as letras se abrem no próprio lugar, na ordem da leitura,
+       e se fecham do mesmo jeito na saída;
      · a informação: Texto A (Palavra), palavra por palavra dentro da sua faixa; sai linha a linha.
      kv.mjs abre esta página e grava. As imagens não são retocadas: só o corte, 3:2 para o formato. -->
 <link rel="stylesheet" href="/fonts/tera-fontes.css"></head><body style="margin:0;background:#222"><script>
@@ -44,17 +45,6 @@ const LINHAS = b => [[BASES[b].frase, X(NXc), Y(0) + .75 * u, "right"], ["Sala T
 function info(c, b, t, modo) { const cor = BASES[b].cor;
   LINHAS(b).forEach(([s, x, base, al], i) => { const e = modo === "entra" ? sai((t - i * .14) / .8) : 1 - Math.pow(lim((t - i * .08) / .5), 2.2);
     if (e <= 0) return; c.save(); c.beginPath(); c.rect(0, base - 1.4 * .75 * u, W, 2 * .75 * u); c.clip(); c.globalAlpha = e; escreve(c, s, x, base + (1 - e) * 1.2 * u, .75 * u, { cor, alinha: al }); c.restore(); }); }
-
-/* a logo: parada e inteira. Na passagem, a faixa de luz a atravessa da esquerda para a direita;
-   atrás da faixa a logo já tem a cor da base que chega */
-const lcv = document.createElement("canvas"); lcv.width = W; lcv.height = H; const lc = lcv.getContext("2d");
-const logo = (c, b) => c.drawImage(VERT ? LV : BASES[b].logo, LG.x, LG.y, LW, LH);
-const frente = s => mis(-500, W + 500, ioe(s));   // a frente da luz: atravessa a peça inteira
-function logoLuz(c, de, para, s) { if (s <= 0) return logo(c, de); if (s >= 1) return logo(c, para);
-  const cx = frente(s);
-  c.save(); c.beginPath(); c.rect(cx, 0, W, H); c.clip(); logo(c, de); c.restore();
-  c.save(); c.beginPath(); c.rect(0, 0, cx, H); c.clip(); logo(c, para); c.restore();
-  faixa(c, cx, 260); }
 
 /* ------------------------------------------------------------ a nuvem de pontos (a mesma dos posts, em 16:9) */
 const PASSO = 3, NX = Math.ceil(W / PASSO), NY = Math.ceil(H / PASSO), NP = NX * NY, SS = 2;
@@ -158,7 +148,7 @@ function nuvem(c, A, B, p, lado = 1, fx = -1e9) {
 }
 
 /* ------------------------------------------------------------ o laço, só no Subsolo (06/12: sem passar ao Cal)
-   A imagem se monta da nuvem; a logo se abre letra a letra, na ordem da leitura, e a luz passa por ela;
+   A imagem se monta da nuvem; a logo se abre letra a letra, na ordem da leitura (o Aparecimento);
    a informação entra palavra por palavra. No fim, o inverso: a informação sai, a logo se fecha, a imagem vira nuvem.
    A nuvem atravessa o ponto do laço: o vídeo recomeça no meio dela, sem corte. */
 const TR = 2.6, MEIO = TR / 2, Z = .04, B0 = "subsolo";
@@ -169,16 +159,25 @@ window.DUR = FIM + MEIO; window.FMT = FMT;
 const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const ctx = cv.getContext("2d");
 for (const x of [ctx, cc, pc]) { x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; }
 
-/* LOGO B · Luz (o acervo, p. 23): uma faixa de luz atravessa da esquerda para a direita e deixa a logo atrás dela;
-   na saída, outra faixa a leva. A logo não se deforma nem se redesenha: só se mostra atrás da faixa */
-const recorta = (c, x, y, w, h, fn) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); fn(); c.restore(); };
+/* o APARECIMENTO (07/12): cada letra se abre no próprio lugar, do meio para cima e para baixo, na ordem da leitura,
+   e clareia de cinza a branco; na saída, se fecha na mesma ordem. A logo não se deforma nem se redesenha: cada letra
+   é só um recorte do arquivo oficial. As letras saem do próprio arquivo (as colunas com tinta, faixa por faixa) */
 const logoInteira = c => c.drawImage(LG.im, LG.x, LG.y, LW, LH);
-function faixa(c, cx, larg = 300) { lc.clearRect(0, 0, W, H); logoInteira(lc); lc.globalCompositeOperation = "source-in"; const g = lc.createLinearGradient(cx - larg, 0, cx + larg, 0);
-  g.addColorStop(0, "rgba(232,196,150,0)"); g.addColorStop(.42, "rgba(232,196,150,.85)"); g.addColorStop(.5, "rgba(255,250,240,1)"); g.addColorStop(.58, "rgba(232,196,150,.85)"); g.addColorStop(1, "rgba(232,196,150,0)");
-  lc.fillStyle = g; lc.fillRect(0, 0, W, H); lc.globalCompositeOperation = "source-over"; c.drawImage(lcv, 0, 0); }
-const LX0 = LG.x - 360, LX1 = LG.x + LW + 360;
-function logoEntra(c, t) { const cx = mis(LX0, LX1, ioe(t / 1.6)); if (cx <= LX0) return; recorta(c, 0, 0, Math.max(0, cx - 60), H, () => logoInteira(c)); if (cx < LX1) faixa(c, cx); }
-function logoSai(c, t) { const cx = mis(LX0, LX1, ioe(t / 1.5)); recorta(c, cx + 60, 0, W, H, () => logoInteira(c)); if (cx > LX0 && cx < LX1) faixa(c, cx); }
+let GLIFOS = [];
+function acharGlifos() { const k = document.createElement("canvas"); k.width = Math.round(LW); k.height = Math.round(LH); const g = k.getContext("2d"); g.drawImage(LG.im, 0, 0, k.width, k.height);
+  const d = g.getImageData(0, 0, k.width, k.height).data, tinta = (x, y) => d[4 * (y * k.width + x) + 3] > 24;
+  // as faixas: linhas com tinta; uma faixa fina (o acento) junta-se à de baixo
+  let faixas = [], y0 = -1; for (let y = 0; y <= k.height; y++) { let tem = false; if (y < k.height) for (let x = 0; x < k.width && !tem; x++) tem = tinta(x, y); if (tem && y0 < 0) y0 = y; if (!tem && y0 >= 0) { faixas.push([y0, y]); y0 = -1; } }
+  const alta = Math.max(...faixas.map(([a, b]) => b - a)); const fx = []; faixas.forEach(f => { const ult = fx[fx.length - 1]; if (ult && ult.fina) { ult.f[1] = f[1]; ult.fina = (f[1] - f[0]) < .3 * alta; } else fx.push({ f: [...f], fina: (f[1] - f[0]) < .3 * alta }); }); faixas = fx.map(o => o.f);
+  // as letras: colunas com tinta dentro da faixa; a altura de cada uma é a da sua tinta
+  const out = []; faixas.forEach(([a, b]) => { let x0 = -1; for (let x = 0; x <= k.width; x++) { let tem = false; if (x < k.width) for (let y = a; y < b && !tem; y++) tem = tinta(x, y);
+      if (tem && x0 < 0) x0 = x; if (!tem && x0 >= 0) { let t = b, f2 = a; for (let y = a; y < b; y++) for (let xx = x0; xx < x; xx++) if (tinta(xx, y)) { t = Math.min(t, y); f2 = Math.max(f2, y + 1); }
+        out.push({ x: x0, w: x - x0, y: t, h: f2 - t }); x0 = -1; } } });
+  const sx = LW / k.width, sy = LH / k.height; GLIFOS = out.map(o => ({ x: LG.x + o.x * sx - 2, w: o.w * sx + 4, y: LG.y + o.y * sy - 2, h: o.h * sy + 4 })); }
+const PASSO_L = () => .95 / Math.max(1, GLIFOS.length - 1);
+function letra(c, G, e, luz) { if (e <= 0) return; const cy = G.y + G.h / 2, hh = G.h / 2 * e; c.save(); c.beginPath(); c.rect(G.x, cy - hh, G.w, 2 * hh); c.clip(); c.globalAlpha = luz; logoInteira(c); c.restore(); }
+function logoEntra(c, t) { if (t <= 0) return; if (t > 4) return logoInteira(c); const p = PASSO_L(); GLIFOS.forEach((G, i) => letra(c, G, sai((t - i * p) / .5), .5 + .5 * suave((t - i * p) / 1.4))); }
+function logoSai(c, t) { if (t <= 0) return logoInteira(c); const p = .8 * PASSO_L(); GLIFOS.forEach((G, i) => letra(c, G, 1 - Math.pow(lim((t - i * p) / .4), 2), 1)); }
 
 /* a informação: cada linha entra palavra por palavra, subindo dentro da sua faixa; sai inteira, linha a linha */
 function infoEntra(c, t) { const cap = .75 * u; c.font = `400 ${cap / capDe(WX, 400)}px "${WX}"`;
@@ -193,7 +192,7 @@ window.QUADRO = T => { T = ((T % DUR) + DUR) % DUR; const c = ctx, A = amostra(B
   if (T < MEIO) nuvem(c, A, B, ritmo((T + MEIO) / TR));                          // a nuvem fecha: a imagem se monta
   else if (T > FIM) nuvem(c, A, B, ritmo((T - FIM) / TR));                       // a nuvem abre
   else fundo(c, B0, 1 + Z * (T - MEIO) / (FIM - MEIO));                          // a câmera avança devagar
-  const sai0 = FIM - 2.0, saiLogo = FIM - 1.45;                                  // o fim: a informação sai, depois outra faixa leva a logo
+  const sai0 = FIM - 2.0, saiLogo = FIM - 1.45;                                  // o fim: a informação sai, depois a logo se fecha
   if (T < saiLogo) logoEntra(c, T - T_LOGO); else logoSai(c, T - saiLogo);
   if (T < sai0) infoEntra(c, T - T_INFO); else infoSai(c, T - sai0);
   return cv; };
@@ -201,6 +200,7 @@ window.JPG = T => QUADRO(T).toDataURL("image/jpeg", .95);
 /* a folha de prova: instantes do laço */
 window.TIRA = () => { const s = VERT ? .12 : .2, ts = [.4, 1.2, 1.7, 2.3, 2.8, 3.4, 5.5, DUR - 2.6, DUR - 1.9, DUR - .6], g = 12, n = 5, k2 = document.createElement("canvas"); k2.width = n * (W * s + g) + g; k2.height = 2 * (H * s + g) + g; const c = k2.getContext("2d"); c.fillStyle = "#1A1A1A"; c.fillRect(0, 0, k2.width, k2.height);
   ts.forEach((t, i) => c.drawImage(QUADRO(t), g + (i % n) * (W * s + g), g + Math.floor(i / n) * (H * s + g), W * s, H * s)); return k2.toDataURL("image/jpeg", .9); };
+window.N_GLIFOS = () => GLIFOS.length;
 window.GL_INFO = () => { const d = gl.getExtension("WEBGL_debug_renderer_info"); return d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : "?"; };
-Promise.all([LB, LP, LV, TEX.subsolo, TEX.cal].map(i => i.decode()).concat(["400 40px Gantari", `400 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
+Promise.all([LB, LP, LV, TEX.subsolo, TEX.cal].map(i => i.decode()).concat(["400 40px Gantari", `400 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => { for (const k in caps) delete caps[k]; acharGlifos(); window.PRONTA = true; });
 </script></body></html>

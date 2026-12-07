@@ -6,7 +6,7 @@
 
 import { Revela, Tela } from "./leitura";
 import { VideoVisivel } from "./linha";
-import { ACERVO_CONFIGS, ACERVO_QUADRO, ACERVO_VIDEO, BASES_IMAGEM, CENA_BASE, cenaDe, CONFIGS_CENA, fotoDe, PRANCHAS, RECEITA_IMAGEM, REGRAS_CENA, REGRAS_MOVIMENTO, videoDe } from "@/lib/sistema/acervo";
+import { ACERVO_CONFIGS, ACERVO_QUADRO, ACERVO_VIDEO, BASES_IMAGEM, CENA_BASE, cenaDe, CONFIGS_CENA, fotoDe, PRANCHAS, PRANCHAS_SITE, RECEITA_IMAGEM, REGRAS_CENA, REGRAS_MOVIMENTO, videoDe } from "@/lib/sistema/acervo";
 
 const frase = "tera-voz font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const rotulo = "font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:text-[13px]";
@@ -35,13 +35,13 @@ function Acervo() {
         <div className="flex w-full max-w-[1400px] flex-col gap-12 md:flex-row md:items-end md:justify-between">
           <Revela className="max-w-[460px]">
             <p className={`${frase} text-[30px] leading-[1.12] md:text-[44px]`}>Um movimento só, contínuo, sobre a matéria.</p>
-            <p className="mt-8 font-univers text-[15px] font-light leading-relaxed text-branco/60">Quatro pranchas, três variantes em cada: a logo, o texto (com entrada, transição e saída), a transição de cena e a cena. Todas no fundo escuro, em 16:9 e 9:16.</p>
+            <p className="mt-8 font-univers text-[15px] font-light leading-relaxed text-branco/60">Três pranchas, três variantes em cada: o texto (com entrada, transição e saída), a transição de cena e a cena. Todas no fundo escuro, em 16:9 e 9:16.</p>
           </Revela>
           <div className="w-full md:max-w-[760px]"><Linhas linhas={REGRAS_MOVIMENTO} /></div>
         </div>
       </Tela>
-      {PRANCHAS.map(P => (
-        <Tela key={P.id} num={String(P.n + 1).padStart(2, "0")} rotulo={`O acervo · ${P.nome}`} pagina="23">
+      {PRANCHAS_SITE.map((P, i) => (
+        <Tela key={P.id} num={String(i + 2).padStart(2, "0")} rotulo={`O acervo · ${P.nome}`} pagina="23">
           <div className="w-full max-w-[1500px]">
             <Revela><p className="max-w-[760px] font-univers text-[15px] font-light leading-relaxed text-branco/60 md:text-[17px]">{P.sobre}</p></Revela>
             <div className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">

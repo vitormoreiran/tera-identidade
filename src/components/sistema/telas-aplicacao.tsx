@@ -14,13 +14,14 @@ import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import { CONDICOES, ESTADO_REGRA } from "@/lib/sistema/condicoes";
 import COMPOSICOES from "@/lib/sistema/composicoes.json";
 import { LAB } from "@/lib/sistema/itens";
-import { ACERVO_QUADRO, ACERVO_VIDEO, cenaDe, KV, RECEITA_IMAGEM, REGRAS_KV, videoDe } from "@/lib/sistema/acervo";
+import { ACERVO_QUADRO, ACERVO_VIDEO, cenaDe, KV, RECEITA_IMAGEM, REGRAS_KV_SITE, videoDe } from "@/lib/sistema/acervo";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const PECAS = "/sistema/oficial/pecas/";
 const COMP = "/sistema/oficial/composicoes/";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
 const GRID = "/sistema/pdf/grid/";
+const GRAF = "/sistema/oficial/grafismos/tera-bradesco_grafismo_";
 const SALA = "/sistema/oficial/sala.jpg";
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em]";
 
@@ -400,7 +401,34 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
           </div>
         </div>
       </Tela>
-      <Tela num="02" rotulo="As texturas · no Cal" pagina="24" claro>
+      <Tela num="02" rotulo="Os grafismos da matriz" pagina="24">
+        <div className="grid w-full max-w-[1300px] items-end gap-8 md:grid-cols-[1.78fr_1fr_1.78fr]">
+          {[["grade", "A grade", "a parede de 32 × 17 quadrados, 1920 × 1020"], ["diagonal-45", "A diagonal", "o 45° na matriz 1:1, 8 × 8"], ["sala", "A sala", "a perspectiva de um ponto, a parede no fundo"]].map(([f, n, s], k) => (
+            <Revela key={f} atraso={k * 150}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${GRAF}${f}_branco.svg`} alt={n} loading="lazy" className="block h-auto w-full opacity-70" />
+              <p className="mt-4 font-univers text-[17px] font-light">{n}</p>
+              <p className="mt-1 font-univers text-[13px] font-light text-branco/50">{s}</p>
+            </Revela>
+          ))}
+        </div>
+      </Tela>
+      <Tela num="03" rotulo="Os grafismos da matriz · as regras" pagina="24">
+        <div className="w-full max-w-[1180px]">
+          <div className="border-b border-white/10">
+            {REGRAS_GRAFISMO.map(([o, m, r], k) => (
+              <Revela key={o} atraso={k * 50}>
+                <div className="grid grid-cols-[120px_1fr] gap-x-6 gap-y-1 border-t border-white/10 py-3.5 md:grid-cols-[150px_180px_1fr]">
+                  <span className="font-univers text-[16px] font-light md:text-[18px]">{o}</span>
+                  <span className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:pt-1.5">{m}</span>
+                  <span className="col-span-2 font-univers text-[14px] font-light leading-snug text-branco/60 md:col-span-1 md:text-[15px]">{r}</span>
+                </div>
+              </Revela>
+            ))}
+          </div>
+        </div>
+      </Tela>
+      <Tela num="04" rotulo="As texturas · no Cal" pagina="24" claro>
         <div className="w-full max-w-[1300px]">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             {TEXTURAS_CAL.map((src, k) => (
@@ -433,7 +461,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
           <Revela className="w-full">
             <p className="tera-voz font-univers text-[30px] font-light leading-[1.12] tracking-[-0.022em] md:text-[44px]">A logo é a peça; a matéria, o fundo.</p>
             <div className="mt-10 border-b border-white/10">
-              {REGRAS_KV.map(([a, b]) => (
+              {REGRAS_KV_SITE.map(([a, b]) => (
                 <div key={a} className="grid grid-cols-[110px_1fr] gap-x-6 border-t border-white/10 py-3.5 md:grid-cols-[150px_1fr]">
                   <span className="font-univers text-[16px] font-light md:text-[18px]">{a}</span>
                   <span className="font-univers text-[14px] font-light leading-snug text-branco/60 md:text-[15px]">{b}</span>
