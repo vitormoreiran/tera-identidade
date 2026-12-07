@@ -120,12 +120,11 @@ const BASE: Record<string, () => React.ReactNode> = {
       <TelaArquivosLogo />
     </>
   ),
-  /* a logo em movimento (07/12): a prancha Logo do acervo foi descartada; ficam dois dos movimentos feitos com os
-     vetores oficiais, no fundo preto, que terminam na logo parada e inteira (Acento · Abre e Barra de luz saem) */
+  /* a logo em movimento (07/12): a prancha Logo do acervo foi descartada; fica o Aparecimento, feito com os
+     vetores oficiais, no fundo preto, que termina na logo parada e inteira (Chapas, Acento · Abre e Barra de luz saem) */
   "9": () => (
     <>
-      {[["aparecimento", "Aparecimento", "3,6 s", "As letras se abrem no próprio lugar, na ordem da leitura. Para abrir e fechar vídeos."],
-        ["chapas", "Chapas", "5,4 s", "O nome em chapas de profundidade que se fecham até a logo inteira."]].map(([id, nome, dur, sobre]) => (
+      {[["aparecimento", "Aparecimento", "3,6 s", "As letras se abrem no próprio lugar, na ordem da leitura. Para abrir e fechar vídeos."]].map(([id, nome, dur, sobre]) => (
         <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="9">
           <div className="flex w-full max-w-[1500px] flex-col gap-8 md:flex-row md:items-end md:gap-6">
             <div className="grid w-full grid-cols-[16fr_5.06fr] items-start gap-2">

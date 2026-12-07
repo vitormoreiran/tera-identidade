@@ -1,14 +1,11 @@
 "use client";
 
-/* O início, em telas: a entrada (a logo oficial,
-   com os caminhos), o que é a entrega, o calendário e o livro,
-   seção por seção. Uma coisa por tela. */
+/* O início (07/12, a entrega): a entrada (a logo oficial, com os caminhos), o conceito e o livro,
+   seção por seção. O trabalho (a pauta, o calendário, o laboratório) foi para o Arquivo. */
 
 import Link from "next/link";
 import { SECOES, paginasDe, rotaSecao } from "@/lib/sistema/itens";
 import { Revela, Tela, useEncaixe } from "./leitura";
-import { Calendario } from "./calendario";
-import { LABORATORIO } from "@/lib/sistema/laboratorio";
 
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
@@ -24,8 +21,7 @@ function Entrada() {
         <img src="/brand/oficial/tera-bradesco_logo_vertical_branco.svg" alt="Téra Bradesco" className="w-[min(72vw,560px)]" />
         <nav aria-label="Caminhos" className="mt-16 flex flex-wrap items-baseline justify-center gap-x-10 gap-y-5">
           <Link href={rotaSecao(SECOES[0])} className={caminho}>Brand book →</Link>
-          <Link href="/encontro" className={caminho}>Encontro 1 →</Link>
-          <a href="/inicio/" target="_blank" rel="noreferrer" className={caminho}>Laboratório ↗</a>
+          <Link href="/historico" className={caminho}>Arquivo →</Link>
         </nav>
       </div>
     </Tela>
@@ -38,35 +34,23 @@ export function InicioView() {
     <main>
       <Entrada />
 
-      <Tela num="01" rotulo="A entrega final">
+      <Tela num="01" rotulo="O conceito">
         <div className="mx-auto max-w-[1100px] text-center">
           <Revela><p className={`${frase} text-[48px] leading-[1.04] md:text-[104px]`}>Da matéria à luz.</p></Revela>
           <Revela atraso={400}>
             <p className="mx-auto mt-12 max-w-[640px] font-univers text-[17px] font-light leading-relaxed text-branco/60 [text-wrap:balance] md:text-[20px]">
-              O brand book de 30 páginas, o pacote de arquivos e o handoff. O que já foi apresentado está aprovado; o que falta tem dia para sair.
+              O brand book da Téra Bradesco: a logo, a tipografia, a paleta, o grid, a imagem e as aplicações.
             </p>
           </Revela>
           <Revela atraso={700}>
             <Link href={rotaSecao(SECOES[0])} className="mt-12 inline-block font-univers text-[13px] uppercase tracking-[0.14em] text-branco/70 underline decoration-white/25 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white">
               Abrir o brand book →
             </Link>
-            <Link href="/encontro" className="ml-10 mt-12 inline-block font-univers text-[13px] uppercase tracking-[0.14em] text-branco/65 underline decoration-white/15 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white">
-              A pauta do Encontro 1 →
-            </Link>
-          </Revela>
-          <Revela atraso={900}>
-            <p className="mt-14 font-univers text-[13px] text-branco/40">
-              Para a equipe: <Link href="/escopo" className="underline decoration-white/20 underline-offset-4 hover:text-branco">o escopo</Link> · <Link href="/processo" className="underline decoration-white/20 underline-offset-4 hover:text-branco">o processo</Link>
-            </p>
           </Revela>
         </div>
       </Tela>
 
-      <Tela num="02" rotulo="O calendário">
-        <Calendario />
-      </Tela>
-
-      <Tela num="03" rotulo="O brand book · 30 páginas">
+      <Tela num="02" rotulo="O brand book">
         <ol className="w-full max-w-[1100px] border-b border-white/10">
           {SECOES.map((s, k) => (
             <li key={s.id}>
@@ -82,29 +66,6 @@ export function InicioView() {
         </ol>
       </Tela>
 
-      <Tela num="04" rotulo="O laboratório">
-        <div className="w-full max-w-[1100px]">
-          <Revela>
-            <p className="mb-10 max-w-[640px] font-univers text-[17px] font-light leading-relaxed text-branco/60 [text-wrap:balance] md:text-[19px]">
-              Onde a identidade é construída: as ferramentas, os movimentos, o grid das peças e os arquivos. Abre em outra aba.
-            </p>
-          </Revela>
-          <ol className="border-b border-white/10">
-            {LABORATORIO.map((f, k) => (
-              <li key={f.href}>
-                <Revela atraso={k * 60}>
-                  <a href={f.href} target="_blank" rel="noreferrer" className="group grid grid-cols-[44px_1fr_auto] items-baseline gap-4 border-t border-white/10 py-3 md:grid-cols-[64px_minmax(0,0.9fr)_minmax(0,1.4fr)_auto]">
-                    <span className="font-univers text-[12px] text-branco/35">{String(k + 1).padStart(2, "0")}</span>
-                    <span className="font-univers text-[22px] font-light leading-tight tracking-[-0.02em] text-branco/80 transition-colors group-hover:text-branco md:text-[30px]">{f.nome}</span>
-                    <span className="col-span-2 col-start-2 font-univers text-[14px] font-light leading-snug text-branco/50 md:col-span-1 md:col-start-auto">{f.sobre}</span>
-                    <span className="row-start-1 col-start-3 font-univers text-[13px] text-branco/40 group-hover:text-branco md:col-start-4">↗</span>
-                  </a>
-                </Revela>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </Tela>
     </main>
   );
 }

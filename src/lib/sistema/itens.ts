@@ -339,7 +339,7 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "6": "Como a logo é construída: o módulo, as medidas, o 1,5u e o acento, que vem da Casa Bradesco: o contorno do ícone dela, reduzido a 30% (1,5u).",
   "7": "As versões, horizontal e vertical, e as cores da logo: preto, branco e sobre imagem. A base é a cor estudada no laboratório, com a assinatura anterior.",
   "8": "A área de proteção (3u), as reduções e o tamanho mínimo, medidos na logo oficial; as distâncias numa peça (margem 3u, vãos de 3u, pé de 6u) e a zona da interface nas telas 9:16: a informação fica fora dos 14% de cima e dos 35% de baixo, e as peças 9:16 do grid já saem assim.",
-  "9": "A logo em movimento: Aparecimento, as letras se abrem no lugar; Chapas, o nome em chapas de profundidade que se fecham. Feitos com os vetores oficiais, no fundo preto, em 16:9 e 9:16.",
+  "9": "A logo em movimento: o Aparecimento: as letras se abrem no lugar, na ordem da leitura. Feito com os vetores oficiais, no fundo preto, em 16:9 e 9:16.",
   "10": "O convívio com a Casa Bradesco e o Bradesco. O laboratório tem a base; revisar com a logo oficial.",
   "11": "Os usos corretos: os fundos, o contraste medido sobre cada cor da paleta (4,5:1) e as circunstâncias: sobre o vídeo, sobre a imagem clara, no avatar, na Tela 1, na régua e em movimento. O avatar: a vertical com 72% do diâmetro, com os arquivos no pacote.",
   "12": "Os usos incorretos, doze casos com a logo oficial; e as condições de uso, regra por regra, com o estado de cada uma: aprovada, medida, proposta ou pendente.",
