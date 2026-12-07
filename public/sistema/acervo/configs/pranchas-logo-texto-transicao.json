@@ -1,0 +1,114 @@
+{
+ "sobre": "As configurações das animações compostas do acervo (logo, texto e transições A e B), 06/12/2026. Fonte: tera-identidade/scripts/acervo/acervo.html; vídeos com scripts/acervo/acervo.mjs. Tempos em segundos, 30 qps. O fundo é a placa da Matéria fundo-trama (configs/fundo-trama.json); a segunda cena das transições é a placa fundo-luz (configs/fundo-luz.json).",
+ "grid": {
+  "campo": 120,
+  "margem": 60,
+  "unidade": 20,
+  "16:9": "15 × 8 campos",
+  "9:16": "8 × 15 campos"
+ },
+ "logo": {
+  "lugar": {
+   "16:9": "horizontal, 10 campos de largura, coluna 0, linha 3",
+   "9:16": "vertical, 6 campos de largura, coluna 1, linha 5,5"
+  },
+  "regra": "A logo oficial nunca se deforma nem se redesenha: só aparece, some, entra em foco, é atravessada pela luz ou passa pela perspectiva da sala.",
+  "logo-a-assinatura": {
+   "nome": "Assinatura",
+   "origem": "a capa do brand book, Logo pelo espaço (scripts/movimento-logo/pagina.html, modo so), aprovada em 04/12/2026",
+   "dur": 12.8,
+   "logo": "o Téra com 12 u de altura (u = 8,16 m / 54), no meio da parede",
+   "sala": "32 × 17 × 30 quadrados de 48 cm; paredes e teto com a placa fundo-trama escurecida a 0,5; o piso devolve o teto a 0,26",
+   "camera": "de frente, sem balanço; entra na sala de 1,6 a 7 quadrados da boca em velocidade constante; foco 0,8 H (16:9) e 0,41 H (9:16)",
+   "movimento": "contínuo (06/12, sem parar e sem balanço): a logo vai de fora do quadro na parede esquerda até fora do quadro na direita; posição = meio + R·(x + 5x³)/6, x de −1 a 1 no tempo, então desacelera no fundo sem parar"
+  },
+  "logo-b-luz": {
+   "nome": "Luz",
+   "dur": 7,
+   "entrada": "faixa de luz (ocre 232,196,150 com centro 255,250,240, 600 px) atravessa de 0,3 a 1,9",
+   "parada": "até 4,7",
+   "saida": "4,7 a 6,2: outra faixa leva a logo"
+  },
+  "logo-c-materia": {
+   "nome": "Matéria",
+   "dur": 7.4,
+   "entrada": "névoa sobe e converge de 0,2 a 3,0 (desfoque 36 → 12 px); a logo entra por foco (14 → 0 px) a partir de ~1,7",
+   "parada": "até 5,0",
+   "saida": "5,0 a 6,9: a logo volta a névoa e sobe",
+   "sem_grao": "partículas numa camada própria, desfocadas juntas: névoa, nunca pontos"
+  }
+ },
+ "texto": {
+  "frases": [
+   "Da matéria à luz.",
+   "A terra saiu. / No lugar dela, / entrou luz."
+  ],
+  "titulo": {
+   "letra": "Téra Voz",
+   "16:9": "altura de maiúscula 5 u (100 px), base na linha 7, 12 campos de largura",
+   "9:16": "4 u (80 px), base na linha 13, 8 campos de largura"
+  },
+  "peca": "logo pequena no alto à esquerda; Sala Téra e Casa Bradesco · Rua Itapeva, 538 no pé, na Téra Texto",
+  "tempos_A_B": {
+   "entrada": 0.3,
+   "transicao": 3.5,
+   "saida": 7.1,
+   "dur": 8.6
+  },
+  "texto-a-palavra": {
+   "nome": "Palavra",
+   "como": "cada palavra sobe dentro da faixa da sua linha (0,75 s; 0,16 s entre linhas, 0,06 s entre palavras); na troca a frase sobe e sai e a seguinte sobe atrás"
+  },
+  "texto-b-campo": {
+   "nome": "Campo",
+   "como": "a linha aparece em colunas de um campo (120 px), da esquerda para a direita; na troca as colunas fecham e as da frase seguinte abrem atrás"
+  },
+  "texto-c-letreiro": {
+   "nome": "Letreiro",
+   "template": "https://tera-templates.vercel.app/?m=cubo-letreiro",
+   "sala": {
+    "largura": 32,
+    "altura": 17,
+    "profundidade": 30,
+    "quadrado_px": 24
+   },
+   "frase": {
+    "altura": 5,
+    "base": 12.4,
+    "velocidade_quadrados_s": 10.5,
+    "vao": 9
+   },
+   "paredes": "a placa fundo-trama cobre as três paredes e o teto, escurecida a 0,42",
+   "como": "a frase entra pela direita, dobra as quinas e sai pela esquerda; a seguinte vem atrás; a câmera vai de uma quina à outra"
+  }
+ },
+ "transicao": {
+  "de_para": "fundo-trama (textura-fios-trama n 22626) → fundo-luz (a mesma, câmera na parede de LED: panY −4, zoom 1,4)",
+  "tempos_A_B": {
+   "cena_1_ate": 1.5,
+   "transicao": 2.6,
+   "dur": 6
+  },
+  "transicao-a-nuvem": {
+   "nome": "Nuvem",
+   "como": "a cena vira nuvem de pontos com profundidade (WebGL, um ponto a cada 3 px, giro até 0,42 rad, foco 2200) e se monta na seguinte; a troca anda por um campo de ruído"
+  },
+  "transicao-b-frente": {
+   "nome": "Frente",
+   "como": "uma borda manchada, vertical como os fios (ruído de três oitavas, largura 16% da tela), atravessa da esquerda para a direita e troca a cena; na borda, luz ocre (232,190,140) em tela, no máximo 0,38"
+  },
+  "transicao-c-travessia": {
+   "nome": "Travessia",
+   "ver": "configs/transicao-c-travessia.json (gravada da Matéria)"
+  }
+ },
+ "arquivo": {
+  "logo-a-abertura (substituída pela Assinatura em 06/12)": {
+   "nome": "Abertura",
+   "dur": 7,
+   "entrada": "letras do TÉRA a partir de 0,25 s, 0,11 s entre elas, 0,62 s cada; BRADESCO a partir de 0,78 s, 0,045 s entre letras, 0,42 s cada",
+   "parada": "até 4,9",
+   "saida": "4,9 a 6,4: as letras se fecham de cima para baixo"
+  }
+ }
+}

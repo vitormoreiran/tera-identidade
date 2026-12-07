@@ -12,6 +12,7 @@ import { TELAS_LOGO } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
 import { TELAS_TIPO } from "./telas-tipo";
 import { TELAS_APLICACAO, TelaAvatarContraste } from "./telas-aplicacao";
+import { TELAS_ACERVO, TelaCenaMateria } from "./telas-acervo";
 import { TelaArquivosCreditos, TelaArquivosLogo, TelaCodigos, TelaImagemFicha } from "./telas-diretrizes";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import { ACONTECIMENTOS_FAIXA } from "@/lib/sistema/livro-dados";
@@ -41,10 +42,11 @@ const Sub = ({ children }: { children: React.ReactNode }) => <span className="un
 /* uma coluna de cor: o campo inteiro, o nome e o código embaixo */
 function Cor({ nome, hex, fundo, escuro, papel, k }: { nome: string; hex?: string; fundo: string; escuro: boolean; papel?: string; k: number }) {
   return (
-    <div className={`relative flex h-full flex-col justify-end p-5 md:p-8 ${escuro ? "text-preto" : "text-branco"}`} style={{ background: fundo }}>
+    <div className={`relative flex h-full min-w-0 flex-col justify-end p-5 md:p-4 lg:p-5 xl:p-8 ${escuro ? "text-preto" : "text-branco"}`} style={{ background: fundo }}>
       <Revela atraso={k * 120}>
-        <p className="font-univers text-[15px] font-light leading-tight md:text-[19px]">{nome}</p>
-        <p className="mt-2 font-univers text-[11px] uppercase tracking-[0.14em] opacity-55 md:text-[11px]">{[papel, hex].filter(Boolean).join(" · ")}</p>
+        <p className="font-univers text-[15px] font-light leading-tight md:text-[16px] xl:text-[19px]">{nome}</p>
+        {papel && <p className="mt-2 font-univers text-[11px] uppercase tracking-[0.14em] opacity-55">{papel}</p>}
+        {hex && <p className="mt-0.5 font-univers text-[11px] uppercase tracking-[0.14em] opacity-55">{hex}</p>}
       </Revela>
     </div>
   );
@@ -163,13 +165,14 @@ const BASE: Record<string, () => React.ReactNode> = {
       </div>
     </Tela>
     <TelaImagemFicha />
+    <TelaCenaMateria />
     </>
   ),
 };
 
 /* as telas de todas as páginas: as daqui, as da logo medida, as do grid e as da aplicação */
 export const TELAS: Record<string, () => React.ReactNode> = {
-  ...BASE, ...TELAS_LOGO, ...TELAS_TIPO, ...TELAS_GRID, ...TELAS_APLICACAO,
+  ...BASE, ...TELAS_LOGO, ...TELAS_TIPO, ...TELAS_GRID, ...TELAS_APLICACAO, ...TELAS_ACERVO,
   /* o conceito: o nome e a obra, a categoria e o conceito, a fusão, numa página só */
   "3": () => <>{BASE["3"]()}{BASE["3b"]()}{BASE["3c"]()}</>,
   /* os usos corretos, o avatar e o contraste; e o fechamento */

@@ -24,6 +24,7 @@ import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import PECAS from "@/lib/sistema/pecas-oficiais.json";
 import { ACONTECIMENTOS_FAIXA, CREDITOS, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
+import { ACERVO_QUADRO, CENA_BASE, PRANCHAS, REGRAS_CENA, REGRAS_MOVIMENTO } from "@/lib/sistema/acervo";
 
 const G18 = "/sistema/pdf/grid/";   // as figuras do grid (scripts/grid-novo)
 /* o que fica fixo no grid */
@@ -143,20 +144,6 @@ const MOVIMENTOS: [string, string, string, string[]?][] = [
   ["acento-abre", "Acento · Abre · 10,6 s", "Para passar de um conteúdo a outro. O acento cresce, sem mudar de forma, até virar a página seguinte."],
 ];
 
-/* p. 23 · as animações da sala, com os quadros parados de cada uma (scripts/movimento-sala) */
-const SALA_MOV: [string, string, string][] = [
-  ["planta-em-volume", "Planta · 19,6 s", "As telas se abrem e voltam a ser sala; a imagem seguinte sobe em colunas. Também plana, aberta como no papel."],
-  ["friso", "Friso · 15 s", "Uma frase por vez no fundo. Na troca, sai pela esquerda e a seguinte chega pela direita, dobrando a quina."],
-  ["letreiro", "Letreiro · 20,3 s", "De dentro da sala, uma frase grande corre pelas três paredes, por cima da imagem."],
-  ["maquete", "Maquete · 23,3 s", "A sala vista de fora. A câmera entra até a parede encher o quadro; a maquete gira para a seguinte."],
-];
-const REGRAS_MOV = [
-  ["O conteúdo", "anda nos quadrados: a imagem entra em colunas, a frase para sempre no mesmo lugar do grid"],
-  ["A sala", "dobra e desdobra: as telas abrem como no papel e voltam a ser sala"],
-  ["A câmera", "muda a vista: de frente, de dentro ou de fora, como maquete"],
-  ["A logo", "assina de frente, inteira; na sala pode andar pelas paredes, sempre inteira e sem distorção"],
-  ["Os formatos", "16:9, 9:16, 4:5 e 1:1, em ciclo e sem som"],
-];
 
 const PAGINAS: Record<string, () => React.ReactNode> = {
   /* 1 · a capa: a logo oficial, vertical, branca, sobre o preto (sem a logo de grãos) */
@@ -486,24 +473,27 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 23 · o movimento na sala: as regras e as quatro animações */
+  /* 23 · o acervo de movimento (06/12): as regras e as 4 pranchas × 3 variantes, num quadro parado de cada */
   "23": () => (
     <Pagina n="23">
-      <div className="grid h-full" style={{ gridTemplateColumns: "400px 1fr", columnGap: 56 }}>
+      <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1040px", columnGap: 56 }}>
         <div className="flex flex-col justify-between">
-          <Frase tam={40}>A sala é o lugar do movimento.</Frase>
-          <Regras colunas="120px 1fr" tam={17} linhas={REGRAS_MOV} />
+          <Frase tam={36}>Um movimento só, contínuo, sobre a matéria.</Frase>
+          <Regras colunas="110px 1fr" tam={16} linhas={REGRAS_MOVIMENTO} />
         </div>
         <div className="flex h-full flex-col justify-between">
-          {SALA_MOV.map(([id, nome, sobre]) => (
-            <div key={id} className="grid items-center" style={{ gridTemplateColumns: "250px repeat(4, 1fr)", columnGap: 12 }}>
-              <div style={{ paddingRight: 20 }}>
-                <p style={{ fontSize: 19 }}>{nome}</p>
-                <p style={{ marginTop: 4, fontSize: 16, fontWeight: 300, lineHeight: 1.35, opacity: 0.7 }}>{sobre}</p>
+          {PRANCHAS.map(P => (
+            <div key={P.id} className="grid items-start" style={{ gridTemplateColumns: "180px repeat(3, 240px)", columnGap: 28 }}>
+              <div style={{ paddingTop: 2 }}>
+                <p style={{ ...rotuloEstilo(13), opacity: 0.55 }}>{String(P.n).padStart(2, "0")}</p>
+                <p style={{ marginTop: 6, fontSize: 19 }}>{P.nome}</p>
               </div>
-              {[1, 2, 3, 4].map(k => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={k} src={`${PDF}mov-${id}-${k}.jpg`} alt="" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }} />
+              {P.vars.map(V => (
+                <div key={V.id}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${ACERVO_QUADRO}${V.id}_16x9.jpg`} alt="" style={{ width: 240, height: 135, objectFit: "cover", display: "block" }} />
+                  <p style={{ marginTop: 6, fontSize: 15 }}>{P.n}{V.letra} · {V.nome} <span style={{ opacity: 0.5 }}>· {V.dur}</span></p>
+                </div>
               ))}
             </div>
           ))}
@@ -533,9 +523,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   /* 25 · a direção de imagem */
   "25": () => (
     <Pagina n="25">
-      <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1.1fr", columnGap: 64 }}>
+      <div className="grid h-full" style={{ gridTemplateColumns: "560px 1fr", columnGap: 64 }}>
         <div className="flex flex-col justify-between">
-          <Frase tam={44}>O sistema não escolhe a imagem: abre lugar para ela.</Frase>
+          <Frase tam={40}>O sistema não escolhe a imagem: abre lugar para ela.</Frase>
           <Regras colunas="150px 1fr" tam={17} linhas={[
             ["O que entra", "a sala e a obra: a arquitetura do subsolo e o que acontece dentro dela"],
             ["A cor", "vem da obra e da luz da sala; nas peças de serviço, a sala em preto e branco deixa a cor para o evento"],
@@ -543,7 +533,25 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
             ["Na peça", "a imagem cheia ou no alto, cortada para cobrir o campo, sem bordas nem molduras"],
             ["Créditos", "sempre junto da imagem"]]} />
         </div>
-        <Img src={`${PDF}083.jpg`} h={ALT} estilo={{ alignItems: "center" }} />
+        <div className="flex flex-col justify-between">
+          <div>
+            <Rot>A cena da Matéria · {CENA_BASE.base} · {CENA_BASE.n}</Rot>
+            <div className="grid" style={{ marginTop: 14, gridTemplateColumns: "repeat(3, 1fr)", columnGap: 12 }}>
+              {PRANCHAS.find(P => P.id === "cena")!.vars.map(V => (
+                <div key={V.id}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={`${ACERVO_QUADRO}${V.id}_16x9.jpg`} alt="" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block" }} />
+                  <p style={{ marginTop: 8, fontSize: 16 }}>{V.nome}</p>
+                  <p style={{ marginTop: 2, fontSize: 15, fontWeight: 300, lineHeight: 1.35, opacity: 0.7 }}>{V.sobre}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <Regras colunas="104px 150px 1fr" tam={15} linhas={REGRAS_CENA.filter(r => !["As câmeras", "Sob o texto"].includes(r[0]))} />
+          <p style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.45, opacity: 0.75 }}>
+            As configurações de cada cena (base, variação, câmera e movimento) estão no pacote, em JSON, e reabrem na Matéria: {CENA_BASE.abrir.replace("https://", "")}
+          </p>
+        </div>
       </div>
     </Pagina>
   ),

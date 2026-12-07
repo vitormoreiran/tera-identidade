@@ -1,0 +1,283 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O acervo de movimento</title>
+<!-- O acervo oficial de movimento (06/12/2026): as pranchas de logo, texto e transição de cena, no fundo escuro.
+     ?f=16x9 ou ?f=9x16. QUADRO(id, t) desenha o instante t (s) do clipe id; o mesmo t dá sempre o mesmo quadro.
+     O fundo é a cena da Matéria gravada quadro a quadro (materia.mjs, as placas fundo-trama e fundo-escuro).
+     Regras de todas: o grid de campos de 120 px manda na posição; a logo oficial nunca se deforma (só aparece,
+     some ou é atravessada pela luz); as letras são a Téra Voz (títulos) e a Téra Texto (informação). -->
+<link rel="stylesheet" href="/fonts/tera-fontes.css"></head><body style="margin:0;background:#222"><script>
+const Q_ = new URLSearchParams(location.search), FMT = Q_.get("f") || "16x9", VERT = FMT === "9x16";
+const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, f = 120, m = f / 2, u = f / 6, X = i => m + i * f, Y = j => m + j * f, NX = Math.round((W - f) / f), NY = Math.round((H - f) / f);
+const CAL = "#F7F7F5", PRETO = "#0A0A0A", GA = "Gantari", WX = "Wix Madefor Text", FPS = 30;
+const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mis = (a, b, t) => a + (b - a) * t;
+const sai = t => 1 - Math.pow(1 - lim(t), 3), suave = t => { t = lim(t); return t * t * (3 - 2 * t); }, ioe = t => { t = lim(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const expo = t => { t = lim(t); return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); };
+const med = document.createElement("canvas").getContext("2d"), caps = {};
+const capDe = (fam, peso) => caps[fam + peso] ??= (med.font = `${peso} 1000px "${fam}"`, med.measureText("H").actualBoundingBoxAscent / 1000);
+const fonte = (fam, peso, cap) => `${peso} ${cap / capDe(fam, peso)}px "${fam}"`;
+function escreve(c, s, x, base, cap, { fam = WX, peso = 400, cor = CAL, alinha = "left" } = {}) { c.font = fonte(fam, peso, cap); c.fillStyle = cor; c.textAlign = alinha; c.textBaseline = "alphabetic"; c.fillText(s, x, base); }
+const img = s => { const i = new Image(); i.src = s; return i; };
+const O = "/brand/oficial/tera-bradesco_logo_", LB = img(O + "horizontal_branco.svg"), LV = img(O + "vertical_branco.svg");
+const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const ctx = cv.getContext("2d");
+const nova = (w = W, h = H) => { const k = document.createElement("canvas"); k.width = w; k.height = h; return [k, k.getContext("2d")]; };
+
+/* ------------------------------------------------------------ o fundo: as placas da Matéria, quadro a quadro */
+const CACHE = new Map();
+function placa(id, t) { const i = ((Math.floor(t * FPS) % 300) + 300) % 300, ch = `${id}_${FMT}/q${String(i).padStart(4, "0")}`;
+  if (CACHE.has(ch)) return CACHE.get(ch); const pr = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = `/placa/${ch}.jpg`; });
+  CACHE.set(ch, pr); if (CACHE.size > 12) CACHE.delete(CACHE.keys().next().value); return pr; }
+// o véu: do pé para cima, sob a logo e o texto; e um leve no alto
+function veu(c, a = .7) { let v = c.createLinearGradient(0, H * .3, 0, H); v.addColorStop(0, "rgba(10,10,10,0)"); v.addColorStop(1, `rgba(10,10,10,${a})`); c.fillStyle = v; c.fillRect(0, H * .3, W, H * .7);
+  v = c.createLinearGradient(0, 0, 0, Y(2)); v.addColorStop(0, "rgba(10,10,10,.45)"); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, Y(2)); }
+async function fundo(c, t, id = "fundo-trama", a = .7) { const im = await placa(id, t); c.fillStyle = PRETO; c.fillRect(0, 0, W, H); if (im) c.drawImage(im, 0, 0, W, H); veu(c, a); }
+
+/* ------------------------------------------------------------ a logo: o lugar dela no grid e as letras
+   16:9, a horizontal com 10 × 2 campos, na linha; 9:16, a vertical com 6 campos de largura, no meio */
+const LG = VERT ? { im: LV, x: X(1), y: Y(5.5), w: 6 * f, h: 6 * f * 666 / 1080 } : { im: LB, x: X(0), y: Y(3), w: 10 * f, h: 10 * f * 386 / 1920 };
+const logo = (c, a = 1) => { if (a <= 0) return; c.globalAlpha = a; c.drawImage(LG.im, LG.x, LG.y, LG.w, LG.h); c.globalAlpha = 1; };
+/* as letras: as partes do desenho (componentes ligados do alfa), na ordem da leitura. Nada se redesenha */
+let LETRAS = null;
+function mede() { const w = Math.ceil(LG.w), h = Math.ceil(LG.h), [k, g] = nova(w, h); g.drawImage(LG.im, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data, rot = new Int32Array(w * h).fill(-1), cx = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (rot[i] >= 0 || d[4 * i + 3] < 40) continue; const id = cx.length, b = [x, y, x, y]; const pilha = [i]; rot[i] = id;
+    while (pilha.length) { const q = pilha.pop(), qx = q % w, qy = q / w | 0; b[0] = Math.min(b[0], qx); b[1] = Math.min(b[1], qy); b[2] = Math.max(b[2], qx); b[3] = Math.max(b[3], qy);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = qx + dx, ny = qy + dy; if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue; const n = ny * w + nx; if (rot[n] < 0 && d[4 * n + 3] >= 40) { rot[n] = id; pilha.push(n); } } }
+    cx.push(b); }
+  // o acento e as partes pequenas juntam-se à letra de baixo (o É é uma letra só); a ordem: linha, depois x
+  const grandes = cx.filter(b => (b[2] - b[0]) * (b[3] - b[1]) > w * h * .002);
+  const letras = grandes.filter(b => !grandes.some(o => o !== b && o[1] > b[3] && b[0] >= o[0] - 4 && b[2] <= o[2] + 4 && (b[3] - b[1]) < (o[3] - o[1]) * .5));
+  for (const a of grandes.filter(b => !letras.includes(b))) { const alvo = letras.filter(o => o[1] > a[3]).sort((p, q) => Math.abs((p[0] + p[2]) / 2 - (a[0] + a[2]) / 2) - Math.abs((q[0] + q[2]) / 2 - (a[0] + a[2]) / 2))[0]; if (alvo) { alvo[0] = Math.min(alvo[0], a[0]); alvo[1] = Math.min(alvo[1], a[1]); alvo[2] = Math.max(alvo[2], a[2]); } }
+  const alt = Math.max(...letras.map(b => b[3] - b[1]));
+  letras.sort((p, q) => Math.abs(p[3] - q[3]) > alt * .5 ? p[3] - q[3] : p[0] - q[0]);
+  const linha0 = letras[0][3]; LETRAS = letras.map(b => ({ x: LG.x + b[0] - 3, y: LG.y + b[1] - 3, w: b[2] - b[0] + 6, h: b[3] - b[1] + 6, grande: Math.abs(b[3] - linha0) < alt * .5 })); }
+const recorta = (c, x, y, w, h, fn) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); fn(); c.restore(); };
+
+/* LOGO A · Abertura: cada letra se abre de baixo para cima, no seu lugar, na ordem da leitura; o BRADESCO mais rápido.
+   Sai do mesmo jeito, de cima para baixo */
+function logoA(c, t, D) { if (!LETRAS) mede(); const S = D - 2.1; let ig = 0, ip = 0;
+  LETRAS.forEach(L => { const k = L.grande ? ig++ : ip++, at = L.grande ? .25 + k * .11 : .78 + k * .045, dur = L.grande ? .62 : .42;
+    const e = t < S ? sai((t - at) / dur) : 1 - ioe((t - S - (L.grande ? k * .07 : .2 + k * .03)) / .45); if (e <= 0) return;
+    recorta(c, L.x, L.y + (1 - e) * L.h, L.w, L.h, () => logo(c)); }); }
+/* LOGO B · Luz: uma faixa de luz atravessa da esquerda para a direita e deixa a logo atrás dela; na saída, outra faixa a leva */
+const [lcv, lc] = nova();
+function faixa(c, cx, larg = 300) { lc.clearRect(0, 0, W, H); logo(lc); lc.globalCompositeOperation = "source-in"; const g = lc.createLinearGradient(cx - larg, 0, cx + larg, 0);
+  g.addColorStop(0, "rgba(232,196,150,0)"); g.addColorStop(.42, "rgba(232,196,150,.85)"); g.addColorStop(.5, "rgba(255,250,240,1)"); g.addColorStop(.58, "rgba(232,196,150,.85)"); g.addColorStop(1, "rgba(232,196,150,0)");
+  lc.fillStyle = g; lc.fillRect(0, 0, W, H); lc.globalCompositeOperation = "source-over"; c.drawImage(lcv, 0, 0); }
+function logoB(c, t, D) { const S = D - 2.3, x0 = LG.x - 360, x1 = LG.x + LG.w + 360;
+  if (t < S) { const cx = mis(x0, x1, ioe((t - .3) / 1.6)); if (cx <= x0) return; recorta(c, 0, 0, Math.max(0, cx - 60), H, () => logo(c)); faixa(c, cx); }
+  else { const cx = mis(x0, x1, ioe((t - S) / 1.5)); recorta(c, cx + 60, 0, W, H, () => logo(c)); if (cx < x1) faixa(c, cx); } }
+/* LOGO C · Matéria: a logo se condensa de uma névoa de matéria que sobe da cena e entra em foco; sai voltando a névoa.
+   Sem grão: as partículas são desenhadas numa camada à parte e desfocadas juntas (viram névoa, nunca pontos);
+   a logo oficial entra por foco (do desfocado ao nítido), sem se deformar */
+let PART = null; const [spr, sc] = nova(64, 64); { const g = sc.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,246,232,1)"); g.addColorStop(.5, "rgba(255,246,232,.35)"); g.addColorStop(1, "rgba(255,246,232,0)"); sc.fillStyle = g; sc.fillRect(0, 0, 64, 64); }
+const [nvc, nv] = nova();
+function prepPart() { const w = Math.ceil(LG.w), h = Math.ceil(LG.h), [k, g] = nova(w, h); g.drawImage(LG.im, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data, P = []; let z = 5; const r = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  const passo = 6; for (let y = 0; y < h; y += passo) for (let x = 0; x < w; x += passo) { if (d[4 * (y * w + x) + 3] < 120) continue;
+    const ox = LG.x + x, oy = LG.y + y, ang = r() * 6.283, raio = 120 + r() * 380;
+    P.push({ x: ox, y: oy, sx: ox + Math.cos(ang) * raio * .5 + (r() - .5) * 220, sy: oy + 220 + r() * 460, at: r() * .45 + (x / w) * .3, z: r() }); }
+  PART = P; }
+function logoC(c, t, D) { if (!PART) prepPart(); const S = D - 2.4, ENT = 2.8;
+  const g = t < S ? ioe((t - .2) / ENT) : 1 - ioe((t - S) / 1.9);           // 0 névoa, 1 assentada
+  nv.clearRect(0, 0, W, H); nv.globalCompositeOperation = "lighter";
+  for (const p of PART) { let e;
+    if (t < S) e = ioe((t - .2 - p.at) / (ENT - .45)); else e = 1 - ioe((t - S - p.at * .5) / 1.6);
+    if (e <= 0) continue; const sobe = t < S ? 0 : (1 - e) * (180 + p.z * 220);
+    const x = mis(p.sx, p.x, e), y = mis(p.sy, p.y, e) - sobe, r = mis(34 + p.z * 20, 9, e), a = mis(.05, .16, e) * Math.min(1, e * 2.5);
+    nv.globalAlpha = a; nv.drawImage(spr, x - r, y - r, 2 * r, 2 * r); }
+  nv.globalCompositeOperation = "source-over"; nv.globalAlpha = 1;
+  // a névoa: desfoque largo enquanto espalhada, menor ao assentar; some quando a logo entra em foco
+  const nevoa = 1 - suave((g - .62) / .3);
+  c.save(); c.globalCompositeOperation = "lighter"; c.filter = `blur(${mis(36, 12, g).toFixed(1)}px)`; c.globalAlpha = nevoa; c.drawImage(nvc, 0, 0); c.restore();
+  // a logo entra por foco
+  const foco = suave((g - .55) / .45); if (foco > 0) { c.save(); c.filter = `blur(${mis(14, 0, foco).toFixed(1)}px)`; logo(c, foco); c.restore(); } }
+
+
+/* ------------------------------------------------------------ o texto: título na Téra Voz, de baixo para cima no grid */
+const FRASES = ["Da matéria à luz.", "A terra saiu.\nNo lugar dela,\nentrou luz."];
+const TIT = VERT ? { x: X(0), base: Y(13), larg: 8 * f, cap: 4 * u } : { x: X(0), base: Y(7), larg: 12 * f, cap: 5 * u };
+function linhas(s, larg, cap) { med.font = fonte(GA, 400, cap); const out = []; for (const par of s.split("\n")) { let l = ""; for (const p of par.split(" ")) { const n = l ? l + " " + p : p; if (med.measureText(n).width > larg && l) { out.push(l); l = p; } else l = n; } out.push(l); } return out; }
+// a frase em linhas e palavras, com as posições prontas (a última linha na base)
+function diagrama(s) { const L = linhas(s, TIT.larg, TIT.cap), ent = TIT.cap * 1.5; med.font = fonte(GA, 400, TIT.cap);
+  return L.map((l, i) => { const base = TIT.base - (L.length - 1 - i) * ent; let x = TIT.x; const ws = l.split(" ").map(w => { const o = { s: w, x, w: med.measureText(w).width }; x += med.measureText(w + " ").width; return o; }); return { s: l, base, ws, larg: x - TIT.x }; }); }
+const peca = c => { c.drawImage(LB, X(0), Y(0), 5 * f, 5 * f * 386 / 1920); escreve(c, "Sala Téra", X(0), VERT ? Y(15) : Y(8), .75 * u); escreve(c, "Casa Bradesco · Rua Itapeva, 538", VERT ? X(8) : X(15), VERT ? Y(15) : Y(8), .75 * u, { alinha: "right" }); };
+const faixaL = (c, L, fn) => recorta(c, 0, L.base - TIT.cap * 1.32, W, TIT.cap * 1.62, fn);
+// os tempos do clipe de texto: entra, fica, troca (transição), fica, sai
+const TX = { ent: .3, troca: 3.5, sai: 7.1, D: 8.6 };
+
+/* TEXTO A · Palavra: cada palavra sobe dentro da faixa da sua linha; na troca, a frase sobe e sai, e a seguinte sobe atrás */
+function palavrasEntra(c, D, t) { D.forEach((L, li) => faixaL(c, L, () => L.ws.forEach((w, wi) => { const e = sai((t - li * .16 - wi * .06) / .75); if (e > 0) { c.globalAlpha = e; escreve(c, w.s, w.x, L.base + (1 - e) * TIT.cap * 1.2, TIT.cap, { fam: GA }); c.globalAlpha = 1; } }))); }
+function palavrasSai(c, D, t) { D.forEach((L, li) => faixaL(c, L, () => { const e = Math.pow(lim((t - li * .08) / .5), 2.2); if (e < 1) { c.globalAlpha = 1 - e; escreve(c, L.s, TIT.x, L.base - e * TIT.cap * 1.2, TIT.cap, { fam: GA }); c.globalAlpha = 1; } })); }
+function textoA(c, t) { const A = diagrama(FRASES[0]), B = diagrama(FRASES[1]);
+  if (t < TX.troca) palavrasEntra(c, A, t - TX.ent);
+  else if (t < TX.sai) { palavrasSai(c, A, t - TX.troca); palavrasEntra(c, B, t - TX.troca - .35); }
+  else palavrasSai(c, B, t - TX.sai); }
+/* TEXTO B · Campo: a linha aparece em colunas de um campo do grid (120 px), da esquerda para a direita; cada coluna sobe
+   inteira dentro da faixa. Na troca, as colunas da frase fecham e as da seguinte abrem atrás, coluna a coluna */
+function colunas(c, D, t, fecha = false) { D.forEach((L, li) => { const n = Math.ceil((L.larg + 4) / f);
+  for (let k = 0; k < n; k++) { const at = li * .12 + k * .065, e = fecha ? 1 - ioe((t - at) / .42) : expo((t - at) / .55); if (e <= 0) continue; const x0 = X(k), alto = TIT.cap * 1.62, topo = L.base - TIT.cap * 1.32;
+    recorta(c, x0, topo + (fecha ? 0 : (1 - e) * alto), f, alto * e, () => escreve(c, L.s, TIT.x, L.base + (fecha ? -(1 - e) * TIT.cap * .6 : (1 - e) * TIT.cap * .6), TIT.cap, { fam: GA })); } }); }
+function textoB(c, t) { const A = diagrama(FRASES[0]), B = diagrama(FRASES[1]);
+  if (t < TX.troca) colunas(c, A, t - TX.ent);
+  else if (t < TX.sai) { colunas(c, A, t - TX.troca, true); colunas(c, B, t - TX.troca - .3); }
+  else colunas(c, B, t - TX.sai, true); }
+
+/* TEXTO C · Letreiro (o template cubo-letreiro): a câmera dentro da sala de LED; a cena da Matéria cobre as três paredes e o teto,
+   e a frase grande corre pelas paredes: entra pela direita, dobra as quinas e sai pela esquerda; a seguinte vem atrás.
+   As medidas são as da sala, em quadrados de 48 cm: o fundo 32 × 17, as laterais e o teto com 30 de fundura */
+const SL = { L: 32, A: 17, P: 30, Q: 24 }; SL.TIRA = 2 * SL.P + SL.L;
+const [tcv, tc] = nova(SL.TIRA * SL.Q, (SL.A + SL.P) * SL.Q);
+const LT = { cap: 5, base: 12.4, vel: 10.5, vao: 9 };   // a frase: 5 quadrados de altura, a 12,4 do chão; anda 10,5 quadrados por segundo
+const naTira = s => s <= SL.P ? [-SL.L / 2, s] : s <= SL.P + SL.L ? [-SL.L / 2 + s - SL.P, SL.P] : [SL.L / 2, SL.P - (s - SL.P - SL.L)];
+function cobreEm(g, im, x, y, w, h, fx = .5) { const k = Math.max(w / im.width, h / im.height), sw = w / k, sh = h / k; g.drawImage(im, (im.width - sw) * fx, (im.height - sh) / 2, sw, sh, x, y, w, h); }
+/* a sala: a tira (as três paredes lado a lado e o teto em cima) projetada na câmera, coluna a coluna; a mesma do Letreiro e da Assinatura */
+function pintaSala(c, tex, Q, { cx, cy, cz, fx, fz, foco, ox, oy, dx = 0, piso = "#0E0D0C" }) { const { L, A, P, TIRA } = SL, PERTO = .4;
+  const prof = (x, z) => (x - cx) * fx + (z - cz) * fz, tela = (x, y, z) => { const d = prof(x, z); return [ox + dx + foco * ((x - cx) * fz - (z - cz) * fx) / d, oy - foco * (y - cy) / d]; };
+  c.fillStyle = piso; c.fillRect(0, 0, W, H); c.imageSmoothingQuality = "high";
+  const N = 8; for (let k = 0; k < TIRA * N; k++) { const s0 = k / N, s1 = (k + 1) / N, [x0, z0] = naTira(s0), [x1, z1] = naTira(s1), d0 = prof(x0, z0), d1 = prof(x1, z1); if (Math.min(d0, d1) < PERTO) continue;
+    const p0 = tela(x0, A, z0), p1 = tela(x1, A, z1), q0 = tela(x0, 0, z0), q1 = tela(x1, 0, z1), xa = Math.min(p0[0], p1[0]), larg = Math.abs(p1[0] - p0[0]), ya = Math.min(p0[1], p1[1]), yb = Math.max(q0[1], q1[1]);
+    if (xa > W || xa + larg < 0) continue; c.drawImage(tex, s0 * Q, P * Q, Q / N, A * Q, xa - .3, ya, larg + .6, yb - ya); }
+  const S2 = 2; for (let r = 0; r < P * S2; r++) for (let i = 0; i < L * S2; i++) { const x0 = -L / 2 + i / S2, z0 = r / S2, x1 = x0 + 1 / S2, z1 = z0 + 1 / S2;
+    if (Math.min(prof(x0, z0), prof(x1, z0), prof(x0, z1), prof(x1, z1)) < PERTO) continue; const a = tela(x0, A, z0), b = tela(x1, A, z0), d = tela(x0, A, z1), q = Q / S2;
+    c.setTransform((b[0] - a[0]) / q, (b[1] - a[1]) / q, (d[0] - a[0]) / q, (d[1] - a[1]) / q, a[0], a[1]); c.drawImage(tex, (P + i / S2) * Q, z0 * Q, q, q, -.4, -.4, q + .8, q + .8);
+    // o piso: o reflexo apagado do teto (como na capa, o piso só devolve a luz; nada se espelha nítido)
+    const fa = tela(x0, 0, z0), fb = tela(x1, 0, z0), fd = tela(x0, 0, z1); if (Math.min(fa[1], fb[1], fd[1]) > H + 50) continue;
+    c.globalAlpha = .26; c.setTransform((fb[0] - fa[0]) / q, (fb[1] - fa[1]) / q, (fd[0] - fa[0]) / q, (fd[1] - fa[1]) / q, fa[0], fa[1]); c.drawImage(tex, (P + i / S2) * Q, z0 * Q, q, q, -.4, -.4, q + .8, q + .8); c.globalAlpha = 1; }
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  // o piso apaga com a distância da parede do fundo para a câmera
+  const yb = tela(0, 0, P)[1]; if (yb < H) { const g = c.createLinearGradient(0, yb, 0, H); g.addColorStop(0, "rgba(14,13,12,0)"); g.addColorStop(1, "rgba(14,13,12,.75)"); c.fillStyle = g; c.fillRect(0, yb, W, H - yb); } }
+let SEQ = null;
+function prepLetreiro() { tc.font = `400 ${LT.cap * SL.Q / capDe(GA, 400)}px "${GA}"`; let x = 0; const ws = FRASES.map(s => s.replace("\n", " ")).map(s => { const w = tc.measureText(s).width, o = { s, x }; x += w + LT.vao * SL.Q; return o; });
+  SEQ = { frases: ws, total: x - LT.vao * SL.Q }; }
+const DUR_LT = () => (SL.TIRA * SL.Q + SEQ.total) / (LT.vel * SL.Q) + .6;
+async function textoC(c, t) { if (!SEQ) prepLetreiro(); const { L, A, P, Q, TIRA } = SL, im = await placa("fundo-trama", t), D = DUR_LT();
+  // as telas: a cena da Matéria em cada parede (coberta, sem esticar) e no teto, apagada para a frase ler
+  tc.fillStyle = PRETO; tc.fillRect(0, 0, tcv.width, tcv.height);
+  if (im) { cobreEm(tc, im, 0, P * Q, P * Q, A * Q, .2); cobreEm(tc, im, P * Q, P * Q, L * Q, A * Q); cobreEm(tc, im, (P + L) * Q, P * Q, P * Q, A * Q, .8); cobreEm(tc, im, P * Q, 0, L * Q, P * Q); }
+  tc.fillStyle = "rgba(10,10,10,.42)"; tc.fillRect(0, 0, tcv.width, tcv.height);
+  // a frase: entra pela borda direita da tira (a parede direita, perto da boca) e anda para a esquerda
+  recorta(tc, 0, P * Q, tcv.width, A * Q, () => { tc.font = `400 ${LT.cap * Q / capDe(GA, 400)}px "${GA}"`; tc.fillStyle = CAL; tc.textAlign = "left"; tc.textBaseline = "alphabetic";
+    const anda = t * LT.vel * Q; for (const fr of SEQ.frases) tc.fillText(fr.s, TIRA * Q + fr.x - anda, (P + A - LT.base + LT.cap) * Q); });
+  // o grid da sala, bem leve: os quadrados de 48 cm
+  tc.strokeStyle = "rgba(247,247,245,.09)"; tc.lineWidth = 1; tc.beginPath();
+  for (let x = 0; x <= TIRA; x++) { tc.moveTo(x * Q + .5, x >= P && x <= P + L ? 0 : P * Q); tc.lineTo(x * Q + .5, tcv.height); }
+  for (let y = 0; y <= A + P; y++) { const tt = y < P; tc.moveTo(tt ? P * Q : 0, y * Q + .5); tc.lineTo(tt ? (P + L) * Q : TIRA * Q, y * Q + .5); } tc.stroke();
+  // a câmera: dentro da sala, segue a frase de uma quina à outra
+  const lado = mis(1, -1, ioe(t / D)), RECUO = 13, cx = lado * (L / 2 - RECUO), cz = P - RECUO * (1 - .2 * (1 - Math.abs(lado))), cy = A * .5;
+  let fx = lado * (L / 2 - 1) - cx, fz = P - cz; const nn = Math.hypot(fx, fz); fx /= nn; fz /= nn;
+  pintaSala(c, tcv, Q, { cx, cy, cz, fx, fz, foco: VERT ? .62 * H : .58 * W, ox: W / 2, oy: VERT ? H * .46 : H / 2, dx: 0 });
+  // a peça por cima: o véu do alto, a logo pequena e a informação
+  const v = c.createLinearGradient(0, 0, 0, Y(2)); v.addColorStop(0, "rgba(10,10,10,.6)"); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, Y(2));
+  const v2 = c.createLinearGradient(0, H - Y(2), 0, H); v2.addColorStop(0, "rgba(10,10,10,0)"); v2.addColorStop(1, "rgba(10,10,10,.6)"); c.fillStyle = v2; c.fillRect(0, H - Y(2), W, Y(2));
+  peca(c); }
+
+/* LOGO A · Assinatura (a capa do brand book: a logo pelo espaço, aprovada em 04/12/2026), dentro da sala de LED
+   com a cena da Matéria nas paredes e no teto. A logo atravessa a sala num movimento só (06/12: sem parar, sem
+   balanço de câmera): entra pela parede da esquerda, desacelera no fundo, reta e inteira, e segue pela direita;
+   a câmera entra na sala devagar, em velocidade constante. A curva é só a perspectiva das paredes: a logo é
+   desenhada plana na tira das paredes, e a tira é que se dobra nas quinas. Duração a da capa (12,8 s). */
+const bez = (x1, y1, x2, y2) => x => { x = lim(x); if (x === 0 || x === 1) return x; let a = 0, b = 1, t = x; const g = (p, q, t) => 3 * p * t * (1 - t) ** 2 + 3 * q * t * t * (1 - t) + t ** 3; for (let i = 0; i < 30; i++) { t = (a + b) / 2; if (g(x1, x2, t) < x) a = t; else b = t; } return g(y1, y2, t); };
+const AS = { Q: 40, U: 8.16 / 54 / .48, ENTRA: [.4, 5.4], FICA: 3.2, SAI: 3.8, CHEGA: bez(.25, .3, .25, 1), VAI: bez(.4, 0, .8, .55) };
+AS.TH = 12 * AS.U; AS.LW = AS.TH / (383.906 - 100.83) * 1920; AS.LH = AS.LW * 386 / 1920; AS.M = 3 * AS.U; AS.T1 = AS.ENTRA[1] + AS.FICA; AS.D = AS.T1 + AS.SAI + .4;
+const [acv, acx] = nova(SL.TIRA * AS.Q, (SL.A + SL.P) * AS.Q);
+async function assinatura(c, t) { const { L, A, P, TIRA } = SL, Q = AS.Q, im = await placa("fundo-trama", t);
+  acx.fillStyle = PRETO; acx.fillRect(0, 0, acv.width, acv.height);
+  if (im) { cobreEm(acx, im, 0, P * Q, P * Q, A * Q, .2); cobreEm(acx, im, P * Q, P * Q, L * Q, A * Q); cobreEm(acx, im, (P + L) * Q, P * Q, P * Q, A * Q, .8); cobreEm(acx, im, P * Q, 0, L * Q, P * Q); }
+  acx.fillStyle = "rgba(10,10,10,.5)"; acx.fillRect(0, 0, acv.width, acv.height);
+  acx.strokeStyle = "rgba(247,247,245,.08)"; acx.lineWidth = 1.5; acx.beginPath();
+  for (let x = 0; x <= TIRA; x++) { acx.moveTo(x * Q + .5, x >= P && x <= P + L ? 0 : P * Q); acx.lineTo(x * Q + .5, acv.height); }
+  for (let y = 0; y <= A + P; y++) { const tt = y < P; acx.moveTo(tt ? P * Q : 0, y * Q + .5); acx.lineTo(tt ? (P + L) * Q : TIRA * Q, y * Q + .5); } acx.stroke();
+  // a câmera: de frente, sem balanço; entra na sala devagar e sempre na mesma velocidade (de 1,6 a 7 quadrados da boca)
+  const foco = VERT ? .41 * H : .8 * H, cz = mis(1.6, 7, t / AS.D), dx = 0;
+  // a logo: atravessa a sala num movimento só, sem parar e sem voltar; no fundo ela desacelera e segue devagar
+  const zv = 1.6 + foco * (L / 2) / (W / 2), INI = zv - AS.LW / 2 - AS.M - 1, MEIO = P + L / 2, FIM = TIRA - INI;
+  const x = t / AS.D * 2 - 1, K = 5, uc = MEIO + (MEIO - INI) * (x + K * x * x * x) / (1 + K);
+  const topo = A / 2 + AS.LH / 2 + (100.83 / 386) * AS.LH * .5;   // o Téra no meio da parede, como na capa
+  acx.drawImage(LB, (uc - AS.LW / 2) * Q, (P + A - topo) * Q, AS.LW * Q, AS.LH * Q);
+  pintaSala(c, acv, Q, { cx: 0, cy: A / 2, cz, fx: 0, fz: 1, foco, ox: W / 2, oy: H / 2, dx }); }
+
+
+/* ------------------------------------------------------------ as transições de cena: da trama (A) à parede de LED acesa (B, o começo da cena Luz) */
+const TRN = { antes: 1.5, dur: 2.6, D: 6 };
+/* TRANSIÇÃO A · Nuvem: a cena vira nuvem de pontos com profundidade e se monta na seguinte (a mesma dos posts e do key visual) */
+const PASSO = 3, CNX = Math.ceil(W / PASSO), CNY = Math.ceil(H / PASSO), NP = CNX * CNY, SS = 2;
+const gcv = document.createElement("canvas"); gcv.width = W * SS; gcv.height = H * SS;
+const gl = gcv.getContext("webgl2", { premultipliedAlpha: false, antialias: false, preserveDrawingBuffer: true, alpha: true });
+const VS = `#version 300 es
+in vec2 aPos; in vec3 aRnd; in vec4 aCA; in vec4 aCB;
+uniform float uP, uAmp, uTh, uFoc, uPasso, uGanho, uCorte, uSS; uniform vec2 uRes, uC;
+out vec3 vCor; out float vAsp; out float vA;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p){ return vn(p) * .55 + vn(p * 2.03 + 7.) * .3 + vn(p * 4.1 + 13.) * .15; }
+void main(){
+  if (aRnd.y > uCorte) { gl_Position = vec4(3., 3., 3., 1.); gl_PointSize = 0.; return; }
+  float w = fbm(aPos * .0016 + 3.);
+  float tr = smoothstep(0., 1., (uP - .5 - (w - .5) * .55 - (aRnd.y - .5) * .08) / .14 + .5);
+  vec4 col = mix(aCA, aCB, tr); float lum = dot(col.rgb, vec3(.2126, .7152, .0722));
+  float z0 = uAmp * ((col.a - .35) * 1100. + aRnd.x * 60.);
+  vec2 q = aPos * .0021; float n1 = fbm(q + vec2(0., uP * 1.6)), n2 = fbm(q + vec2(5.2, 1.3 - uP * 1.6));
+  float solta = uAmp * uAmp * (.35 + .65 * smoothstep(.15, .7, lum)) * (.55 + .9 * aRnd.y);
+  vec2 d = vec2((n1 - .5) * 300., -(.35 + n2) * 300.) * solta;
+  float x0 = aPos.x - uC.x + d.x, y0 = aPos.y - uC.y + d.y, cs = cos(uTh), sn = sin(uTh);
+  float x1 = x0 * cs + z0 * sn, z1 = -x0 * sn + z0 * cs, e = uFoc / max(uFoc - z1, 1.) * (1. + .05 * uAmp);
+  vec2 s = vec2(uC.x + x1 * e, uC.y + y0 * e);
+  float base = uPasso * e * mix(3.0, 1.3, uAmp) + abs(z1) / 260. * uAmp * 2.6;
+  vAsp = 1. + 4.5 * uAmp * aRnd.y * (.4 + .6 * smoothstep(.15, .7, lum));
+  gl_PointSize = clamp(base * vAsp * uSS, 1., 160.);
+  vA = uGanho * clamp(uPasso * uPasso / (.187 * base * base * vAsp), .02, 1.);
+  float borda = min(min(aPos.x, uRes.x - aPos.x), min(aPos.y, uRes.y - aPos.y)); vA *= mix(1., smoothstep(0., 160., borda), smoothstep(0., .4, uAmp));
+  vCor = col.rgb; gl_Position = vec4(s.x / uRes.x * 2. - 1., 1. - s.y / uRes.y * 2., 0., 1.);
+}`;
+const FS = `#version 300 es
+precision highp float; in vec3 vCor; in float vAsp; in float vA; out vec4 o;
+void main(){ vec2 p = gl_PointCoord * 2. - 1.; float d = p.x * p.x * vAsp * vAsp + p.y * p.y; if (d > 1.) discard; o = vec4(vCor * vA * exp(-2.5 * d) * mix(.3, 1., gl_PointCoord.y), 1.); }`;
+function sh(t, s) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
+const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+const U = n => gl.getUniformLocation(prog, n); gl.bindVertexArray(gl.createVertexArray());
+function atributo(nome, dados, n, tipo = gl.FLOAT, norm = false) { const b = gl.createBuffer(), l = gl.getAttribLocation(prog, nome); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, dados, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, tipo, norm, 0, 0); return b; }
+{ const pos = new Float32Array(NP * 2), rnd = new Float32Array(NP * 3); let z = 7; const r = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  for (let j = 0; j < CNY; j++) for (let i = 0; i < CNX; i++) { const n = j * CNX + i; pos[2 * n] = i * PASSO + PASSO / 2 + (r() - .5) * PASSO * .8; pos[2 * n + 1] = j * PASSO + PASSO / 2 + (r() - .5) * PASSO * .8; rnd[3 * n] = r() * 2 - 1; rnd[3 * n + 1] = r(); rnd[3 * n + 2] = r() * 2 - 1; }
+  atributo("aPos", pos, 2); atributo("aRnd", rnd, 3); }
+const bufA = atributo("aCA", new Uint8Array(NP * 4), 4, gl.UNSIGNED_BYTE, true), bufB = atributo("aCB", new Uint8Array(NP * 4), 4, gl.UNSIGNED_BYTE, true);
+gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.viewport(0, 0, W * SS, H * SS);
+const [cena, cc] = nova(), [pq, pc] = nova(CNX, CNY); const AMOS = new Map(); let carA = null, carB = null;
+async function amostra(id, t) { const ch = id + t; if (AMOS.has(ch)) return AMOS.get(ch); await fundo(cc, t, id, .35);
+  const d = cc.getImageData(0, 0, W, H).data, a = new Uint8Array(NP * 4); pc.filter = "blur(7px) grayscale(1)"; pc.drawImage(cena, 0, 0, CNX, CNY); pc.filter = "none"; const zz = pc.getImageData(0, 0, CNX, CNY).data;
+  for (let j = 0; j < CNY; j++) for (let i = 0; i < CNX; i++) { const x = Math.min(W - 1, i * PASSO + 1), y = Math.min(H - 1, j * PASSO + 1), o = 4 * (y * W + x), n = j * CNX + i, q = 4 * n; a[q] = d[o]; a[q + 1] = d[o + 1]; a[q + 2] = d[o + 2]; a[q + 3] = zz[4 * n]; }
+  const [im, ic] = nova(); ic.drawImage(cena, 0, 0); const r = { ch, a, img: im }; AMOS.set(ch, r); return r; }
+function nuvem(c, A, B, p) { p = lim(p); const amp = .5 - .5 * Math.cos(2 * Math.PI * p), troca = suave((p - .38) / .26), fd = .14 * (1 - amp * .6);
+  if (carA !== A.ch) { gl.bindBuffer(gl.ARRAY_BUFFER, bufA); gl.bufferSubData(gl.ARRAY_BUFFER, 0, A.a); carA = A.ch; } if (carB !== B.ch) { gl.bindBuffer(gl.ARRAY_BUFFER, bufB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, B.a); carB = B.ch; }
+  gl.uniform1f(U("uP"), p); gl.uniform1f(U("uAmp"), amp); gl.uniform1f(U("uTh"), amp * .42); gl.uniform1f(U("uFoc"), 2200); gl.uniform1f(U("uPasso"), PASSO); gl.uniform1f(U("uSS"), SS);
+  gl.uniform1f(U("uGanho"), .92 + .38 * amp); gl.uniform1f(U("uCorte"), 1 - .25 * amp); gl.uniform2f(U("uRes"), W, H); gl.uniform2f(U("uC"), W / 2, H * .48);
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, NP);
+  c.fillStyle = PRETO; c.fillRect(0, 0, W, H); c.globalAlpha = fd * (1 - troca); c.drawImage(A.img, 0, 0); c.globalAlpha = fd * troca; c.drawImage(B.img, 0, 0); c.globalAlpha = 1;
+  c.globalCompositeOperation = "lighter"; c.drawImage(gcv, 0, 0, W, H); c.globalCompositeOperation = "source-over";
+  const ia = 1 - suave(p / .16), ib = suave((p - .84) / .16); if (ia > 0) { c.globalAlpha = ia; c.drawImage(A.img, 0, 0); } if (ib > 0) { c.globalAlpha = ib; c.drawImage(B.img, 0, 0); } c.globalAlpha = 1; }
+async function transicaoA(c, t) { const t1 = TRN.antes, t2 = t1 + TRN.dur;
+  if (t < t1) return fundo(c, t, "fundo-trama", .35); if (t > t2) return fundo(c, t, "fundo-luz", .35);
+  const A = await amostra("fundo-trama", t1), B = await amostra("fundo-luz", t2), s = (t - t1) / TRN.dur; nuvem(c, A, B, s + .55 * Math.sin(2 * Math.PI * s) / (2 * Math.PI)); }
+/* TRANSIÇÃO B · Frente: uma borda manchada, vertical como os fios, atravessa a tela e troca a cena; na borda, a luz ocre */
+const MW = 240, MH = Math.round(240 * H / W), [mcv, mc] = nova(MW, MH), MASC = mc.createImageData(MW, MH), [gcv2, gc2] = nova(MW, MH), GLOW = gc2.createImageData(MW, MH);
+const RUIDO = (() => { let z = 11; const r = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  const camada = (px, py) => { const gx = Math.ceil(MW / px) + 2, gy = Math.ceil(MH / py) + 2, v = Array.from({ length: gx * gy }, r), sm = t => t * t * (3 - 2 * t);
+    return (i, j) => { const a = i / px, b = j / py, x = Math.floor(a), y = Math.floor(b), uu = sm(a - x), w = sm(b - y), q = (xx, yy) => v[yy * gx + xx]; return mis(mis(q(x, y), q(x + 1, y), uu), mis(q(x, y + 1), q(x + 1, y + 1), uu), w); }; };
+  const A = camada(60, 90), B = camada(18, 40), C = camada(6, 16), o = new Float32Array(MW * MH);
+  for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) o[j * MW + i] = .55 * A(i, j) + .3 * B(i, j) + .15 * C(i, j); return o; })();
+const [bcv, bc] = nova();
+async function transicaoB(c, t) { const t1 = TRN.antes, t2 = t1 + TRN.dur; await fundo(c, t, "fundo-trama", .35); if (t < t1) return;
+  const s = lim((t - t1) / TRN.dur), fx = mis(-W * .45, W * 1.45, ioe(s)), md = MASC.data, gd = GLOW.data, larg = W * .16;
+  for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) { const x = (i + .5) * W / MW, k = (fx + (RUIDO[j * MW + i] - .5) * W * .4 - x) / larg + .5, v = lim(k), q = 4 * (j * MW + i);
+    md[q + 3] = 255 * v * v * (3 - 2 * v); const g = Math.exp(-Math.pow((k - .5) * 4.5, 2)); gd[q] = 232; gd[q + 1] = 190; gd[q + 2] = 140; gd[q + 3] = 255 * g * .38 * Math.sin(Math.PI * s); }
+  mc.putImageData(MASC, 0, 0); gc2.putImageData(GLOW, 0, 0);
+  await fundo(bc, t, "fundo-luz", .35); bc.globalCompositeOperation = "destination-in"; bc.drawImage(mcv, 0, 0, W, H); bc.globalCompositeOperation = "source-over"; c.drawImage(bcv, 0, 0);
+  c.globalCompositeOperation = "screen"; c.drawImage(gcv2, 0, 0, W, H); c.globalCompositeOperation = "source-over"; }
+
+/* ------------------------------------------------------------ os clipes */
+const CLIPES = {
+  "logo-a-assinatura": { D: AS.D, cheio: true, fn: assinatura }, "logo-a-abertura": { D: 7, fn: (c, t) => logoA(c, t, 7) }, "logo-b-luz": { D: 7, fn: (c, t) => logoB(c, t, 7) }, "logo-c-materia": { D: 7.4, fn: (c, t) => logoC(c, t, 7.4) },
+  "texto-a-palavra": { D: TX.D, fn: textoA, peca: true }, "texto-b-campo": { D: TX.D, fn: textoB, peca: true }, "texto-c-letreiro": { D: null, cheio: true, fn: textoC },
+  "transicao-a-nuvem": { D: TRN.D, cheio: true, fn: transicaoA }, "transicao-b-frente": { D: TRN.D, cheio: true, fn: transicaoB },
+};
+window.DURACOES = () => { if (!SEQ) prepLetreiro(); CLIPES["texto-c-letreiro"].D = Math.round(DUR_LT() * 10) / 10; return JSON.stringify(Object.fromEntries(Object.entries(CLIPES).map(([k, v]) => [k, v.D]))); };
+window.QUADRO = async (id, t) => { const C = CLIPES[id], c = ctx; c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+  if (!C.cheio) { await fundo(c, t); if (C.peca) peca(c); } await C.fn(c, t); return cv.toDataURL("image/jpeg", .93); };
+Promise.all([LB, LV].map(i => i.decode()).concat(["400 40px Gantari", `400 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
+</script></body></html>
