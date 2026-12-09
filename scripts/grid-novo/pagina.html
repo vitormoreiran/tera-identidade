@@ -330,3 +330,48 @@ window.QUADROT = T => quadroEm(T).toDataURL("image/jpeg", .93);
 window.PECAT = (i, t) => { const P = PARTES[i], [k, c, g] = pecas[i]; P.desenha(c, g, t); return k.toDataURL("image/jpeg", .9); };
 FOTO.decode().then(() => { window.MOTION_PRONTA = true; });
 </script>
+<script>
+/* 09/12 · o texto das peças em movimento (o site, pp. 20 a 22): a mesma peça, com a imagem e a logo paradas.
+   O título (Téra Voz) entra pela Palavra do acervo (2A): cada palavra sobe dentro da faixa da sua linha.
+   A informação (Téra Texto) entra pelo Campo (2B): a linha aparece em colunas de um campo do grid, da esquerda
+   para a direita. Tudo na ordem da leitura, de cima para baixo. Sai mais depressa do que entra, o pequeno
+   primeiro e o título depois; cada linha sobe e some na sua faixa. O ciclo tem TXP.D s e recomeça vazio.
+   texto.mjs grava os quadros. A logo não se mexe (os movimentos da logo são só os da p. 9). */
+const TXP = { ent: .45, passo: .1, sai: 6.15, D: 8 };
+const expoP = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * lim(x)), saiP = t => 1 - Math.pow(1 - lim(t), 3);
+const GRAV = {};
+// a peça sem o texto (o fundo) e as linhas de texto, com o lugar de cada uma; semImagem: o lugar da imagem transparente
+function gravaPeca(n, semImagem = false) {
+  const chave = n + (semImagem ? ":camada" : ""); if (GRAV[chave]) return GRAV[chave];
+  const orig = escreve, velhoC = COVER, runs = [];
+  escreve = (c, s, x, base, cap, o = {}) => { runs.push({ s, x, base, cap, fam: o.fam ?? WX, peso: o.peso ?? 400, cor: o.cor ?? CAL, ls: o.ls ?? 0, alinha: o.alinha ?? "left" }); };
+  if (semImagem) COVER = (c, k, x, y, w, h) => c.clearRect(x, y, w, h);
+  let r; try { r = C2[n](); } finally { escreve = orig; COVER = velhoC; }
+  const [k, g] = r;
+  for (const R of runs) { med.font = `${R.peso} ${R.cap / capDe(R.fam, R.peso)}px "${R.fam}"`; med.letterSpacing = R.ls + "px";
+    R.larg = med.measureText(R.s).width; R.esq = R.alinha === "right" ? R.x - R.larg : R.x;
+    let px = 0; R.ws = R.s.split(" ").map((w, i, a) => { const o = { s: w, x: R.esq + (i ? med.measureText(a.slice(0, i).join(" ") + " ").width : 0) }; return o; });
+    med.letterSpacing = "0px"; R.tit = R.fam === GA && R.cap > 1.2 * g.u; }
+  // a ordem da leitura: de cima para baixo; na mesma linha, da esquerda para a direita
+  runs.sort((a, b) => Math.abs(a.base - b.base) > 2 ? a.base - b.base : a.esq - b.esq);
+  runs.forEach((R, i) => { R.d = TXP.ent + i * TXP.passo; });
+  const peq = runs.filter(R => !R.tit), tits = runs.filter(R => R.tit);
+  peq.forEach((R, i) => { R.s0 = TXP.sai + i * .03; }); tits.forEach((R, i) => { R.s0 = TXP.sai + .3 + peq.length * .03 + i * .08; });
+  return GRAV[chave] = { k, g, runs };
+}
+const recortaP = (c, x, y, w, h, fn) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); fn(); c.restore(); };
+const escR = (c, R, s, x, base, a = 1) => { if (a <= 0) return; c.globalAlpha = a; escreve(c, s, x, base, R.cap, { fam: R.fam, peso: R.peso, cor: R.cor, ls: R.ls }); c.globalAlpha = 1; };
+// uma linha num instante t
+function linhaEm(c, g, R, t) { const topo = R.base - R.cap * 1.32, alto = R.cap * 1.62, W = c.canvas.width;
+  if (t >= R.s0) { const e = Math.pow(lim((t - R.s0) / .5), 2.2); if (e < 1) recortaP(c, 0, topo, W, alto, () => escR(c, R, R.s, R.esq, R.base - e * R.cap * 1.2, 1 - e)); return; }
+  if (R.tit) { recortaP(c, 0, topo, W, alto, () => R.ws.forEach((w, wi) => { const e = saiP((t - R.d - wi * .06) / .75); if (e > 0) escR(c, R, w.s, w.x, R.base + (1 - e) * R.cap * 1.2, e); })); return; }
+  const k0 = Math.floor((R.esq - g.m) / g.f + 1e-6), k1 = Math.ceil((R.esq + R.larg + 4 - g.m) / g.f - 1e-6);
+  for (let k = k0; k < k1; k++) { const e = expoP((t - R.d - (k - k0) * .065) / .55); if (e <= 0) continue;
+    recortaP(c, g.m + k * g.f, topo + (1 - e) * alto, g.f, alto * e, () => escR(c, R, R.s, R.esq, R.base + (1 - e) * R.cap * .6)); } }
+function textoEm(n, t, semImagem = false) { const { k, g, runs } = gravaPeca(n, semImagem), q = document.createElement("canvas"); q.width = k.width; q.height = k.height;
+  const c = q.getContext("2d"); c.drawImage(k, 0, 0); for (const R of runs) linhaEm(c, g, R, t); return q; }
+window.TEXTO_DUR = () => TXP.D;
+window.TEXTO_QUADRO = (n, t) => textoEm(n, t).toDataURL("image/jpeg", .92);
+window.TEXTO_CAMADA = (n, t) => textoEm(n, t, true).toDataURL("image/png");
+window.TEXTO_CHEIO = n => textoEm(n, TXP.sai - .05).toDataURL("image/jpeg", .92);   // a peça com o texto todo (o cartaz do vídeo)
+</script>

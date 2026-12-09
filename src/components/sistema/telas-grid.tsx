@@ -5,6 +5,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Revela, Tela } from "./leitura";
+import { VideoVisivel } from "./linha";
 
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
@@ -110,16 +111,16 @@ export const GRID_FIXO: string[][] = [
 
 /* as composições oficiais (scripts/grid-novo): a imagem grande, até a borda */
 const G = "/sistema/site/grid/";   // a cópia do site (07/12: refeita nas cores técnicas, o vermelho e o azul das cotas; o PDF segue em pdf/grid)
-function Peca({ a, t, d, num, rotulo, pagina, larga = false, video = false }: { a: string; t: string; d: string; num: string; rotulo: string; pagina: string; larga?: boolean; video?: boolean }) {
+/* 09/12: todas as peças em vídeo, com o texto em movimento (scripts/grid-novo/texto.mjs): o título entra pela
+   Palavra e a informação pelo Campo do acervo (p. 23); a imagem e a logo ficam paradas. Na tela e no story,
+   a sala de LED se move por baixo, como antes */
+function Peca({ a, t, d, num, rotulo, pagina, larga = false }: { a: string; t: string; d: string; num: string; rotulo: string; pagina: string; larga?: boolean }) {
   const cls = `block h-auto outline outline-1 outline-white/15 ${larga ? "max-h-[80vh] w-full object-contain" : "max-h-[84vh] w-auto max-w-full"}`;
   return (
     <Tela num={num} rotulo={rotulo} pagina={pagina}>
       <div className={`flex w-full max-w-[1840px] items-end justify-center gap-10 ${larga ? "flex-col items-start" : "flex-col md:flex-row"}`}>
         <Revela>
-          {video
-            ? <video src={`${G}video-${a}.mp4`} poster={`${G}comp-${a}.jpg`} muted loop autoPlay playsInline aria-label={t} className={cls} />
-            // eslint-disable-next-line @next/next/no-img-element
-            : <img src={`${G}comp-${a}.jpg`} alt={t} className={cls} />}
+          <VideoVisivel src={`${G}texto-${a}.mp4`} cartaz={`${G}texto-${a}.jpg`} className={cls} />
         </Revela>
         <Revela atraso={150} className="md:max-w-[360px]">
           <p className="font-univers text-[20px] font-light text-branco">{t}</p>
@@ -208,7 +209,7 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
     <>
       <Peca num="01" rotulo="O elemento sozinho · Tipografia" pagina="21" a="tipo" t="Tipografia" d="Só o título, grande, sobre o fundo liso, sem imagem. A logo pequena no cabeçalho." />
       <Peca num="02" rotulo="O elemento sozinho · Comunicado" pagina="21" a="comunicado" t="Comunicado" d="Título e texto sobre o fundo liso, sem imagem, separados por fios." />
-      <Peca num="03" rotulo="Tela horizontal · 16:9" pagina="21" a="tela" t="Tela horizontal" d="A imagem na tela inteira; a logo e a informação embaixo." larga video />
+      <Peca num="03" rotulo="Tela horizontal · 16:9" pagina="21" a="tela" t="Tela horizontal" d="A imagem na tela inteira; a logo e a informação embaixo." larga />
     </>
   ),
 
@@ -216,7 +217,7 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
   "22": () => (
     <>
       <Peca num="01" rotulo="A marca expandida · Carrossel" pagina="22" a="carrossel" t="Carrossel" d="Três páginas num grid só. O título e a imagem passam de uma página à outra; o texto, não. Cada página tem o seu cabeçalho." larga />
-      <Peca num="02" rotulo="A marca expandida · Story" pagina="22" a="story" t="Story" d="A imagem até o meio da tela; o título embaixo, no fundo liso." video />
+      <Peca num="02" rotulo="A marca expandida · Story" pagina="22" a="story" t="Story" d="A imagem até o meio da tela; o título embaixo, no fundo liso." />
     </>
   ),
 };
