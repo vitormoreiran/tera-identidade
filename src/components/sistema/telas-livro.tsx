@@ -15,7 +15,7 @@ import { FERRAMENTAS_SITE, TELAS_APLICACAO, TelaAvatarContraste } from "./telas-
 import { TELAS_ACERVO, TelaReceitaImagem } from "./telas-acervo";
 import { TelaArquivosCreditos, TelaArquivosLogo, TelaCodigos, TelaImagemFicha } from "./telas-diretrizes";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
-import { ACONTECIMENTOS_FAIXA, ENTREGAS } from "@/lib/sistema/livro-dados";
+import { ACONTECIMENTOS_FAIXA } from "@/lib/sistema/livro-dados";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
@@ -106,19 +106,6 @@ const BASE: Record<string, () => React.ReactNode> = {
         {/* 08/12: as frases do cliente; voltam em 09/12 */}
         <Revela><p className={`${frase} text-[40px] leading-[1.08] md:text-[84px]`}>Espetáculos multidimensionais</p></Revela>
         <Revela atraso={450}><p className="mx-auto mt-12 max-w-[600px] font-univers text-[17px] font-light leading-relaxed text-branco/55 [text-wrap:balance] md:text-[20px]">Um lugar para espetáculos que ainda não existem.</p></Revela>
-      </div>
-    </Tela>
-    <Tela num="06" rotulo="O percurso" pagina="3">
-      <div className="grid w-full max-w-[1400px] gap-10 md:grid-cols-3 md:gap-14">
-        {ENTREGAS.map((e, k) => (
-          <Revela key={e.quando} atraso={k * 150}>
-            <div className="border-t border-white/10 pt-6">
-              <p className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/60">{e.quando}{e.registro ? " · registro" : ""}</p>
-              <p className={`${frase} mt-5 text-[26px] leading-[1.1] md:text-[34px]`}>{e.titulo}</p>
-              <p className="mt-4 font-univers text-[16px] font-light leading-snug text-branco/75 md:text-[18px]">{e.linhas.join(" ")}</p>
-            </div>
-          </Revela>
-        ))}
       </div>
     </Tela>
     </>

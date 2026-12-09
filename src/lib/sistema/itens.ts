@@ -333,7 +333,7 @@ export const HISTORICO: Historico = [
 export const TEXTO_DA_PAGINA: Record<string, string> = {
   "1": "A capa: só a logo oficial, sem nada no fundo.",
   "2": "O sumário: as oito seções do livro, com as páginas.",
-  "3": "O conceito: da matéria à luz e da luz à matéria. O nome, a obra e a categoria, em três frases; e o percurso das Entregas 1 e 2 até este livro.",
+  "3": "O conceito: da matéria à luz e da luz à matéria. O nome, a obra e a categoria, em três frases; e a frase do cliente.",
   "4": "O manifesto, no fundo preto.",
   "5": "A logo aprovada em 23/11/2026: TÉRA com BRADESCO, horizontal e vertical, preta e branca. Os arquivos como foram recebidos, sem alteração.",
   "6": "Como a logo é construída: tudo se mede pelo traço. As medidas e o acento, que vem da Casa Bradesco: o contorno do ícone dela, reduzido a 30%.",

@@ -1,7 +1,5 @@
 "use client";
 
-import { ENTREGAS } from "@/lib/sistema/livro-dados";
-
 /* O início (07/12, a entrega): a entrada (a logo oficial, com os caminhos), o conceito e o livro,
    seção por seção. O trabalho (a pauta, o calendário, o laboratório) foi para o Arquivo. */
 
@@ -33,53 +31,6 @@ function Entrada() {
   );
 }
 
-/* O percurso (09/12, pedido do cliente): as duas apresentações anteriores dentro do conceito, com o raciocínio de cada
-   uma, e o brand book como o que vale hoje. As frases são as das apresentações (src/components/deck/secoes.tsx e
-   src/lib/defesa-conteudo.ts); os links abrem as telas originais, sem reescrever o registro. A marca de cada época
-   fica como era: não é a oficial. */
-function Percurso() {
-  return (
-    <Tela num="02" rotulo="O percurso">
-      <div className="w-full max-w-[1100px]">
-        <Revela>
-          <p className="max-w-[760px] font-univers text-[17px] font-light leading-relaxed text-branco/60 md:text-[20px]">
-            A identidade chegou aqui em três passos. As duas primeiras entregas ficam como foram apresentadas, com a marca de cada época; o brand book é o que vale hoje.
-          </p>
-        </Revela>
-        <ol className="mt-12 border-b border-white/10">
-          {ENTREGAS.map((e, k) => (
-            <li key={e.quando}>
-              <Revela atraso={k * 120}>
-                <div className="grid gap-x-10 gap-y-4 border-t border-white/10 py-8 md:grid-cols-[200px_1fr] md:py-10">
-                  <div>
-                    <p className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/70">{e.quando}</p>
-                    {e.registro && <p className="mt-2 font-univers text-[11px] uppercase tracking-[0.14em] text-branco/35">registro · a marca da época</p>}
-                  </div>
-                  <div>
-                    <p className={`${frase} text-[30px] leading-[1.08] md:text-[44px]`}>{e.titulo}</p>
-                    <div className="mt-5 space-y-1">
-                      {e.linhas.map(l => <p key={l} className="font-univers text-[17px] font-light leading-snug text-branco/80 md:text-[19px]">{l}</p>)}
-                    </div>
-                    <p className="mt-5 max-w-[680px] font-univers text-[14px] font-light leading-relaxed text-branco/50 md:text-[15px]">{e.fica}</p>
-                    <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-                      {e.links.map(([href, nome]) => <Link key={href} href={href} className={caminho}>{nome} →</Link>)}
-                      {!e.registro && <Link href={rotaSecao(SECOES[0])} className={caminho}>Abrir o brand book →</Link>}
-                      {!e.registro && <a href={FERRAMENTAS_SITE} target="_blank" rel="noreferrer" className={caminho}>Abrir o gerador ↗</a>}
-                    </div>
-                  </div>
-                </div>
-              </Revela>
-            </li>
-          ))}
-        </ol>
-        <Revela>
-          <Link href="/apresentacao" className={`${caminho} mt-10 inline-block`}>As Entregas 1 e 2, inteiras →</Link>
-        </Revela>
-      </div>
-    </Tela>
-  );
-}
-
 export function InicioView() {
   useEncaixe();
   return (
@@ -102,10 +53,9 @@ export function InicioView() {
         </div>
       </Tela>
 
-      <Percurso />
-
-      <Tela num="03" rotulo="O brand book">
-        <ol className="w-full max-w-[1100px] border-b border-white/10">
+      <Tela num="02" rotulo="O brand book">
+        <div className="w-full max-w-[1100px]">
+        <ol className="w-full border-b border-white/10">
           {SECOES.map((s, k) => (
             <li key={s.id}>
               <Revela atraso={k * 70}>
@@ -118,6 +68,11 @@ export function InicioView() {
             </li>
           ))}
         </ol>
+        {/* 09/12: as entregas anteriores ficam como registro, sem explicar cada etapa (é a versão final) */}
+        <Revela>
+          <Link href="/apresentacao" className={`${caminho} mt-12 inline-block`}>As entregas anteriores, como foram apresentadas →</Link>
+        </Revela>
+        </div>
       </Tela>
 
     </main>

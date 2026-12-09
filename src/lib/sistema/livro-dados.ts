@@ -58,19 +58,3 @@ export const CREDITOS_SITE: [string, string][] = [
   ["As imagens", "feitas no Laboratório a partir dessas fotos: as cenas, as texturas e o acervo de movimento"],
 ];
 
-/* o percurso (09/12, pedido do cliente): as duas entregas anteriores, com o argumento de cada uma, e o brand book;
-   no início do site e na p. 3 */
-export const ENTREGAS: { quando: string; titulo: string; linhas: string[]; fica: string; links: [string, string][]; registro?: boolean }[] = [
-  { quando: "Entrega 1", titulo: "Da matéria à luz.", registro: true,
-    linhas: ["Onde havia terra, hoje há luz.", "Matéria vem da arquitetura: a geometria que já estava lá. Luz vem do que acontece dentro dela: a obra que muda a cada espetáculo."],
-    fica: "O conceito e as duas expressões. A imagem desta entrega, com os arrastos e a arquitetura deformada, volta no brand book como a Primeira entrega.",
-    links: [["/previa/conceito", "O conceito"], ["/previa/manifesto", "O manifesto"], ["/previa/materia-racional", "Matéria"], ["/previa/luz-racional", "Luz"]] },
-  { quando: "Entrega 2", titulo: "Matriz 1:1 e ponto de perspectiva.", registro: true,
-    linhas: ["Toda superfície da sala é uma grade de quadrados.", "O formato muda. A matriz não."],
-    fica: "A grade da sala, que posiciona a logo e as peças. A logo desta entrega era um estudo; a oficial está no brand book.",
-    links: [["/previa/defesa", "A defesa"], ["/historico", "As versões da marca"]] },
-  { quando: "O brand book", titulo: "As duas expressões juntas.",
-    linhas: ["Espetáculos multidimensionais.", "Um lugar para espetáculos que ainda não existem."],
-    fica: "A imagem da Primeira entrega e a generativa, com os fios, o blur e a profundidade, convivem no key visual, nos posts, nas aplicações e no gerador.",
-    links: [] },
-];

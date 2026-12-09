@@ -22,7 +22,7 @@ import { FERRAMENTAS_SITE, GRAFISMOS, TEXTURAS } from "./telas-aplicacao";
 import { GRID_FIXO } from "./telas-grid";
 import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
-import { ACONTECIMENTOS_FAIXA, CREDITOS, ENTREGAS, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
+import { ACONTECIMENTOS_FAIXA, CREDITOS, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
 import { ACERVO_QUADRO, APLICACAO_SITE, cenaDe, fotoDe, KV_SITE, PRANCHAS_SITE, RECEITA_IMAGEM, REGRAS_IMAGEM, REGRAS_KV_SITE, REGRAS_MOVIMENTO } from "@/lib/sistema/acervo";
 
 const G18 = "/sistema/pdf/grid/";   // as figuras do grid (scripts/grid-novo)
@@ -170,7 +170,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Folha>
   ),
   "2": () => <Sumario />,
-  /* 3 · o conceito: a frase à esquerda, as três afirmações à direita e, embaixo, o percurso das Entregas 1 e 2 (pedido do cliente, 09/12) */
+  /* 3 · o conceito: a frase à esquerda, as três afirmações à direita e, embaixo, as frases do cliente (09/12: o percurso das entregas saiu; fica no site como registro) */
   "3": () => (
     <Pagina n="3">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96, gridTemplateRows: "1fr auto" }}>
@@ -182,14 +182,13 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
             <Frase key={k} tam={30}>{f}</Frase>
           ))}
         </div>
-        <div className="grid" style={{ gridColumn: "1 / 3", gridTemplateColumns: "1fr 1fr 1fr", columnGap: 56, borderTop: FIO, paddingTop: 24 }}>
-          {ENTREGAS.map(e => (
-            <div key={e.quando}>
-              <p style={{ ...rotuloEstilo(14), opacity: 0.6 }}>{e.quando}{e.registro ? " · registro" : ""}</p>
-              <Frase tam={30} estilo={{ marginTop: 12 }}>{e.titulo}</Frase>
-              <p style={{ marginTop: 12, fontSize: 21, fontWeight: 300, lineHeight: 1.4, opacity: 0.75 }}>{e.linhas.join(" ")}</p>
-            </div>
-          ))}
+        {/* 09/12: no lugar do percurso, as frases do cliente; as entregas anteriores ficam no site, como registro */}
+        <div className="grid" style={{ gridColumn: "1 / 3", gridTemplateColumns: "1fr 1fr", columnGap: 96, borderTop: FIO, paddingTop: 24 }}>
+          <div>
+            <p style={{ ...rotuloEstilo(14), opacity: 0.6 }}>A frase</p>
+            <Frase tam={30} estilo={{ marginTop: 12 }}>Espetáculos multidimensionais.</Frase>
+            <p style={{ marginTop: 12, fontSize: 21, fontWeight: 300, lineHeight: 1.4, opacity: 0.75 }}>Um lugar para espetáculos que ainda não existem.</p>
+          </div>
         </div>
       </div>
     </Pagina>
