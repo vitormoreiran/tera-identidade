@@ -357,10 +357,10 @@ export const TEXTO_DA_PAGINA: Record<string, string> = {
   "24": "Os grafismos: as texturas e o gerador, que faz uma nova a cada vez, parecida com o modelo escolhido. E as mesmas texturas no claro.",
   "25": "A direção de imagem: toda imagem passa pela matéria. Nenhuma foto entra crua: cada foto da sala vira uma cena, em fios e luz. O mesmo modelo nas três fotos de Carol Cerejo, e as regras.",
   "26": "O key visual: as duas expressões, uma depois da outra, em 16:9 e 9:16. E a Assinatura: a logo é a peça; a matéria, o fundo. Também sobre as fotos da primeira entrega.",
-  "27": "O painel 32K de frente: a parede de 15,36 × 8,16 m. O grid é o mesmo da tela horizontal, com campos de dois quadrados de LED (96 cm).",
-  "28": "O OOH digital: o totem e a tela de rua. Na rua, a peça é a mesma da sala e das redes; só muda o formato.",
-  "29": "As redes: os Reels, inteiros na versão clara, e os Stories, com a informação longe do alto e do pé. Os primeiros posts e o perfil, sem fundo preto.",
-  "30": "O conjunto: as peças do sistema juntas, da parede ao post, e a tabela dos formatos.",
+  "27": "O painel 32K: o key visual e a Assinatura na parede de 15,36 × 8,16 m. O grid é o mesmo da tela horizontal, com campos de dois quadrados de LED (96 cm).",
+  "28": "O OOH digital: o totem, com o key visual e com a Assinatura clara, e a tela de rua, com a tela de evento do grid. A peça, sem aparelho nem moldura.",
+  "29": "As redes: os posts, os Reels e os Stories, todos claros. Os Reels são inteiros na versão clara; nos Stories, a informação fica longe do alto e do pé.",
+  "30": "O conjunto: as peças do sistema juntas, com a imagem e as texturas, da parede ao post.",
   "31": "A página final: o pacote de arquivos e os créditos. E o fim: a câmera entra na luz.",
 };
 

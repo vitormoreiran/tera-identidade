@@ -608,12 +608,16 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
       <div className="w-full max-w-[1800px]">
         <div className="flex flex-col items-center gap-12 md:flex-row md:items-end md:justify-center">
           <Revela className="w-[min(100%,400px,calc((100vh-200px)*9/16))] shrink-0">
-            <VideoVisivel src={`${AS["9x16"]}.mp4`} cartaz={`${AS["9x16"]}.jpg`} className="block aspect-[9/16] h-auto w-full object-cover" />
-            <Legenda nome="Totem" sobre="O movimento da logo, em laço, na tela vertical. Na rua, a logo fica no centro, longe das bordas." />
+            <VideoVisivel src={`${KV_SITE.video}9x16.mp4`} cartaz={`${KV_SITE.quadro}9x16.jpg`} className="block aspect-[9/16] h-auto w-full object-cover" />
+            <Legenda nome="Totem" sobre="O key visual na tela vertical. A logo no pé, longe das bordas." />
           </Revela>
           <Revela atraso={200} className="w-full md:max-w-[1200px]">
             <VideoVisivel src={`${GRID}video-tela.mp4`} cartaz={`${GRID}comp-tela.jpg`} className="block aspect-video h-auto w-full object-cover" />
-            <Legenda nome="Tela de rua" sobre="Nas telas largas, a logo horizontal." />
+            <Legenda nome="Tela de rua" sobre="A tela de evento do grid: a imagem cheia, a logo e a informação embaixo." />
+          </Revela>
+          <Revela atraso={400} className="w-[min(100%,400px,calc((100vh-200px)*9/16))] shrink-0">
+            <VideoVisivel src={`${AS["9x16"]}.mp4`} cartaz={`${AS["9x16"]}.jpg`} className="block aspect-[9/16] h-auto w-full object-cover" />
+            <Legenda nome="Totem claro" sobre="A Assinatura sobre a Sala de LED clara." />
           </Revela>
         </div>
         <Texto className="mt-14">Na rua, a peça é a mesma da sala e das redes: só muda o formato. A tela é a peça, sem moldura e sem aparelho. Os dois formatos da mídia digital de rua saem prontos; outros seguem o grid.</Texto>
@@ -668,19 +672,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
         <Texto className="mt-12">A cena clara e a logo preta, que atravessa a parede num movimento só: a Assinatura. A Escada no Cimento, a Sala de LED e a Escada no Cal; cada post é um vídeo 4:5.</Texto>
       </div>
     </Tela>
-    {/* 09/12: o perfil, aprovado em 08/12: 15 posts com as duas expressões, sem preto, sobre os vídeos feitos na ferramenta
-        (scripts/posts/montar_grid.py; os posts avulsos em ENTREGA/0-briefing-documentacao/passo-a-passo-2026-12-03/refeitas-08-12/posts-grid) */}
-    <Tela num="04" rotulo="O perfil · 15 posts" pagina="29">
-      <div className="flex w-full max-w-[1700px] flex-col gap-12 md:flex-row md:items-end">
-        <Revela className="mx-auto w-[min(100%,520px,calc((100vh-160px)*1092/2274))] shrink-0 md:mx-0">
-          <VideoVisivel src="/media/posts-grid/tera-bradesco_posts_grid-do-perfil.mp4" cartaz="/media/posts-grid/tera-bradesco_posts_grid-do-perfil.jpg" className="block h-auto w-full" />
-        </Revela>
-        <Revela className="w-full">
-          <p className="tera-voz font-univers text-[30px] font-light leading-[1.12] tracking-[-0.022em] md:text-[44px]">As duas expressões no mesmo perfil.</p>
-          <Texto className="mt-8">Os primeiros posts são carrosséis de imagem; depois, também posts só com título ou logo, sobre o fundo claro. Tudo se move. Nunca o fundo preto.</Texto>
-        </Revela>
-      </div>
-    </Tela>
+    {/* 09/12: o grid do perfil sai; ainda não está pronto */}
     </>
   ),
 
