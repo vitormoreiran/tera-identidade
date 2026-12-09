@@ -376,9 +376,9 @@ const TEXTURAS_CAL = [1, 2, 3].map(k => `/sistema/pdf/cal/textura-cal-${k}.jpg`)
 
 /* p. 30 · o conjunto, em fileiras de mesma altura: [quadro, proporção, nome, vídeo?] */
 const CONJUNTO: [string, number, string, string?][][] = [
-  [[`${AS["32x17"]}.jpg`, 32 / 17, "Painel 32K · 32:17", `${AS["32x17"]}.mp4`], [`${AS["9x16"]}.jpg`, 9 / 16, "Totem · 9:16", `${AS["9x16"]}.mp4`], [`${GRID}comp-tela.jpg`, 16 / 9, "Tela de rua · 16:9", `${GRID}video-tela.mp4`]],
+  [[`${AS["32x17"]}.jpg`, 32 / 17, "Painel 32K · 32:17", `${AS["32x17"]}.mp4`], [`${AS["9x16"]}.jpg`, 9 / 16, "Totem · 9:16", `${AS["9x16"]}.mp4`], [`${GRID}comp-tela.jpg`, 16 / 9, "Tela de rua · 16:9", `${GRID}texto-tela.mp4`]],
   [[`${GRID}comp-sobre.jpg`, 0.8, "Sobre a imagem"], [`${GRID}comp-emcima.jpg`, 0.8, "Imagem em cima"], [`${GRID}comp-programacao.jpg`, 0.8, "Programação"], [`${GRID}comp-comunicado.jpg`, 0.8, "Comunicado"], [`${GRID}comp-tipo.jpg`, 0.8, "Tipografia"]],
-  [[`${GRID}comp-carrossel.jpg`, 2.4, "Carrossel · 3 × 4:5"], [`${GRID}comp-story.jpg`, 9 / 16, "Story · 9:16", `${GRID}video-story.mp4`], [`${AS.posts[0]}.jpg`, 0.8, "Post · 4:5", `${AS.posts[0]}.mp4`]],
+  [[`${GRID}comp-carrossel.jpg`, 2.4, "Carrossel · 3 × 4:5"], [`${GRID}comp-story.jpg`, 9 / 16, "Story · 9:16", `${GRID}texto-story.mp4`], [`${AS.posts[0]}.jpg`, 0.8, "Post · 4:5", `${AS.posts[0]}.mp4`]],
 ];
 const FORMATOS: [string, string, string][] = [
   ["Painel 32K", "32:17 · 1920 × 1020", "o key visual; o mestre em 7680 × 4080 (p. 27)"],
@@ -612,7 +612,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
             <Legenda nome="Totem" sobre="O key visual na tela vertical. A logo no pé, longe das bordas." />
           </Revela>
           <Revela atraso={200} className="w-full md:max-w-[1200px]">
-            <VideoVisivel src={`${GRID}video-tela.mp4`} cartaz={`${GRID}comp-tela.jpg`} className="block aspect-video h-auto w-full object-cover" />
+            <VideoVisivel src={`${GRID}texto-tela.mp4`} cartaz={`${GRID}comp-tela.jpg`} className="block aspect-video h-auto w-full object-cover" />
             <Legenda nome="Tela de rua" sobre="A tela de evento do grid: a imagem cheia, a logo e a informação embaixo." />
           </Revela>
           <Revela atraso={400} className="w-[min(100%,400px,calc((100vh-200px)*9/16))] shrink-0">
@@ -631,7 +631,7 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
     <Tela num="01" rotulo="Reels e Stories · 9:16" pagina="29">
       <div className="w-full max-w-[1500px]">
         <div className="grid grid-cols-3 gap-4 md:gap-10">
-          {[[`${GRID}video-story.mp4`, `${GRID}comp-story.jpg`, "O story de evento", "A peça do grid em movimento: a cena até o meio, o título embaixo."],
+          {[[`${GRID}texto-story.mp4`, `${GRID}comp-story.jpg`, "O story de evento", "A peça do grid em movimento: a cena até o meio, o título embaixo."],
             [`${ACERVO_VIDEO}texto-a-palavra_9x16.mp4`, `${ACERVO_QUADRO}texto-a-palavra_9x16.jpg`, "A frase", "Cada palavra sobe na faixa da sua linha."],
             [videoDe(RECEITA_IMAGEM[1], "9x16"), cenaDe(RECEITA_IMAGEM[1], "9x16"), "A cena", "O Saguão em fios e luz: o fundo de um Reels, sozinho ou sob o texto."]].map(([v, c, nome, sobre], k) => (
             <Revela key={nome} atraso={k * 150}>

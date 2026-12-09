@@ -49,7 +49,8 @@ function Afirmacao({ num, rotulo, pagina, children, base }: { num?: string; rotu
   );
 }
 /* a quebra de linha do fluxograma, só em telas largas */
-const Q = () => <br className="hidden md:block" />;
+/* a quebra de linha só no computador; o espaço antes dela vale no celular, onde a quebra some (09/12: faltava, "escala.O nome") */
+const Q = () => <>{" "}<br className="hidden md:block" /></>;
 const Sub = ({ children }: { children: React.ReactNode }) => <span className="underline decoration-1 underline-offset-[0.16em]">{children}</span>;
 
 

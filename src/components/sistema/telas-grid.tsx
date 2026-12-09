@@ -115,7 +115,9 @@ const G = "/sistema/site/grid/";   // a cópia do site (07/12: refeita nas cores
    Palavra e a informação pelo Campo do acervo (p. 23); a imagem e a logo ficam paradas. Na tela e no story,
    a sala de LED se move por baixo, como antes */
 function Peca({ a, t, d, num, rotulo, pagina, larga = false }: { a: string; t: string; d: string; num: string; rotulo: string; pagina: string; larga?: boolean }) {
-  const cls = `block h-auto outline outline-1 outline-white/15 ${larga ? "max-h-[80vh] w-full object-contain" : "max-h-[84vh] w-auto max-w-full"}`;
+  /* 09/12: a peça inteira cabe na tela, com a legenda: a altura da tela menos o cabeçalho (72 px), as margens da
+     Tela (2 × 96 px) e, nas largas, a legenda embaixo. Antes (84vh e 80vh), o pé da peça ficava fora num notebook */
+  const cls = `block h-auto w-auto max-w-full outline outline-1 outline-white/15 ${larga ? "max-h-[calc(100vh-420px)]" : "max-h-[calc(100vh-290px)]"}`;
   return (
     <Tela num={num} rotulo={rotulo} pagina={pagina}>
       <div className={`flex w-full max-w-[1840px] items-end justify-center gap-10 ${larga ? "flex-col items-start" : "flex-col md:flex-row"}`}>
@@ -143,7 +145,7 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
           </Revela>
           <Revela atraso={150}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${G}construcao.jpg`} alt="O grid sobre uma peça" className="block h-auto max-h-[78vh] w-auto max-w-full" />
+            <img src={`${G}construcao.jpg`} alt="O grid sobre uma peça" className="block h-auto max-h-[calc(100vh-290px)] w-auto max-w-full" />
           </Revela>
         </div>
       </Tela>
@@ -187,7 +189,7 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
           {["emcima", "comunicado"].map((a, k) => (
             <Revela key={a} atraso={k * 150}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${G}comp-${a}-grid.jpg`} alt="" className="block h-auto max-h-[78vh] w-auto max-w-full" />
+              <img src={`${G}comp-${a}-grid.jpg`} alt="" className="block h-auto max-h-[calc(100vh-290px)] w-auto max-w-full" />
             </Revela>
           ))}
         </div>
