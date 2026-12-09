@@ -18,7 +18,7 @@
 
 import { Folha, Cabeca, MX, BRANCO, PRETO, rotuloEstilo } from "./folhas";
 import { ERROS } from "./telas-logo";
-import { FERRAMENTAS_SITE, GRAFISMOS, REGRAS_GRAFISMO, REGRAS_TEXTURA, TEXTURAS } from "./telas-aplicacao";
+import { FERRAMENTAS_SITE, GRAFISMOS, TEXTURAS } from "./telas-aplicacao";
 import { GRID_FIXO } from "./telas-grid";
 import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
@@ -144,6 +144,15 @@ const MOVIMENTOS: [string, string, string, string[]?][] = [
   ["acento-abre", "Acento", "Para passar de um conteúdo a outro. O acento cresce até cobrir a tela e abrir o seguinte."],
 ];
 
+/* um desenho no seu quadro (páginas claras): todos do mesmo tamanho, sem encostar no vizinho */
+function Quadro({ src, alt, h = 420 }: { src: string; alt: string; h?: number }) {
+  return (
+    <div className="flex items-center justify-center" style={{ height: h, padding: 44, background: "rgba(10,10,10,.045)" }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", mixBlendMode: "multiply" }} />
+    </div>
+  );
+}
 /* o texto corrido das páginas: grande, sem letra miúda */
 const P_GRANDE: React.CSSProperties = { fontSize: 23, fontWeight: 300, lineHeight: 1.45, opacity: 0.85, textWrap: "pretty" };
 /* p. 23 · o que cada prancha do acervo faz, numa frase */
@@ -174,9 +183,9 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
         <div className="grid" style={{ gridColumn: "1 / 3", gridTemplateColumns: "1fr 1fr 1fr", columnGap: 56, borderTop: FIO, paddingTop: 24 }}>
           {ENTREGAS.map(e => (
             <div key={e.quando}>
-              <p style={{ ...rotuloEstilo(14), opacity: 0.75 }}>{e.quando}{e.registro && <span style={{ opacity: 0.55 }}> · registro, a marca da época</span>}</p>
+              <p style={{ ...rotuloEstilo(14), opacity: 0.6 }}>{e.quando}{e.registro ? " · registro" : ""}</p>
               <Frase tam={30} estilo={{ marginTop: 12 }}>{e.titulo}</Frase>
-              {e.linhas.map(l => <p key={l} style={{ marginTop: 8, fontSize: e.registro ? 19 : 26, fontWeight: 300, lineHeight: 1.3, opacity: e.registro ? 0.8 : 1 }}>{l}</p>)}
+              <p style={{ marginTop: 12, fontSize: 21, fontWeight: 300, lineHeight: 1.4, opacity: 0.75 }}>{e.linhas.join(" ")}</p>
             </div>
           ))}
         </div>
@@ -199,14 +208,14 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 6 · os três desenhos que explicam a logo */
+  /* 6 · os três desenhos que explicam a logo, cada um no seu quadro */
   "6": () => (
     <Pagina n="6" claro>
-      <div className="grid h-full content-center" style={{ gridTemplateColumns: "1fr 1fr 1.3fr", columnGap: 40 }}>
+      <div className="grid h-full content-start" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32 }}>
         {[["013f", "O traço", "Toda a logo se mede pelo traço, a espessura das letras do Téra. O Téra tem seis traços de altura."],
           ["014f", "As medidas", "Cada letra tem 4,3 traços de largura (o T, 4,75) e fica a 0,65 traço da vizinha. O BRADESCO fica 1,5 traço abaixo do Téra."],
           ["017f", "O acento", "O acento é o contorno do ícone da Casa Bradesco, em tamanho reduzido. Tem 1,5 traço de altura e fica a 0,65 traço do Téra."]].map(([n, t, s]) => (
-          <div key={n} className="flex flex-col"><Img src={`${PDF}${n}.jpg`} h={300} /><Leg t={t}>{s}</Leg></div>
+          <div key={n}><Quadro src={`${PDF}${n}.jpg`} alt={t} /><Leg t={t}>{s}</Leg></div>
         ))}
       </div>
     </Pagina>
@@ -224,14 +233,14 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 8 · a proteção e o mínimo */
+  /* 8 · a proteção e o mínimo, cada um no seu quadro */
   "8": () => (
     <Pagina n="8" claro>
-      <div className="grid h-full content-center" style={{ gridTemplateColumns: "0.8fr 1.25fr 1.15fr", columnGap: 40 }}>
+      <div className="grid h-full content-start" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32 }}>
         {[["021f", "A área de proteção", "Em volta da logo, um espaço livre de meia altura do Téra, contado também a partir do acento. Nenhum texto, borda ou outra marca entra nele."],
           ["022f", "Na horizontal", "A mesma regra: meia altura do Téra livre em volta."],
           ["023f", "O tamanho mínimo", "Menor que isso, a logo não se lê. O Téra com 24 px de altura na vertical e 18 px na horizontal; no impresso, 6 mm e 4,5 mm."]].map(([n, t, s]) => (
-          <div key={n} className="flex flex-col"><Img src={`${PDF}${n}.jpg`} h={300} /><Leg t={t}>{s}</Leg></div>
+          <div key={n}><Quadro src={`${PDF}${n}.jpg`} alt={t} /><Leg t={t}>{s}</Leg></div>
         ))}
       </div>
     </Pagina>
@@ -255,15 +264,18 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 10 · com a Casa e com o Bradesco */
+  /* 10 · com a Casa e com o Bradesco; à direita, a regra que vale para as duas */
   "10": () => (
     <Pagina n="10" claro>
-      <div className="grid h-full content-center" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 56 }}>
+      <div className="grid h-full content-start" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32 }}>
         {[["033f", "Com a Casa Bradesco", "A Casa fica ao lado, na mesma altura do Téra, separada dele pela área de proteção."],
-          ["034f", "Com o Bradesco", "O Bradesco fica ao lado, na mesma altura da logo e alinhado pela base. Entre os dois, pouco mais de um terço da altura da logo: a distância que o manual do Bradesco pede."]].map(([n, t, s]) => (
-          <div key={n} className="flex flex-col"><Img src={`${PDF}${n}.jpg`} h={330} /><Leg t={t}>{s}</Leg></div>
+          ["034f", "Com o Bradesco", "O Bradesco fica ao lado, na mesma altura da logo e alinhado pela base. Entre os dois, pouco mais de um terço da altura da logo, como pede o manual do Bradesco."]].map(([n, t, s]) => (
+          <div key={n}><Quadro src={`${PDF}${n}.jpg`} alt={t} /><Leg t={t}>{s}</Leg></div>
         ))}
-        <p style={{ gridColumn: "1 / 3", marginTop: 48, fontSize: 23 }}>As três marcas nunca aparecem juntas. <span style={{ fontWeight: 300, opacity: 0.75 }}>A Casa Bradesco já traz o Bradesco.</span></p>
+        <div className="flex flex-col justify-center" style={{ height: 420, paddingLeft: 24 }}>
+          <Frase tam={40}>As três marcas nunca aparecem juntas.</Frase>
+          <p style={{ ...P_GRANDE, marginTop: 18 }}>A Casa Bradesco já traz o Bradesco.</p>
+        </div>
       </div>
     </Pagina>
   ),
@@ -487,94 +499,78 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 24 · os grafismos: as texturas e o gerador */
+  /* 24 · dois assuntos, lado a lado: a textura (com o gerador) e os grafismos da matriz; uma legenda para cada */
   "24": () => (
     <Pagina n="24">
-      <div className="flex h-full flex-col justify-between">
-        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32 }}>
-          {TEXTURAS.map((src, k) => (
-            <div key={src}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="Textura feita no Laboratório" style={{ width: "100%", aspectRatio: "3.4 / 1", objectFit: "cover", display: "block" }} />
-              {k === 0 && <Leg t="As texturas">O grafismo da marca: a matéria da sala em relevo, desfeita em pontos e luz.</Leg>}
-              {k === 1 && <Leg t="O gerador">Faz uma textura nova a cada vez, parecida com o modelo escolhido, sem repetir.</Leg>}
-              {k === 2 && <Leg t="A cor">{REGRAS_TEXTURA.find(([a]) => a === "A cor")?.[2]}</Leg>}
-            </div>
-          ))}
+      <div className="grid h-full content-start" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
+        <div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={TEXTURAS[1]} alt="Textura feita no Laboratório" style={{ width: "100%", height: 400, objectFit: "cover", display: "block" }} />
+          <Leg t="As texturas">O grafismo da marca: a matéria da sala em relevo, desfeita em pontos e luz. O gerador faz uma nova a cada vez, parecida com o modelo escolhido, sem repetir. As cores da luz entram só como detalhe.</Leg>
         </div>
-        <div className="grid items-end" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32, borderTop: FIO, paddingTop: 24 }}>
-          {GRAFISMOS.map(([f, n, s]) => (
-            <div key={f}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${GRAF}${f}_branco.svg`} alt={n} style={{ display: "block", width: "100%", maxHeight: 170, objectFit: "contain", objectPosition: "left bottom", opacity: 0.7 }} />
-              <Leg t={n}>{s}</Leg>
-            </div>
-          ))}
+        <div>
+          <div className="flex items-center justify-between" style={{ height: 400, gap: 40 }}>
+            {GRAFISMOS.map(([f, n]) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={f} src={`${GRAF}${f}_branco.svg`} alt={n} style={{ display: "block", width: f === "diagonal-45" ? "22%" : "36%", height: "auto", opacity: 0.75 }} />
+            ))}
+          </div>
+          <Leg t="Os grafismos da matriz">A grade da parede, 32 × 17 quadrados; a diagonal de 45°; a sala em perspectiva, com a logo no ponto de fuga. Em fio fino, na cor da logo, e nunca dentro da área de proteção.</Leg>
         </div>
-        <Regras colunas="220px 1fr" tam={17} linhas={REGRAS_GRAFISMO.filter(([a]) => ["A proteção", "A cor"].includes(a))} />
       </div>
     </Pagina>
   ),
-  /* 25 · a direção de imagem: a foto vira cena (três fotos de Carol Cerejo, o mesmo modelo) e as regras principais */
+  /* 25 · a direção de imagem: em cima, a ideia e as regras; embaixo, a foto e a cena, lado a lado, nas três fotos de Carol Cerejo */
   "25": () => (
     <Pagina n="25">
-      <div className="grid h-full" style={{ gridTemplateColumns: "1fr 860px", columnGap: 72 }}>
-        <div className="flex flex-col justify-between">
+      <div className="flex h-full flex-col justify-between">
+        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
           <div>
             <Frase tam={40}>Toda imagem passa pela matéria.</Frase>
-            <p style={{ ...P_GRANDE, marginTop: 18 }}>Nenhuma foto entra crua: cada foto da sala vira uma cena, a matéria em fios e luz. Ao lado, o mesmo modelo em três fotos de Carol Cerejo.</p>
+            <p style={{ ...P_GRANDE, marginTop: 18 }}>Nenhuma foto entra crua: cada foto da sala vira uma cena, a matéria em fios e luz. Abaixo, o mesmo modelo em três fotos de Carol Cerejo.</p>
           </div>
-          <Regras colunas="180px 1fr" tam={18} linhas={REGRAS_IMAGEM.filter(([a]) => ["De onde vem", "Escura ou clara", "Não usar"].includes(a))} />
+          <Regras colunas="180px 1fr" tam={19} linhas={REGRAS_IMAGEM.filter(([a]) => ["De onde vem", "Escura ou clara", "Não usar"].includes(a))} />
         </div>
-        <div className="flex flex-col justify-between">
+        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 40 }}>
           {RECEITA_IMAGEM.map(R => (
-            <div key={R.id} className="grid items-center" style={{ gridTemplateColumns: "240px 30px 360px 1fr", columnGap: 16 }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={fotoDe(R)} alt={`${R.foto}, foto de Carol Cerejo`} style={{ width: 240, height: 160, objectFit: "cover", display: "block" }} />
-              <p style={{ fontSize: 24, fontWeight: 300, opacity: 0.6, textAlign: "center" }}>→</p>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={cenaDe(R)} alt={`A cena do ${R.foto}`} style={{ width: 360, height: 203, objectFit: "cover", display: "block" }} />
-              <div>
-                <p style={{ fontSize: 22 }}>{R.foto}</p>
-                <p style={{ marginTop: 6, fontSize: 18, fontWeight: 300, opacity: 0.7 }}>fios em {R.tom}</p>
+            <div key={R.id}>
+              <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 8 }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={fotoDe(R)} alt={`${R.foto}, foto de Carol Cerejo`} style={{ width: "100%", aspectRatio: "3 / 2", objectFit: "cover", display: "block" }} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={cenaDe(R)} alt={`A cena do ${R.foto}`} style={{ width: "100%", aspectRatio: "3 / 2", objectFit: "cover", display: "block" }} />
               </div>
+              <Leg t={R.foto}>A foto e a cena, com fios em {R.tom}.</Leg>
             </div>
           ))}
         </div>
       </div>
     </Pagina>
   ),
-  /* 26 · o key visual com as duas expressões e, embaixo, a Assinatura sobre a primeira entrega (09/12, como no site) */
+  /* 26 · em cima, o key visual com as duas expressões e as regras; embaixo, a logo sobre a primeira entrega (09/12, como no site) */
   "26": () => (
     <Pagina n="26">
-      <div className="grid h-full" style={{ gridTemplateColumns: "919px 1fr", columnGap: 56 }}>
-        <div className="flex h-full flex-col justify-between">
-          <div className="flex items-end" style={{ gap: 24 }}>
-            <div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${KV_SITE.quadro}16x9.jpg`} alt="Key visual, 16:9" style={{ width: 680, height: 383, objectFit: "cover", display: "block" }} />
-              <Leg t="Horizontal · 16:9" />
-            </div>
-            <div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${KV_SITE.quadro}9x16.jpg`} alt="Key visual, 9:16" style={{ width: 215, height: 383, objectFit: "cover", display: "block" }} />
-              <Leg t="Vertical · 9:16" />
-            </div>
+      <div className="flex h-full flex-col justify-between">
+        <div className="grid" style={{ gridTemplateColumns: "auto 1fr", columnGap: 72 }}>
+          <div className="flex items-end" style={{ gap: 16 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${KV_SITE.quadro}16x9.jpg`} alt="Key visual, 16:9" style={{ width: 640, height: 360, objectFit: "cover", display: "block" }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${KV_SITE.quadro}9x16.jpg`} alt="Key visual, 9:16" style={{ width: 202, height: 360, objectFit: "cover", display: "block" }} />
           </div>
-          <div className="flex items-end" style={{ gap: 14 }}>
-            {APLICACAO_SITE.primeira.map(([src, prop, nome]) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={src} src={`${src}.jpg`} alt={nome} style={{ height: 140, width: Math.round(140 * prop), objectFit: "cover", display: "block" }} />
-            ))}
-            <div style={{ marginLeft: 14 }}>
-              <p style={{ fontSize: 19, fontWeight: 400 }}>A logo sobre a primeira entrega</p>
-              <Texto estilo={{ marginTop: 6, fontSize: 16, lineHeight: 1.4 }}>A logo atravessa a imagem num movimento só, em branco, sobre as fotos da primeira entrega. A imagem fica parada e a câmera desliza devagar sobre ela.</Texto>
-            </div>
+          <div className="flex flex-col justify-between">
+            <Frase tam={40}>A logo é a peça; a matéria, o fundo.</Frase>
+            <Regras colunas="150px 1fr" tam={18} linhas={REGRAS_KV_SITE.filter(([a]) => a !== "A informação")} />
           </div>
         </div>
-        <div className="flex h-full flex-col justify-between">
-          <Frase tam={40}>A logo é a peça; a matéria, o fundo.</Frase>
-          <Regras colunas="150px 1fr" tam={18} linhas={REGRAS_KV_SITE.filter(([a]) => a !== "A informação")} />
+        <div className="grid items-end" style={{ gridTemplateColumns: "auto 1fr", columnGap: 72, borderTop: FIO, paddingTop: 24 }}>
+          <div className="flex items-end" style={{ gap: 12 }}>
+            {APLICACAO_SITE.primeira.map(([src, prop, nome]) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={src} src={`${src}.jpg`} alt={nome} style={{ height: 150, width: Math.round(150 * prop), objectFit: "cover", display: "block" }} />
+            ))}
+          </div>
+          <Leg t="A logo sobre a primeira entrega" estilo={{ marginTop: 0 }}>A logo atravessa a imagem num movimento só, em branco, sobre as fotos da primeira entrega. A imagem fica parada e a câmera desliza devagar sobre ela.</Leg>
         </div>
       </div>
     </Pagina>

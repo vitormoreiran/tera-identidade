@@ -112,12 +112,9 @@ const BASE: Record<string, () => React.ReactNode> = {
         {ENTREGAS.map((e, k) => (
           <Revela key={e.quando} atraso={k * 150}>
             <div className="border-t border-white/10 pt-6">
-              <p className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/70">{e.quando}</p>
-              {e.registro && <p className="mt-2 font-univers text-[11px] uppercase tracking-[0.14em] text-branco/35">registro · a marca da época</p>}
+              <p className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/60">{e.quando}{e.registro ? " · registro" : ""}</p>
               <p className={`${frase} mt-5 text-[26px] leading-[1.1] md:text-[34px]`}>{e.titulo}</p>
-              <div className="mt-4 space-y-1">
-                {e.linhas.map(l => <p key={l} className="font-univers text-[16px] font-light leading-snug text-branco/75 md:text-[18px]">{l}</p>)}
-              </div>
+              <p className="mt-4 font-univers text-[16px] font-light leading-snug text-branco/75 md:text-[18px]">{e.linhas.join(" ")}</p>
             </div>
           </Revela>
         ))}
