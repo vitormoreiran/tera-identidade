@@ -1,5 +1,7 @@
 "use client";
 
+import { ENTREGAS } from "@/lib/sistema/livro-dados";
+
 /* O início (07/12, a entrega): a entrada (a logo oficial, com os caminhos), o conceito e o livro,
    seção por seção. O trabalho (a pauta, o calendário, o laboratório) foi para o Arquivo. */
 
@@ -35,20 +37,6 @@ function Entrada() {
    uma, e o brand book como o que vale hoje. As frases são as das apresentações (src/components/deck/secoes.tsx e
    src/lib/defesa-conteudo.ts); os links abrem as telas originais, sem reescrever o registro. A marca de cada época
    fica como era: não é a oficial. */
-const ENTREGAS: { quando: string; titulo: string; linhas: string[]; fica: string; links: [string, string][]; registro?: boolean }[] = [
-  { quando: "Entrega 1", titulo: "Da matéria à luz.", registro: true,
-    linhas: ["Onde havia terra, hoje há luz.", "Matéria vem da arquitetura: a geometria que já estava lá. Luz vem do que acontece dentro dela: a obra que muda a cada espetáculo."],
-    fica: "O conceito e as duas expressões. A imagem desta entrega, com os arrastos e a arquitetura deformada, volta no brand book como a Primeira entrega.",
-    links: [["/previa/conceito", "O conceito"], ["/previa/manifesto", "O manifesto"], ["/previa/materia-racional", "Matéria"], ["/previa/luz-racional", "Luz"]] },
-  { quando: "Entrega 2", titulo: "Matriz 1:1 e ponto de perspectiva.", registro: true,
-    linhas: ["Toda superfície da sala é uma grade de quadrados.", "O formato muda. A matriz não."],
-    fica: "A grade da sala, que posiciona a logo e as peças. A logo desta entrega era um estudo; a oficial está no brand book.",
-    links: [["/previa/defesa", "A defesa"], ["/historico", "As versões da marca"]] },
-  { quando: "O brand book", titulo: "As duas expressões juntas.",
-    linhas: ["Espetáculos multidimensionais.", "Um lugar para espetáculos que ainda não existem."],
-    fica: "A imagem da Primeira entrega e a generativa, com os fios, o blur e a profundidade, convivem no key visual, nos posts, nas aplicações e no gerador.",
-    links: [] },
-];
 function Percurso() {
   return (
     <Tela num="02" rotulo="O percurso">

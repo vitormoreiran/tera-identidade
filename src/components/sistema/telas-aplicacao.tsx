@@ -331,12 +331,19 @@ const Pessoa = ({ x, base, h }: { x: number; base: number; h: number }) => {
 /* as páginas: grafismos, key visual e os mockups                       */
 /* ------------------------------------------------------------------ */
 
-export const REGRAS_GRAFISMO: [string, string, string][] = [
-  ["O fio", "u/12", "a grade e a perspectiva em fio fino, de 20 a 35% de opacidade; a diagonal em u/5, inteira"],
-  ["A grade", "campos de 6u", "por dentro da margem de 3u; na Tela 1, os 32 × 17 quadrados da parede"],
-  ["A proteção", "3u", "o grafismo nunca entra na área de proteção: ali ele é recortado, em quadrados inteiros quando possível"],
-  ["A perspectiva", "o ponto de fuga", "quando há sala, a logo fica no ponto de fuga, na parede do fundo; em movimento, pode andar pelas paredes, inteira e sem distorção"],
-  ["A cor", "a da logo", "preto sobre claro, branco sobre escuro; a cor, quando houver, é a luz da imagem, nunca o fio"],
+export const GRAF = "/sistema/oficial/grafismos/tera-bradesco_grafismo_";
+/* os grafismos da matriz (devolvidos em 09/12): a figura, o nome e o que mostra */
+export const GRAFISMOS: [string, string, string][] = [
+  ["grade", "A grade", "A parede da sala, 32 × 17 quadrados, em fio fino."],
+  ["diagonal-45", "A diagonal", "O ângulo de 45° da matriz quadrada."],
+  ["sala", "A sala", "A sala em perspectiva, com a parede no fundo."],
+];
+export const REGRAS_GRAFISMO: [string, string][] = [
+  ["O fio", "Fino e discreto na grade e na perspectiva; a diagonal, um pouco mais grossa."],
+  ["A grade", "Os campos da peça, dentro da margem. Na Tela 1, os 32 × 17 quadrados da parede."],
+  ["A proteção", "O grafismo nunca entra na área de proteção da logo: ali ele é cortado."],
+  ["A perspectiva", "Quando há sala, a logo fica no ponto de fuga, na parede do fundo. Em movimento, pode andar pelas paredes, inteira e sem se deformar."],
+  ["A cor", "A da logo: preta sobre o claro, branca sobre o escuro. A cor, quando houver, vem da luz da imagem, nunca do fio."],
 ];
 
 /* as texturas (06/12): o grafismo que a marca usa vem da Matéria. São as do
@@ -412,7 +419,33 @@ export const TELAS_APLICACAO: Record<string, () => React.ReactNode> = {
           </div>
         </div>
       </Tela>
-      <Tela num="02" rotulo="As texturas · no Cal" pagina="24" claro>
+      <Tela num="02" rotulo="Os grafismos da matriz" pagina="24">
+        <div className="grid w-full max-w-[1300px] items-end gap-8 md:grid-cols-[1.78fr_1fr_1.78fr]">
+          {GRAFISMOS.map(([f, n, s], k) => (
+            <Revela key={f} atraso={k * 150}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${GRAF}${f}_branco.svg`} alt={n} loading="lazy" className="block h-auto w-full opacity-70" />
+              <p className="mt-4 font-univers text-[18px] font-light">{n}</p>
+              <p className="mt-1 font-univers text-[15px] font-light leading-snug text-branco/60">{s}</p>
+            </Revela>
+          ))}
+        </div>
+      </Tela>
+      <Tela num="03" rotulo="Os grafismos da matriz · as regras" pagina="24">
+        <div className="w-full max-w-[1180px]">
+          <div className="border-b border-white/10">
+            {REGRAS_GRAFISMO.map(([o, r], k) => (
+              <Revela key={o} atraso={k * 50}>
+                <div className="grid grid-cols-[120px_1fr] gap-x-6 gap-y-1 border-t border-white/10 py-3.5 md:grid-cols-[180px_1fr]">
+                  <span className="font-univers text-[16px] font-light md:text-[18px]">{o}</span>
+                  <span className="font-univers text-[14px] font-light leading-snug text-branco/60 md:text-[16px]">{r}</span>
+                </div>
+              </Revela>
+            ))}
+          </div>
+        </div>
+      </Tela>
+      <Tela num="04" rotulo="As texturas · no Cal" pagina="24" claro>
         <div className="w-full max-w-[1300px]">
           <div className="grid gap-4 md:grid-cols-3">
             {TEXTURAS_CAL.map((src, k) => (

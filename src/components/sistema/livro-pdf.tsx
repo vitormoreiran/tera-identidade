@@ -18,12 +18,12 @@
 
 import { Folha, Cabeca, MX, BRANCO, PRETO, rotuloEstilo } from "./folhas";
 import { ERROS } from "./telas-logo";
-import { GERADOR, REGRAS_TEXTURA, TEXTURAS } from "./telas-aplicacao";
+import { FERRAMENTAS_SITE, GRAFISMOS, REGRAS_GRAFISMO, REGRAS_TEXTURA, TEXTURAS } from "./telas-aplicacao";
 import { GRID_FIXO } from "./telas-grid";
 import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import PECAS from "@/lib/sistema/pecas-oficiais.json";
-import { ACONTECIMENTOS_FAIXA, CREDITOS, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
+import { ACONTECIMENTOS_FAIXA, CREDITOS, ENTREGAS, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
 import { ACERVO_QUADRO, APLICACAO_SITE, cenaDe, fotoDe, KV_SITE, PRANCHAS_SITE, RECEITA_IMAGEM, REGRAS_IMAGEM, REGRAS_KV_SITE, REGRAS_MOVIMENTO } from "@/lib/sistema/acervo";
 
 const G18 = "/sistema/pdf/grid/";   // as figuras do grid (scripts/grid-novo)
@@ -163,17 +163,21 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   "3": () => (
     <Pagina n="3">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96, gridTemplateRows: "1fr auto" }}>
-        <Frase tam={88} estilo={{ lineHeight: 1.04 }}>Da matéria à luz.<br /><span style={{ opacity: 0.4 }}>Da luz à matéria.</span></Frase>
-        <div className="flex flex-col" style={{ gap: 36 }}>
+        <Frase tam={76} estilo={{ lineHeight: 1.04 }}>Da matéria à luz.<br /><span style={{ opacity: 0.4 }}>Da luz à matéria.</span></Frase>
+        <div className="flex flex-col" style={{ gap: 26 }}>
           {[<>Terra, prodígio, escala. O nome já diz o que o lugar é.</>,
             <>A terra saiu. No lugar dela, <Sub>entrou luz</Sub>.</>,
             <>Espetáculo é o ato de olhar. Multidimensional é poder <Sub>mudar de estado</Sub>.</>].map((f, k) => (
-            <Frase key={k} tam={34}>{f}</Frase>
+            <Frase key={k} tam={30}>{f}</Frase>
           ))}
         </div>
-        <div className="grid" style={{ gridColumn: "1 / 3", gridTemplateColumns: "1fr 1fr 1fr", columnGap: 56, borderTop: FIO, paddingTop: 26 }}>
-          {[["Entrega 1", "o conceito e as duas expressões."], ["Entrega 2", "a grade da sala, que posiciona a logo e as peças."], ["Este livro", "as duas expressões juntas."]].map(([r, d]) => (
-            <p key={r} style={{ fontSize: 22, fontWeight: 300, lineHeight: 1.4 }}>{r}: <span style={{ opacity: 0.7 }}>{d}</span></p>
+        <div className="grid" style={{ gridColumn: "1 / 3", gridTemplateColumns: "1fr 1fr 1fr", columnGap: 56, borderTop: FIO, paddingTop: 24 }}>
+          {ENTREGAS.map(e => (
+            <div key={e.quando}>
+              <p style={{ ...rotuloEstilo(14), opacity: 0.75 }}>{e.quando}{e.registro && <span style={{ opacity: 0.55 }}> · registro, a marca da época</span>}</p>
+              <Frase tam={30} estilo={{ marginTop: 12 }}>{e.titulo}</Frase>
+              {e.linhas.map(l => <p key={l} style={{ marginTop: 8, fontSize: e.registro ? 19 : 26, fontWeight: 300, lineHeight: 1.3, opacity: e.registro ? 0.8 : 1 }}>{l}</p>)}
+            </div>
           ))}
         </div>
       </div>
@@ -486,18 +490,28 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   /* 24 · os grafismos: as texturas e o gerador */
   "24": () => (
     <Pagina n="24">
-      <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32, gridTemplateRows: "auto 1fr" }}>
-        {TEXTURAS.map((src, k) => (
-          <div key={src}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="Textura feita no Laboratório" style={{ width: "100%", aspectRatio: "2 / 1", objectFit: "cover", display: "block" }} />
-            {k === 0 && <Leg t="As texturas">O grafismo da marca: a matéria da sala em relevo, desfeita em pontos e luz.</Leg>}
-            {k === 1 && <Leg t="O gerador">Faz uma textura nova a cada vez, parecida com o modelo escolhido, sem repetir.</Leg>}
-          </div>
-        ))}
-        <div style={{ gridColumn: "1 / 4", alignSelf: "end" }}>
-          <Regras colunas="220px 1fr" tam={20} linhas={REGRAS_TEXTURA.filter(([a]) => ["O modelo", "A variação", "A cor"].includes(a)).map(([a, , c]) => [a, c])} />
+      <div className="flex h-full flex-col justify-between">
+        <div className="grid" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32 }}>
+          {TEXTURAS.map((src, k) => (
+            <div key={src}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt="Textura feita no Laboratório" style={{ width: "100%", aspectRatio: "3.4 / 1", objectFit: "cover", display: "block" }} />
+              {k === 0 && <Leg t="As texturas">O grafismo da marca: a matéria da sala em relevo, desfeita em pontos e luz.</Leg>}
+              {k === 1 && <Leg t="O gerador">Faz uma textura nova a cada vez, parecida com o modelo escolhido, sem repetir.</Leg>}
+              {k === 2 && <Leg t="A cor">{REGRAS_TEXTURA.find(([a]) => a === "A cor")?.[2]}</Leg>}
+            </div>
+          ))}
         </div>
+        <div className="grid items-end" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32, borderTop: FIO, paddingTop: 24 }}>
+          {GRAFISMOS.map(([f, n, s]) => (
+            <div key={f}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${GRAF}${f}_branco.svg`} alt={n} style={{ display: "block", width: "100%", maxHeight: 170, objectFit: "contain", objectPosition: "left bottom", opacity: 0.7 }} />
+              <Leg t={n}>{s}</Leg>
+            </div>
+          ))}
+        </div>
+        <Regras colunas="220px 1fr" tam={17} linhas={REGRAS_GRAFISMO.filter(([a]) => ["A proteção", "A cor"].includes(a))} />
       </div>
     </Pagina>
   ),
@@ -632,7 +646,7 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
   "31": () => (
     <Pagina n="31">
       <div className="grid h-full" style={{ gridTemplateColumns: "1.7fr 1fr", columnGap: 96 }}>
-        <Regras colunas="220px 1fr" tam={16} linhas={[...PACOTE, ["O gerador", `no Laboratório: ${GERADOR.replace("https://", "")}`]]} />
+        <Regras colunas="220px 1fr" tam={16} linhas={[...PACOTE, ["O gerador", FERRAMENTAS_SITE.replace("https://", "")]]} />
         <div className="flex flex-col" style={{ gap: 36 }}>
           {CREDITOS.map(([r, t]) => (
             <div key={r}><Rot>{r}</Rot><Texto estilo={{ marginTop: 8, fontSize: 20 }}>{t}</Texto></div>
