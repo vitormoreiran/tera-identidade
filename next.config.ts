@@ -11,6 +11,7 @@ const PASTAS_DO_LAB = [
   "identidade", "movimento", "laboratorio", "biblioteca", "estudos", "assinatura",
   "cromatica", "sala", "comum", "webapp", "profundidade-splat", "motor-da-marca",
   "escolha", "inicio", "tela1-camera-da-sala", "composicao-nas-faces",
+  "gerador-de-cenas", "transicoes",   // 07/12: as ferramentas da entrega
 ];
 
 const nextConfig: NextConfig = {

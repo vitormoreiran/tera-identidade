@@ -8,6 +8,7 @@
    Gerado pelo inventario.py e pelo catalogo.py (em scripts/movimentos). */
 
 import catalogo from "./movimentos-catalogo.json";
+import dezembro from "./movimentos-dezembro.json";   // 07/12: o que saiu da tábua de aprovação e do livro (scripts/movimentos/dezembro.py)
 
 export type Peca = { id: string; rodada: string; serie: string; titulo: string; src: string; w?: number | null; h?: number | null; data: string; arquivo: string; copias: number; logo?: boolean };
 export type Serie = { nome: string; pecas: Peca[] };
@@ -25,6 +26,9 @@ const META: Omit<Rodada, "series">[] = [
   { id: "poppins", nome: "Na Poppins", quando: "novembro", sobre: "As versões V15 e V16, com o bradesco em Poppins." },
   { id: "oficial", nome: "Com a logo oficial", quando: "26 de novembro", sobre: "Os movimentos refeitos com os vetores oficiais de 23/11, nos três formatos, e os Pontos.",
     ao_vivo: { titulo: "Os Pontos ao vivo, no laboratório", href: "/estudos/2/movimentos/" } },
+  { id: "dezembro", nome: "A tábua de aprovação e o livro", quando: "1 a 7 de dezembro",
+    sobre: "O conjunto final da p. 9, aprovado na tábua de 07/12 (o Aparecimento horizontal e o vertical estão em 26/11, acima), o que ficou fora nas quatro rodadas da tábua, e o que o livro ganhou em movimento e em imagem: o acervo, o key visual, as cenas da Matéria, os posts, a grade e as aplicações.",
+    ao_vivo: { titulo: "O gerador de cenas, no laboratório", href: "/gerador-de-cenas/" } },
 ];
 
 /* o que é a logo em movimento (o nome Téra), e não aplicação, sala, peça ou
@@ -33,14 +37,14 @@ const META: Omit<Rodada, "series">[] = [
 const RODADAS_DA_LOGO = new Set(["opcoes", "estudos", "rodada-final", "poppins", "oficial"]);
 const DO_NOME = /(t[eé]ra|logo|filme|acento|closed|motion|engrossa|linha|corte|respira|casa-a-casa|preenchimento|levanta|perspectiva|pre-comp|capa)/i;
 const NAO_E = /(sala|espetaculo|evento|aplic|cromatica|manual|gravando|sequ|^232\.mp4|exemplo|mod-|dobra|quebra|continuidade|app-1|comp-1|caminho|prismas)/i;
-const PECAS = (catalogo as Peca[]).map(p => ({ ...p, logo: RODADAS_DA_LOGO.has(p.rodada) || (DO_NOME.test(p.arquivo) && !NAO_E.test(p.arquivo)) }));
+const PECAS = [...(catalogo as Peca[]), ...(dezembro as Peca[])].map(p => ({ ...p, logo: p.logo ?? (RODADAS_DA_LOGO.has(p.rodada) || (DO_NOME.test(p.arquivo) && !NAO_E.test(p.arquivo))) }));
 
 export const RODADAS: Rodada[] = META.map(m => {
   const minhas = PECAS.filter(p => p.rodada === m.id);
   const nomes = [...new Set(minhas.map(p => p.serie))];
-  // as séries na ordem da primeira peça de cada uma
+  // as séries na ordem da primeira peça de cada uma (dezembro fica na ordem da lista: o aprovado primeiro)
   const series = nomes.map(nome => ({ nome, pecas: minhas.filter(p => p.serie === nome) }))
-    .sort((a, b) => a.pecas[0].data.localeCompare(b.pecas[0].data));
+    .sort((a, b) => m.id === "dezembro" ? 0 : a.pecas[0].data.localeCompare(b.pecas[0].data));
   return { ...m, series };
 }).filter(r => r.series.length);
 

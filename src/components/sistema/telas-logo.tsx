@@ -15,7 +15,7 @@ import { Revela, Tela } from "./leitura";
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MARCAS = "/sistema/oficial/marcas/";
 const SALA = "/sistema/oficial/sala.jpg";
-export const COTA = "#e5352b";
+export const COTA = "#e5352b";   // a cor técnica das cotas (07/12: voltou do Aço Corten; as cotas ficam fora da paleta)
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em] md:text-[13px]";
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
@@ -82,10 +82,10 @@ export function TelaModulo({ num, pagina, rotulo = "O módulo" }: { num?: string
               {Array.from({ length: 7 }, (_, i) => <line key={i} x1={-88} y1={y0 + i * u} x2={-52} y2={y0 + i * u} />)}
             </g>
             <text x={-110} y={y0 + u / 2 + 9} fontSize={26} textAnchor="end" style={{ ...TXT, fill: COTA }}>u</text>
-            <text x={-110} y={(y0 + y1) / 2 + 9} fontSize={26} textAnchor="end" style={{ ...TXT, fill: COTA }}>6u = H</text>
+            <text x={-110} y={(y0 + y1) / 2 + 9} fontSize={26} textAnchor="end" style={{ ...TXT, fill: COTA }}>6 traços = H</text>
           </Desenho>
         </Revela>
-        <Base>O traço do Téra é um sexto da altura dele: o módulo u. Tudo na logo, e nas peças, se mede nele.</Base>
+        <Base>O traço do Téra mede um sexto da altura dele: tudo na logo se mede em traços. No grid, a logo se mede em campos (p. 18).</Base>
       </div>
     </Tela>
   );
@@ -103,16 +103,16 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
           <div className="w-full max-w-[1000px]">
             <Revela>
               <Desenho versao="vertical" folga={[30, 250, 40, 40]} className="text-preto">
-                <CotaV x={1150} y1={0} y2={v.acento[3]} rotulo="1,5u" />
-                <CotaV x={1150} y1={v.acento[3]} y2={v.y0} rotulo="0,65u" tam={22} />
-                <CotaV x={1150} y1={v.y0} y2={v.y1} rotulo="6u" />
-                <CotaV x={1150} y1={v.y1} y2={v.bTopo} rotulo="1,5u" />
+                <CotaV x={1150} y1={0} y2={v.acento[3]} rotulo="1,5" />
+                <CotaV x={1150} y1={v.acento[3]} y2={v.y0} rotulo="0,65" tam={22} />
+                <CotaV x={1150} y1={v.y0} y2={v.y1} rotulo="6" />
+                <CotaV x={1150} y1={v.y1} y2={v.bTopo} rotulo="1,5" />
                 <CotaV x={1150} y1={v.bTopo} y2={v.bBase} rotulo="2,4u" />
                 <Guia x1={v.haste} y1={v.y1} x2={v.haste} y2={v.bBase + 20} />
                 <Guia x1={v.w} y1={v.y1} x2={v.w} y2={v.bBase + 20} />
               </Desenho>
             </Revela>
-            <Base>Letras de 4,3u (o T, 4,75u), a 0,65u uma da outra. O acento a 0,65u do Téra; o BRADESCO a 1,5u, da haste do T à borda do A.</Base>
+            <Base>Letras de 4,3 traços de largura (o T, 4,75), a 0,65 traço uma da outra. O acento fica a 0,65 traço do Téra. O BRADESCO, 1,5 traço abaixo, vai da haste do T à borda do A.</Base>
           </div>
         </Tela>
         <Tela num="03" rotulo="O acento" pagina="6" claro>
@@ -132,7 +132,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
                 <p className={`mt-6 text-center text-preto/45 ${apoio}`}>O acento do Téra · o mesmo contorno, a 30%</p>
               </Revela>
             </div>
-            <Base>O acento vem da Casa Bradesco: é o contorno do ícone dela, vértice por vértice, reduzido a 30%, com 1,5u de altura. A casa está no nome.</Base>
+            <Base>O acento vem da Casa Bradesco: é o contorno do ícone dela, vértice por vértice, reduzido a 30%, com 1,5 traço de altura. A casa está no nome.</Base>
           </div>
         </Tela>
       </>
@@ -184,7 +184,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
                 <CotaH y={VERT.h + pv + 30} x1={VERT.w} x2={VERT.w + pv} rotulo="3u" acima={false} />
               </Desenho>
             </Revela>
-            <Base>3u em volta, o acento incluído: meia altura do Téra. Nada entra nessa área; é o mesmo vão das peças.</Base>
+            <Base>Meia altura do Téra em volta, o acento incluído: 3 traços. Nada entra nessa área.</Base>
           </div>
         </Tela>
         <Tela num="02" rotulo="Área de proteção · horizontal" pagina="8" claro>
@@ -198,7 +198,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
                 <CotaH y={HORI.h + ph + 30} x1={HORI.w} x2={HORI.w + ph} rotulo="3u" acima={false} />
               </Desenho>
             </Revela>
-            <Base>Na horizontal, a mesma regra: 3u do Téra dela em volta.</Base>
+            <Base>Na horizontal, igual à vertical: meia altura do Téra em volta.</Base>
           </div>
         </Tela>
         <Tela num="03" rotulo="Reduções" pagina="8" claro>
@@ -240,7 +240,7 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
                 <CotaH y={v.y1 + 60} x1={v.w} x2={xC} rotulo="3u" acima={false} />
               </svg>
             </Revela>
-            <Base>A Casa ao lado, na altura do Téra e na faixa dele, a 3u: a área de proteção da logo.</Base>
+            <Base>A Casa ao lado, na altura do Téra e na faixa dele, à distância da área de proteção: meia altura do Téra.</Base>
           </div>
         </Tela>
         <Tela num="02" rotulo="Com o Bradesco" pagina="10" claro>
@@ -253,10 +253,10 @@ export const TELAS_LOGO: Record<string, () => React.ReactNode> = {
                 <CotaH y={v.h + 50} x1={v.w} x2={xB} rotulo="1½ h" acima={false} />
               </svg>
             </Revela>
-            <Base>O Bradesco na mesma altura da logo, pela base, a 1½ h, a distância do brandbook do banco (p. 14).</Base>
+            <Base>O Bradesco fica ao lado, na mesma altura da logo e alinhado pela base. Entre os dois, pouco mais de um terço da altura da logo: a distância que o manual do Bradesco pede (1½ h).</Base>
           </div>
         </Tela>
-        <Tela num="03" rotulo="As três juntas, não" pagina="10">
+        <Tela num="03" rotulo="As três marcas nunca juntas" pagina="10">
           <div className="mx-auto max-w-[1100px] text-center">
             <Revela><p className={`${frase} text-[34px] leading-[1.14] md:text-[62px]`}>Com a Casa, o Bradesco não entra:<br className="hidden md:block" /> a Casa já o traz.</p></Revela>
             <Revela atraso={400}><p className={`${apoio} mt-12 text-branco/65`}>Orientação de Naming Rights, manual da Casa Bradesco</p></Revela>

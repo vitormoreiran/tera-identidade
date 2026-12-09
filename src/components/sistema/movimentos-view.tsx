@@ -75,7 +75,7 @@ function useEscolhas() {
 function Tile({ p, e, aoEscolher }: { p: Peca; e?: Escolha; aoEscolher: (v: "fica" | "sai") => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [prop, setProp] = useState(p.w && p.h ? p.w / p.h : 16 / 9);
-  const gif = p.src.toLowerCase().endsWith(".gif");
+  const gif = /\.(gif|jpe?g|png|webp)$/i.test(p.src);   // as imagens (07/12) entram como o gif
   useEffect(() => {
     const v = ref.current;
     if (!v) return;

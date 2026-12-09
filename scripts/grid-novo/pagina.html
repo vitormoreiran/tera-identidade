@@ -42,8 +42,8 @@ const C = {
   poster(c, W, H) { const { u, m, ini, fim } = base0(W, H), L = Math.min(W - 2 * m, 48 * u); c.drawImage(fundo(W, H, 77), 0, 0, W, H); veu(c, W, H, fim - H * .55, fim - H * .12);
     const s = servico(c, m, fim, L, u, CAL, "#B8B5AF"), d = paragrafo(c, "Três paredes e o teto são imagem. O que se vê muda de lugar e de escala a cada projeto.", m, s - 6 * u, Math.min(L, 36 * u), u, CAL); titulo(c, "A luz é a possibilidade", m, d - 3 * u, Math.min(W - 2 * m, 48 * u), 4 * u, u, CAL); logo(c, m, ini, 6, u, "b"); },
   evento(c, W, H, op) { eventoPartes(c, W, H, op); },
-  tipografia(c, W, H) { const { u, m, ini, fim } = base0(W, H); c.fillStyle = PRETO; c.fillRect(0, 0, W, H); logo(c, m, ini, 6, u, "b"); const d = paragrafo(c, "Uma noite só. 20.12.2026 · 20h", m, fim, 36 * u, u, CAL); titulo(c, "Estar junto é o acontecimento", m, d - 3 * u, W - 2 * m, 6 * u, u, CAL); },
-  comunicado(c, W, H) { const { u, m, f, fim } = base0(W, H), top = topoDe(H, u); c.fillStyle = CAL; c.fillRect(0, 0, W, H); c.drawImage(fundo(W, Math.round(top), 911), 0, 0, W, top); const T = linhasT("Uma sala que muda a cada projeto", W - 2 * m, 4 * u, u); let y = top + 3 * u; titulo(c, "Uma sala que muda a cada projeto", m, y + T.cap + (T.l.length - 1) * T.ent, W - 2 * m, 4 * u, u, PRETO); y += T.cap + (T.l.length - 1) * T.ent + 6 * u;
+  tipografia(c, W, H) { const { u, m, ini, fim } = base0(W, H); c.fillStyle = PRETO; c.fillRect(0, 0, W, H); logo(c, m, ini, 6, u, "b"); const d = paragrafo(c, "Uma noite só. 20.12.2026 · 20h", m, fim, 36 * u, u, CAL); titulo(c, "Espetáculos multidimensionais", m, d - 3 * u, W - 2 * m, 6 * u, u, CAL); },
+  comunicado(c, W, H) { const { u, m, f, fim } = base0(W, H), top = topoDe(H, u); c.fillStyle = CAL; c.fillRect(0, 0, W, H); c.drawImage(fundo(W, Math.round(top), 911), 0, 0, W, top); const T = linhasT("Um lugar para espetáculos que ainda não existem.", W - 2 * m, 4 * u, u); let y = top + 3 * u; titulo(c, "Um lugar para espetáculos que ainda não existem.", m, y + T.cap + (T.l.length - 1) * T.ent, W - 2 * m, 4 * u, u, PRETO); y += T.cap + (T.l.length - 1) * T.ent + 6 * u;
     for (const [r, s] of COM) { const l = quebra(s, 36 * u, u); escreve(c, r, m, y + u, .75 * u, { peso: 500, cor: "#6E4A30" }); l.forEach((t, j) => escreve(c, t, m + 2 * f, y + u + j * 2 * u, u, { cor: PRETO })); y += l.length * 2 * u + 2 * u; } const hl = 6 * u / ALT_TERA; logo(c, m, fim - hl, 6, u, "p"); C.folga = (fim - hl - y + 2 * u) / u; },
   programacao(c, W, H) { const { u, m, f, ini, fim } = base0(W, H), L = W - 2 * m; c.fillStyle = PRETO; c.fillRect(0, 0, W, H); logo(c, m, ini, 6, u, "b"); PROG.forEach(([q, o, n], i) => { const y = fim - (PROG.length - i) * 1.5 * f; c.fillStyle = "rgba(247,247,245,.35)"; c.fillRect(m, y, L, 1.5); escreve(c, q, m, y + 3 * u, u, { cor: CAL }); escreve(c, n, m, y + 5 * u, .75 * u, { cor: "#B8B5AF" }); const k = capProg(u, L - 2 * f); escreve(c, o, m + 2 * f, y + 4 * u, k, { fam: GA, peso: 500, cor: CAL }); }); },
   assinatura(c, W, H) { const { u } = base0(W, H), i = marcaV.b, w = 12 * u / (139.742 / 456.612), hh = w * 666 / 1080; c.fillStyle = PRETO; c.fillRect(0, 0, W, H); c.drawImage(i, (W - w) / 2, (H - hh) / 2, w, hh); }
@@ -71,7 +71,9 @@ const NOME = "Nome do artista\nNome do espetáculo";
 function regua(c, x, base, u) { let X = x; c.save(); for (const [r, ms] of [["Realização", ["casa", "mata"]], ["Patrocínio", ["logo", "logo", "logo"]]]) { escreve(c, r, X, base - .625 * u, .75 * u, { peso: 500, cor: "#6E4A30" }); X += c.measureText(r).width + 1.5 * u; for (const s of ms) { c.setLineDash([u * .2, u * .15]); c.strokeStyle = PRETO; c.lineWidth = u * .06; c.strokeRect(X, base - 2 * u, 4 * u, 2 * u); escreve(c, s, X + 2 * u, base - .75 * u, .5 * u, { cor: PRETO, alinha: "center" }); X += 5 * u; } X += 1.5 * u; } c.restore(); }
 // o grid, só com campos inteiros: contados de baixo e da esquerda; a sobra é margem
 function gradeI(c, W, H, { alfa = .8, forte = false, fio = .1 } = {}) { const u = Math.min(W, H) / 54, m = 3 * u, f = 6 * u, nx = Math.floor((W - 2 * m) / f + 1e-6), y0 = topoDe(H, u); c.save(); c.strokeStyle = VERM; c.globalAlpha = alfa; c.lineWidth = u * fio; c.beginPath(); for (let i = 0; i <= nx; i++) { c.moveTo(m + i * f, y0); c.lineTo(m + i * f, H - m); } for (let y = y0; y <= H - m + 1; y += f) { c.moveTo(m, y); c.lineTo(m + nx * f, y); } c.stroke(); if (forte) { c.globalAlpha = 1; c.lineWidth = u * .25; c.strokeRect(m, y0, nx * f, H - m - y0); } c.restore(); return [nx, Math.round((H - m - y0) / f)]; }
-const VERM = "#E5352B";
+// ?cota=corten (07/12, só o site): as cotas e o grid em Aço Corten, no lugar do vermelho e do azul. Sem o parâmetro, as cores de antes (o PDF).
+const CORTEN = new URLSearchParams(location.search).get("cota") === "corten", VRGB = CORTEN ? "165,78,31" : "229,53,43";
+const VERM = CORTEN ? "#A54E1F" : "#E5352B";
 
 /* a construção: nove passos na mesma moldura (1428 × 1503), um cartaz da série A */
 function construcao(c, n) {
@@ -81,7 +83,7 @@ function construcao(c, n) {
   ordem.forEach((x, i) => { if (n >= 4 + i) p[x] = n === 4 + i || n === 9 ? 1 : A; }); if (n === 9) ordem.forEach(x => p[x] = 1);
   c.save(); c.beginPath(); c.rect(0, 0, W, H); c.clip(); const M = eventoPartes(c, W, H, { regua: true, partes: p, fundoCal: n === 9 }), { u, m, f } = M; c.restore();
   if (n < 9) { c.strokeStyle = cinza; c.lineWidth = 3; c.strokeRect(0, 0, W, H); }
-  const y0 = topoDe(H, u), rosa = (x, y, w, h) => { c.fillStyle = "rgba(229,53,43,.15)"; c.fillRect(x, y, w, h); };
+  const y0 = topoDe(H, u), rosa = (x, y, w, h) => { c.fillStyle = `rgba(${VRGB},.15)`; c.fillRect(x, y, w, h); };
   const rot = (s, x, y, cap, op = {}) => escreve(c, s, x, y, cap, { cor: VERM, ...op });
   const fio = (pts, l = 5, dash) => { c.save(); c.strokeStyle = VERM; c.lineWidth = l; if (dash) c.setLineDash(dash); c.beginPath(); pts.forEach(([x1, y1, x2, y2]) => { c.moveTo(x1, y1); c.lineTo(x2, y2); }); c.stroke(); c.restore(); };
   // a cota: duas linhas tracejadas da peça até a haste, a medida e o nome
@@ -102,22 +104,23 @@ function construcao(c, n) {
 const FORM = [["9-16", "9:16", "Stories e reels", 1080, 1920], ["4-5", "4:5", "Feed", 1080, 1350], ["1-1", "1:1", "Quadrado", 1080, 1080], ["16-9", "16:9", "Telão, vídeo, apresentação", 1920, 1080], ["32-17", "32:17", "Tela 1 da Sala, 32 × 17 módulos de LED", 1920, 1020], ["a-1-2", "A · 1:√2", "Cartaz, A4 a A0", 1080, 1527]];
 const COMPS = [["poster", "Sobre a imagem", ["9-16", "4-5", "16-9"]], ["evento", "Evento", ["9-16", "4-5", "16-9"]], ["tipografia", "Tipografia", ["9-16", "4-5", "16-9"]], ["comunicado", "Comunicado", ["a-1-2"]], ["programacao", "Programação", ["9-16", "4-5", "16-9"]], ["assinatura", "Assinatura", ["9-16", "4-5", "16-9"]]];
 window.TUDO = () => { const k = document.createElement("canvas"), c = k.getContext("2d"), out = [], tela = (W, H) => { k.width = W; k.height = H; };
-  FORM.forEach(([a, t, s, W, H], i) => { tela(W, H); C.poster(c, W, H); if (a === "9-16") { c.fillStyle = "rgba(229,53,43,.22)"; c.fillRect(0, 0, W, H * .14); c.fillRect(0, H * .65, W, H * .35); } const [nx, ny] = gradeI(c, W, H, { fio: .16, alfa: .9 }); out.push([`pecas/${String(i + 1).padStart(2, "0")}-formatos-${a}.jpg`, { c: "formatos", g: "", t, s: `${s} · ${nx} × ${ny} campos`, W, H }, k.toDataURL("image/jpeg", .9)]); });
+  FORM.forEach(([a, t, s, W, H], i) => { tela(W, H); C.poster(c, W, H); if (a === "9-16") { c.fillStyle = `rgba(${VRGB},.22)`; c.fillRect(0, 0, W, H * .14); c.fillRect(0, H * .65, W, H * .35); } const [nx, ny] = gradeI(c, W, H, { fio: .16, alfa: .9 }); out.push([`pecas/${String(i + 1).padStart(2, "0")}-formatos-${a}.jpg`, { c: "formatos", g: "", t, s: `${s} · ${nx} × ${ny} campos`, W, H }, k.toDataURL("image/jpeg", .9)]); });
   COMPS.forEach(([n, g, fs]) => fs.forEach(a => { const [, t, , W, H] = FORM.find(x => x[0] === a); tela(W, H); C[n](c, W, H); out.push([`pecas/composicao-${n}-${a}.jpg`, { c: "composicoes", g, t, s: "", W, H }, k.toDataURL("image/jpeg", .9)]); }));
   tela(1080, 1527); C.evento(c, 1080, 1527, { regua: true }); out.push(["pecas/composicao-evento-a-1-2.jpg", { c: "cartaz", g: "Evento", t: "A · 1:√2", s: "", W: 1080, H: 1527 }, k.toDataURL("image/jpeg", .9)]);
   const M = []; for (let n = 1; n <= 9; n++) { tela(1428, 1503); M.push(construcao(c, n)); out.push([`construcao/passo-0${n}.jpg`, null, k.toDataURL("image/jpeg", .9)]); }
   return JSON.stringify({ out, folgaComunicado: C.folga, medidas: Object.fromEntries(Object.entries(M[8]).map(([a, v]) => [a, +(v / M[8].u).toFixed(2)])) }); };
-Promise.all([LB, LP, marcaV.b, marcaV.p, ...[1,2,3,4].map(i => marca(`/m/${i}.${i === 4 ? "jpg" : "webp"}`))].map(i => i.decode()).concat([`400 40px "${GA}"`, `500 40px "${GA}"`, `400 40px "${WX}"`, `500 40px "${WX}"`].map(f => document.fonts.load(f, "Aç")))).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
+Promise.all([LB, LP, marcaV.b, marcaV.p, ...[1,2,3,4].map(i => marca(`/m/${i}.${i === 4 ? "jpg" : "webp"}`)), marca("/m/2-cal.jpg")].map(i => i.decode()).concat([`400 40px "${GA}"`, `500 40px "${GA}"`, `400 40px "${WX}"`, `500 40px "${WX}"`].map(f => document.fonts.load(f, "Aç")))).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
 </script><script>
 /* o grid construído a partir da logo: a peça é um número inteiro de campos; margem de meio campo;
    a logo ocupa 5 × 1 campos (a logo oficial tem 1920 × 386, quase 5:1); as imagens entram inteiras em 3 × 2 ou 6 × 4 */
 const FRASE = "A luz é a possibilidade", TXT = "Três paredes e o teto são imagem. O que se vê muda de lugar e de escala a cada projeto.";
 const MAT = [1, 2, 3, 4].map(i => marca(`/m/${i}.${i === 4 ? "jpg" : "webp"}`));
-const VERM2 = "#E5352B", AZ = "#3FA9F5";
+const MAT_CAL = { 2: marca("/m/2-cal.jpg") };   // a textura 2 no fundo cal (6-ferramentas/profundidade-splat/fundo_cal.py, 06/12)
+const VERM2 = VERM, AZ = CORTEN ? "#A54E1F" : "#3FA9F5";
 function G(W, H, f) { const m = f / 2, u = f / 6; return { W, H, f, m, u, nx: Math.round((W - 2 * m) / f), ny: Math.round((H - 2 * m) / f), X: i => m + i * f, Y: j => m + j * f }; }
 const LOGO = (c, g, i, j, n, cor) => c.drawImage(cor === "p" ? LP : LB, g.X(i), g.Y(j), n * g.f, n * g.f * 386 / 1920);   // n = 5: cinco campos de largura, um de altura
 const IMG = (c, g, k, i, j, n) => c.drawImage(MAT[k - 1], g.X(i), g.Y(j), n * g.f, n * g.f * 2 / 3);   // n = 3 ou 6: sempre inteira
-function grade(c, g, { a = .55, l = 1.2, cor = VERM2, margem = false } = {}) { c.save(); if (margem) { c.fillStyle = "rgba(229,53,43,.16)"; c.fillRect(0, 0, g.W, g.m); c.fillRect(0, g.H - g.m, g.W, g.m); c.fillRect(0, g.m, g.m, g.H - 2 * g.m); c.fillRect(g.W - g.m, g.m, g.m, g.H - 2 * g.m); }
+function grade(c, g, { a = .55, l = 1.2, cor = VERM2, margem = false } = {}) { c.save(); if (margem) { c.fillStyle = `rgba(${VRGB},.16)`; c.fillRect(0, 0, g.W, g.m); c.fillRect(0, g.H - g.m, g.W, g.m); c.fillRect(0, g.m, g.m, g.H - 2 * g.m); c.fillRect(g.W - g.m, g.m, g.m, g.H - 2 * g.m); }
   c.strokeStyle = cor; c.globalAlpha = a; c.lineWidth = l; c.beginPath(); for (let i = 0; i <= g.nx; i++) { c.moveTo(g.X(i), g.m); c.lineTo(g.X(i), g.H - g.m); } for (let j = 0; j <= g.ny; j++) { c.moveTo(g.m, g.Y(j)); c.lineTo(g.W - g.m, g.Y(j)); } c.stroke(); c.restore(); }
 const caixa = (c, x, y, w, h, cor, l = 4, tr = false) => { c.save(); c.strokeStyle = cor; c.lineWidth = l; if (tr) c.setLineDash([l * 3, l * 2.2]); c.strokeRect(x, y, w, h); c.restore(); };
 // o título com o topo da maiúscula numa linha; devolve a base da última linha
@@ -169,8 +172,8 @@ const E = {
     fio(c, g, g.X(0), g.X(7), g.Y(5.5), CAL, .4); IMG(c, g, 3, 4, 6.5, 3);
     infoB(c, g, "Entrada gratuita", 0, g.Y(9), CINZA); infoB(c, g, "@terasaopaulo", 7, g.Y(9), CAL, "right"); return [k, g]; },
   story() { const W = 1080, H = 1920, g = G(W, H, 120), k = document.createElement("canvas"); k.width = W; k.height = H; const c = k.getContext("2d"); c.fillStyle = CAL; c.fillRect(0, 0, W, H);
-    LOGO(c, g, 0, 2, 5, "p"); IMG(c, g, 1, 0, 3.5, 6); tituloTopo(c, g, "Estar junto é o acontecimento", 0, g.Y(8), 3 * g.u, 8 * g.f, PRETO); info(c, g, "Uma noite só · 20.12.2026 · 20h", 0, g.Y(9.5), OC);
-    c.save(); c.fillStyle = "rgba(229,53,43,.13)"; c.fillRect(0, 0, W, H * .14); c.fillRect(0, H * .65, W, H * .35); c.restore(); return [k, g]; },
+    LOGO(c, g, 0, 2, 5, "p"); IMG(c, g, 1, 0, 3.5, 6); tituloTopo(c, g, "Espetáculos multidimensionais", 0, g.Y(8), 3 * g.u, 8 * g.f, PRETO); info(c, g, "Uma noite só · 20.12.2026 · 20h", 0, g.Y(9.5), OC);
+    c.save(); c.fillStyle = `rgba(${VRGB},.13)`; c.fillRect(0, 0, W, H * .14); c.fillRect(0, H * .65, W, H * .35); c.restore(); return [k, g]; },
   tela() { const W = 1920, H = 1080, g = G(W, H, 120), k = document.createElement("canvas"); k.width = W; k.height = H; const c = k.getContext("2d"); c.fillStyle = PRETO; c.fillRect(0, 0, W, H);
     LOGO(c, g, 5, 3.5, 5, "b"); info(c, g, "Sala Téra", 0, g.Y(0), CAL); info(c, g, "Entrada", 15, g.Y(0), CINZA, "right"); infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 0, g.Y(8), CAL); infoB(c, g, "@terasaopaulo", 15, g.Y(8), CINZA, "right"); return [k, g]; },
   carrossel() { const P = 1080, W = 3 * P, H = 1350, g = G(W, H, 135), k = document.createElement("canvas"); k.width = W; k.height = H; const c = k.getContext("2d"); c.fillStyle = PRETO; c.fillRect(0, 0, W, H);
@@ -179,8 +182,8 @@ const E = {
     textoTopo(c, g, COM[1][1], 0, g.Y(5), 4 * g.f, CAL); LOGOP(c, g, 0, 8.5, "b");
     IMG(c, g, 2, 5, 5, 6); IMG(c, g, 3, 12, 5, 3); IMG(c, g, 1, 19, 5, 3); textoTopo(c, g, COM[2][1], 16, g.Y(7.5), 6 * g.f, CAL); return [k, g]; },
   quadrado() { const W = 1080, H = 1080, g = G(W, H, 135), k = document.createElement("canvas"); k.width = W; k.height = H; const c = k.getContext("2d"); c.fillStyle = CAL; c.fillRect(0, 0, W, H);
-    LOGOP(c, g, 0, 0, "p"); info(c, g, "Comunicado", 4, g.Y(0), OC); tituloTopo(c, g, "Uma sala que muda a cada projeto", 0, g.Y(1), 3 * g.u, 7 * g.f, PRETO);
-    for (const [[r, t], j] of [[COM[0], 2.5], [COM[1], 4.5]]) { const y = g.Y(j); fio(c, g, g.X(0), g.X(7), y, PRETO, .3); const topo = y + g.f / 4; escreve(c, r, g.X(0), topo + .75 * g.u, .75 * g.u, { peso: 500, cor: OC }); textoTopo(c, g, t, 2, topo, 5 * g.f, PRETO); }
+    LOGOP(c, g, 0, 0, "p"); info(c, g, "Comunicado", 4, g.Y(0), OC); tituloTopo(c, g, "Um lugar para espetáculos que ainda não existem.", 0, g.Y(1), 2.5 * g.u, 7 * g.f, PRETO);
+    for (const [[r, t], j] of [[COM[0], 3], [COM[1], 5]]) {   /* 08/12: a frase nova tem três linhas: o título fica em 2½u e os blocos descem meio campo */ const y = g.Y(j); fio(c, g, g.X(0), g.X(7), y, PRETO, .3); const topo = y + g.f / 4; escreve(c, r, g.X(0), topo + .75 * g.u, .75 * g.u, { peso: 500, cor: OC }); textoTopo(c, g, t, 2, topo, 5 * g.f, PRETO); }
     infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 0, g.Y(7), PRETO); infoB(c, g, "@terasaopaulo", 7, g.Y(7), OC, "right"); return [k, g]; },
 };
 window.EXPANDIDA = () => { const { k, s, tx } = folha();
@@ -226,9 +229,9 @@ const C2 = {
   emcima() { const [k, c, g] = peca(1080, 1350, 135, CAL); COVER(c, 1, 0, 0, 1080, g.Y(5)); LOGO(c, g, 0, 0, 5, "b");
     info(c, g, "Nome do artista · 20.12.2026 · 20h", 0, g.Y(5.5), OC); tituloTopo(c, g, "Nome do espetáculo", 0, g.Y(6), 4 * g.u, 7 * g.f, PRETO); SERV2(c, g, g.Y(9), PRETO, OC); return [k, g]; },
   tipo() { const [k, c, g] = peca(1080, 1350, 135, CAL); LOGOP(c, g, 0, 0, "p"); info(c, g, "20.12.2026 · 20h", 7, g.Y(0), OC, "right");
-    titulo(c, "Estar junto é o acontecimento", g.X(0), g.Y(9), 7 * g.f, 9 * g.u, g.u, PRETO); return [k, g]; },
+    titulo(c, "Espetáculos multidimensionais", g.X(0), g.Y(9), 7 * g.f, 9 * g.u, g.u, PRETO); return [k, g]; },
   comunicado() { const [k, c, g] = peca(1080, 1350, 135, CAL); LOGOP(c, g, 0, 0, "p"); info(c, g, "Comunicado", 7, g.Y(0), OC, "right");
-    let y = tituloTopo(c, g, "Uma sala que muda a cada projeto", 0, g.Y(1.5), 4 * g.u, 7 * g.f, PRETO) + g.f / 2;
+    let y = tituloTopo(c, g, "Um lugar para espetáculos que ainda não existem.", 0, g.Y(1.5), 4 * g.u, 7 * g.f, PRETO) + g.f / 2;
     for (const [r, t] of [COM[1], COM[2]]) { fio(c, g, g.X(0), g.X(7), y, PRETO, .3); const topo = y + g.f / 4; escreve(c, r, g.X(0), topo + .75 * g.u, .75 * g.u, { peso: 500, cor: OC }); y = textoTopo(c, g, t, 2, topo, 5 * g.f, PRETO) + g.f / 2; }
     infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 0, g.Y(9), PRETO); infoB(c, g, "@terasaopaulo", 7, g.Y(9), OC, "right"); return [k, g]; },
   programacao() { const [k, c, g] = peca(1080, 1350, 135, PRETO); COVER(c, 2, 0, 0, 1080, g.Y(3.5)); LOGOP(c, g, 0, 0, "b"); info(c, g, "Casa Bradesco · Rua Itapeva, 538", 7, g.Y(0), CAL, "right");
@@ -236,10 +239,18 @@ const C2 = {
     PROG.forEach(([q, o, n], i) => { const y = g.Y(6 + i * .5); fio(c, g, g.X(0), g.X(7), y, CAL, .4); const b = y + g.f / 4 + .5 * g.u; escreve(c, q, g.X(0), b, g.u, { cor: CAL }); escreve(c, o, g.X(2.5), b, g.u, { cor: CAL, fam: GA, peso: 500 }); escreve(c, n, g.X(7), b, g.u, { cor: CINZA, alinha: "right" }); });
     fio(c, g, g.X(0), g.X(7), g.Y(8), CAL, .4); infoB(c, g, "Entrada gratuita", 0, g.Y(9), CINZA); infoB(c, g, "@terasaopaulo", 7, g.Y(9), CAL, "right"); return [k, g]; },
   story() { const [k, c, g] = peca(1080, 1920, 120, CAL); COVER(c, 4, 0, 0, 1080, g.Y(9)); LOGO(c, g, 0, 0, 5, "b");
-    infoB(c, g, "Uma noite só · 20.12.2026 · 20h", 0, g.Y(15), OC); titulo(c, "Estar junto é o acontecimento", g.X(0), g.Y(15) - g.f / 2 - 1.75 * g.u, 8 * g.f, 7 * g.u, g.u, PRETO); return [k, g]; },
+    infoB(c, g, "Uma noite só · 20.12.2026 · 20h", 0, g.Y(15), OC); titulo(c, "Espetáculos multidimensionais", g.X(0), g.Y(15) - g.f / 2 - 1.75 * g.u, 8 * g.f, 7 * g.u, g.u, PRETO); return [k, g]; },
   carrossel() { const P = 1080, [k, c, g] = peca(3 * P, 1350, 135, PRETO); COVER(c, 3, P, 0, 2 * P, 1350);
     for (let p = 0; p < 3; p++) { const x0 = p * P; escreve(c, "A sala", x0 + g.m, g.Y(0) + .75 * g.u, .75 * g.u, { cor: CAL }); escreve(c, `0${p + 1} / 03`, x0 + P - g.m, g.Y(0) + .75 * g.u, .75 * g.u, { cor: CAL, alinha: "right" }); }
     tituloTopo(c, g, "Uma sala que muda\na cada projeto", 0, g.Y(1), 8 * g.u, 23 * g.f, CAL); paragrafo(c, COM[1][1], g.X(0), g.Y(8) - g.f / 2, 4.5 * g.f, g.u, CAL); LOGOP(c, g, 0, 8.5, "b"); escreve(c, "→", 3 * P - g.m, g.Y(9), .75 * g.u, { cor: CAL, alinha: "right" }); return [k, g]; },
+  /* o key visual (p. 26): a logo é a peça. A textura 2 da Matéria, a luz laranja rompendo a matéria escura;
+     a logo em 10 × 2 campos, na linha, sobre o véu; a informação nos cantos. Duas bases: o Subsolo e o Cal */
+  kv() { const [k, c, g] = peca(1920, 1080, 120, PRETO); COVER(c, 2, 0, 0, 1920, 1080); VEU(c, g.Y(3), 1080, 1920, .75); LOGO(c, g, 0, 5, 10, "b");
+    info(c, g, "Da matéria à luz.", 15, g.Y(0), CAL, "right"); infoB(c, g, "Sala Téra", 0, g.Y(8), CAL); infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 15, g.Y(8), CAL, "right"); return [k, g]; },
+  kvcal() { const [k, c, g] = peca(1920, 1080, 120, CAL); const im = MAT_CAL[2], r = Math.max(1920 / im.naturalWidth, 1080 / im.naturalHeight), sw = 1920 / r, sh = 1080 / r;
+    c.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, 0, 0, 1920, 1080);
+    const v = c.createLinearGradient(0, g.Y(3), 0, 1080); v.addColorStop(0, "rgba(247,247,245,0)"); v.addColorStop(1, "rgba(247,247,245,.75)"); c.fillStyle = v; c.fillRect(0, g.Y(3), 1920, 1080 - g.Y(3));
+    LOGO(c, g, 0, 5, 10, "p"); info(c, g, "Da matéria à luz.", 15, g.Y(0), PRETO, "right"); infoB(c, g, "Sala Téra", 0, g.Y(8), PRETO); infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 15, g.Y(8), PRETO, "right"); return [k, g]; },
   tela() { const [k, c, g] = peca(1920, 1080, 120, PRETO); COVER(c, 4, 0, 0, 1920, 1080); VEU(c, g.Y(3), 1080, 1920, .7); LOGO(c, g, 0, 6, 5, "b"); infoB(c, g, "Entrada", 0, g.Y(8), CAL); infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 15, g.Y(8), CAL, "right"); info(c, g, "Sala Téra", 15, g.Y(0), CAL, "right"); return [k, g]; },
 };
 window.FIGURAS2 = () => { const out = []; for (const n of Object.keys(C2)) { const [k, g] = C2[n](); out.push([`comp-${n}`, jpg(k)]); const c = k.getContext("2d"); grade(c, g, { a: .45, l: Math.max(2.5, g.f / 40) }); out.push([`comp-${n}-grid`, jpg(k)]); }
@@ -262,7 +273,7 @@ const com = (c, a, fn) => { if (a <= .001) return; c.save(); c.globalAlpha *= Ma
 function gradeViva(c, g, p, a) { if (p <= 0 || a <= 0) return; const N = g.nx + g.ny + 2, L = Math.max(2.5, g.f / 40); c.save(); c.strokeStyle = VERM2; c.globalAlpha = a; c.lineWidth = L; c.beginPath();
   let k = 0; for (let i = 0; i <= g.nx; i++, k++) { const q = lim((p - k / N * .55) / .45); if (q > 0) { c.moveTo(g.X(i), g.m); c.lineTo(g.X(i), g.m + q * (g.H - 2 * g.m)); } }
   for (let j = 0; j <= g.ny; j++, k++) { const q = lim((p - k / N * .55) / .45); if (q > 0) { c.moveTo(g.m, g.Y(j)); c.lineTo(g.m + q * (g.W - 2 * g.m), g.Y(j)); } } c.stroke(); c.restore(); }
-const margemViva = (c, g, a) => com(c, a, () => { c.fillStyle = "rgba(229,53,43,.3)"; c.fillRect(0, 0, g.W, g.m); c.fillRect(0, g.H - g.m, g.W, g.m); c.fillRect(0, g.m, g.m, g.H - 2 * g.m); c.fillRect(g.W - g.m, g.m, g.m, g.H - 2 * g.m); });
+const margemViva = (c, g, a) => com(c, a, () => { c.fillStyle = `rgba(${VRGB},.3)`; c.fillRect(0, 0, g.W, g.m); c.fillRect(0, g.H - g.m, g.W, g.m); c.fillRect(0, g.m, g.m, g.H - 2 * g.m); c.fillRect(g.W - g.m, g.m, g.m, g.H - 2 * g.m); });
 const caixaViva = (c, x, y, w, h, p, a, l) => com(c, a, () => { if (p <= 0) return; c.strokeStyle = AZ; c.lineWidth = l; c.beginPath(); const per = 2 * (w + h); let r = p * per; const seg = [[x, y, x + w, y], [x + w, y, x + w, y + h], [x + w, y + h, x, y + h], [x, y + h, x, y]];
   for (const [x1, y1, x2, y2] of seg) { const d = Math.hypot(x2 - x1, y2 - y1), q = Math.min(1, r / d); if (q <= 0) break; c.moveTo(x1, y1); c.lineTo(x1 + (x2 - x1) * q, y1 + (y2 - y1) * q); r -= d; } c.stroke(); });
 const linhaAz = (c, g, y, a) => com(c, a, () => { c.strokeStyle = AZ; c.lineWidth = Math.max(3, g.f / 30); c.beginPath(); c.moveTo(0, y); c.lineTo(g.W, y); c.stroke(); });

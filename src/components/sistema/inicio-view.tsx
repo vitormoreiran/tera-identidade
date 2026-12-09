@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { SECOES, paginasDe, rotaSecao } from "@/lib/sistema/itens";
 import { Revela, Tela, useEncaixe } from "./leitura";
+import { FERRAMENTAS_SITE } from "./telas-aplicacao";
 
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
@@ -21,8 +22,71 @@ function Entrada() {
         <img src="/brand/oficial/tera-bradesco_logo_vertical_branco.svg" alt="Téra Bradesco" className="w-[min(72vw,560px)]" />
         <nav aria-label="Caminhos" className="mt-16 flex flex-wrap items-baseline justify-center gap-x-10 gap-y-5">
           <Link href={rotaSecao(SECOES[0])} className={caminho}>Brand book →</Link>
+          <a href="/tera-bradesco_brand-book.pdf" download className={caminho}>PDF ↓</a>
+          <a href={FERRAMENTAS_SITE} target="_blank" rel="noreferrer" className={caminho}>Gerador ↗</a>
           <Link href="/historico" className={caminho}>Arquivo →</Link>
         </nav>
+      </div>
+    </Tela>
+  );
+}
+
+/* O percurso (09/12, pedido do cliente): as duas apresentações anteriores dentro do conceito, com o raciocínio de cada
+   uma, e o brand book como o que vale hoje. As frases são as das apresentações (src/components/deck/secoes.tsx e
+   src/lib/defesa-conteudo.ts); os links abrem as telas originais, sem reescrever o registro. A marca de cada época
+   fica como era: não é a oficial. */
+const ENTREGAS: { quando: string; titulo: string; linhas: string[]; fica: string; links: [string, string][]; registro?: boolean }[] = [
+  { quando: "Entrega 1", titulo: "Da matéria à luz.", registro: true,
+    linhas: ["Onde havia terra, hoje há luz.", "Matéria vem da arquitetura: a geometria que já estava lá. Luz vem do que acontece dentro dela: a obra que muda a cada espetáculo."],
+    fica: "O conceito e as duas expressões. A imagem desta entrega, com os arrastos e a arquitetura deformada, volta no brand book como a Primeira entrega.",
+    links: [["/previa/conceito", "O conceito"], ["/previa/manifesto", "O manifesto"], ["/previa/materia-racional", "Matéria"], ["/previa/luz-racional", "Luz"]] },
+  { quando: "Entrega 2", titulo: "Matriz 1:1 e ponto de perspectiva.", registro: true,
+    linhas: ["Toda superfície da sala é uma grade de quadrados.", "O formato muda. A matriz não."],
+    fica: "A grade da sala, que posiciona a logo e as peças. A logo desta entrega era um estudo; a oficial está no brand book.",
+    links: [["/previa/defesa", "A defesa"], ["/historico", "As versões da marca"]] },
+  { quando: "O brand book", titulo: "As duas expressões juntas.",
+    linhas: ["Espetáculos multidimensionais.", "Um lugar para espetáculos que ainda não existem."],
+    fica: "A imagem da Primeira entrega e a generativa, com os fios, o blur e a profundidade, convivem no key visual, nos posts, nas aplicações e no gerador.",
+    links: [] },
+];
+function Percurso() {
+  return (
+    <Tela num="02" rotulo="O percurso">
+      <div className="w-full max-w-[1100px]">
+        <Revela>
+          <p className="max-w-[760px] font-univers text-[17px] font-light leading-relaxed text-branco/60 md:text-[20px]">
+            A identidade chegou aqui em três passos. As duas primeiras entregas ficam como foram apresentadas, com a marca de cada época; o brand book é o que vale hoje.
+          </p>
+        </Revela>
+        <ol className="mt-12 border-b border-white/10">
+          {ENTREGAS.map((e, k) => (
+            <li key={e.quando}>
+              <Revela atraso={k * 120}>
+                <div className="grid gap-x-10 gap-y-4 border-t border-white/10 py-8 md:grid-cols-[200px_1fr] md:py-10">
+                  <div>
+                    <p className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/70">{e.quando}</p>
+                    {e.registro && <p className="mt-2 font-univers text-[11px] uppercase tracking-[0.14em] text-branco/35">registro · a marca da época</p>}
+                  </div>
+                  <div>
+                    <p className={`${frase} text-[30px] leading-[1.08] md:text-[44px]`}>{e.titulo}</p>
+                    <div className="mt-5 space-y-1">
+                      {e.linhas.map(l => <p key={l} className="font-univers text-[17px] font-light leading-snug text-branco/80 md:text-[19px]">{l}</p>)}
+                    </div>
+                    <p className="mt-5 max-w-[680px] font-univers text-[14px] font-light leading-relaxed text-branco/50 md:text-[15px]">{e.fica}</p>
+                    <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                      {e.links.map(([href, nome]) => <Link key={href} href={href} className={caminho}>{nome} →</Link>)}
+                      {!e.registro && <Link href={rotaSecao(SECOES[0])} className={caminho}>Abrir o brand book →</Link>}
+                      {!e.registro && <a href={FERRAMENTAS_SITE} target="_blank" rel="noreferrer" className={caminho}>Abrir o gerador ↗</a>}
+                    </div>
+                  </div>
+                </div>
+              </Revela>
+            </li>
+          ))}
+        </ol>
+        <Revela>
+          <Link href="/apresentacao" className={`${caminho} mt-10 inline-block`}>As Entregas 1 e 2, inteiras →</Link>
+        </Revela>
       </div>
     </Tela>
   );
@@ -50,7 +114,9 @@ export function InicioView() {
         </div>
       </Tela>
 
-      <Tela num="02" rotulo="O brand book">
+      <Percurso />
+
+      <Tela num="03" rotulo="O brand book">
         <ol className="w-full max-w-[1100px] border-b border-white/10">
           {SECOES.map((s, k) => (
             <li key={s.id}>

@@ -52,10 +52,41 @@ function barra(W, H, t) {
   if (acesa > 0) { const [gx, gy] = px(luz[0], 0, Math.max(luz[1], 1.2)), R = 1.1 * FX * f / Math.max(luz[1], 3); const g = c.createRadialGradient(gx, gy, 0, gx, gy, R); g.addColorStop(0, `rgba(247,247,245,${.17 * acesa})`); g.addColorStop(.5, `rgba(247,247,245,${.06 * acesa})`); g.addColorStop(1, "rgba(247,247,245,0)"); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); }
 }
 
+/* ------------------------------------------------ 1b · A revelação (07/12/2026): a Barra de luz, uma volta só, no espaço
+   preto (sem a sala, sem o piso). A logo é estática, no meio da parede do fundo, e só aparece onde a luz passa:
+   a barra dá a volta (esquerda, fundo, direita) e, ao atravessar o fundo, deixa a logo atrás dela. A logo fica. */
+const VOLTA_R = [{ modo: "entrada", de: .6 }], DUR_REVELA = .6 + VOLTA + 3.4;
+function revela(W, H, t) {
+  const f = (W > H ? .8 : W === H ? .72 : H / W > 1.6 ? .41 : .58) * H, Zb = 13.94, cx = .9 * Math.sin(t / DUR_REVELA * 2 * Math.PI), perto = .5;
+  // a câmera anda de lado e a lente compensa: a parede do fundo, com a logo, fica parada
+  const px = (X, Y, Z) => [W / 2 + f * ((X - cx) / Z + cx / Zb), H / 2 - f * Y / Z];
+  const poli = (pts, cor) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = px(...p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); if (cor) { c.fillStyle = cor; c.fill(); } };
+  const volta = VOLTA_R.find(v => t >= v.de && t <= v.de + VOLTA), s = volta ? -BARRA + (t - volta.de) / VOLTA * (TIRA + BARRA) : -2 * BARRA;
+  c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
+  const K = f / Zb, x0 = W / 2 - FX * K, y0 = H / 2 - FY * K, lw = 12 * (8.16 / 54) / TERA * LW * K, lh = lw * LH / LW, lx = W / 2 - lw / 2, ly = H / 2 - lh / 2 - 100.83 / LH * lh * .5;   // o Téra de 12u, no meio da parede
+  const fio = (a, b, o, l = 1) => { c.strokeStyle = `rgba(247,247,245,${o})`; c.lineWidth = l * Math.min(W, H) / 1080; c.beginPath(); c.moveTo(...px(...a)); c.lineTo(...px(...b)); c.stroke(); };
+  // onde está a luz, em metros do mundo
+  const meio = s + BARRA / 2, luz = meio < PROF ? [-FX, Zb - PROF + meio] : meio < PROF + 2 * FX ? [meio - PROF - FX, Zb] : [FX, Zb - (meio - PROF - 2 * FX)], acesa = volta ? lim(Math.min(s + BARRA, TIRA - s) / BARRA) : 0;
+  const desenha = comLogo => {
+    for (const lado of [-1, 1]) { // as laterais: a barra só aparece no trecho que cabe na parede
+      const ini = lado < 0 ? 0 : PROF + 2 * FX, a = lim(s - ini, 0, PROF), b = lim(s + BARRA - ini, 0, PROF); if (b - a < 1e-6) continue;
+      const z = d => Math.max(perto, lado < 0 ? Zb - PROF + d : Zb - d), za = z(a), zb = z(b); if (Math.abs(za - zb) < 1e-6) continue;
+      poli([[lado * FX, FY, za], [lado * FX, FY, zb], [lado * FX, -FY, zb], [lado * FX, -FY, za]], CAL); }
+    const a = lim(s - PROF, 0, 2 * FX), b = lim(s + BARRA - PROF, 0, 2 * FX), corte = lim((x0 + (s + BARRA / 2 - PROF) * K - lx) / lw), ult = VOLTA_R.filter(v => t >= v.de).at(-1)?.modo;
+    const [ca, cb] = volta?.modo === "saida" ? [corte, 1] : volta?.modo === "entrada" ? [0, corte] : ult ? [0, 1] : [0, 0];   // antes da luz passar, a logo não existe; depois, fica
+    if (comLogo && cb > ca) { c.save(); c.beginPath(); c.rect(lx + ca * lw, 0, (cb - ca) * lw, H); c.clip(); c.drawImage(LB, lx, ly, lw, lh); c.restore(); }
+    if (b > a) { c.fillStyle = CAL; c.fillRect(x0 + a * K, y0, (b - a) * K, 2 * FY * K); c.save(); c.beginPath(); c.rect(x0 + a * K, y0, (b - a) * K, 2 * FY * K); c.clip(); if (comLogo) c.drawImage(LP, lx, ly, lw, lh); c.restore(); }
+  };
+  desenha(true);
+  // a luz da barra no ambiente
+  if (acesa > 0) { const [gx, gy] = px(luz[0], 0, Math.max(luz[1], 1.2)), R = 1.1 * FX * f / Math.max(luz[1], 3); const g = c.createRadialGradient(gx, gy, 0, gx, gy, R); g.addColorStop(0, `rgba(247,247,245,${.17 * acesa})`); g.addColorStop(.5, `rgba(247,247,245,${.06 * acesa})`); g.addColorStop(1, "rgba(247,247,245,0)"); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); }
+}
+
+
 /* ------------------------------------------------ 2 · Acento · Abre
    O acento da logo que está na página cresce, sem mudar de forma, até virar a página seguinte. */
 const AC = [[364.891, 5.07], [334.337, 60.841], [354.613, 71.264], [425.723, 50.842], [425.723, 0]], MIOLO = { x: 396.47, y: 28.16, w: 58.48, h: 43.47 };
-const PARADA = 3, ABRE = 1.6, ESPERA = .2, NASCE = .5, CICLO = PARADA + ABRE + ESPERA + NASCE, PAG = [["Estar junto é\no acontecimento", PRETO, CAL, LB], ["Uma sala que\nmuda a cada\nprojeto", CAL, PRETO, LP]], DUR_ACENTO = CICLO * 2;
+const PARADA = 3, ABRE = 1.6, ESPERA = .2, NASCE = .5, CICLO = PARADA + ABRE + ESPERA + NASCE, PAG = [["Espetáculos\nmultidimensionais", PRETO, CAL, LB], ["Um lugar para\nespetáculos que\nainda não existem.", CAL, PRETO, LP]], DUR_ACENTO = CICLO * 2;
 function acento(W, H, t) {
   const u = Math.min(W, H) / 54, m = 3 * u, st = H / W > 1.6, fim = st ? H * .65 : H - m, ini = st ? 15 * u : H - m - Math.floor((H - 2 * m) / (6 * u) + 1e-6) * 6 * u, e = 6 * u / TERA;
   t = ((t % DUR_ACENTO) + DUR_ACENTO) % DUR_ACENTO; const i = Math.floor(t / CICLO), q = t - i * CICLO, A = PAG[i], B = PAG[1 - i];
@@ -79,13 +110,13 @@ function acento(W, H, t) {
 const L_U = 8.16 / 54, L_TH = 12 * L_U, L_W = L_TH / TERA * LW, L_H = L_W * LH / LW, L_M = 3 * L_U;   // o Téra de 12u; a logo e a margem em metros
 const L_ENTRA = [.4, 5.4], L_FICA = 3.2, L_SAI = 3.8, L_LUZ = .7, L_CHEGA = bez(.25, .3, .25, 1), L_VAI = bez(.4, 0, .8, .55);
 const L_T1 = L_ENTRA[1] + L_FICA, DUR_LUZ = L_T1 + L_SAI + .4;
-function luz(W, H, t, so = false) {   // so: só a logo, sem sala, grade nem luz
+function luz(W, H, t, so = false, semSala = false, soBarra = false) {   // soBarra (07/12): só a barra de luz pelo espaço, sem o campo de luz nem o brilho em volta da logo   // so: só a logo, sem sala, grade nem luz; semSala (07/12): a Logo pelo espaço com a luz, sem a sala
   const f = (W > H ? .8 : W === H ? .72 : H / W > 1.6 ? .41 : .58) * H, Zb = 13.94, cx = .9 * Math.sin(t / DUR_LUZ * 2 * Math.PI), perto = .5;
   const px = (X, Y, Z) => [W / 2 + f * ((X - cx) / Z + cx / Zb), H / 2 - f * Y / Z];
   const poli = (pts, cor) => { c.beginPath(); pts.forEach((p, i) => { const [x, y] = px(...p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.closePath(); if (cor) { c.fillStyle = cor; c.fill(); } };
   const fio = (a, b, o, l = 1) => { c.strokeStyle = `rgba(247,247,245,${o})`; c.lineWidth = l * Math.min(W, H) / 1080; c.beginPath(); c.moveTo(...px(...a)); c.lineTo(...px(...b)); c.stroke(); };
   // a tira das três paredes: u em metros, da quina perto da câmera à esquerda até a da direita
-  const fx = so && W < H ? L_W / 2 + 1.5 * L_M : FX;   // na tela vertical, só a logo: as paredes chegam perto dela, para as curvas caírem dentro da tela
+  const fx = (so || semSala) && W < H ? L_W / 2 + 1.5 * L_M : FX;   // na tela vertical, só a logo: as paredes chegam perto dela, para as curvas caírem dentro da tela
   const mundo = u => u < PROF ? [-fx, Zb - PROF + u] : u < PROF + 2 * fx ? [u - PROF - fx, Zb] : [fx, Zb - (u - PROF - 2 * fx)];
   const zv = Math.max(perto, 2 * f * (fx + .9) / W), MEIO = PROF + fx, INI = PROF - Zb + zv - L_W / 2 - L_M - .4, FIM = PROF + 2 * fx + Zb - zv + L_W / 2 + L_M + .4;   // zv: onde a parede lateral sai do quadro
   let uc, acesa;   // onde está o centro da logo; quanto da luz ela traz
@@ -97,7 +128,7 @@ function luz(W, H, t, so = false) {   // so: só a logo, sem sala, grade nem luz
   const vis = t >= L_ENTRA[0] - .01;
   // a sala, muito baixa, como na Barra de luz
   c.fillStyle = "#000"; c.fillRect(0, 0, W, H);
-  if (!so) {
+  if (!so && !semSala) {
   const K = f / Zb, x0 = W / 2 - FX * K, y0 = H / 2 - FY * K;
   c.fillStyle = "#101010"; c.fillRect(x0, y0, 2 * FX * K, 2 * FY * K);
   for (const l of [-1, 1]) poli([[l * FX, FY, Zb], [l * FX, FY, perto], [l * FX, -FY, perto], [l * FX, -FY, Zb]], "#0c0c0c");
@@ -116,17 +147,17 @@ function luz(W, H, t, so = false) {   // so: só a logo, sem sala, grade nem luz
     const ya = yTopo + L_M, yb = yTopo - L_H - L_M;
     const faixa = (u0, u1, yA, yB, cor) => { const pts = [], n = 160; for (let k = 0; k <= n; k++) { const u = u0 + (u1 - u0) * k / n, [X, Z] = mundo(u); if (Z >= perto) pts.push([X, Z]); } if (pts.length < 2) return;
       c.beginPath(); pts.forEach(([X, Z], k) => c[k ? "lineTo" : "moveTo"](...px(X, yA, Z))); for (let k = pts.length - 1; k >= 0; k--) c.lineTo(...px(pts[k][0], yB, pts[k][1])); c.closePath(); c.fillStyle = cor; c.fill(); };
-    faixa(uc - L_W / 2 - L_M, uc + L_W / 2 + L_M, ya, yb, `rgba(247,247,245,${.16 * acesa})`);
+    if (!soBarra) faixa(uc - L_W / 2 - L_M, uc + L_W / 2 + L_M, ya, yb, `rgba(247,247,245,${.16 * acesa})`);
     faixa(frente, frente + BARRA * .5, FY, -FY, `rgba(247,247,245,${acesa})`);
-    const [gX, gZ] = mundo(uc), [gx, gy] = px(gX, 0, Math.max(gZ, 1.2)), R = 1.3 * FX * f / Math.max(gZ, 3), g = c.createRadialGradient(gx, gy, 0, gx, gy, R);
-    g.addColorStop(0, `rgba(247,247,245,${.16 * acesa})`); g.addColorStop(.5, `rgba(247,247,245,${.05 * acesa})`); g.addColorStop(1, "rgba(247,247,245,0)"); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+    if (!soBarra) { const [gX, gZ] = mundo(uc), [gx, gy] = px(gX, 0, Math.max(gZ, 1.2)), R = 1.3 * FX * f / Math.max(gZ, 3), g = c.createRadialGradient(gx, gy, 0, gx, gy, R);
+    g.addColorStop(0, `rgba(247,247,245,${.16 * acesa})`); g.addColorStop(.5, `rgba(247,247,245,${.05 * acesa})`); g.addColorStop(1, "rgba(247,247,245,0)"); c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); }
   }
   // a logo: cada coluna da imagem na profundidade da parede em que está
   const u0 = uc - L_W / 2;
   fatias(u0, u0 + L_W, (i, a, b, Xa, Za, Xb, Zb2) => { const [x1, t1] = px(Xa, yTopo, Za), [, b1] = px(Xa, yTopo - L_H, Za), [x2] = px(Xb, yTopo, Zb2); const sx = i / N * LW, sw = LW / N; c.drawImage(LB, sx, 0, sw, LH, Math.min(x1, x2), t1, Math.abs(x2 - x1) + .6, b1 - t1); });
 }
-const so = (W, H, t) => luz(W, H, t, true);
-const DUR = { barra: DUR_BARRA, acento: DUR_ACENTO, luz: DUR_LUZ, so: DUR_LUZ }, FN = { barra, acento, luz, so };
+const so = (W, H, t) => luz(W, H, t, true), espacoLuz = (W, H, t) => luz(W, H, t, false, true), espacoBarra = (W, H, t) => luz(W, H, t, false, true, true);
+const DUR = { revela: DUR_REVELA, barra: DUR_BARRA, acento: DUR_ACENTO, luz: DUR_LUZ, so: DUR_LUZ, espacoLuz: DUR_LUZ, espacoBarra: DUR_LUZ }, FN = { revela, barra, acento, luz, so, espacoLuz, espacoBarra };
 window.QUADRO = (qual, t, W, H) => { if (k.width !== W || k.height !== H) { k.width = W; k.height = H; } c.clearRect(0, 0, W, H); FN[qual](W, H, t); };
 Promise.all([LB.decode(), LP.decode(), document.fonts.load('400 40px Gantari', "Aç")]).then(() => { window.PRONTA = DUR; });
 </script></body></html>

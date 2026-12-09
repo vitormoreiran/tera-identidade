@@ -6,7 +6,11 @@
      some ou é atravessada pela luz); as letras são a Téra Voz (títulos) e a Téra Texto (informação). -->
 <link rel="stylesheet" href="/fonts/tera-fontes.css"></head><body style="margin:0;background:#222"><script>
 const Q_ = new URLSearchParams(location.search), FMT = Q_.get("f") || "16x9", VERT = FMT === "9x16";
-const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, f = 120, m = f / 2, u = f / 6, X = i => m + i * f, Y = j => m + j * f, NX = Math.round((W - f) / f), NY = Math.round((H - f) / f);
+// ?fundo=preto: o preto liso no lugar das placas da Matéria (07/12: o problema das pranchas de logo era o fundo)
+const LISO = Q_.get("fundo") === "preto";
+// 07/12: também 4:5 e 32:17 (só a aplicação da Assinatura usa)
+const DIM = { "16x9": [1920, 1080], "9x16": [1080, 1920], "4x5": [1080, 1350], "32x17": [1920, 1020] };
+const [W, H] = DIM[FMT] ?? DIM["16x9"], f = 120, m = f / 2, u = f / 6, X = i => m + i * f, Y = j => m + j * f, NX = Math.round((W - f) / f), NY = Math.round((H - f) / f);
 const CAL = "#F7F7F5", PRETO = "#0A0A0A", GA = "Gantari", WX = "Wix Madefor Text", FPS = 30;
 const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mis = (a, b, t) => a + (b - a) * t;
 const sai = t => 1 - Math.pow(1 - lim(t), 3), suave = t => { t = lim(t); return t * t * (3 - 2 * t); }, ioe = t => { t = lim(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -16,13 +20,14 @@ const capDe = (fam, peso) => caps[fam + peso] ??= (med.font = `${peso} 1000px "$
 const fonte = (fam, peso, cap) => `${peso} ${cap / capDe(fam, peso)}px "${fam}"`;
 function escreve(c, s, x, base, cap, { fam = WX, peso = 400, cor = CAL, alinha = "left" } = {}) { c.font = fonte(fam, peso, cap); c.fillStyle = cor; c.textAlign = alinha; c.textBaseline = "alphabetic"; c.fillText(s, x, base); }
 const img = s => { const i = new Image(); i.src = s; return i; };
-const O = "/brand/oficial/tera-bradesco_logo_", LB = img(O + "horizontal_branco.svg"), LV = img(O + "vertical_branco.svg");
+const O = "/brand/oficial/tera-bradesco_logo_", LB = img(O + "horizontal_branco.svg"), LV = img(O + "vertical_branco.svg"), LP = img(O + "horizontal_preto.svg");
 const cv = document.createElement("canvas"); cv.width = W; cv.height = H; const ctx = cv.getContext("2d");
 const nova = (w = W, h = H) => { const k = document.createElement("canvas"); k.width = w; k.height = h; return [k, k.getContext("2d")]; };
 
 /* ------------------------------------------------------------ o fundo: as placas da Matéria, quadro a quadro */
 const CACHE = new Map();
-function placa(id, t) { const i = ((Math.floor(t * FPS) % 300) + 300) % 300, ch = `${id}_${FMT}/q${String(i).padStart(4, "0")}`;
+const NQ = +Q_.get("nq") || 300;   // quantos quadros a placa tem (as cenas do usuário: 14 s, 420)
+function placa(id, t) { if (LISO) return Promise.resolve(null); const i = ((Math.floor(t * FPS) % NQ) + NQ) % NQ, ch = `${id}_${FMT}/q${String(i).padStart(4, "0")}`;
   if (CACHE.has(ch)) return CACHE.get(ch); const pr = new Promise(ok => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = `/placa/${ch}.jpg`; });
   CACHE.set(ch, pr); if (CACHE.size > 12) CACHE.delete(CACHE.keys().next().value); return pr; }
 // o véu: do pé para cima, sob a logo e o texto; e um leve no alto
@@ -72,7 +77,8 @@ const [nvc, nv] = nova();
 function prepPart() { const w = Math.ceil(LG.w), h = Math.ceil(LG.h), [k, g] = nova(w, h); g.drawImage(LG.im, 0, 0, w, h); const d = g.getImageData(0, 0, w, h).data, P = []; let z = 5; const r = () => (z = (z * 16807) % 2147483647) / 2147483647;
   const passo = 6; for (let y = 0; y < h; y += passo) for (let x = 0; x < w; x += passo) { if (d[4 * (y * w + x) + 3] < 120) continue;
     const ox = LG.x + x, oy = LG.y + y, ang = r() * 6.283, raio = 120 + r() * 380;
-    P.push({ x: ox, y: oy, sx: ox + Math.cos(ang) * raio * .5 + (r() - .5) * 220, sy: oy + 220 + r() * 460, at: r() * .45 + (x / w) * .3, z: r() }); }
+    // 07/12 (refino): a névoa nasce em volta da própria logo, não numa mancha embaixo
+    P.push({ x: ox, y: oy, sx: ox + Math.cos(ang) * raio * .32 + (r() - .5) * 90, sy: oy + Math.sin(ang) * raio * .22 + 40 + r() * 120, at: r() * .35 + (x / w) * .3, z: r() }); }
   PART = P; }
 function logoC(c, t, D) { if (!PART) prepPart(); const S = D - 2.4, ENT = 2.8;
   const g = t < S ? ioe((t - .2) / ENT) : 1 - ioe((t - S) / 1.9);           // 0 névoa, 1 assentada
@@ -80,15 +86,28 @@ function logoC(c, t, D) { if (!PART) prepPart(); const S = D - 2.4, ENT = 2.8;
   for (const p of PART) { let e;
     if (t < S) e = ioe((t - .2 - p.at) / (ENT - .45)); else e = 1 - ioe((t - S - p.at * .5) / 1.6);
     if (e <= 0) continue; const sobe = t < S ? 0 : (1 - e) * (180 + p.z * 220);
-    const x = mis(p.sx, p.x, e), y = mis(p.sy, p.y, e) - sobe, r = mis(34 + p.z * 20, 9, e), a = mis(.05, .16, e) * Math.min(1, e * 2.5);
+    const x = mis(p.sx, p.x, e), y = mis(p.sy, p.y, e) - sobe, r = mis(26 + p.z * 16, 7, e), a = mis(.06, .2, e) * Math.min(1, e * 2.5);
     nv.globalAlpha = a; nv.drawImage(spr, x - r, y - r, 2 * r, 2 * r); }
   nv.globalCompositeOperation = "source-over"; nv.globalAlpha = 1;
   // a névoa: desfoque largo enquanto espalhada, menor ao assentar; some quando a logo entra em foco
-  const nevoa = 1 - suave((g - .62) / .3);
-  c.save(); c.globalCompositeOperation = "lighter"; c.filter = `blur(${mis(36, 12, g).toFixed(1)}px)`; c.globalAlpha = nevoa; c.drawImage(nvc, 0, 0); c.restore();
+  const nevoa = 1 - suave((g - .74) / .22);
+  c.save(); c.globalCompositeOperation = "lighter"; c.filter = `blur(${mis(26, 5, g).toFixed(1)}px)`; c.globalAlpha = nevoa; c.drawImage(nvc, 0, 0); c.restore();
   // a logo entra por foco
-  const foco = suave((g - .55) / .45); if (foco > 0) { c.save(); c.filter = `blur(${mis(14, 0, foco).toFixed(1)}px)`; logo(c, foco); c.restore(); } }
+  const foco = suave((g - .7) / .3); if (foco > 0) { c.save(); c.filter = `blur(${mis(14, 0, foco).toFixed(1)}px)`; logo(c, foco); c.restore(); } }
 
+/* LOGO D · Desdobra (refeita em 07/12/2026 com a logo oficial, do estudo "Desdobra" de 21/10, aprovado na rodada de 07/12):
+   o TÉRA se monta sozinho, no meio do lugar da logo, cada letra subindo da linha de base na ordem da leitura; depois
+   anda até o lugar dele e o BRADESCO se desdobra de trás do A (na vertical, de baixo do Téra) até o lugar dele. Fica. */
+function desdobra(c, t) { if (!LETRAS) mede(); // o Téra são as quatro letras mais altas (o É com o acento); o BRADESCO, o resto (na horizontal, os dois estão na mesma linha de base)
+  const alt4 = [...LETRAS].sort((p, q) => q.h - p.h)[3].h, G = LETRAS.filter(L => L.h >= alt4).sort((p, q) => p.x - q.x), B = LETRAS.filter(L => L.h < alt4);
+  const cx = a => [Math.min(...a.map(L => L.x)), Math.min(...a.map(L => L.y)), Math.max(...a.map(L => L.x + L.w)), Math.max(...a.map(L => L.y + L.h))];
+  const [tx0, ty0, tx1, ty1] = cx(G), [bx0, by0, bx1, by1] = cx(B);
+  const m = ioe((t - 1.45) / 1.05), sx = VERT ? 0 : (LG.x + LG.w / 2 - (tx0 + tx1) / 2) * (1 - m), sy = VERT ? (LG.y + LG.h / 2 - (ty0 + ty1) / 2) * (1 - m) : 0;
+  G.forEach((L, k) => { const e = sai((t - .2 - k * .13) / .55); if (e <= 0) return; c.save(); c.translate(sx, sy); recorta(c, L.x, L.y + (1 - e) * L.h, L.w, L.h * e, () => logo(c)); c.restore(); });
+  if (m <= 0) return;
+  const ox = VERT ? 0 : (tx1 - bx1) * (1 - m), oy = VERT ? (ty1 - by1) * (1 - m) : 0;
+  c.save(); c.beginPath(); if (VERT) c.rect(0, ty1 + sy, W, H); else c.rect(tx1 + sx, 0, W, H); c.clip();
+  c.translate(sx + ox, sy + oy); recorta(c, bx0 - 2, by0 - 2, bx1 - bx0 + 4, by1 - by0 + 4, () => logo(c)); c.restore(); }
 
 /* ------------------------------------------------------------ o texto: título na Téra Voz, de baixo para cima no grid */
 const FRASES = ["Da matéria à luz.", "A terra saiu.\nNo lugar dela,\nentrou luz."];
@@ -128,19 +147,22 @@ const LT = { cap: 5, base: 12.4, vel: 10.5, vao: 9 };   // a frase: 5 quadrados 
 const naTira = s => s <= SL.P ? [-SL.L / 2, s] : s <= SL.P + SL.L ? [-SL.L / 2 + s - SL.P, SL.P] : [SL.L / 2, SL.P - (s - SL.P - SL.L)];
 function cobreEm(g, im, x, y, w, h, fx = .5) { const k = Math.max(w / im.width, h / im.height), sw = w / k, sh = h / k; g.drawImage(im, (im.width - sw) * fx, (im.height - sh) / 2, sw, sh, x, y, w, h); }
 /* a sala: a tira (as três paredes lado a lado e o teto em cima) projetada na câmera, coluna a coluna; a mesma do Letreiro e da Assinatura */
-function pintaSala(c, tex, Q, { cx, cy, cz, fx, fz, foco, ox, oy, dx = 0, piso = "#0E0D0C" }) { const { L, A, P, TIRA } = SL, PERTO = .4;
+function pintaSala(c, tex, Q, { cx, cy, cz, fx, fz, foco, ox, oy, dx = 0, piso = "#0E0D0C", so = false }) { const { L, A, P, TIRA } = SL, PERTO = .4;
   const prof = (x, z) => (x - cx) * fx + (z - cz) * fz, tela = (x, y, z) => { const d = prof(x, z); return [ox + dx + foco * ((x - cx) * fz - (z - cz) * fx) / d, oy - foco * (y - cy) / d]; };
-  c.fillStyle = piso; c.fillRect(0, 0, W, H); c.imageSmoothingQuality = "high";
+  if (!so) { c.fillStyle = piso; c.fillRect(0, 0, W, H); } c.imageSmoothingQuality = "high";
   const N = 8; for (let k = 0; k < TIRA * N; k++) { const s0 = k / N, s1 = (k + 1) / N, [x0, z0] = naTira(s0), [x1, z1] = naTira(s1), d0 = prof(x0, z0), d1 = prof(x1, z1); if (Math.min(d0, d1) < PERTO) continue;
     const p0 = tela(x0, A, z0), p1 = tela(x1, A, z1), q0 = tela(x0, 0, z0), q1 = tela(x1, 0, z1), xa = Math.min(p0[0], p1[0]), larg = Math.abs(p1[0] - p0[0]), ya = Math.min(p0[1], p1[1]), yb = Math.max(q0[1], q1[1]);
     if (xa > W || xa + larg < 0) continue; c.drawImage(tex, s0 * Q, P * Q, Q / N, A * Q, xa - .3, ya, larg + .6, yb - ya); }
-  const S2 = 2; for (let r = 0; r < P * S2; r++) for (let i = 0; i < L * S2; i++) { const x0 = -L / 2 + i / S2, z0 = r / S2, x1 = x0 + 1 / S2, z1 = z0 + 1 / S2;
+  if (so) return;   // a camada só das paredes (a logo da Assinatura): sem o teto, o piso e o reflexo
+  const [fk, fc] = nova(), S2 = 2; for (let r = 0; r < P * S2; r++) for (let i = 0; i < L * S2; i++) { const x0 = -L / 2 + i / S2, z0 = r / S2, x1 = x0 + 1 / S2, z1 = z0 + 1 / S2;
     if (Math.min(prof(x0, z0), prof(x1, z0), prof(x0, z1), prof(x1, z1)) < PERTO) continue; const a = tela(x0, A, z0), b = tela(x1, A, z0), d = tela(x0, A, z1), q = Q / S2;
     c.setTransform((b[0] - a[0]) / q, (b[1] - a[1]) / q, (d[0] - a[0]) / q, (d[1] - a[1]) / q, a[0], a[1]); c.drawImage(tex, (P + i / S2) * Q, z0 * Q, q, q, -.4, -.4, q + .8, q + .8);
     // o piso: o reflexo apagado do teto (como na capa, o piso só devolve a luz; nada se espelha nítido)
     const fa = tela(x0, 0, z0), fb = tela(x1, 0, z0), fd = tela(x0, 0, z1); if (Math.min(fa[1], fb[1], fd[1]) > H + 50) continue;
-    c.globalAlpha = .26; c.setTransform((fb[0] - fa[0]) / q, (fb[1] - fa[1]) / q, (fd[0] - fa[0]) / q, (fd[1] - fa[1]) / q, fa[0], fa[1]); c.drawImage(tex, (P + i / S2) * Q, z0 * Q, q, q, -.4, -.4, q + .8, q + .8); c.globalAlpha = 1; }
+    fc.setTransform((fb[0] - fa[0]) / q, (fb[1] - fa[1]) / q, (fd[0] - fa[0]) / q, (fd[1] - fa[1]) / q, fa[0], fa[1]); fc.drawImage(tex, (P + i / S2) * Q, z0 * Q, q, q, -.4, -.4, q + .8, q + .8); }
   c.setTransform(1, 0, 0, 1, 0, 0);
+  // 07/12: o reflexo do piso inteiro numa camada, depois a .26 de uma vez (ladrilho a ladrilho, as sobras se somavam e desenhavam um grid no chão)
+  c.globalAlpha = .26; c.drawImage(fk, 0, 0); c.globalAlpha = 1;
   // o piso apaga com a distância da parede do fundo para a câmera
   const yb = tela(0, 0, P)[1]; if (yb < H) { const g = c.createLinearGradient(0, yb, 0, H); g.addColorStop(0, "rgba(14,13,12,0)"); g.addColorStop(1, "rgba(14,13,12,.75)"); c.fillStyle = g; c.fillRect(0, yb, W, H - yb); } }
 let SEQ = null;
@@ -155,18 +177,21 @@ async function textoC(c, t) { if (!SEQ) prepLetreiro(); const { L, A, P, Q, TIRA
   // a frase: entra pela borda direita da tira (a parede direita, perto da boca) e anda para a esquerda
   recorta(tc, 0, P * Q, tcv.width, A * Q, () => { tc.font = `400 ${LT.cap * Q / capDe(GA, 400)}px "${GA}"`; tc.fillStyle = CAL; tc.textAlign = "left"; tc.textBaseline = "alphabetic";
     const anda = t * LT.vel * Q; for (const fr of SEQ.frases) tc.fillText(fr.s, TIRA * Q + fr.x - anda, (P + A - LT.base + LT.cap) * Q); });
-  // o grid da sala, bem leve: os quadrados de 48 cm
-  tc.strokeStyle = "rgba(247,247,245,.09)"; tc.lineWidth = 1; tc.beginPath();
-  for (let x = 0; x <= TIRA; x++) { tc.moveTo(x * Q + .5, x >= P && x <= P + L ? 0 : P * Q); tc.lineTo(x * Q + .5, tcv.height); }
-  for (let y = 0; y <= A + P; y++) { const tt = y < P; tc.moveTo(tt ? P * Q : 0, y * Q + .5); tc.lineTo(tt ? (P + L) * Q : TIRA * Q, y * Q + .5); } tc.stroke();
+  // 07/12: sem o grid da sala nas paredes (o pedido da revisão)
   // a câmera: dentro da sala, segue a frase de uma quina à outra
   const lado = mis(1, -1, ioe(t / D)), RECUO = 13, cx = lado * (L / 2 - RECUO), cz = P - RECUO * (1 - .2 * (1 - Math.abs(lado))), cy = A * .5;
   let fx = lado * (L / 2 - 1) - cx, fz = P - cz; const nn = Math.hypot(fx, fz); fx /= nn; fz /= nn;
   pintaSala(c, tcv, Q, { cx, cy, cz, fx, fz, foco: VERT ? .62 * H : .58 * W, ox: W / 2, oy: VERT ? H * .46 : H / 2, dx: 0 });
+  // 07/12: onde a frase passa por baixo da logo, a logo vira o negativo (preta sobre a letra). A letra é lida antes dos véus.
+  const lx = Math.floor(X(0)), ly = Math.floor(Y(0)), lw = Math.ceil(5 * f) + 2, lh = Math.ceil(5 * f * 386 / 1920) + 2, sob = c.getImageData(lx, ly, lw, lh).data;
   // a peça por cima: o véu do alto, a logo pequena e a informação
   const v = c.createLinearGradient(0, 0, 0, Y(2)); v.addColorStop(0, "rgba(10,10,10,.6)"); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, Y(2));
   const v2 = c.createLinearGradient(0, H - Y(2), 0, H); v2.addColorStop(0, "rgba(10,10,10,0)"); v2.addColorStop(1, "rgba(10,10,10,.6)"); c.fillStyle = v2; c.fillRect(0, H - Y(2), W, Y(2));
-  peca(c); }
+  const [nk, nc] = nova(lw, lh); nc.drawImage(LB, X(0) - lx, Y(0) - ly, 5 * f, 5 * f * 386 / 1920); const lg = nc.getImageData(0, 0, lw, lh), d = lg.data; let toca = 0;
+  for (let i = 0; i < d.length; i += 4) { if (!d[i + 3]) continue; const l = (.2126 * sob[i] + .7152 * sob[i + 1] + .0722 * sob[i + 2]) / 255, m = suaveN((l - .6) / .25); if (m > .5) toca++; const v = Math.round(247 * (1 - m) + 10 * m); d[i] = d[i + 1] = v; d[i + 2] = Math.round(245 * (1 - m) + 10 * m); }
+  nc.putImageData(lg, 0, 0); c.drawImage(nk, lx, ly); window.TOCA = toca;   // quantos pixels da logo estão sobre a letra (para achar os momentos)
+  escreve(c, "Sala Téra", X(0), VERT ? Y(15) : Y(8), .75 * u); escreve(c, "Casa Bradesco · Rua Itapeva, 538", VERT ? X(8) : X(15), VERT ? Y(15) : Y(8), .75 * u, { alinha: "right" }); }
+const suaveN = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 
 /* LOGO A · Assinatura (a capa do brand book: a logo pelo espaço, aprovada em 04/12/2026), dentro da sala de LED
    com a cena da Matéria nas paredes e no teto. A logo atravessa a sala num movimento só (06/12: sem parar, sem
@@ -177,21 +202,44 @@ const bez = (x1, y1, x2, y2) => x => { x = lim(x); if (x === 0 || x === 1) retur
 const AS = { Q: 40, U: 8.16 / 54 / .48, ENTRA: [.4, 5.4], FICA: 3.2, SAI: 3.8, CHEGA: bez(.25, .3, .25, 1), VAI: bez(.4, 0, .8, .55) };
 AS.TH = 12 * AS.U; AS.LW = AS.TH / (383.906 - 100.83) * 1920; AS.LH = AS.LW * 386 / 1920; AS.M = 3 * AS.U; AS.T1 = AS.ENTRA[1] + AS.FICA; AS.D = AS.T1 + AS.SAI + .4;
 const [acv, acx] = nova(SL.TIRA * AS.Q, (SL.A + SL.P) * AS.Q);
-async function assinatura(c, t) { const { L, A, P, TIRA } = SL, Q = AS.Q, im = await placa("fundo-trama", t);
+async function assinatura(c, t, grade = true) { const { L, A, P, TIRA } = SL, Q = AS.Q, im = await placa("fundo-trama", t);
   acx.fillStyle = PRETO; acx.fillRect(0, 0, acv.width, acv.height);
   if (im) { cobreEm(acx, im, 0, P * Q, P * Q, A * Q, .2); cobreEm(acx, im, P * Q, P * Q, L * Q, A * Q); cobreEm(acx, im, (P + L) * Q, P * Q, P * Q, A * Q, .8); cobreEm(acx, im, P * Q, 0, L * Q, P * Q); }
   acx.fillStyle = "rgba(10,10,10,.5)"; acx.fillRect(0, 0, acv.width, acv.height);
-  acx.strokeStyle = "rgba(247,247,245,.08)"; acx.lineWidth = 1.5; acx.beginPath();
-  for (let x = 0; x <= TIRA; x++) { acx.moveTo(x * Q + .5, x >= P && x <= P + L ? 0 : P * Q); acx.lineTo(x * Q + .5, acv.height); }
-  for (let y = 0; y <= A + P; y++) { const tt = y < P; acx.moveTo(tt ? P * Q : 0, y * Q + .5); acx.lineTo(tt ? (P + L) * Q : TIRA * Q, y * Q + .5); } acx.stroke();
+  // 07/12: a grade da sala (32 × 17 no fundo, 30 de fundura) sai da textura e vem em vetor, nítida, por cima (gradeVetor)
   // a câmera: de frente, sem balanço; entra na sala devagar e sempre na mesma velocidade (de 1,6 a 7 quadrados da boca)
   const foco = VERT ? .41 * H : .8 * H, cz = mis(1.6, 7, t / AS.D), dx = 0;
   // a logo: atravessa a sala num movimento só, sem parar e sem voltar; no fundo ela desacelera e segue devagar
   const zv = 1.6 + foco * (L / 2) / (W / 2), INI = zv - AS.LW / 2 - AS.M - 1, MEIO = P + L / 2, FIM = TIRA - INI;
   const x = t / AS.D * 2 - 1, K = 5, uc = MEIO + (MEIO - INI) * (x + K * x * x * x) / (1 + K);
   const topo = A / 2 + AS.LH / 2 + (100.83 / 386) * AS.LH * .5;   // o Téra no meio da parede, como na capa
-  acx.drawImage(LB, (uc - AS.LW / 2) * Q, (P + A - topo) * Q, AS.LW * Q, AS.LH * Q);
-  pintaSala(c, acv, Q, { cx: 0, cy: A / 2, cz, fx: 0, fz: 1, foco, ox: W / 2, oy: H / 2, dx }); }
+  const cam = { cx: 0, cy: A / 2, cz, fx: 0, fz: 1, foco, ox: W / 2, oy: H / 2, dx };
+  pintaSala(c, acv, Q, cam);
+  if (grade) gradeVetor(c, cam);   // 07/12: no fechamento, sem a grade à vista
+  // a logo por cima da grade: a mesma tira, só com a logo, projetada numa camada
+  asLcx.clearRect(0, 0, asLcv.width, asLcv.height); asLcx.drawImage(LB, (uc - AS.LW / 2) * Q, (P + A - topo) * Q, AS.LW * Q, AS.LH * Q);
+  asLk.getContext("2d").clearRect(0, 0, W, H); pintaSala(asLk.getContext("2d"), asLcv, Q, { ...cam, so: true }); c.drawImage(asLk, 0, 0); }
+const [asLcv, asLcx] = nova(SL.TIRA * AS.Q, (SL.A + SL.P) * AS.Q), [asLk] = nova();
+/* a grade invisível da sala, em vetor: as linhas de cada quadrado de 48 cm nas três paredes e no teto, projetadas pela câmera
+   (cada reta cortada antes do plano perto da câmera). O fundo, 32 × 17, mais forte; as laterais e o teto apagam com a distância */
+function gradeVetor(c, { cx, cy, cz, foco, ox, oy, dx = 0 }, cor = "247,247,245", aL = .13, aF = .2) { const { L, A, P } = SL, PERTO = .4, zMin = cz + PERTO;
+  const tela = (x, y, z) => [ox + dx + foco * (x - cx) / (z - cz), oy - foco * (y - cy) / (z - cz)];
+  const reta = (a, b) => { let [x0, y0, z0] = a, [x1, y1, z1] = b; if (z0 < zMin && z1 < zMin) return;
+    if (z0 < zMin) { const k = (zMin - z0) / (z1 - z0); x0 += (x1 - x0) * k; y0 += (y1 - y0) * k; z0 = zMin; }
+    if (z1 < zMin) { const k = (zMin - z1) / (z0 - z1); x1 += (x0 - x1) * k; y1 += (y0 - y1) * k; z1 = zMin; }
+    const p = tela(x0, y0, z0), q = tela(x1, y1, z1); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); };
+  c.save(); c.lineCap = "butt"; c.lineWidth = Math.max(1, W / 1600);
+  // as paredes laterais e o teto: as linhas de fundura e as transversais
+  c.strokeStyle = `rgba(${cor},${aL})`; c.beginPath();
+  for (let y = 0; y <= A; y++) for (const x of [-L / 2, L / 2]) reta([x, y, 0], [x, y, P]);
+  for (let x = -L / 2; x <= L / 2; x++) reta([x, A, 0], [x, A, P]);
+  for (let z = 0; z < P; z++) { reta([-L / 2, 0, z], [-L / 2, A, z]); reta([L / 2, 0, z], [L / 2, A, z]); reta([-L / 2, A, z], [L / 2, A, z]); }
+  c.stroke();
+  // o fundo: a matriz 32 × 17
+  c.strokeStyle = `rgba(${cor},${aF})`; c.beginPath();
+  for (let x = -L / 2; x <= L / 2; x++) reta([x, 0, P], [x, A, P]);
+  for (let y = 0; y <= A; y++) reta([-L / 2, y, P], [L / 2, y, P]);
+  c.stroke(); c.restore(); }
 
 
 /* ------------------------------------------------------------ as transições de cena: da trama (A) à parede de LED acesa (B, o começo da cena Luz) */
@@ -270,14 +318,51 @@ async function transicaoB(c, t) { const t1 = TRN.antes, t2 = t1 + TRN.dur; await
   await fundo(bc, t, "fundo-luz", .35); bc.globalCompositeOperation = "destination-in"; bc.drawImage(mcv, 0, 0, W, H); bc.globalCompositeOperation = "source-over"; c.drawImage(bcv, 0, 0);
   c.globalCompositeOperation = "screen"; c.drawImage(gcv2, 0, 0, W, H); c.globalCompositeOperation = "source-over"; }
 
+/* APLICAÇÃO · Assinatura (07/12): as peças das Aplicações. A cena da Matéria que o usuário fez (clara, no Cal ou no
+   Cimento) cobre a tela; por cima, a sala em vetor e a Assinatura atravessando, em negativo (Preto Subsolo), e a
+   informação no pé. Sem nuvem e sem transição de cena. ?cena=<pasta das placas>&nq=<quadros> */
+// 08/12: &logo=branco para os fundos da primeira entrega (mais escuros): a logo e a informação em branco, com um véu leve no pé
+const AP_BRANCO = Q_.get("logo") === "branco";
+const CENA_AP = Q_.get("cena") || "cena", FOCO_AP = { "16x9": .8 * 1080, "32x17": .8 * 1080, "9x16": .41 * 1920, "4x5": .6 * 1080 };
+async function aplicacaoAssinatura(c, t) { const { L, A, P, TIRA } = SL, Q = AS.Q, im = await placa(CENA_AP, t);
+  c.fillStyle = CAL; c.fillRect(0, 0, W, H);
+  if (im) { const k = Math.max(W / im.width, H / im.height), sw = W / k, sh = H / k; c.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, 0, 0, W, H); }
+  const foco = FOCO_AP[FMT] ?? .8 * H, cz = mis(1.6, 7, t / AS.D), cam = { cx: 0, cy: A / 2, cz, fx: 0, fz: 1, foco, ox: W / 2, oy: H / 2, dx: 0 };
+  // 07/12: a grade fica invisível nas aplicações (o pedido do cliente): ela só posiciona a logo
+  const zv = 1.6 + foco * (L / 2) / (W / 2), INI = zv - AS.LW / 2 - AS.M - 1, MEIO = P + L / 2;
+  const x = t / AS.D * 2 - 1, K = 5, uc = MEIO + (MEIO - INI) * (x + K * x * x * x) / (1 + K), topo = A / 2 + AS.LH / 2 + (100.83 / 386) * AS.LH * .5;
+  asLcx.clearRect(0, 0, asLcv.width, asLcv.height); asLcx.drawImage(AP_BRANCO ? LB : LP, (uc - AS.LW / 2) * Q, (P + A - topo) * Q, AS.LW * Q, AS.LH * Q);
+  const lk = asLk.getContext("2d"); lk.clearRect(0, 0, W, H); pintaSala(lk, asLcv, Q, { ...cam, so: true }); c.drawImage(asLk, 0, 0);
+  if (AP_BRANCO) { const v = c.createLinearGradient(0, H - 2 * f, 0, H); v.addColorStop(0, "rgba(10,10,10,0)"); v.addColorStop(1, "rgba(10,10,10,.5)"); c.fillStyle = v; c.fillRect(0, H - 2 * f, W, 2 * f); }
+  const cor = AP_BRANCO ? CAL : PRETO; escreve(c, "Sala Téra", m, H - m, .75 * u, { cor }); escreve(c, "Casa Bradesco · Rua Itapeva, 538", W - m, H - m, .75 * u, { cor, alinha: "right" }); }
+
+/* FECHAMENTO (07/12): um vídeo só no lugar dos dois do fim do livro. A Assinatura atravessa a sala (sem a grade
+   à vista); quando ela sai, a Frente (3B) passa para a Luz (a Cena C), e a frase entra pela Palavra (2A); a logo
+   e a informação aparecem por último. Sem a Nuvem. O fundo da Luz: a placa fim-luz (a Cena C, quadro a quadro) */
+const FIM = { troca: 11.8, D: 20 }, FRASE_FIM = "Da matéria à luz.", [fbv, fbx] = nova();
+function mascaraFrente(s) { const fx = mis(-W * .45, W * 1.45, ioe(s)), md = MASC.data, gd = GLOW.data, larg = W * .16;
+  for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) { const x = (i + .5) * W / MW, k = (fx + (RUIDO[j * MW + i] - .5) * W * .4 - x) / larg + .5, v = lim(k), q = 4 * (j * MW + i);
+    md[q + 3] = 255 * v * v * (3 - 2 * v); const g = Math.exp(-Math.pow((k - .5) * 4.5, 2)); gd[q] = 232; gd[q + 1] = 190; gd[q + 2] = 140; gd[q + 3] = 255 * g * .38 * Math.sin(Math.PI * s); }
+  mc.putImageData(MASC, 0, 0); gc2.putImageData(GLOW, 0, 0); }
+async function luzFim(g, t) { const im = await placa("fim-luz", t); g.fillStyle = PRETO; g.fillRect(0, 0, W, H); if (im) g.drawImage(im, 0, 0, W, H); }
+async function fechamento(c, t) { const t2 = FIM.troca + TRN.dur;
+  if (t < t2) { await assinatura(c, t, false); if (t < FIM.troca) return;
+    mascaraFrente(lim((t - FIM.troca) / TRN.dur)); await luzFim(fbx, t - FIM.troca);
+    fbx.globalCompositeOperation = "destination-in"; fbx.drawImage(mcv, 0, 0, W, H); fbx.globalCompositeOperation = "source-over"; c.drawImage(fbv, 0, 0);
+    c.globalCompositeOperation = "screen"; c.drawImage(gcv2, 0, 0, W, H); c.globalCompositeOperation = "source-over"; return; }
+  await luzFim(c, t - FIM.troca); veu(c, .6);
+  palavrasEntra(c, diagrama(FRASE_FIM), t - t2 - .2);
+  const e = suave((t - t2 - 1.6) / 1.4); if (e > 0) { c.globalAlpha = e; peca(c); c.globalAlpha = 1; } }
+
 /* ------------------------------------------------------------ os clipes */
 const CLIPES = {
-  "logo-a-assinatura": { D: AS.D, cheio: true, fn: assinatura }, "logo-a-abertura": { D: 7, fn: (c, t) => logoA(c, t, 7) }, "logo-b-luz": { D: 7, fn: (c, t) => logoB(c, t, 7) }, "logo-c-materia": { D: 7.4, fn: (c, t) => logoC(c, t, 7.4) },
+  "logo-a-assinatura": { D: AS.D, cheio: true, fn: assinatura }, "logo-a-abertura": { D: 7, fn: (c, t) => logoA(c, t, 7) }, "logo-b-luz": { D: 7, fn: (c, t) => logoB(c, t, 7) }, "logo-c-materia": { D: 7.4, fn: (c, t) => logoC(c, t, 7.4) }, "logo-d-desdobra": { D: 4.2, fn: desdobra },
   "texto-a-palavra": { D: TX.D, fn: textoA, peca: true }, "texto-b-campo": { D: TX.D, fn: textoB, peca: true }, "texto-c-letreiro": { D: null, cheio: true, fn: textoC },
+  "aplicacao-assinatura": { D: AS.D, cheio: true, fn: aplicacaoAssinatura }, "fechamento": { D: FIM.D, cheio: true, fn: fechamento },
   "transicao-a-nuvem": { D: TRN.D, cheio: true, fn: transicaoA }, "transicao-b-frente": { D: TRN.D, cheio: true, fn: transicaoB },
 };
 window.DURACOES = () => { if (!SEQ) prepLetreiro(); CLIPES["texto-c-letreiro"].D = Math.round(DUR_LT() * 10) / 10; return JSON.stringify(Object.fromEntries(Object.entries(CLIPES).map(([k, v]) => [k, v.D]))); };
 window.QUADRO = async (id, t) => { const C = CLIPES[id], c = ctx; c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
   if (!C.cheio) { await fundo(c, t); if (C.peca) peca(c); } await C.fn(c, t); return cv.toDataURL("image/jpeg", .93); };
-Promise.all([LB, LV].map(i => i.decode()).concat(["400 40px Gantari", `400 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
+Promise.all([LB, LV, LP].map(i => i.decode()).concat(["400 40px Gantari", `400 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
 </script></body></html>

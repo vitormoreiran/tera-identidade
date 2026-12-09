@@ -1,5 +1,6 @@
 import { get, put } from "@vercel/blob";
 import catalogo from "@/lib/sistema/movimentos-catalogo.json";
+import dezembro from "@/lib/sistema/movimentos-dezembro.json";
 
 /* As escolhas dos movimentos: para cada peça, fica ou sai, com o nome de quem
    escolheu e quando. No mesmo Vercel Blob das tarefas (store "tera-pente-fino"),
@@ -10,7 +11,7 @@ import catalogo from "@/lib/sistema/movimentos-catalogo.json";
 export type Escolha = { v: "fica" | "sai"; quem: string; quando: string };
 type Estado = Record<string, Escolha>;
 
-const VALIDAS = new Set((catalogo as { id: string }[]).map(c => c.id));
+const VALIDAS = new Set([...catalogo, ...dezembro].map((c: { id: string }) => c.id));   // 07/12: e a rodada de dezembro
 const PREFIXO = process.env.VERCEL_ENV === "production" ? "escolhas/" : "escolhas-teste/";
 const ESTADO = `${PREFIXO}estado.json`;
 

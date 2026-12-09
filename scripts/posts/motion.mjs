@@ -9,7 +9,7 @@ const SAIDA = join(RAIZ, "../0-briefing-documentacao/passo-a-passo-2026-12-03/po
 const args = process.argv.slice(2), TIRAS = args[0] === "tiras", LS = TIRAS || /nuvem/.test(args[0] ?? "") ? ["A", "B", "C"] : (args.length ? args : ["A", "B", "C"]), FPS = 30;
 const TIPO = { ".html": "text/html", ".css": "text/css", ".svg": "image/svg+xml", ".ttf": "font/ttf", ".webp": "image/webp", ".jpg": "image/jpeg" };
 const srv = createServer((q, r) => { const c = decodeURIComponent(q.url.split("?")[0]); try { const b = readFileSync(c === "/" ? join(AQUI, "motion.html") : c.startsWith("/m/") ? join(AQUI, c) : join(RAIZ, "public", c)); r.writeHead(200, { "content-type": TIPO[extname(c)] ?? "text/html", "cache-control": "no-store" }); r.end(b); } catch { r.writeHead(404); r.end(); } }).listen(8797, "127.0.0.1");
-const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--remote-debugging-port=9483", `--user-data-dir=${mkdtempSync(join(tmpdir(), "postsm-"))}`, "about:blank"], { stdio: "ignore" });
+const chrome = spawn("C:/Program Files/Google/Chrome/Application/chrome.exe", ["--headless=new", "--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader", "--remote-debugging-port=9483", `--user-data-dir=${mkdtempSync(join(tmpdir(), "postsm-"))}`, "about:blank"], { stdio: "ignore" });
 let url; for (let i = 0; i < 80 && !url; i++) { try { url = (await (await fetch("http://127.0.0.1:9483/json/list")).json()).find(x => x.type === "page")?.webSocketDebuggerUrl; } catch {} await sleep(250); }
 const ws = new WebSocket(url); await new Promise(r => ws.addEventListener("open", r, { once: true }));
 let n = 0; const p = new Map(); ws.addEventListener("message", e => { const m = JSON.parse(e.data); if (m.method === "Runtime.exceptionThrown") console.log("ERRO", m.params.exceptionDetails.exception?.description); p.get(m.id)?.(m); p.delete(m.id); });
@@ -20,7 +20,9 @@ function ffmpeg(a) { return new Promise((ok, ruim) => { const f = spawn("ffmpeg"
 try { await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Page.navigate", { url: "http://127.0.0.1:8797/" });
   for (let i = 0; i < 80 && !(await js("!!window.PRONTA")); i++) await sleep(250);
   const POSTS = JSON.parse(await js("LISTA()")), DUR = await js("DUR");
-  if (args[0] === "nuvem-tiras") { const d = join(SAIDA, "_prova"); mkdirSync(d, { recursive: true });
+  console.log("gl:", await js("GL_INFO()"));
+  if (args[0] === "um") { mkdirSync(join(SAIDA, "_prova"), { recursive: true }); for (const x of args.slice(1)) { const [pi, T] = x.split(":"); writeFileSync(join(SAIDA, "_prova", `um_${pi}_${T}.jpg`), b64(await js(`UM(${pi}, ${T})`))); } console.log("ok"); }
+  else if (args[0] === "nuvem-tiras") { const d = join(SAIDA, "_prova"); mkdirSync(d, { recursive: true });
     for (const [pi, [id, , np]] of POSTS.entries()) for (let k = 0; k < np; k++) writeFileSync(join(d, `nuvem_${id}_${k + 1}.jpg`), b64(await js(`TIRA_NUVEM(${pi}, ${k})`)));
     console.log("tiras da nuvem em", d);
   } else if (args[0] === "nuvem") { const d = join(SAIDA, "nuvem"); mkdirSync(d, { recursive: true });

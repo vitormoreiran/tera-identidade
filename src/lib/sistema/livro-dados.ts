@@ -10,7 +10,7 @@ const CMYK_MATERIA: Record<string, string> = {
   "Marrom Terra": "37 / 60 / 75 / 48", "Aço Corten": "25 / 74 / 96 / 20", "Ocre Iluminado": "19 / 42 / 67 / 8",
 };
 export const MATERIA = POSSIBILIDADE_PALETTE.map(c => ({ ...c, cmyk: CMYK_MATERIA[c.name] }));
-export const NOTA_CMYK = "CMYK no perfil FOGRA39, papel couché. Em texto pequeno, só o preto: 0 / 0 / 0 / 100.";
+export const NOTA_CMYK = "Para impressão, use o CMYK desta tabela (perfil FOGRA39, papel couché). Texto preto pequeno, de até 12 pt, sai só com a tinta preta (0 / 0 / 0 / 100), para não borrar.";
 
 /* os acontecimentos (04/12/2026): as cores que a luz faz quando encontra a
    matéria - azuis, verdes, rosas, a interferência, a irradiação. Não são cores
@@ -28,8 +28,8 @@ export const PACOTE: [string, string][] = [
   ["02_logo", "vertical e horizontal, preta e branca: AI, EPS, PDF, SVG, PNG e JPG"],
   ["03_layouts", "os layouts editáveis, em AI"],
   ["04_mockups", "os mockups, em imagem e em vídeo"],
-  ["05_movimento", "os movimentos da logo e o acervo de movimento (logo, texto, transição e cena, três de cada) em MP4, H.264, 30 qps, em 16:9 e 9:16"],
-  ["05_movimento/configs", "as configurações das cenas em JSON: base, variação, câmera e movimento; reabrem na Matéria"],
+  ["05_movimento", "os movimentos da logo e o acervo de movimento (texto, transição e cena, três de cada), em MP4 (H.264, 30 qps), em 16:9 e 9:16"],
+  ["05_movimento/configs", "as configurações das cenas em JSON: base, variação, câmera e movimento; reabrem no Laboratório"],
   ["06_tipografia", "a Tera-VF, com o termo de uso; a Téra Voz e a Téra Texto, nos arquivos da Gantari e da Wix Madefor Text, com a licença OFL"],
   ["07_paleta", "o PDF da paleta e as amostras em ASE e AI"],
   ["08_assets", "grafismos, avatar, composições e imagens, com os créditos"],
@@ -47,13 +47,13 @@ export const CREDITOS: [string, string][] = [
    Só o site lê daqui; o PDF continua com PACOTE e CREDITOS até ser revisto. */
 const NO_SITE: Record<string, string> = {
   "04_mockups": "as aplicações em imagem e em vídeo: o key visual (16:9, 9:16 e 32:17), os posts 4:5 e as peças do grid",
-  "05_movimento": "o acervo de movimento (logo, texto, transição e cena, três de cada), o key visual e as cenas das fotos da sala, em MP4, H.264, 30 qps, em 16:9 e 9:16",
-  "05_movimento/configs": "as configurações das cenas em JSON: base, variação, câmera e movimento, e as receitas (a foto + a configuração); reabrem na Matéria",
+  "05_movimento": "os movimentos da logo, o acervo de movimento (texto, transição e cena, três de cada), o key visual e as cenas das fotos da sala, em MP4, H.264, 30 qps, em 16:9 e 9:16",
+  "05_movimento/configs": "as configurações das cenas em JSON: base, variação, câmera e movimento, e as receitas (a foto + a configuração); reabrem no Laboratório",
   "08_assets": "as texturas da Matéria, no Subsolo e no Cal; avatar, composições e imagens, com os créditos",
 };
 export const PACOTE_SITE: [string, string][] = PACOTE.map(([a, b]) => [a, NO_SITE[a] ?? b]);
 export const CREDITOS_SITE: [string, string][] = [
   CREDITOS[0], CREDITOS[1],
   ["As fotos", "a sala, por Carol Cerejo: a Sala de LED, o Saguão e a Escada"],
-  ["As imagens", "feitas na Matéria a partir dessas fotos: as cenas, as texturas e o acervo de movimento"],
+  ["As imagens", "feitas no Laboratório a partir dessas fotos: as cenas, as texturas e o acervo de movimento"],
 ];

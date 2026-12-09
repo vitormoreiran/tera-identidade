@@ -236,12 +236,12 @@ function Fusao() {
         </div>
         <div className="grid items-end" style={{ marginTop: 56, gridTemplateColumns: "1fr 1fr", columnGap: 104, borderTop: "1px solid rgba(247,247,245,.5)", paddingTop: 36 }}>
           <div className="flex flex-col items-start" style={{ gap: 14 }}>
-            {FECHO.statements.map(x => (
+            {FECHO.statements.filter(x => !x.startsWith("Matéria é a moldura")).map(x => (   /* 08/12: essa frase fica só nas apresentações */
               <span key={x} style={{ background: BRANCO, color: PRETO, padding: "12px 24px", fontSize: 26, fontWeight: 700, lineHeight: 1.3, letterSpacing: "0.05em", textTransform: "uppercase", whiteSpace: "pre-line" }}>{x}</span>
             ))}
           </div>
           <p style={{ fontSize: 34, fontWeight: 300, lineHeight: 1.3, letterSpacing: "-0.01em" }}>
-            A sala é uma matriz de quadrados vista de um ponto só. A marca é essa matriz vista de frente.
+            Espetáculos multidimensionais. Um lugar para espetáculos que ainda não existem.
           </p>
         </div>
       </div>

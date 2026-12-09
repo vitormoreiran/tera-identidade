@@ -33,8 +33,8 @@ export function TelaArquivosLogo() {
   return (
     <Tela num="03" rotulo="A logo oficial · quando usar" pagina="5">
       <div className="grid w-full max-w-[1180px] gap-12 md:grid-cols-2 md:gap-16">
-        {[["vertical", "A vertical", "Quando a logo é a peça: aberturas, fechos, a fachada e a Tela 1 em repouso. O BRADESCO embaixo, na largura do Téra."],
-          ["horizontal", "A horizontal", "Nas peças com informação, apoiada na margem esquerda, e onde a altura é pouca: faixas, rodapés, papelaria, assinatura de e-mail."]].map(([v, n, t], k) => (
+        {[["vertical", "A vertical", "Para formatos altos ou quadrados, quando a logo aparece sozinha: story, post, cartaz, totem, avatar. O BRADESCO fica embaixo, na largura do Téra."],
+          ["horizontal", "A horizontal", "Para as peças com informação, sempre apoiada na margem esquerda, e para formatos largos: telas, faixas, rodapés, papelaria, assinatura de e-mail."]].map(([v, n, t], k) => (
           <Revela key={v} atraso={k * 200}>
             <div className="border-t border-white/12 pt-8">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -51,9 +51,9 @@ export function TelaArquivosLogo() {
 
 /* 11 · os movimentos: o que cada um faz, os tempos e os formatos */
 const MOVIMENTOS: [string, string, string][] = [
-  ["Logo pelo espaço", "12,8 s", "Para a sala e as telas em espera. A logo entra pela parede, para no centro, reta e inteira, e sai pela outra parede. A curva é só a perspectiva do espaço: a logo não se deforma."],
-  ["Aparecimento", "3,6 s", "Para abrir e fechar vídeos. As letras se abrem no próprio lugar, na ordem da leitura."],
-  ["Acento · Abre", "10,6 s", "Para passar de um conteúdo a outro. O acento cresce, sem mudar de forma, até virar a página seguinte."],
+  ["Logo pelo espaço", "12,8 s", "Para a sala e as telas em espera. A logo entra por uma parede da sala, para inteira no centro e sai pela outra. A curva que se vê é a perspectiva da sala; a logo não se deforma."],
+  ["Aparecimento", "3,6 s", "Para abrir e fechar vídeos. As letras surgem no próprio lugar, na ordem da leitura."],
+  ["Acento", "10,6 s", "Para passar de um conteúdo a outro. O acento cresce, sem mudar de forma, até cobrir a tela e abrir o conteúdo seguinte."],
 ];
 export function TelaMovimentoFicha() {
   return (
@@ -73,7 +73,7 @@ export function TelaMovimentoFicha() {
         <Revela atraso={250}>
           <Ficha linhas={[
             ["Uso", "uma animação para cada função. O movimento termina sempre na logo parada, inteira"],
-            ["Versões", "Logo pelo espaço em 16:9 e 9:16; Acento · Abre na horizontal; Aparecimento na vertical e na horizontal"],
+            ["Versões", "Logo pelo espaço em 16:9 e 9:16; Acento na horizontal; Aparecimento na vertical e na horizontal"],
             ["Formatos", "16:9 (1920 × 1080), 9:16 (1080 × 1920), 4:5 (1080 × 1350) e 1:1 (1080 × 1080)"],
             ["Arquivo", "MP4, H.264, 30 quadros por segundo, sem som"],
             ["Nome", <Nome key="n">tera-bradesco_movimento_logo-pelo-espaco_16x9.mp4</Nome>],
@@ -107,7 +107,7 @@ export function TelaCodigos() {
           </Revela>
           <Revela atraso={300}>
             <p className="mx-auto mt-10 max-w-[760px] text-center font-univers text-[15px] font-light leading-relaxed text-preto/55 [text-wrap:balance]">
-              Branco Cal e Preto Subsolo são a base: o fundo e a logo. Cimento, Terra, Corten e Ocre são acentos, em campos e na imagem; nunca na logo. Os acontecimentos, as cores que a luz faz na matéria, não têm código: aparecem na imagem, como detalhe.
+              {NOTA_CMYK}
             </p>
           </Revela>
         </div>

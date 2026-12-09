@@ -9,7 +9,8 @@
    Cerejo), sem retoque: o movimento é de câmera, de máscara e de luz por cima. A logo oficial não se deforma.
    motion.mjs abre esta página e grava os quadros. -->
 <link rel="stylesheet" href="/fonts/tera-fontes.css"></head><body style="margin:0;background:#222"><script>
-const O = "/brand/oficial/tera-bradesco_logo_", CAL = "#F7F7F5", CIM = "#B8B5AF", OCRE = [199, 149, 93], GA = "Gantari", WX = "Wix Madefor Text";
+let CAL = "#F7F7F5", CIM = "#B8B5AF", VEU = "10,10,10";   // trocam no tom claro (o cal): ver tom()
+const O = "/brand/oficial/tera-bradesco_logo_", OCRE = [199, 149, 93], GA = "Gantari", WX = "Wix Madefor Text";
 const W = 1080, H = 1350, f = 135, m = f / 2, u = f / 6, X = i => m + i * f, Y = j => m + j * f, DUR = 6;
 const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mis = (a, b, t) => a + (b - a) * t;
 const sai = t => 1 - Math.pow(1 - lim(t), 3), suave = t => { t = lim(t); return t * t * (3 - 2 * t); }, ioe = t => { t = lim(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -21,12 +22,12 @@ function linhas(s, larg, fam, peso, cap) { med.font = fonte(fam, peso, cap); med
 const largura = (s, cap) => { med.font = fonte(GA, 400, cap); return Math.max(...s.split(/[ \n]+/).map(w => med.measureText(w).width)); };
 function escreve(c, s, x, base, cap, { fam = WX, peso = 400, cor = CAL, ls = 0, alinha = "left" } = {}) { c.font = fonte(fam, peso, cap); c.letterSpacing = ls + "px"; c.fillStyle = cor; c.textAlign = alinha; c.textBaseline = "alphabetic"; c.fillText(s, x, base); }
 const img = s => { const i = new Image(); i.src = s; return i; };
-const LB = img(O + "horizontal_branco.svg");
+let LB = img(O + "horizontal_branco.svg"); const LBB = LB, LP = img(O + "horizontal_preto.svg");
 const F = { t1: img("/m/textura-1.jpg"), t2: img("/m/textura-2.jpg"), t3: img("/m/textura-3.jpg"), sala: img("/m/i-1-sala-de-led.jpg"), salapb: img("/m/i-2-sala-de-led-pb.jpg"), saguao: img("/m/i-5-saguao.jpg") };
 // a imagem cobre a peça; z > 1 aproxima; (fx, fy) é o ponto do enquadramento
 function cobre(c, i, fx = .5, fy = .5, z = 1) { const k = Math.max(W / i.naturalWidth, H / i.naturalHeight) * z, w = i.naturalWidth * k, h = i.naturalHeight * k; c.drawImage(i, (W - w) * fx, (H - h) * fy, w, h); }
-function veuPe(c, de, a = .88) { const v = c.createLinearGradient(0, de, 0, H); v.addColorStop(0, "rgba(10,10,10,0)"); v.addColorStop(.55, `rgba(10,10,10,${a * .8})`); v.addColorStop(1, `rgba(10,10,10,${a})`); c.fillStyle = v; c.fillRect(0, de, W, H - de); }
-function veuTopo(c, ate, a = .55) { const v = c.createLinearGradient(0, 0, 0, ate); v.addColorStop(0, `rgba(10,10,10,${a})`); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, ate); }
+function veuPe(c, de, a = .88) { const v = c.createLinearGradient(0, de, 0, H); v.addColorStop(0, `rgba(${VEU},0)`); v.addColorStop(.55, `rgba(${VEU},${a * .8})`); v.addColorStop(1, `rgba(${VEU},${a})`); c.fillStyle = v; c.fillRect(0, de, W, H - de); }
+function veuTopo(c, ate, a = .55) { const v = c.createLinearGradient(0, 0, 0, ate); v.addColorStop(0, `rgba(${VEU},${a})`); v.addColorStop(1, `rgba(${VEU},0)`); c.fillStyle = v; c.fillRect(0, 0, W, ate); }
 const logo = c => c.drawImage(LB, X(0), Y(0), 5 * f, 5 * f * 386 / 1920);
 
 /* as peças: o fundo, o véu, o título (corpo em u), o texto pequeno e, quando há, o número que conta */
@@ -46,9 +47,34 @@ const POSTS = [
     { bg: "t2", veu: 3.5, tit: "Um lugar para espetáculos que ainda não existem.", k: 4 },
   ] },
 ];
+
+/* ?feed (08/12): o grid maior do perfil. Os três carrosséis com as duas expressões (v2-* = primeira entrega,
+   recortes 4:5 das aprovadas em 03/09; g-* = generativa, as cenas e texturas de fios; as fotos de Carol Cerejo ficam)
+   e posts avulsos com as frases do briefing do cliente, na redação literal, e imagens só com a logo.
+   O véu é mais leve que o de 06/12; no cal (tom: "escuro") o texto e a logo ficam pretos e o véu é de cal. */
+const FEED = new URLSearchParams(location.search).has("feed");
+if (FEED) {
+  for (const r of ["v2-01", "v2-02", "v2-03", "v2-04", "v2-06", "v2-07", "v2-09"]) F[r] = img(`/m/p-${r}.jpg`);
+  for (const g of ["saguao", "escada", "sala", "cal", "fios"]) F["g-" + g] = img(`/m/g-${g}.jpg`);
+  const CC = "Foto: Carol Cerejo", leve = { fx: .5, a: .7, at: .38, credito: CC }, TROCA = { "1-por-que": ["v2-03", "g-saguao"], "2-o-que": ["v2-01", null, "g-escada"], "3-pra-onde": [null, null, "v2-02"] };
+  for (const P of POSTS) P.pecas.forEach((pc, k) => { const r = TROCA[P.id][k]; if (r) Object.assign(pc, { bg: r, ...leve }); });
+  POSTS.push(
+    { id: "a-multidimensionais", cap: "", pecas: [{ bg: "g-cal", veu: 4.5, tit: "Espetáculos multidimensionais", k: 6, ...leve, tom: "escuro", a: .55, at: .35 }] },
+    { id: "b-territorio", cap: "", pecas: [{ bg: "v2-07", veu: 3.5, tit: "Um novo território para a criação contemporânea nasce em São Paulo.", k: 3.4, ...leve }] },
+    { id: "c-unica", cap: "", pecas: [{ bg: "v2-04", veu: 4, tit: "O que torna Téra única e grandiosa.", k: 5, ...leve, fx: 0 }] },
+    { id: "d-obras", cap: "", pecas: [{ bg: "g-escada", veu: 3, tit: "Algumas obras não existem para serem vistas.", k: 4, txt: "Existem para expandir a maneira como percebemos e habitamos o mundo.", ...leve }] },
+    { id: "e-futuro", cap: "", pecas: [{ bg: "g-saguao", veu: 3.5, tit: "O futuro das experiências culturais passa por aqui.", k: 4, ...leve }] },
+    { id: "f-abertura", cap: "", pecas: [{ bg: "v2-09", veu: 3, tit: "A abertura marca o início de uma nova plataforma cultural.", k: 4, ...leve, a: .85 }] },
+    { id: "g-imagem-v2-06", cap: "", pecas: [{ bg: "v2-06", veu: 8.5, ...leve }] },
+    { id: "h-imagem-orbita", cap: "", pecas: [{ bg: "saguao", veu: 8.5, ...leve }] },
+  );
+}
+// o tom da peça: o normal (texto cal, logo branca, véu preto) ou o claro, sobre o cal (texto e logo pretos, véu de cal)
+function tom(pc) { const e = pc?.tom === "escuro"; CAL = e ? "#0A0A0A" : "#F7F7F5"; CIM = e ? "#0A0A0A" : "#B8B5AF"; VEU = e ? "247,247,245" : "10,10,10"; LB = e ? LP : LBB; }
 const fmt = n => Math.round(n).toLocaleString("pt-BR");
 // a diagramação da peça (igual à estática): devolve as linhas com a base de cada uma
 function diagrama(p) {
+  if (!p.tit && !p.num) return { tit: [], txt: [], k: 0 };   // a peça só de imagem
   const out = { tit: [], txt: [] }; let base = Y(8) + .5 * u;
   if (p.txt) { const L = linhas(p.txt, (p.larg ?? 6) * f, WX, 400, u); L.forEach((s, i) => out.txt.push({ s, x: X(0), base: base - (L.length - 1 - i) * 2 * u, cap: u })); base = base - (L.length - 1) * 2 * u - u - 3 * u; }
   const final = p.num ? fmt(p.num) + p.suf : p.tit; let k = p.k * u; while (largura(final, k) > 7 * f) k *= .97;
@@ -113,55 +139,169 @@ window.DUR = DUR;
 /* a folha de prova: uma peça em 6 instantes, para conferir o movimento */
 window.TIRA = (l, p, k) => { const s = .25, ts = [.3, .9, 1.5, 2.2, 3.2, 5.5], g = 12, k2 = document.createElement("canvas"); k2.width = ts.length * (W * s + g) + g; k2.height = H * s + 2 * g; const c = k2.getContext("2d"); c.fillStyle = "#1A1A1A"; c.fillRect(0, 0, k2.width, k2.height);
   ts.forEach((t, i) => c.drawImage(QUADRO(l, p, k, t), g + i * (W * s + g), g, W * s, H * s)); return k2.toDataURL("image/jpeg", .9); };
-/* ------------------------------------------------------------ a nuvem de pontos (06/12)
-   De uma imagem a outra, a peça vira nuvem: cada ponto da imagem (a cada 5 px) ganha profundidade pela luz
-   (o claro vem para a frente, como na Matéria), a nuvem se abre, gira um pouco e sobe como areia; no meio
-   do caminho cada ponto troca a cor da imagem de saída pela da imagem de chegada e a nuvem se fecha nela.
-   O texto vai junto com a imagem. A logo fica fora: parada, inteira, por cima. */
-const PASSO = 5, NX = Math.ceil(W / PASSO), NY = Math.ceil(H / PASSO), NP = NX * NY;
-const RZ = new Float32Array(NP), RS = new Float32Array(NP), RX = new Float32Array(NP);
-{ let z = 7; const r = () => (z = (z * 16807) % 2147483647) / 2147483647; for (let i = 0; i < NP; i++) { RZ[i] = r() * 2 - 1; RS[i] = r(); RX[i] = r() * 2 - 1; } }
-const HOLD = 4.6, TR = 1.9, cena = document.createElement("canvas"); cena.width = W; cena.height = H; const cc = cena.getContext("2d", { willReadFrequently: true });
-// a peça sem a logo e sem o pé: o que vira nuvem
-function desenhaCena(c, p, k, t, comTexto = true) { const peca = POSTS[p].pecas[k]; c.fillStyle = "#3A2E24"; c.fillRect(0, 0, W, H); LING.C.fundo(c, peca, t); veuTopo(c, Y(2)); veuPe(c, Y(peca.veu), peca.a ?? .88); if (comTexto) LING.C.texto(c, peca, diagrama(peca), t); }
+/* ------------------------------------------------------------ a nuvem de pontos (06/12, v2)
+   Três camadas, cada uma com a sua dinâmica:
+   · a imagem: de uma a outra, vira nuvem de pontos com profundidade (WebGL, um ponto a cada 3 px, ~160 mil):
+     o claro vem para a frente, como na Matéria; a nuvem abre, gira, sobe como areia e os pontos viram fios;
+     fora do plano de foco os pontos desfocam. No meio, cada ponto troca a cor da saída pela da chegada.
+   · o texto: não entra na nuvem. Sai antes (cada linha sobe e apaga dentro da sua faixa) e entra depois,
+     palavra por palavra. No pé, o número da página rola.
+   · a logo: parada e inteira; na passagem, uma faixa de luz atravessa a logo (a barra de luz, sem deformar). */
+const PASSO = 3, NX = Math.ceil(W / PASSO), NY = Math.ceil(H / PASSO), NP = NX * NY;
+const SS = 2;   // a nuvem é desenhada em 2× (2160 × 2700) e reduzida: pontos sem serrilhado
+const gcv = document.createElement("canvas"); gcv.width = W * SS; gcv.height = H * SS;
+const gl = gcv.getContext("webgl2", { premultipliedAlpha: false, antialias: false, preserveDrawingBuffer: true, alpha: true });
+const VS = `#version 300 es
+in vec2 aPos; in vec3 aRnd; in vec4 aCA; in vec4 aCB;
+uniform float uP, uAmp, uTh, uFoc, uPasso, uGanho, uCorte, uSS; uniform vec2 uRes, uC;
+out vec3 vCor; out float vAsp; out float vA;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p){ return vn(p) * .55 + vn(p * 2.03 + 7.) * .3 + vn(p * 4.1 + 13.) * .15; }
+void main(){
+  if (aRnd.y > uCorte) { gl_Position = vec4(3., 3., 3., 1.); gl_PointSize = 0.; return; }
+  // cada ponto troca de imagem no seu momento: a chegada vem em ondas, não num esmaecer
+  float w = fbm(aPos * .0022 + 3.);
+  float tr = smoothstep(0., 1., (uP - .5 - (w - .5) * .55 - (aRnd.y - .5) * .08) / .14 + .5);
+  vec4 col = mix(aCA, aCB, tr); float lum = dot(col.rgb, vec3(.2126, .7152, .0722));
+  // o relevo: a profundidade vem da luz da imagem, suavizada (o claro vem para a frente)
+  float dep = col.a - .35;
+  float z0 = uAmp * (dep * 950. + aRnd.x * 55.);
+  // a areia: um fluxo contínuo, que sobe e deriva; o claro se solta mais
+  vec2 q = aPos * .0028;
+  float n1 = fbm(q + vec2(0., uP * 1.6)), n2 = fbm(q + vec2(5.2, 1.3 - uP * 1.6));
+  float solta = uAmp * uAmp * (.35 + .65 * smoothstep(.15, .7, lum)) * (.55 + .9 * aRnd.y);
+  vec2 d = vec2((n1 - .5) * 220., -(.35 + n2) * 300.) * solta;
+  float x0 = aPos.x - uC.x + d.x, y0 = aPos.y - uC.y + d.y;
+  float cs = cos(uTh), sn = sin(uTh);
+  float x1 = x0 * cs + z0 * sn, z1 = -x0 * sn + z0 * cs;
+  float e = uFoc / max(uFoc - z1, 1.) * (1. + .05 * uAmp);
+  vec2 s = vec2(uC.x + x1 * e, uC.y + y0 * e);
+  float foco = abs(z1) / 240. * uAmp;                       // fora do plano de foco, o ponto desfoca
+  float base = uPasso * e * mix(3.0, 1.15, uAmp) + foco * 2.2;
+  vAsp = 1. + 4.5 * uAmp * aRnd.y * (.4 + .6 * smoothstep(.15, .7, lum));   // o ponto que se solta vira fio
+  gl_PointSize = clamp(base * vAsp * uSS, 1., 160.);
+  vA = uGanho * clamp(uPasso * uPasso / (.187 * base * base * vAsp), .02, 1.);   // a mesma luz, espalhada (a energia do ponto não muda com o tamanho)
+  float borda = min(min(aPos.x, uRes.x - aPos.x), min(aPos.y, uRes.y - aPos.y));
+  vA *= mix(1., smoothstep(0., 160., borda), smoothstep(0., .4, uAmp));   // as bordas do plano se desfazem
+  vCor = col.rgb;
+  gl_Position = vec4(s.x / uRes.x * 2. - 1., 1. - s.y / uRes.y * 2., 0., 1.);
+}`;
+const FS = `#version 300 es
+precision highp float; in vec3 vCor; in float vAsp; in float vA; out vec4 o;
+void main(){ vec2 p = gl_PointCoord * 2. - 1.; float d = p.x * p.x * vAsp * vAsp + p.y * p.y; if (d > 1.) discard;
+  float g = exp(-2.5 * d) * mix(.3, 1., gl_PointCoord.y);   // o fio se apaga para cima
+  o = vec4(vCor * vA * g, 1.); }`;
+function sh(t, s) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); return x; }
+const prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+const U = n => gl.getUniformLocation(prog, n);
+const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+function atributo(nome, dados, n, tipo = gl.FLOAT, norm = false) { const b = gl.createBuffer(), l = gl.getAttribLocation(prog, nome); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, dados, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, tipo, norm, 0, 0); return b; }
+{ const pos = new Float32Array(NP * 2), rnd = new Float32Array(NP * 3); let z = 7; const r = () => (z = (z * 16807) % 2147483647) / 2147483647;
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const n = j * NX + i; pos[2 * n] = i * PASSO + PASSO / 2 + (r() - .5) * PASSO * .8; pos[2 * n + 1] = j * PASSO + PASSO / 2 + (r() - .5) * PASSO * .8; rnd[3 * n] = r() * 2 - 1; rnd[3 * n + 1] = r(); rnd[3 * n + 2] = r() * 2 - 1; }
+  atributo("aPos", pos, 2); atributo("aRnd", rnd, 3); }
+const bufA = atributo("aCA", new Uint8Array(NP * 4), 4, gl.UNSIGNED_BYTE, true), bufB = atributo("aCB", new Uint8Array(NP * 4), 4, gl.UNSIGNED_BYTE, true);
+gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.viewport(0, 0, W * SS, H * SS);
+let carregadoA = null, carregadoB = null;
+const cena = document.createElement("canvas"); cena.width = W; cena.height = H; const cc = cena.getContext("2d", { willReadFrequently: true });
+const pq = document.createElement("canvas"); pq.width = NX; pq.height = NY; const pc = pq.getContext("2d", { willReadFrequently: true });
+for (const x of [ctx, cc, pc]) { x.imageSmoothingEnabled = true; x.imageSmoothingQuality = "high"; }
+// a imagem da peça, sem texto, sem logo, sem pé: o que vira nuvem
+function desenhaImagem(c, p, k, t) { const peca = POSTS[p].pecas[k]; tom(peca); c.fillStyle = "#3A2E24"; c.fillRect(0, 0, W, H); LING.C.fundo(c, peca, t); veuTopo(c, Y(2), peca.at ?? .55); veuPe(c, Y(peca.veu), peca.a ?? .88); }
 const AMOSTRAS = new Map();
-function amostra(p, k, t, comTexto) { const ch = `${p}-${k}-${t}-${comTexto}`; if (AMOSTRAS.has(ch)) return AMOSTRAS.get(ch);
-  desenhaCena(cc, p, k, t, comTexto); const d = cc.getImageData(0, 0, W, H).data, a = new Uint8Array(NP * 3);
-  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const x = Math.min(W - 1, i * PASSO + 2), y = Math.min(H - 1, j * PASSO + 2), o = 4 * (y * W + x), q = 3 * (j * NX + i); a[q] = d[o]; a[q + 1] = d[o + 1]; a[q + 2] = d[o + 2]; }
-  const r = { a, img: (() => { const k2 = document.createElement("canvas"); k2.width = W; k2.height = H; k2.getContext("2d").drawImage(cena, 0, 0); return k2; })() }; AMOSTRAS.set(ch, r); return r; }
-// a nuvem entre A e B, em p de 0 a 1 (A e B podem ser a mesma imagem: a entrada)
+function amostra(p, k, t) { const ch = `${p}-${k}-${t}`; if (AMOSTRAS.has(ch)) return AMOSTRAS.get(ch);
+  desenhaImagem(cc, p, k, t); const d = cc.getImageData(0, 0, W, H).data, a = new Uint8Array(NP * 4);
+  // a profundidade: a luz da imagem, borrada (o relevo tem forma, não grão)
+  pc.filter = "blur(7px) grayscale(1)"; pc.drawImage(cena, 0, 0, NX, NY); pc.filter = "none"; const z = pc.getImageData(0, 0, NX, NY).data;
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const x = Math.min(W - 1, i * PASSO + 1), y = Math.min(H - 1, j * PASSO + 1), o = 4 * (y * W + x), n = j * NX + i, q = 4 * n; a[q] = d[o]; a[q + 1] = d[o + 1]; a[q + 2] = d[o + 2]; a[q + 3] = z[4 * n]; }
+  const img = document.createElement("canvas"); img.width = W; img.height = H; img.getContext("2d").drawImage(cena, 0, 0);
+  const r = { ch, a, img }; AMOSTRAS.set(ch, r); return r; }
 function nuvem(c, A, B, p, lado = 1) {
-  const amp = .5 - .5 * Math.cos(2 * Math.PI * lim(p)), troca = suave((p - .38) / .26), cx = W / 2, cy = H * .48, FOC = 1500;
-  // por baixo, as duas imagens apagadas: a peça nunca fica no preto
-  c.fillStyle = "#0A0A0A"; c.fillRect(0, 0, W, H); c.globalAlpha = .22 * (1 - troca) * (1 - amp * .35); c.drawImage(A.img, 0, 0); c.globalAlpha = .22 * troca * (1 - amp * .35); c.drawImage(B.img, 0, 0); c.globalAlpha = 1;
-  const fundo = c.getImageData(0, 0, W, H), buf = fundo.data, th = lado * amp * .5, cs = Math.cos(th), sn = Math.sin(th), ganho = .75 + 1.1 * amp, corte = 1 - .3 * amp;
-  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const n = j * NX + i, q = 3 * n; if (RS[n] > corte) continue;
-    const r = mis(A.a[q], B.a[q], troca), g = mis(A.a[q + 1], B.a[q + 1], troca), b = mis(A.a[q + 2], B.a[q + 2], troca), lum = (r + g + b) / 765;
-    const x0 = i * PASSO - cx, y0 = j * PASSO - cy - amp * amp * RS[n] * 260, z0 = amp * ((lum - .3) * 1500 + RZ[n] * 650);
-    const x1 = x0 * cs + z0 * sn + amp * RX[n] * 40, z1 = -x0 * sn + z0 * cs, e = FOC / (FOC - z1); if (e <= 0) continue;
-    const sx = Math.round(cx + x1 * e), sy = Math.round(cy + y0 * e), tam = Math.max(1, Math.min(6, Math.round(PASSO * e * (1 - .55 * amp))));
-    // o ponto vira fio no meio da passagem: um risco vertical que se apaga para cima, como os da Matéria
-    const fio = Math.round(tam * (1 + 7 * amp * RS[n]));
-    for (let yy = 0; yy < fio; yy++) { const Y2 = sy - yy; if (Y2 < 0 || Y2 >= H) continue; const k = ganho * (yy < tam ? 1 : 1 - (yy - tam) / (fio - tam + 1)); for (let xx = 0; xx < tam; xx++) { const X2 = sx + xx; if (X2 < 0 || X2 >= W) continue; const o = 4 * (Y2 * W + X2);
-      buf[o] = Math.min(255, buf[o] + r * k); buf[o + 1] = Math.min(255, buf[o + 1] + g * k); buf[o + 2] = Math.min(255, buf[o + 2] + b * k); } } }
-  c.putImageData(fundo, 0, 0);
-  // nas pontas, a imagem inteira assume: a nuvem nasce da imagem e volta a ser imagem
-  const ia = 1 - suave(p / .14), ib = suave((p - .86) / .14); if (ia > 0) { c.globalAlpha = ia; c.drawImage(A.img, 0, 0); } if (ib > 0) { c.globalAlpha = ib; c.drawImage(B.img, 0, 0); } c.globalAlpha = 1;
+  p = lim(p); const amp = .5 - .5 * Math.cos(2 * Math.PI * p), troca = suave((p - .38) / .26);
+  if (carregadoA !== A.ch) { gl.bindBuffer(gl.ARRAY_BUFFER, bufA); gl.bufferSubData(gl.ARRAY_BUFFER, 0, A.a); carregadoA = A.ch; }
+  if (carregadoB !== B.ch) { gl.bindBuffer(gl.ARRAY_BUFFER, bufB); gl.bufferSubData(gl.ARRAY_BUFFER, 0, B.a); carregadoB = B.ch; }
+  gl.uniform1f(U("uP"), p); gl.uniform1f(U("uAmp"), amp); gl.uniform1f(U("uTh"), lado * amp * .5); gl.uniform1f(U("uFoc"), 1600); gl.uniform1f(U("uPasso"), PASSO); gl.uniform1f(U("uSS"), SS);
+  gl.uniform1f(U("uGanho"), .92 + .38 * amp); gl.uniform1f(U("uCorte"), 1 - .25 * amp); gl.uniform2f(U("uRes"), W, H); gl.uniform2f(U("uC"), W / 2, H * .48);
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.POINTS, 0, NP);
+  // por baixo, as duas imagens bem apagadas (a peça nunca fica no preto); por cima, a luz dos pontos
+  c.fillStyle = FEED ? "#3A2E24" : "#0A0A0A"; c.fillRect(0, 0, W, H); const fundo = .14 * (1 - amp * .6); c.globalAlpha = fundo * (1 - troca); c.drawImage(A.img, 0, 0); c.globalAlpha = fundo * troca; c.drawImage(B.img, 0, 0); c.globalAlpha = 1;
+  c.globalCompositeOperation = "lighter"; c.drawImage(gcv, 0, 0, W, H); c.globalCompositeOperation = "source-over";
+  const ia = 1 - suave(p / .16), ib = suave((p - .84) / .16); if (ia > 0) { c.globalAlpha = ia; c.drawImage(A.img, 0, 0); } if (ib > 0) { c.globalAlpha = ib; c.drawImage(B.img, 0, 0); } c.globalAlpha = 1;
 }
-// o post inteiro num vídeo só: cada imagem fica HOLD s e passa à seguinte pela nuvem em TR s; a última volta à primeira (ciclo)
-window.DUR_POST = p => POSTS[p].pecas.length * (HOLD + TR);
-window.QUADRO_POST = (p, T) => { const P = POSTS[p], n = P.pecas.length, seg = HOLD + TR, k = Math.floor(T / seg) % n, tl = T - k * seg, c = ctx;
-  if (tl < HOLD) { desenhaCena(c, p, k, tl); const fim = LING.C.texto(cc, P.pecas[k], diagrama(P.pecas[k]), 0); pe(c, P, k + 1, n, P.pecas[k].credito, sai((tl - fim) / .6) * (1 - sai((tl - HOLD + .5) / .5))); }
-  else { const k2 = (k + 1) % n; nuvem(c, amostra(p, k, HOLD, true), amostra(p, k2, 0, false), (tl - HOLD) / TR, k % 2 ? -1 : 1); veuTopo(c, Y(2)); }
-  logo(c); return cv; };
-window.JPG_POST = (p, T) => QUADRO_POST(p, T).toDataURL("image/jpeg", .93);
-// a peça do carrossel: depois do deslize, a imagem se forma da nuvem (1,2 s) e segue como na C
-const ENTRA = 1.2;
-window.QUADRO_PECA = (p, k, t) => { const P = POSTS[p], c = ctx;
-  if (t < ENTRA) { const s = amostra(p, k, 0, false); nuvem(c, s, s, .5 + .5 * (t / ENTRA), k % 2 ? -1 : 1); veuTopo(c, Y(2)); logo(c); return cv; }
-  const tl = t - ENTRA * .5; desenhaCena(c, p, k, tl); const fim = LING.C.texto(cc, P.pecas[k], diagrama(P.pecas[k]), 0); pe(c, P, k + 1, P.pecas.length, P.pecas[k].credito, sai((tl - fim) / .6)); logo(c); return cv; };
-window.JPG_PECA = (p, k, t) => QUADRO_PECA(p, k, t).toDataURL("image/jpeg", .93);
-window.TIRA_NUVEM = (p, k) => { const s = .25, g = 12, ts = [0, .15, .3, .45, .6, .75, .9, 1], k2 = document.createElement("canvas"); k2.width = ts.length * (W * s + g) + g; k2.height = H * s + 2 * g; const c = k2.getContext("2d"); c.fillStyle = "#1A1A1A"; c.fillRect(0, 0, k2.width, k2.height);
-  const seg = HOLD + TR; ts.forEach((x, i) => c.drawImage(QUADRO_POST(p, k * seg + HOLD + x * TR * .999), g + i * (W * s + g), g, W * s, H * s)); return k2.toDataURL("image/jpeg", .9); };
-Promise.all([LB, ...Object.values(F)].map(i => i.decode()).concat(["400 40px Gantari", "500 40px Gantari", `400 40px "${WX}"`, `500 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => window.PRONTA = true);
+/* ------------------------------------------------------------ o ritmo (06/12)
+   Nada anda no mesmo compasso. Cada peça fica o tempo da sua leitura (título curto, menos; parágrafo, mais).
+   A nuvem acelera ao abrir, flutua no meio e se fecha de uma vez. O título chega junto com o fecho da imagem,
+   palavra por palavra, de dentro da sua faixa; o texto pequeno espera o título assentar. O número conta
+   enquanto a imagem se monta. A luz passa pela logo no meio da nuvem; o número da página rola no fecho. */
+const TR = 2.2, ADIANTA = .45, SAI = .6;
+const palavras = s => (s || "").split(/\s+/).filter(Boolean).length;
+const HOLDS = POSTS.map(P => P.pecas.map(pc => lim(3.2 + .09 * (pc.num ? 2 : palavras(pc.tit)) + .12 * palavras(pc.txt), 3.4, 6.2)));
+const INI = HOLDS.map(hs => { let a = 0; return hs.map(h => { const x = a; a += h + TR; return x; }); });
+const expo = t => { t = lim(t); return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); };
+const ritmo = s => { s = lim(s); return s + .55 * Math.sin(2 * Math.PI * s) / (2 * Math.PI); };   // rápido nas pontas, lento no meio
+// cada linha tem a sua faixa: o texto entra e sai por dentro dela, como por uma fresta
+function faixa(c, L, fn) { c.save(); c.beginPath(); c.rect(0, L.base - L.cap * 1.5, W, L.cap * 2.0); c.clip(); fn(); c.restore(); }
+function textoEntra(c, p, D, t) { let fim = 0;
+  D.tit.forEach((L, li) => {
+    if (p.num) { const e = expo(t / .9), s = fmt(p.num * expo(t / 1.7)) + p.suf; if (t > 0) faixa(c, L, () => escreve(c, s, L.x, L.base + (1 - e) * L.cap * 1.15, L.cap, { fam: GA, peso: 400 })); fim = .9; return; }
+    c.font = fonte(GA, 400, L.cap); c.letterSpacing = "0px"; let x = L.x;
+    L.s.split(" ").forEach((w, wi) => { const d0 = li * .16 + wi * .055, e = expo((t - d0) / .75);
+      if (e > 0) faixa(c, L, () => { c.globalAlpha = Math.min(1, e * 1.6); escreve(c, w, x, L.base + (1 - e) * L.cap * 1.15, L.cap, { fam: GA, peso: 400 }); c.globalAlpha = 1; });
+      c.font = fonte(GA, 400, L.cap); c.letterSpacing = "0px"; x += c.measureText(w + " ").width; fim = Math.max(fim, d0 + .75); }); });
+  const t1 = fim + .1;   // a pausa: o texto pequeno vem depois de o título assentar
+  D.txt.forEach((L, i) => { const d0 = t1 + i * .07, e = expo((t - d0) / .7); if (e > 0) faixa(c, L, () => { c.globalAlpha = e; escreve(c, L.s, L.x, L.base + (1 - e) * L.cap * 1.6, L.cap); c.globalAlpha = 1; }); fim = Math.max(fim, d0 + .7); });
+  return fim; }
+// o texto sai mais depressa do que entra: o pequeno primeiro, depois o título; cada linha sobe e some na sua faixa
+function textoSai(c, p, D, s) { const ls = [...D.txt, ...D.tit], pas = Math.min(.06, .4 / Math.max(1, ls.length - 1));
+  ls.forEach((L, i) => { const e = Math.pow(lim((s - i * pas) / .55), 2.2); if (e >= 1) return; const tit = D.tit.includes(L);
+    faixa(c, L, () => { c.globalAlpha = 1 - e * .6; const y = L.base - e * L.cap * 1.3; tit ? escreve(c, L.s, L.x, y, L.cap, { fam: GA, peso: 400 }) : escreve(c, L.s, L.x, y, L.cap); c.globalAlpha = 1; }); }); }
+/* o pé: o capítulo fica; o número da página rola; o crédito troca devagar */
+function peRola(c, P, k, k2, r, a = 1) { if (a <= 0) return; const b = Y(9), kk = .75 * u, n = P.pecas.length; c.globalAlpha = a; escreve(c, P.cap.toUpperCase(), X(0), b, kk, { peso: 500, ls: kk * .16 });
+  const e = ioe(r), sobe = kk * 2.2; if (n > 1) { c.save(); c.beginPath(); c.rect(X(5), b - kk * 1.35, X(7) - X(5) + 4, kk * 1.7); c.clip();
+  escreve(c, `${k + 1}/${n}`, X(7), b - e * sobe, kk, { peso: 500, ls: kk * .16, alinha: "right" }); if (k2 !== k) escreve(c, `${k2 + 1}/${n}`, X(7), b + (1 - e) * sobe, kk, { peso: 500, ls: kk * .16, alinha: "right" }); c.restore(); }
+  const c1 = P.pecas[k].credito, c2 = P.pecas[k2].credito; if (c1) { c.globalAlpha = a * (k2 === k ? 1 : 1 - e); escreve(c, c1, X(7) - 1.5 * f, b, kk, { cor: CIM, alinha: "right" }); } if (c2 && k2 !== k) { c.globalAlpha = a * e; escreve(c, c2, X(7) - 1.5 * f, b, kk, { cor: CIM, alinha: "right" }); } c.globalAlpha = 1; }
+/* a logo: inteira; na passagem, uma faixa de luz a atravessa da esquerda para a direita */
+const lcv = document.createElement("canvas"); lcv.width = W; lcv.height = Y(2); const lc = lcv.getContext("2d");
+function logoLuz(c, s) { if (s <= 0 || s >= 1) { logo(c); return; } const x0 = X(0), w = 5 * f, cx = mis(x0 - 260, x0 + w + 260, ioe(s));
+  c.globalAlpha = 1 - .3 * Math.sin(Math.PI * s); logo(c); c.globalAlpha = 1;
+  lc.clearRect(0, 0, W, lcv.height); logo(lc); lc.globalCompositeOperation = "source-in"; const g = lc.createLinearGradient(cx - 220, 0, cx + 220, 0);
+  g.addColorStop(0, "rgba(232,196,150,0)"); g.addColorStop(.42, "rgba(232,196,150,.85)"); g.addColorStop(.5, "rgba(255,250,240,1)"); g.addColorStop(.58, "rgba(232,196,150,.85)"); g.addColorStop(1, "rgba(232,196,150,0)");
+  lc.fillStyle = g; lc.fillRect(0, 0, W, lcv.height); lc.globalCompositeOperation = "source-over"; c.drawImage(lcv, 0, 0); }
+// o post inteiro num vídeo: cada imagem fica o seu tempo; a saída do texto encosta na nuvem, a entrada do seguinte encosta no fecho
+window.DUR_POST = p => HOLDS[p].reduce((a, h) => a + h + TR, 0);
+window.QUADRO_POST = (p, T) => { const P = POSTS[p], n = P.pecas.length, dur = DUR_POST(p); T = ((T % dur) + dur) % dur;
+  let k = 0; while (k < n - 1 && T >= INI[p][k + 1]) k++;
+  const tl = T - INI[p][k], hold = HOLDS[p][k], c = ctx, peca = P.pecas[k], D = diagrama(peca), s0 = hold - SAI + .1;
+  if (tl < hold) { desenhaImagem(c, p, k, tl); tom(peca);
+    if (tl < s0) textoEntra(c, peca, D, tl + ADIANTA); else textoSai(c, peca, D, (tl - s0) / SAI);
+    peRola(c, P, k, k, 0); logo(c); }
+  else { const k2 = (k + 1) % n, s = (tl - hold) / TR; nuvem(c, amostra(p, k, hold), amostra(p, k2, 0), ritmo(s), k % 2 ? -1 : 1); veuTopo(c, Y(2), .4);
+    if (tl - s0 < SAI) textoSai(c, peca, D, (tl - s0) / SAI);
+    const te = tl - hold - (TR - ADIANTA); if (te > 0) textoEntra(c, P.pecas[k2], diagrama(P.pecas[k2]), te);
+    peRola(c, P, k, k2, (s - .66) / .26); logoLuz(c, (s - .26) / .46); }
+  return cv; };
+window.JPG_POST = (p, T) => QUADRO_POST(p, T).toDataURL("image/jpeg", .95);
+// a peça parada, com tudo no lugar (o fim da entrada da primeira peça)
+window.CHEIO = p => JPG_POST(p, HOLDS[p][0] - SAI - .25);
+// a camada da peça, sem a imagem (fundo transparente): o véu, a logo, o título, o texto e o pé, no lugar.
+// Vai por cima dos vídeos da ferramenta (montar_grid.py): a imagem se move, a camada fica.
+const ccv = document.createElement("canvas"); ccv.width = W; ccv.height = H; const cct = ccv.getContext("2d");
+window.CAMADA = (p, k = 0) => { const P = POSTS[p], peca = P.pecas[k], D = diagrama(peca), c = cct; c.clearRect(0, 0, W, H); tom(peca);
+  veuTopo(c, Y(2), peca.at ?? .55); veuPe(c, Y(peca.veu), peca.a ?? .88); textoEntra(c, peca, D, 99); peRola(c, P, k, k, 0); logo(c); tom(null);
+  return ccv.toDataURL("image/png"); };
+window.FEED = FEED;
+// a peça do carrossel: depois do deslize, a imagem se fecha da nuvem e o título chega com ela
+const ENTRA = 1.4;
+window.QUADRO_PECA = (p, k, t) => { const P = POSTS[p], c = ctx, peca = P.pecas[k], D = diagrama(peca);
+  if (t < ENTRA) { const s = amostra(p, k, 0); nuvem(c, s, s, ritmo(.5 + .5 * (t / ENTRA)), k % 2 ? -1 : 1); veuTopo(c, Y(2), .4); logoLuz(c, t / ENTRA);
+    const te = t - (ENTRA - ADIANTA); if (te > 0) textoEntra(c, peca, D, te); peRola(c, P, k, k, 0, sai((t - ENTRA + .3) / .5)); return cv; }
+  const tl = t - ENTRA; desenhaImagem(c, p, k, tl); textoEntra(c, peca, D, tl + ADIANTA); peRola(c, P, k, k, 0, sai((tl + .2) / .5)); logo(c); return cv; };
+window.JPG_PECA = (p, k, t) => QUADRO_PECA(p, k, t).toDataURL("image/jpeg", .95);
+window.TIRA_NUVEM = (p, k) => { const s = .25, g = 12, b = INI[p][k] + HOLDS[p][k], ts = [-1.2, -.4, .35, .9, 1.3, 1.7, 2.0, TR + .6, TR + 1.6].map(x => b + x), k2 = document.createElement("canvas"); k2.width = ts.length * (W * s + g) + g; k2.height = H * s + 2 * g; const c = k2.getContext("2d"); c.fillStyle = "#1A1A1A"; c.fillRect(0, 0, k2.width, k2.height);
+  ts.forEach((x, i) => c.drawImage(QUADRO_POST(p, x), g + i * (W * s + g), g, W * s, H * s)); return k2.toDataURL("image/jpeg", .9); };
+// um quadro inteiro, para ver de perto
+window.UM = (p, T) => QUADRO_POST(p, T).toDataURL("image/jpeg", .95);
+window.GL_INFO = () => { const d = gl.getExtension("WEBGL_debug_renderer_info"); return d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : "?"; };
+Promise.all([LB, LP, ...Object.values(F)].map(i => i.decode()).concat(["400 40px Gantari", "500 40px Gantari", `400 40px "${WX}"`, `500 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => window.PRONTA = true);
 </script></body></html>

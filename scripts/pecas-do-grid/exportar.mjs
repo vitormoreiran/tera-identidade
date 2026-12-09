@@ -16,7 +16,7 @@ let n = 0; const p = new Map(); ws.addEventListener("message", e => { const m = 
 const cdp = (method, params = {}) => new Promise(r => { const id = ++n; p.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
 const js = async x => { const r = await cdp("Runtime.evaluate", { expression: x, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description); return r.result?.result?.value; };
 try {
-  await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Page.navigate", { url: "http://127.0.0.1:8791/" });
+  await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Page.navigate", { url: "http://127.0.0.1:8791/" + (process.env.COTA ? "?cota=" + process.env.COTA : "") });
   for (let i = 0; i < 60 && !(await js("!!window.PRONTA")); i++) await sleep(250);
   const { out, ...resto } = JSON.parse(await js("TUDO()"));
   for (const d of ["pecas", "construcao"]) mkdirSync(join(saida, d), { recursive: true });

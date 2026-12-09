@@ -13,7 +13,7 @@ let n = 0; const p = new Map(); ws.addEventListener("message", e => { const m = 
 const cdp = (method, params = {}) => new Promise(r => { const id = ++n; p.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
 const js = async x => { const r = await cdp("Runtime.evaluate", { expression: x, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description); return r.result?.result?.value; };
 const QD = mkdtempSync(join(tmpdir(), "grid-quadros-"));
-try { await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Network.enable"); await cdp("Network.setCacheDisabled", { cacheDisabled: true }); await cdp("Page.navigate", { url: "http://127.0.0.1:8795/" });
+try { await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Network.enable"); await cdp("Network.setCacheDisabled", { cacheDisabled: true }); await cdp("Page.navigate", { url: "http://127.0.0.1:8795/" + (process.env.COTA ? "?cota=" + process.env.COTA : "") });
   for (let i = 0; i < 120 && !(await js("!!window.PRONTA && !!window.MOTION_PRONTA")); i++) await sleep(250);
   const N = await js("NQUADROS");
   for (let i = 0; i < N; i++) { const d = await js(`QUADRO(${i})`); writeFileSync(join(QD, `q${String(i).padStart(4, "0")}.jpg`), Buffer.from(d.split(",")[1], "base64")); if (i % 60 === 0) console.log(i, "/", N); }

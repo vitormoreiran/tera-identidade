@@ -6,7 +6,7 @@
 
 import { Revela, Tela } from "./leitura";
 import { VideoVisivel } from "./linha";
-import { ACERVO_CONFIGS, ACERVO_QUADRO, ACERVO_VIDEO, BASES_IMAGEM, CENA_BASE, cenaDe, CONFIGS_CENA, fotoDe, PRANCHAS, PRANCHAS_SITE, RECEITA_IMAGEM, REGRAS_CENA, REGRAS_MOVIMENTO, videoDe } from "@/lib/sistema/acervo";
+import { ACERVO_CONFIGS, ACERVO_QUADRO, ACERVO_VIDEO, CENA_BASE, cenaDe, CONFIGS_CENA, fotoDe, PRANCHAS, PRANCHAS_SITE, RECEITA_IMAGEM, REGRAS_CENA, REGRAS_MOVIMENTO, videoDe } from "@/lib/sistema/acervo";
 
 const frase = "tera-voz font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const rotulo = "font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:text-[13px]";
@@ -35,16 +35,17 @@ function Acervo() {
         <div className="flex w-full max-w-[1400px] flex-col gap-12 md:flex-row md:items-end md:justify-between">
           <Revela className="max-w-[460px]">
             <p className={`${frase} text-[30px] leading-[1.12] md:text-[44px]`}>Um movimento só, contínuo, sobre a matéria.</p>
-            <p className="mt-8 font-univers text-[15px] font-light leading-relaxed text-branco/60">Três pranchas, três variantes em cada: o texto (com entrada, transição e saída), a transição de cena e a cena. Todas no fundo escuro, em 16:9 e 9:16.</p>
+            <p className="mt-8 font-univers text-[15px] font-light leading-relaxed text-branco/60">Três pranchas, três variantes em cada: como a frase entra, troca e sai; como uma cena passa à outra; e a imagem de fundo, vista por três câmeras.</p>
           </Revela>
           <div className="w-full md:max-w-[760px]"><Linhas linhas={REGRAS_MOVIMENTO} /></div>
         </div>
       </Tela>
       {PRANCHAS_SITE.map((P, i) => (
         <Tela key={P.id} num={String(i + 2).padStart(2, "0")} rotulo={`O acervo · ${P.nome}`} pagina="23">
-          <div className="w-full max-w-[1500px]">
+          {/* 07/12: uma variante por linha, os vídeos em destaque (até onde a altura da tela deixa) */}
+          <div className="mx-auto w-full" style={{ maxWidth: "min(1840px, calc((100vh - 250px) * 2.36))" }}>
             <Revela><p className="max-w-[760px] font-univers text-[15px] font-light leading-relaxed text-branco/60 md:text-[17px]">{P.sobre}</p></Revela>
-            <div className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
+            <div className="mt-10 grid gap-16 md:gap-24">
               {P.vars.map((V, k) => (
                 <Revela key={V.id} atraso={k * 120}>
                   <div className="grid grid-cols-[16fr_5.06fr] items-start gap-2">
@@ -67,11 +68,11 @@ function Acervo() {
 export function TelaReceitaImagem() {
   return (
     <>
-      <Tela rotulo="Direção de imagem · a receita" pagina="25">
+      <Tela rotulo="Direção de imagem · da foto à cena" pagina="25">
         <div className="w-full max-w-[1400px]">
           <Revela>
-            <p className={`${frase} text-[26px] leading-[1.15] md:text-[34px]`}>A foto + a configuração guardada = a cena.</p>
-            <p className="mt-4 max-w-[760px] font-univers text-[15px] font-light leading-relaxed text-branco/60">A mesma base do gerador (trama) nas três fotos da sala de Carol Cerejo. A câmera, a camada e o movimento ficam; muda só a foto e a variação.</p>
+            <p className={`${frase} text-[26px] leading-[1.15] md:text-[34px]`}>Nenhuma foto entra crua.</p>
+            <p className="mt-4 max-w-[760px] font-univers text-[15px] font-light leading-relaxed text-branco/60">Cada foto da sala vira uma cena, a matéria em fios e luz. Abaixo, o mesmo modelo em três fotos de Carol Cerejo.</p>
           </Revela>
           <div className="mt-10 grid gap-8 md:gap-5">
             {RECEITA_IMAGEM.map((R, k) => (
@@ -83,25 +84,13 @@ export function TelaReceitaImagem() {
                   <VideoVisivel src={videoDe(R)} cartaz={cenaDe(R)} className="block aspect-video h-auto w-full object-cover" />
                   <div className="col-span-3 md:col-span-1">
                     <p className="font-univers text-[18px] font-light">{R.foto} <span className="text-[14px] text-branco/45">· {R.credito}</span></p>
-                    <p className={`${rotulo} mt-2`}>trama · {R.n} · {R.tom}</p>
+                    <p className={`${rotulo} mt-2`}>fios em {R.tom}</p>
                     <p className="mt-2 font-univers text-[14px] font-light leading-snug text-branco/60 md:text-[15px]">{R.sobre}</p>
                   </div>
                 </div>
               </Revela>
             ))}
           </div>
-        </div>
-      </Tela>
-      <Tela rotulo="Direção de imagem · as duas bases" pagina="25">
-        <div className="grid w-full max-w-[1400px] gap-8 md:grid-cols-2 md:gap-6">
-          {BASES_IMAGEM.map(([nome, img, sobre], k) => (
-            <Revela key={nome} atraso={k * 120}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img} alt={`A textura no ${nome}`} loading="lazy" className="block aspect-video h-auto w-full object-cover" />
-              <p className="mt-4 font-univers text-[18px] font-light">{nome}</p>
-              <p className="mt-1 font-univers text-[14px] font-light leading-snug text-branco/60 md:text-[15px]">{sobre}</p>
-            </Revela>
-          ))}
         </div>
       </Tela>
     </>
@@ -113,8 +102,8 @@ export function TelaCenaMateria() {
   const cenas = PRANCHAS.find(P => P.id === "cena")!.vars;
   return (
     <>
-      <Tela rotulo="Direção de imagem · a cena da Matéria" pagina="25">
-        <div className="w-full max-w-[1500px]">
+      <Tela rotulo="Direção de imagem · a cena e as configurações" pagina="25">
+        <div className="w-full max-w-[1840px]">
           <div className="grid gap-6 md:grid-cols-3">
             {cenas.map((V, k) => (
               <Revela key={V.id} atraso={k * 120}>
@@ -131,8 +120,8 @@ export function TelaCenaMateria() {
         <div className="flex w-full max-w-[1400px] flex-col gap-12 md:flex-row md:justify-between">
           <Revela className="max-w-[460px]">
             <p className={`${frase} text-[30px] leading-[1.12] md:text-[40px]`}>Cada cena guarda a base, a variação, a câmera e o movimento.</p>
-            <p className="mt-8 font-univers text-[15px] font-light leading-relaxed text-branco/60">Os arquivos reabrem a cena na Matéria, quadro-chave por quadro-chave. Para uma cena nova, parta da base e mude só a câmera: a lente, o giro e a altura.</p>
-            <a href={CENA_BASE.abrir} target="_blank" rel="noreferrer" className="mt-8 inline-block font-univers text-[13px] uppercase tracking-[0.14em] text-branco/70 underline decoration-white/25 underline-offset-[10px] hover:text-branco">Abrir a base na Matéria ↗</a>
+            <p className="mt-8 font-univers text-[15px] font-light leading-relaxed text-branco/60">Os arquivos reabrem a cena no Laboratório, quadro-chave por quadro-chave. Para uma cena nova, parta da base e mude só a câmera: a lente, o giro e a altura.</p>
+            <a href={CENA_BASE.abrir} target="_blank" rel="noreferrer" className="mt-8 inline-block font-univers text-[13px] uppercase tracking-[0.14em] text-branco/70 underline decoration-white/25 underline-offset-[10px] hover:text-branco">Abrir a base no Laboratório ↗</a>
           </Revela>
           <div className="w-full border-b border-white/10 md:max-w-[760px]">
             {CONFIGS_CENA.map(([arq, sobre], k) => (

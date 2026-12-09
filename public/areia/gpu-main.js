@@ -39,6 +39,8 @@ const MAX_PASSOS = 3;                       // teto de recuperação num quadro 
 const FIT = { marginX: 0.05, marginY: 0.1, yBias: 0.5 };
 const FOV = 42;
 const CLEAR = [0.039, 0.035, 0.031, 1];
+// ?fundo=3A2E24 (08/12): o fundo do palco em outra cor, para o Instagram, que pede sem preto. Sem o parâmetro, o de sempre.
+{ const h = new URLSearchParams(location.search).get("fundo") ?? ""; if (/^[0-9a-f]{6}$/i.test(h)) for (let i = 0; i < 3; i++) CLEAR[i] = parseInt(h.slice(2 * i, 2 * i + 2), 16) / 255; }
 const DRIFT_PER_SECOND = 1 / 26;      // a 1× de deriva, um ciclo de paleta a cada 26 s
 /* Vazão. A versão anterior soltava 90 mil grãos por passo — 144 mil por quadro,
    e a cavidade inteira fechava em meio segundo: não dava tempo de ver grão

@@ -2,7 +2,7 @@
  {
   "id": "tela1-grade-escuro",
   "nome": "Tela 1 · a grade · escuro",
-  "sobre": "A parede de 32 × 17 quadrados, a logo no centro com o Téra de 12u; a grade recua em quadrados inteiros até a área de proteção.",
+  "sobre": "A parede de 32 × 17 quadrados, a logo no centro, em 10 × 2 campos; a grade recua em quadrados inteiros até a área de proteção.",
   "W": 1920,
   "H": 1020,
   "a": "tera-bradesco_composicao_tela1-grade-escuro"
@@ -10,7 +10,7 @@
  {
   "id": "tela1-grade-claro",
   "nome": "Tela 1 · a grade · claro",
-  "sobre": "A parede de 32 × 17 quadrados, a logo no centro com o Téra de 12u; a grade recua em quadrados inteiros até a área de proteção.",
+  "sobre": "A parede de 32 × 17 quadrados, a logo no centro, em 10 × 2 campos; a grade recua em quadrados inteiros até a área de proteção.",
   "W": 1920,
   "H": 1020,
   "a": "tera-bradesco_composicao_tela1-grade-claro"

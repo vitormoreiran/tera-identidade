@@ -14,7 +14,7 @@ const ws = new WebSocket(url); await new Promise(r => ws.addEventListener("open"
 let n = 0; const p = new Map(); ws.addEventListener("message", e => { const m = JSON.parse(e.data); if (m.method === "Runtime.exceptionThrown") console.log("ERRO", m.params.exceptionDetails.exception?.description); p.get(m.id)?.(m); p.delete(m.id); });
 const cdp = (method, params = {}) => new Promise(r => { const id = ++n; p.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
 const js = async x => { const r = await cdp("Runtime.evaluate", { expression: x, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description); return r.result?.result?.value; };
-try { await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Network.enable"); await cdp("Network.setCacheDisabled", { cacheDisabled: true }); await cdp("Page.navigate", { url: "http://127.0.0.1:8794/" });
+try { await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Network.enable"); await cdp("Network.setCacheDisabled", { cacheDisabled: true }); await cdp("Page.navigate", { url: "http://127.0.0.1:8794/" + (process.env.COTA ? "?cota=" + process.env.COTA : "") });
   for (let i = 0; i < 80 && !(await js("!!window.PRONTA")); i++) await sleep(250);
   const out = [...JSON.parse(await js("FIGURAS()")), ...JSON.parse(await js("FIGURAS2()")), ...JSON.parse(await js("CAMADAS()"))]; for (const [a, d] of out) writeFileSync(join(saida, `${a}.${d.startsWith("data:image/png") ? "png" : "jpg"}`), Buffer.from(d.split(",")[1], "base64"));
   console.log(out.length, "figuras em", saida);

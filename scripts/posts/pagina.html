@@ -19,11 +19,19 @@ function bloco(c, s, x, base, larg, cap, ent, op = {}) { const L = linhas(s, lar
 const img = s => { const i = new Image(); i.src = s; return i; };
 const LB = img(O + "horizontal_branco.svg");
 const F = { t1: img("/m/textura-1.jpg"), t2: img("/m/textura-2.jpg"), t3: img("/m/textura-3.jpg"), sala: img("/m/i-1-sala-de-led.jpg"), salapb: img("/m/i-2-sala-de-led-pb.jpg"), saguao: img("/m/i-5-saguao.jpg") };
+// ?fundo=primeira (prova de 08/12): as texturas de fios dão lugar às imagens da primeira entrega
+// (recortes 4:5 das aprovadas em 03/09, feitos por fundos_primeira.py), e o véu fica mais leve
+// ?fundo=duas: o equilíbrio, cada carrossel com as duas expressões (v2-* primeira entrega, g-* generativa)
+const TROCAS = { primeira: { "1-por-que": ["v2-03", "v2-04"], "2-o-que": ["v2-01", null, "v2-07"], "3-pra-onde": [null, null, "v2-02"] },
+                 duas: { "1-por-que": ["v2-03", "g-saguao"], "2-o-que": ["v2-01", null, "g-escada"], "3-pra-onde": [null, null, "v2-02"] } };
+const TROCA = TROCAS[new URLSearchParams(location.search).get("fundo")], PRIMEIRA = !!TROCA;
+const FP = PRIMEIRA ? Object.fromEntries([...new Set(Object.values(TROCA).flat().filter(Boolean))].map(r => [r, img(`/m/${r.startsWith("g-") ? r : "p-" + r}.jpg`)])) : {};
+let SUB = null;
 // a imagem cobre a peça, sem bordas; `fx` escolhe onde cortar na horizontal (0 esquerda, .5 centro, 1 direita)
-function cobre(c, i, fx = .5, fy = .5) { const k = Math.max(W / i.naturalWidth, H / i.naturalHeight), w = i.naturalWidth * k, h = i.naturalHeight * k; c.drawImage(i, (W - w) * fx, (H - h) * fy, w, h); }
+function cobre(c, i, fx = .5, fy = .5) { if (SUB) { i = FP[SUB]; fx = .5; fy = .5; } const k = Math.max(W / i.naturalWidth, H / i.naturalHeight), w = i.naturalWidth * k, h = i.naturalHeight * k; c.drawImage(i, (W - w) * fx, (H - h) * fy, w, h); }
 // o véu: preto do pé para cima, sob o texto; e um leve no alto, sob a logo
-function veuPe(c, de, a = .88) { const v = c.createLinearGradient(0, de, 0, H); v.addColorStop(0, "rgba(10,10,10,0)"); v.addColorStop(.55, `rgba(10,10,10,${a * .8})`); v.addColorStop(1, `rgba(10,10,10,${a})`); c.fillStyle = v; c.fillRect(0, de, W, H - de); }
-function veuTopo(c, ate, a = .55) { const v = c.createLinearGradient(0, 0, 0, ate); v.addColorStop(0, `rgba(10,10,10,${a})`); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, ate); }
+function veuPe(c, de, a = .88) { if (SUB) a *= .8; const v = c.createLinearGradient(0, de, 0, H); v.addColorStop(0, "rgba(10,10,10,0)"); v.addColorStop(.55, `rgba(10,10,10,${a * .8})`); v.addColorStop(1, `rgba(10,10,10,${a})`); c.fillStyle = v; c.fillRect(0, de, W, H - de); }
+function veuTopo(c, ate, a = .55) { if (SUB) a *= .7; const v = c.createLinearGradient(0, 0, 0, ate); v.addColorStop(0, `rgba(10,10,10,${a})`); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, ate); }
 const logo = c => c.drawImage(LB, X(0), Y(0), 5 * f, 5 * f * 386 / 1920);   // 5 × 1 campos, no canto de cima
 // a linha de informação, meio campo no pé: o capítulo à esquerda, o crédito e a página à direita
 function pe(c, cap, n, de, credito) { const b = Y(9), k = .75 * u; escreve(c, cap.toUpperCase(), X(0), b, k, { peso: 500, ls: k * .16 });
@@ -55,12 +63,13 @@ const POSTS = [
 ];
 const CREDITO = { "2-o-que": [null, "Foto: Carol Cerejo", null], "3-pra-onde": ["Foto: Carol Cerejo", "Foto: Carol Cerejo", null] };
 window.PECA = (p, k, grade = false) => { const P = POSTS[p], cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d");
-  c.fillStyle = "#3A2E24"; c.fillRect(0, 0, W, H); P.peças[k](c); pe(c, P.cap, k + 1, P.peças.length, CREDITO[P.id]?.[k]);
+  c.fillStyle = "#3A2E24"; c.fillRect(0, 0, W, H); SUB = PRIMEIRA ? TROCA[P.id]?.[k] ?? null : null; P.peças[k](c);
+  pe(c, P.cap, k + 1, P.peças.length, SUB ? "Foto: Carol Cerejo" : CREDITO[P.id]?.[k]); SUB = null;
   if (grade) { c.strokeStyle = "rgba(229,53,43,.6)"; c.lineWidth = 1.5; c.beginPath(); for (let i = 0; i <= 7; i++) { c.moveTo(X(i), m); c.lineTo(X(i), H - m); } for (let j = 0; j <= 9; j++) { c.moveTo(m, Y(j)); c.lineTo(W - m, Y(j)); } c.stroke(); }
   return cv; };
 window.TODAS = (grade = false) => JSON.stringify(POSTS.flatMap((P, p) => P.peças.map((_, k) => [`tera-bradesco_post-${P.id}_${k + 1}`, window.PECA(p, k, grade).toDataURL("image/png")])));
 // a folha de prova: os três carrosséis, um por linha
 window.FOLHA = (grade = false) => { const s = .3, g = 24, cw = W * s, ch = H * s, k = document.createElement("canvas"); k.width = g + 3 * (cw + g); k.height = g + 3 * (ch + g); const c = k.getContext("2d"); c.fillStyle = "#1A1A1A"; c.fillRect(0, 0, k.width, k.height);
   POSTS.forEach((P, p) => P.peças.forEach((_, i) => c.drawImage(window.PECA(p, i, grade), g + i * (cw + g), g + p * (ch + g), cw, ch))); return k.toDataURL("image/jpeg", .9); };
-Promise.all([LB, ...Object.values(F)].map(i => i.decode()).concat(["400 40px Gantari", "500 40px Gantari", `400 40px "${WX}"`, `500 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => window.PRONTA = true);
+Promise.all([LB, ...Object.values(F), ...Object.values(FP)].map(i => i.decode()).concat(["400 40px Gantari", "500 40px Gantari", `400 40px "${WX}"`, `500 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => window.PRONTA = true);
 </script></body></html>

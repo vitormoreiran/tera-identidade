@@ -1,0 +1,15 @@
+{
+ "versao": 1,
+ "laco": true,
+ "estados": [
+  { "id": "subsolo", "nome": "Subsolo", "imagem": "bases/materia-2.webp", "base": "escuro", "dur": 6.4, "frase": "Da matéria à luz.", "zoom": 4, "enquadra": 50, "veu": 75 },
+  { "id": "brasa", "nome": "Matéria 4", "imagem": "bases/materia-4.jpg", "base": "escuro", "dur": 6.4, "frase": "Da luz à matéria.", "zoom": 4, "enquadra": 50, "veu": 75 }
+ ],
+ "transicoes": {
+  "subsolo": { "tipo": "nuvem", "dur": 2.6, "forca": 100, "giro": 1, "dir": 1, "densidade": 3 },
+  "brasa": { "tipo": "nuvem", "dur": 2.6, "forca": 100, "giro": -1, "dir": -1, "densidade": 3 }
+ },
+ "logo": { "versao": "auto", "campos": 0, "linha": null },
+ "texto": { "esq": "Sala Téra", "dir": "Casa Bradesco · Rua Itapeva, 538" },
+ "imagens": {}
+}

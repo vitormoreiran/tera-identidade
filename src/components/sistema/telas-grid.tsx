@@ -9,17 +9,17 @@ import { Revela, Tela } from "./leitura";
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 
 export const REGRAS: [string, string, string][] = [
-  ["Módulo", "u = H/6", "o traço do Téra; o lado menor da peça tem 54u (nas finas, a altura tem 18u)"],
+  ["Módulo", "u = campo/6", "um sexto do campo, a medida do texto; a logo se mede em campos. No cartaz, o lado menor tem 54u (nas finas, a altura tem 18u)"],
   ["Margem", "3u", "em volta de tudo; só a imagem passa dela e sangra até a borda"],
   ["Campo", "6u", "a altura do Téra e o quadrado da matriz; só inteiros: 8 no lado menor, contados de baixo e da esquerda; o que sobra vira margem"],
   ["Vão", "3u", "entre a logo, o título, o texto dele e a régua; da imagem à logo, 3u ou mais"],
   ["Pé", "6u", "do bloco do título ao serviço, ou ao texto do comunicado, um campo inteiro"],
-  ["Logo", "Téra de 6u · 12u", "6u nas peças com informação; 12u quando a logo é a peça"],
-  ["Título", "2u · 3u · 4u · 6u", "Téra Voz em caixa baixa, medida na altura da maiúscula, entrelinha de 1½; a linha não passa da largura útil"],
+  ["Logo", "2½ × ½ · 5 × 1 · 10 × 2", "em campos, pela caixa: 2½ × ½ no cabeçalho; 5 × 1 nas peças com informação; 10 × 2 quando a logo é a peça; a vertical, pela largura; em volta, meia altura do Téra livre"],
+  ["Título", "2u a 9u", "Téra Voz como numa frase, medida na altura da maiúscula, entrelinha de 1½; de 6u a 9u só quando a peça é só tipografia; a linha não passa da largura útil"],
   ["Texto", "1u · ¾u", "Téra Texto, entrelinha de 1½u no serviço e de 2u no texto longo; rótulos com ¾u"],
   ["Régua", "2u", "as marcas na mesma altura, da esquerda para a direita, no pé"],
-  ["Lado", "à esquerda", "tudo se apoia na margem esquerda; só a assinatura fica no centro"],
-  ["Cor", "preto e branco", "a logo preta sobre claro e branca sobre escuro ou sobre a imagem, com véu"],
+  ["Lado", "à esquerda", "a logo e os blocos de texto na margem esquerda; só a linha de informação do alto e do pé pode ir à direita; a logo só vai ao centro no totem e em movimento"],
+  ["Cor", "preto e branco", "a logo preta sobre claro e branca sobre escuro; sobre a imagem, segue o véu: branca no véu escuro, preta no véu claro"],
 ];
 
 
@@ -94,15 +94,27 @@ export function TelaConstrucao({ num, pagina }: { num?: string; pagina: string }
 }
 
 /* as regras do grid: as mesmas no livro (pp. 18–22) e aqui */
-export const GRID_FIXO: string[][] = [["Campo", "135 · 120 px", "um número inteiro de campos por formato: 135 px no 4:5 e no 1:1, 120 px no 9:16 e no 16:9; na sala, o módulo de LED"], ["Margem", "½ campo", "igual nos quatro lados"], ["Logo", "5 × 1 · 2½ × ½", "encostada nas linhas do grid, nunca entre elas"], ["Imagem", "até a borda", "grande: a peça inteira, a largura toda ou até a metade; a borda solta cai numa linha. Nunca num quadradinho"], ["Elemento", "sozinho", "um título ou a logo, isolados no claro, com espaço em volta"], ["Informação", "½ campo", "a linha de cima e a de baixo: rótulo, contagem, endereço"], ["Lista", "½ campo", "uma linha por item; as colunas nas linhas do grid"], ["Título", "2u a 12u", "entrelinha de 1½; a meio campo do bloco seguinte"], ["Texto", "u", "entrelinha de 2u; nunca menor que 16 px na tela"], ["Movimento", "o mesmo grid", "no vídeo nada sai do grid: a logo e o título param nas linhas da peça parada (16:9 com 15 × 8 campos, 9:16 com 8 × 15)"]];
+/* as regras do grid (p. 19), em frases: o nome e a regra. Os números ficam só onde são o que a pessoa precisa saber */
+export const GRID_FIXO: string[][] = [
+  ["Campo", "O quadrado que mede tudo. Cada formato tem um número inteiro de campos, e tudo se alinha às linhas entre eles. Num post, 135 px; numa tela ou story, 120 px; na parede da sala, 96 cm."],
+  ["Margem", "Meio campo, igual nos quatro lados. Só a imagem passa dela."],
+  ["Logo", "Ocupa campos inteiros, encostada nas linhas: pequena no cabeçalho (2½ × ½), média com informação (5 × 1), grande quando é a própria peça (10 × 2)."],
+  ["Imagem", "Sempre grande: a peça inteira, a largura toda ou até a metade, com a borda solta numa linha. Nunca pequena e solta."],
+  ["Elemento sozinho", "Sem imagem: um título ou a logo, sozinhos no fundo liso, com espaço em volta."],
+  ["Informação", "Rótulo, data, endereço: numa faixa fina no alto e no pé da peça."],
+  ["Lista", "Um item por linha, de meio campo de altura; as colunas nas linhas do grid."],
+  ["Título", "Na Téra Voz (p. 14), de um terço de campo a um campo e meio de altura; meio campo até o bloco seguinte."],
+  ["Texto", "Na Téra Texto (p. 14), com um sexto de campo de altura; na tela, nunca menor que 16 px."],
+  ["Movimento", "O mesmo grid da peça parada: no vídeo, a logo e o título param nas mesmas linhas."],
+];
 
 /* as composições oficiais (scripts/grid-novo): a imagem grande, até a borda */
-const G = "/sistema/pdf/grid/";
+const G = "/sistema/site/grid/";   // a cópia do site (07/12: refeita nas cores técnicas, o vermelho e o azul das cotas; o PDF segue em pdf/grid)
 function Peca({ a, t, d, num, rotulo, pagina, larga = false, video = false }: { a: string; t: string; d: string; num: string; rotulo: string; pagina: string; larga?: boolean; video?: boolean }) {
-  const cls = `block h-auto outline outline-1 outline-white/15 ${larga ? "max-h-[70vh] w-full object-contain" : "max-h-[78vh] w-auto max-w-full"}`;
+  const cls = `block h-auto outline outline-1 outline-white/15 ${larga ? "max-h-[80vh] w-full object-contain" : "max-h-[84vh] w-auto max-w-full"}`;
   return (
     <Tela num={num} rotulo={rotulo} pagina={pagina}>
-      <div className={`flex w-full max-w-[1500px] items-end justify-center gap-10 ${larga ? "flex-col items-start" : "flex-col md:flex-row"}`}>
+      <div className={`flex w-full max-w-[1840px] items-end justify-center gap-10 ${larga ? "flex-col items-start" : "flex-col md:flex-row"}`}>
         <Revela>
           {video
             ? <video src={`${G}video-${a}.mp4`} poster={`${G}comp-${a}.jpg`} muted loop autoPlay playsInline aria-label={t} className={cls} />
@@ -125,8 +137,8 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
       <Tela num="01" rotulo="O grid" pagina="18">
         <div className="flex w-full max-w-[1400px] flex-col items-center gap-12 md:flex-row md:items-end md:justify-between">
           <Revela className="max-w-[440px]">
-            <p className={`${frase} text-[30px] leading-[1.12] md:text-[44px]`}>Tudo parte do campo. A logo ocupa campos inteiros; a imagem vai até a borda.</p>
-            <p className="mt-8 font-univers text-[15px] font-light leading-relaxed text-branco/60">Cada formato tem um número inteiro de campos, e a margem é meio campo, igual nos quatro lados. Num post de 1080 × 1350 px são 8 × 10 campos de 135 px. O u, a medida do texto, é um sexto do campo. O texto se empilha de baixo para cima, a meio campo de distância.</p>
+            <p className={`${frase} text-[30px] leading-[1.12] md:text-[44px]`}>Tudo parte do campo: a grade de LED da sala, vista de frente.</p>
+            <p className="mt-8 font-univers text-[15px] font-light leading-relaxed text-branco/60">Cada peça se divide em campos, e tudo se apoia nas linhas: a logo ocupa campos inteiros, o texto se empilha de baixo para cima e só a imagem vai até a borda. Em volta, uma margem de meio campo.</p>
           </Revela>
           <Revela atraso={150}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -135,20 +147,20 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
         </div>
       </Tela>
       <Tela num="02" rotulo="A construção, em movimento" pagina="18">
-        <div className="w-full max-w-[1500px]">
+        <div className="w-full max-w-[1840px]">
           <Revela>
             <video src={`${G}apresentacao.mp4`} poster={`${G}apresentacao.jpg`} muted loop autoPlay playsInline aria-label="A construção de duas peças sobre a imagem do espaço: o campo, a margem, a imagem, o véu, a logo, o texto e a peça pronta" className="block h-auto max-h-[78vh] w-full object-contain" />
           </Revela>
           <Revela atraso={150}><p className="mx-auto mt-8 max-w-[760px] text-center font-univers text-[15px] font-light leading-relaxed text-branco/60 md:text-[17px]">Duas peças montadas passo a passo sobre a imagem do espaço: a tela 16:9 e o post 4:5. Primeiro o campo e a margem; depois a imagem até a borda, o véu, a logo em 5 × 1 campos e o texto, de baixo para cima. No fim o grid sai e as medidas ficam.</p></Revela>
         </div>
       </Tela>
-      <Tela num="03" rotulo="A logo em 5 × 1 campos" pagina="18">
+      <Tela num="03" rotulo="A logo no grid" pagina="18">
         <div className="w-full max-w-[1100px]">
           <Revela>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`${G}logo-detalhe.jpg`} alt="A logo oficial em 5 × 1 campos" className="block h-auto w-full" />
           </Revela>
-          <Revela atraso={150}><p className="mx-auto mt-10 max-w-[720px] text-center font-univers text-[15px] font-light leading-relaxed text-branco/60 md:text-[17px]">A logo oficial tem 1920 × 386 px, quase 5:1. Ocupa cinco campos de largura e um de altura e encosta nas linhas dos quatro lados. No cabeçalho, ocupa 2½ × ½.</p></Revela>
+          <Revela atraso={150}><p className="mx-auto mt-10 max-w-[720px] text-center font-univers text-[15px] font-light leading-relaxed text-branco/60 md:text-[17px]">A logo é quase cinco vezes mais larga que alta: cabe em cinco campos por um, encostada nas linhas dos quatro lados. No cabeçalho, fica com metade desse tamanho; quando é a própria peça, com o dobro.</p></Revela>
         </div>
       </Tela>
     </>
@@ -159,12 +171,11 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
     <>
       <Tela num="01" rotulo="As regras" pagina="19">
         <div className="w-full max-w-[1180px] border-b border-white/10">
-          {GRID_FIXO.map(([o, m, r], k) => (
+          {GRID_FIXO.map(([o, r], k) => (
             <Revela key={o} atraso={k * 50}>
-              <div className="grid grid-cols-[110px_1fr] gap-x-6 gap-y-1 border-t border-white/10 py-3.5 md:grid-cols-[150px_200px_1fr]">
+              <div className="grid grid-cols-1 gap-x-6 gap-y-1 border-t border-white/10 py-3.5 md:grid-cols-[200px_1fr]">
                 <span className="font-univers text-[16px] font-light text-branco md:text-[18px]">{o}</span>
-                <span className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:pt-1.5">{m}</span>
-                <span className="col-span-2 font-univers text-[14px] font-light leading-snug text-branco/60 md:col-span-1 md:text-[15px]">{r}</span>
+                <span className="font-univers text-[15px] font-light leading-relaxed text-branco/70 md:text-[17px]">{r}</span>
               </div>
             </Revela>
           ))}
@@ -187,25 +198,25 @@ export const TELAS_GRID: Record<string, () => React.ReactNode> = {
   "20": () => (
     <>
       <Peca num="01" rotulo="A imagem grande · Sobre a imagem" pagina="20" a="sobre" t="Sobre a imagem" d="A imagem ocupa a peça inteira. A logo no alto; título, texto e serviço embaixo." />
-      <Peca num="02" rotulo="A imagem grande · Imagem em cima" pagina="20" a="emcima" t="Imagem em cima" d="A imagem ocupa a largura toda, até meio da peça. O texto no claro." />
-      <Peca num="03" rotulo="A imagem grande · Programação" pagina="20" a="programacao" t="Programação" d="A imagem no alto; a lista em linhas de meio campo." />
+      <Peca num="02" rotulo="A imagem grande · Imagem em cima" pagina="20" a="emcima" t="Imagem em cima" d="A imagem ocupa a largura toda, até o meio da peça. O texto fica embaixo, sobre o fundo liso." />
+      <Peca num="03" rotulo="A imagem grande · Programação" pagina="20" a="programacao" t="Programação" d="A imagem no alto; embaixo, a lista, um item por linha." />
     </>
   ),
 
   /* 21 · o elemento sozinho */
   "21": () => (
     <>
-      <Peca num="01" rotulo="O elemento sozinho · Tipografia" pagina="21" a="tipo" t="Tipografia" d="Só o título, grande, no claro. A logo pequena no cabeçalho." />
-      <Peca num="02" rotulo="O elemento sozinho · Comunicado" pagina="21" a="comunicado" t="Comunicado" d="Título e texto no claro, separados por fios." />
-      <Peca num="03" rotulo="Tela · 16:9" pagina="21" a="tela" t="Tela · 16:9" d="O vídeo na tela inteira; a logo e a informação embaixo." larga video />
+      <Peca num="01" rotulo="O elemento sozinho · Tipografia" pagina="21" a="tipo" t="Tipografia" d="Só o título, grande, sobre o fundo liso, sem imagem. A logo pequena no cabeçalho." />
+      <Peca num="02" rotulo="O elemento sozinho · Comunicado" pagina="21" a="comunicado" t="Comunicado" d="Título e texto sobre o fundo liso, sem imagem, separados por fios." />
+      <Peca num="03" rotulo="Tela horizontal · 16:9" pagina="21" a="tela" t="Tela horizontal" d="A imagem na tela inteira; a logo e a informação embaixo." larga video />
     </>
   ),
 
   /* 22 · a marca expandida */
   "22": () => (
     <>
-      <Peca num="01" rotulo="A marca expandida · Carrossel" pagina="22" a="carrossel" t="Carrossel · três páginas, um grid só" d="O título e a imagem atravessam as páginas; o texto, não. Cada página tem o seu cabeçalho." larga />
-      <Peca num="02" rotulo="A marca expandida · Story" pagina="22" a="story" t="Story · 9:16" d="O vídeo até o meio; o título embaixo." video />
+      <Peca num="01" rotulo="A marca expandida · Carrossel" pagina="22" a="carrossel" t="Carrossel" d="Três páginas num grid só. O título e a imagem passam de uma página à outra; o texto, não. Cada página tem o seu cabeçalho." larga />
+      <Peca num="02" rotulo="A marca expandida · Story" pagina="22" a="story" t="Story" d="A imagem até o meio da tela; o título embaixo, no fundo liso." video />
     </>
   ),
 };

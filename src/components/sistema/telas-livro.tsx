@@ -11,14 +11,28 @@ import { VideoVisivel } from "./linha";
 import { TELAS_LOGO } from "./telas-logo";
 import { TELAS_GRID } from "./telas-grid";
 import { TELAS_TIPO } from "./telas-tipo";
-import { TELAS_APLICACAO, TelaAvatarContraste } from "./telas-aplicacao";
-import { TELAS_ACERVO, TelaReceitaImagem, TelaCenaMateria, TelaFim } from "./telas-acervo";
+import { FERRAMENTAS_SITE, TELAS_APLICACAO, TelaAvatarContraste } from "./telas-aplicacao";
+import { TELAS_ACERVO, TelaReceitaImagem } from "./telas-acervo";
 import { TelaArquivosCreditos, TelaArquivosLogo, TelaCodigos, TelaImagemFicha } from "./telas-diretrizes";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
 import { ACONTECIMENTOS_FAIXA } from "@/lib/sistema/livro-dados";
 
 const LOGO = "/brand/oficial/tera-bradesco_logo_";
 const MO = "/media/movimento-oficial/tera-bradesco_movimento_";
+const ML = "/media/movimento-logo/tera-bradesco_logo-movimento_";
+/* as animações da logo aprovadas em 07/12: o nome, a duração, o que faz, o vídeo 16:9 e o vertical (9:16 ou 4:5) */
+const LOGO_MOVIMENTO: [string, string, string, string, string, "9/16" | "4/5"][] = [
+  /* 07/12: a Assinatura é a principal e abre a logo em movimento; a sala é a grade 32 × 17, em vetor */
+  ["Assinatura", "12,8 s", "A principal: na sala, nas telas e nas redes. A logo atravessa a sala num movimento só, sem parar e sem voltar.", `${ML}assinatura_16x9.mp4`, `${ML}assinatura_9x16.mp4`, "9/16"],
+  ["Aparecimento", "3,6 s", "As letras se abrem no próprio lugar, na ordem da leitura. Para abrir e fechar vídeos.", `${MO}aparecimento-horizontal_16x9.mp4`, `${MO}aparecimento-vertical_9x16.mp4`, "9/16"],
+  ["Desdobra", "4,2 s", "O TÉRA se monta sozinho, letra a letra; anda até o lugar dele e o BRADESCO se desdobra de trás do A. Na vertical, de baixo do Téra.", `${ML}desdobra_16x9.mp4`, `${ML}desdobra_9x16.mp4`, "9/16"],
+  ["Acento", "10,6 s", "O acento abre a passagem de um conteúdo a outro.", `${MO}acento-abre_16x9.mp4`, `${MO}acento-abre_4x5.mp4`, "4/5"],
+  ["Luz", "7 s", "Uma faixa de luz atravessa a logo e a deixa atrás dela; na saída, outra faixa a leva.", `${ML}luz_16x9.mp4`, `${ML}luz_9x16.mp4`, "9/16"],
+  /* 09/12: a Areia sai da seleção (o vídeo não ficou bom); a Matéria já tinha saído em 08/12 */
+  ["Pontos · crescimento", "5,7 s", "Cada letra cresce do meio do traço até o contorno. O fim é o vetor, cheio.", `${ML}pontos-crescimento_16x9.mp4`, `${ML}pontos-crescimento_9x16.mp4`, "9/16"],
+  ["Logo pelo espaço", "12,8 s", "A logo pelo espaço da sala. Para a sala e as telas em espera.", `${MO}logo-pelo-espaco_16x9.mp4`, `${MO}logo-pelo-espaco_9x16.mp4`, "9/16"],
+  ["Revelação pela luz", "7,2 s", "A logo é estática, no fundo do espaço, e só aparece onde a luz passa: uma barra de luz dá a volta, da esquerda ao fundo e à direita, e a deixa atrás dela. A logo fica.", `${ML}revelacao_16x9.mp4`, `${ML}revelacao_9x16.mp4`, "9/16"],
+];
 
 const frase = "tera-voz font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const apoio = "font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:text-[13px]";
@@ -63,17 +77,17 @@ const BASE: Record<string, () => React.ReactNode> = {
   "2": () => null,
   "3": () => (
     <>
-      <Afirmacao num="01" rotulo="O nome" pagina="3" base="Terra · Teras · Tera">
+      <Afirmacao num="01" rotulo="O nome" pagina="3">
         Terra, prodígio, escala.<Q />O nome já diz o que o lugar é.
       </Afirmacao>
-      <Afirmacao num="02" rotulo="A obra" pagina="3" base="O subsolo escavado · as quatro faces de LED">
+      <Afirmacao num="02" rotulo="A obra" pagina="3">
         A terra saiu.<Q />No lugar dela, <Sub>entrou luz</Sub>.
       </Afirmacao>
     </>
   ),
   "3b": () => (
     <>
-      <Afirmacao num="03" rotulo="A categoria" pagina="3" base="Espetáculo · multidimensional">
+      <Afirmacao num="03" rotulo="A categoria" pagina="3">
         Espetáculo é o ato de olhar.<Q />Multidimensional é poder <Sub>mudar de estado</Sub>.
       </Afirmacao>
       <Tela num="04" rotulo="O conceito" pagina="3">
@@ -85,10 +99,11 @@ const BASE: Record<string, () => React.ReactNode> = {
     </>
   ),
   "3c": () => (
-    <Tela num="05" rotulo="A fusão" pagina="3">
-      <div className="mx-auto max-w-[1040px] text-center">
-        <Revela><p className={`${frase} text-[40px] leading-[1.08] md:text-[84px]`}>Matéria é a moldura.<br />Luz é o que a preenche.</p></Revela>
-        <Revela atraso={450}><p className="mx-auto mt-12 max-w-[600px] font-univers text-[17px] font-light leading-relaxed text-branco/55 [text-wrap:balance] md:text-[20px]">A sala é uma matriz de quadrados vista de um ponto só. A marca é essa matriz vista de frente.</p></Revela>
+    <Tela num="05" rotulo="O percurso" pagina="3">
+      <div className="grid w-full max-w-[1400px] gap-8 border-t border-white/10 pt-8 md:grid-cols-3 md:gap-14">
+        {[["Entrega 1", "o conceito e as duas expressões."], ["Entrega 2", "a grade da sala, que posiciona a logo e as peças."], ["Este livro", "as duas expressões juntas."]].map(([r, d], k) => (
+          <Revela key={r} atraso={k * 150}><p className="font-univers text-[20px] font-light leading-snug md:text-[24px]">{r}: <span className="text-branco/60">{d}</span></p></Revela>
+        ))}
       </div>
     </Tela>
   ),
@@ -120,20 +135,23 @@ const BASE: Record<string, () => React.ReactNode> = {
       <TelaArquivosLogo />
     </>
   ),
-  /* a logo em movimento (07/12): a prancha Logo do acervo foi descartada; fica o Aparecimento, feito com os
-     vetores oficiais, no fundo preto, que termina na logo parada e inteira (Chapas, Acento · Abre e Barra de luz saem) */
+  /* a logo em movimento (07/12): as dez animações aprovadas na rodada de aprovação de 07/12, todas com a logo oficial
+     e no fundo preto, cada uma numa tela (a horizontal em 16:9 e a vertical ao lado). As do acervo (Assinatura, Luz,
+     Matéria) foram refeitas no preto liso; a Desdobra, refeita do estudo de outubro; os Pontos, de frente, terminando
+     no vetor. Chapas, Matéria (os splats), Barra de luz, os Pontos convergência e fiadas e a nuvem ficam fora */
   "9": () => (
     <>
-      {[["aparecimento", "Aparecimento", "3,6 s", "As letras se abrem no próprio lugar, na ordem da leitura. Para abrir e fechar vídeos."]].map(([id, nome, dur, sobre]) => (
-        <Tela key={id} rotulo={`A logo em movimento · ${nome}`} pagina="9">
-          <div className="flex w-full max-w-[1500px] flex-col gap-8 md:flex-row md:items-end md:gap-6">
-            <div className="grid w-full grid-cols-[16fr_5.06fr] items-start gap-2">
-              <VideoVisivel src={`${MO}${id}-horizontal_16x9.mp4`} className="block aspect-video h-auto w-full object-cover" />
-              <VideoVisivel src={`${MO}${id}-vertical_9x16.mp4`} className="block aspect-[9/16] h-auto w-full object-cover" />
+      {LOGO_MOVIMENTO.map(([nome, dur, sobre, h, v, prop], k) => (
+        <Tela key={nome} num={String(k + 1).padStart(2, "0")} rotulo={`A logo em movimento · ${nome}`} pagina="9">
+          {/* 07/12: os vídeos em destaque, na largura toda (até onde a altura da tela deixa); o texto embaixo */}
+          <div className="mx-auto flex w-full flex-col gap-6" style={{ maxWidth: `min(1840px, calc((100vh - 250px) * ${prop === "4/5" ? 2.6 : 2.36}))` }}>
+            <div className="grid w-full items-start gap-2" style={{ gridTemplateColumns: `16fr ${prop === "4/5" ? 7.2 : 5.06}fr` }}>
+              <VideoVisivel src={h} className="block aspect-video h-auto w-full object-cover" />
+              <VideoVisivel src={v} className={`block h-auto w-full object-cover ${prop === "4/5" ? "aspect-[4/5]" : "aspect-[9/16]"}`} />
             </div>
-            <Revela className="shrink-0 md:w-[300px]">
-              <p className="font-univers text-[20px] font-light">{nome} <span className="text-[14px] text-branco/45">· {dur}</span></p>
-              <p className="mt-2 font-univers text-[15px] font-light leading-snug text-branco/60">{sobre}</p>
+            <Revela className="flex flex-col gap-2 md:flex-row md:items-baseline md:gap-10">
+              <p className="shrink-0 font-univers text-[22px] font-light md:text-[26px]">{nome} <span className="text-[14px] text-branco/45">· {dur}</span></p>
+              <p className="max-w-[720px] font-univers text-[15px] font-light leading-snug text-branco/60 md:text-[16px]">{sobre}</p>
             </Revela>
           </div>
         </Tela>
@@ -146,14 +164,13 @@ const BASE: Record<string, () => React.ReactNode> = {
       <Tela num="01" rotulo="A paleta" pagina="16">
         <div className="w-full max-w-[1400px]">
           <div className="grid grid-cols-2 outline outline-1 outline-white/10 md:grid-cols-6">
-            {POSSIBILIDADE_PALETTE.map((c, k) => <div key={c.name} className="h-[22vh] md:h-[44vh]"><Cor k={k} nome={c.name} hex={c.hex} papel={c.role} fundo={c.hex} escuro={c.text === "text-preto"} /></div>)}
+            {POSSIBILIDADE_PALETTE.map((c, k) => <div key={c.name} className="h-[22vh] md:h-[44vh]"><Cor k={k} nome={c.name} papel={c.role.toLowerCase()} fundo={c.hex} escuro={c.text === "text-preto"} /></div>)}
           </div>
           <Revela><div className="mt-5 h-[4px] w-full" style={{ background: `linear-gradient(90deg, ${ACONTECIMENTOS_FAIXA.join(", ")})` }} /></Revela>
           <p className="mt-3 font-univers text-[11px] uppercase tracking-[0.14em] text-branco/55">Acontecimentos</p>
-          <div className="mt-8 grid gap-8 font-univers text-[15px] font-light leading-relaxed text-branco/75 md:grid-cols-3 md:gap-14 md:text-[16px]">
-            <Revela atraso={200}><p><b className="font-normal text-branco">Da matéria à luz.</b> A paleta segue o conceito: a matéria dá a forma, a luz dá a cor. Por isso ela tem duas partes, e uma domina a outra. A matéria é a moldura; a luz é o que acontece nela.</p></Revela>
-            <Revela atraso={350}><p><b className="font-normal text-branco">Matéria</b> é a paleta da marca. As seis cores têm nome de material: cal, subsolo, cimento, terra, aço corten, ocre. Branco Cal e Preto Subsolo são a base; os outros quatro, os acentos. Ela domina: o fundo, a logo, os campos e o texto. Só ela tem código (p. 17).</p></Revela>
-            <Revela atraso={500}><p><b className="font-normal text-branco">Acontecimentos</b> são as cores que a luz faz quando encontra a matéria: azuis, verdes, rosas, a interferência, a irradiação. A linha mostra o espectro, não especifica cores: não há código. Aparecem na imagem, como detalhe; nunca predominam, nunca na logo nem no texto.</p></Revela>
+          <div className="mt-8 grid gap-8 font-univers text-[17px] font-light leading-relaxed text-branco/80 md:grid-cols-2 md:gap-16 md:text-[20px]">
+            <Revela atraso={200}><p><b className="font-normal text-branco">Matéria.</b> As seis cores da marca, com nome de material. Branco Cal e Preto Subsolo são a base; as outras quatro, acentos. Só elas vão no fundo, na logo e no texto.</p></Revela>
+            <Revela atraso={350}><p><b className="font-normal text-branco">Acontecimentos.</b> As cores que a luz de cada obra faz sobre a matéria: azuis, verdes, rosas. Mudam a cada espetáculo, por isso não têm código, e aparecem só na imagem. A luz quente é a própria Matéria acesa.</p></Revela>
           </div>
         </div>
       </Tela>
@@ -166,11 +183,10 @@ const BASE: Record<string, () => React.ReactNode> = {
   "25": () => (
     <>
     <Afirmacao rotulo="Direção de imagem" pagina="25">
-      Toda imagem passa<Q />pela Matéria.
+      Toda imagem passa<Q />pela matéria.
     </Afirmacao>
     <TelaReceitaImagem />
     <TelaImagemFicha />
-    <TelaCenaMateria />
     </>
   ),
 };
@@ -182,5 +198,16 @@ export const TELAS: Record<string, () => React.ReactNode> = {
   "3": () => <>{BASE["3"]()}{BASE["3b"]()}{BASE["3c"]()}</>,
   /* os usos corretos, o avatar e o contraste; e o fechamento */
   "11": () => <>{TELAS_LOGO["11"]()}<TelaAvatarContraste num="02" pagina="11" /></>,
-  "31": () => <><TelaArquivosCreditos /><TelaFim /></>,
+  /* 31 · o fechamento (07/12): os créditos e um link só para as ferramentas (Gerar imagens e Gerar transições, /gerar/) */
+  "31": () => (
+    <>
+      <TelaArquivosCreditos />
+      <Tela rotulo="As ferramentas" pagina="31">
+        <div className="w-full max-w-[1100px]">
+          <Revela><p className="tera-voz font-univers text-[30px] font-light leading-[1.12] tracking-[-0.022em] md:text-[44px]">Gerar imagens. Gerar transições.</p></Revela>
+          <Revela atraso={300}><a href={FERRAMENTAS_SITE} target="_blank" rel="noreferrer" className="mt-10 inline-block border border-white/30 px-5 py-3 font-univers text-[13px] uppercase tracking-[0.14em] text-branco/80 hover:border-white hover:text-branco">Abrir as ferramentas ↗</a></Revela>
+        </div>
+      </Tela>
+    </>
+  ),
 };
