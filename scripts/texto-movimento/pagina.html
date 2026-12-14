@@ -1,0 +1,288 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O texto em movimento</title>
+<!-- 09/12 · O texto em movimento (item D do plano de 09/12): três movimentos dos templates originais da Téra
+     (tera-templates.vercel.app: cubo-friso, cubo-passa-direita e carrossel-semana), refeitos no sistema oficial:
+     a logo oficial parada, a Téra Voz (Gantari) e a Téra Texto (Wix Madefor Text), o grid de campos, as frases aprovadas
+     e as imagens do usuário (../grid-novo/m). O movimento foi copiado dos templates (o repositório deles fica como está):
+       Friso  · cubo-friso.js: a sala só por tom; uma frase por vez na parede do fundo; ela sai pela lateral esquerda e a
+                seguinte chega pela direita, dobrando a quina, na tira esquerda | fundo | direita (2,4 s parada, 2,6 s de troca).
+       Passa  · cubo-passa-direita.js + cubo-empurra.js: o olho na diagonal da quina esquerda; a fita de imagens anda uma
+                imagem para a direita, dobrando as quinas (3,2 s de leitura, 1,7 s de empurrão); o texto entra pela esquerda.
+       Semana · carrossel-semana.js: uma data por lâmina, a régua do tempo contínua da capa ao fecho, as imagens a cavalo
+                das emendas e a hora grande em pé sobre o seu tique.
+     A sala é desenhada em WebGL (perspectiva exata, sem deformar nada); o texto e a logo vão por cima, em 2D.
+     gravar.mjs abre esta página e grava. Nada vai e volta: tudo anda num sentido só, e o laço fecha no mesmo quadro. -->
+<link rel="stylesheet" href="/fonts/tera-fontes.css"></head><body style="margin:0;background:#444"><script>
+const PRETO = "#0A0A0A", CAL = "#F7F7F5", CIMENTO = "#B8B5AF", TERRA = "#6E4A30", CORTEN = "#A54E1F", OCRE = "#C7955D", TERROSA = "#3A2E24", VERM = "#E5352B";
+const GA = "Gantari", WX = "Wix Madefor Text";
+const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mis = (a, b, t) => a + (b - a) * t;
+const bez = (x1, y1, x2, y2) => x => { x = lim(x); if (x === 0 || x === 1) return x; let a = 0, b = 1, t = x; const f = (p, q, t) => 3 * p * t * (1 - t) ** 2 + 3 * q * t * t * (1 - t) + t ** 3; for (let i = 0; i < 30; i++) { t = (a + b) / 2; if (f(x1, x2, t) < x) a = t; else b = t; } return f(y1, y2, t); };
+const EMPURRA = bez(.76, 0, .18, 1), CHEGA = bez(.16, 1, .3, 1), SAI = bez(.7, 0, .84, 0);
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mistura = (a, b, t) => "#" + rgb(a).map((v, i) => Math.round(mis(v, rgb(b)[i], t)).toString(16).padStart(2, "0")).join("");
+
+/* as letras: o corpo sai da altura da maiúscula, medida na própria fonte */
+const med = document.createElement("canvas").getContext("2d"), caps = {};
+const capDe = (fam, peso) => caps[fam + peso] ??= (med.font = `${peso} 1000px "${fam}"`, med.measureText("H").actualBoundingBoxAscent / 1000);
+const fonte = (fam, peso, cap) => `${peso} ${cap / capDe(fam, peso)}px "${fam}"`;
+const largura = (s, cap, fam = GA, peso = 400) => { med.font = fonte(fam, peso, cap); return med.measureText(s).width; };
+function escreve(c, s, x, base, cap, { fam = WX, peso = 400, cor = CAL, alinha = "left", a = 1 } = {}) { if (a <= 0) return; c.save(); c.globalAlpha *= a; c.font = fonte(fam, peso, cap); c.fillStyle = cor; c.textAlign = alinha; c.textBaseline = "alphabetic"; c.fillText(s, x, base); c.restore(); }
+
+/* o grid: campos inteiros, margem de meio campo (4:5 e 1:1 com 135 px; 9:16 e 16:9 com 120 px) */
+function G(W, H, f) { const m = f / 2, u = f / 6; return { W, H, f, m, u, nx: Math.round((W - 2 * m) / f), ny: Math.round((H - 2 * m) / f), X: i => m + i * f, Y: j => m + j * f }; }
+const FORMATOS = { "16x9": [1920, 1080, 120], "9x16": [1080, 1920, 120], "4x5": [1080, 1350, 135], "1x1": [1080, 1080, 135] };
+
+/* a logo oficial (1920 × 386): 5 × 1 campos, ou a pequena, 2½ × ½. Ela nunca se mexe */
+const marca = s => { const i = new Image(); i.src = s; return i; };
+const LB = marca("/brand/oficial/tera-bradesco_logo_horizontal_branco.svg"), LP = marca("/brand/oficial/tera-bradesco_logo_horizontal_preto.svg");
+const LOGO = (c, g, i, j, n, cor) => c.drawImage(cor === "p" ? LP : LB, g.X(i), g.Y(j), n * g.f, n * g.f * 386 / 1920);
+const LOGOP = (c, g, i, j, cor) => LOGO(c, g, i, j, 2.5, cor);
+/* a linha de informação: Téra Texto em ¾u, com o topo (info) ou a base (infoB) numa linha do grid */
+const info = (c, g, t, i, topo, cor, al = "left") => escreve(c, t, g.X(i), topo + .75 * g.u, .75 * g.u, { cor, alinha: al });
+const infoB = (c, g, t, i, base, cor, al = "left") => escreve(c, t, g.X(i), base, .75 * g.u, { cor, alinha: al });
+
+/* as imagens do usuário, inteiras (as 3:2 da Matéria) ou cobrindo a parede (as 4:5 dos vídeos), sem retoque */
+const IM = Object.fromEntries(["1.webp", "2.webp", "3.webp", "4.jpg", "2-cal.jpg", "escada-28916.jpg", "escada-55641.jpg", "led-luz.jpg", "led-sala.jpg", "saguao-18.jpg"].map(n => [n.split(".")[0], marca(`/m/${n}`)]));
+function cobre(c, im, x, y, w, h, fx = .5, fy = .5) { const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh = h / r;
+  c.drawImage(im, lim(fx * im.naturalWidth - sw / 2, 0, im.naturalWidth - sw), lim(fy * im.naturalHeight - sh / 2, 0, im.naturalHeight - sh), sw, sh, x, y, w, h); }
+
+/* as frases: só as aprovadas. Quebras escolhidas para a parede do fundo */
+const FRASES = [["Espetáculos", "multidimensionais"], ["Um lugar para", "espetáculos que", "ainda não existem."], ["Da matéria", "à luz."]];
+
+/* ---------------------------------------------------------------------------------------------------------------
+   A sala em WebGL. Medidas em quadrados de LED de 48 cm: o fundo tem 32 × 17; as laterais, 30 de fundura.
+   x para a direita, y para cima, z para a plateia; o fundo em z = 0. A tira esquerda | fundo | direita é uma textura só:
+   s = 0 na boca da lateral esquerda, P na quina esquerda, P + L na quina direita, 2P + L na boca da direita. */
+const L = 32, A = 17, P = 30, S = 2 * P + L;
+const m4 = {
+  mul(a, b) { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s; } return o; },
+  persp(fy, asp, n, f) { const t = 1 / Math.tan(fy / 2); return new Float32Array([t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); },
+  olha(e, a, up = [0, 1, 0]) { const sub = (p, q) => p.map((v, i) => v - q[i]), nor = v => { const l = Math.hypot(...v); return v.map(x => x / l); }, cr = (p, q) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], dot = (p, q) => p[0] * q[0] + p[1] * q[1] + p[2] * q[2];
+    const z = nor(sub(e, a)), x = nor(cr(up, z)), y = cr(z, x); return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]); },
+};
+/* um ponto da tira (s, altura y) no espaço */
+const naTira = (s, y) => s <= P ? [-L / 2, y, P - s] : s <= P + L ? [s - P - L / 2, y, 0] : [L / 2, y, s - P - L];
+const SS = 2;   // superamostragem: a sala é desenhada no dobro e reduzida
+function criaSala(W, H) {
+  const k = document.createElement("canvas"); k.width = W * SS; k.height = H * SS;
+  const gl = k.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true, premultipliedAlpha: false });
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, `#version 300 es
+    in vec3 p; in vec2 t; uniform mat4 M; out vec2 v; void main() { gl_Position = M * vec4(p, 1.0); v = t; }`));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, `#version 300 es
+    precision highp float; in vec2 v; uniform sampler2D T; out vec4 o; void main() { o = texture(T, v); }`));
+  gl.linkProgram(pr); gl.useProgram(pr);
+  // as três paredes, cada uma um quadrilátero com o seu trecho da tira
+  const vs = [], parede = (s0, s1) => { const a = naTira(s0, 0), b = naTira(s1, 0); const q = [[a, s0, 0], [b, s1, 0], [[b[0], A, b[2]], s1, A], [[a[0], A, a[2]], s0, A]]; for (const i of [0, 1, 2, 0, 2, 3]) { const [pp, s, y] = q[i]; vs.push(pp[0], pp[1], pp[2], s / S, 1 - y / A); } };
+  parede(0, P); parede(P, P + L); parede(P + L, S);
+  // o teto (a quarta tela da sala): x de -L/2 a L/2, z do fundo (v = 0) à boca (v = 1)
+  { const q = [[-L / 2, 0, 0], [L / 2, 1, 0], [L / 2, 1, P], [-L / 2, 0, P]]; for (const i of [0, 1, 2, 0, 2, 3]) { const [x, u, z] = q[i]; vs.push(x, A, z, u, z / P); } }
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vs), gl.STATIC_DRAW);
+  const lp = gl.getAttribLocation(pr, "p"), lt = gl.getAttribLocation(pr, "t");
+  gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(lt); gl.vertexAttribPointer(lt, 2, gl.FLOAT, false, 20, 12);
+  const an = gl.getExtension("EXT_texture_filter_anisotropic");
+  const textura = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)); return t; };
+  const tex = textura(), texTeto = textura(); let tetoAtual = null;
+  const uM = gl.getUniformLocation(pr, "M");
+  let M = null;
+  return {
+    k,
+    camera(olho, alvo, fy) { M = m4.mul(m4.persp(fy, W / H, .05, 400), m4.olha(olho, alvo)); },
+    // o ponto 3D na tela (px da peça); null se está atrás do olho
+    projeta(p) { const v = [p[0], p[1], p[2], 1], o = [0, 1, 2, 3].map(j => v[0] * M[j] + v[1] * M[4 + j] + v[2] * M[8 + j] + v[3] * M[12 + j]); if (o[3] <= .05) return null; return [(o[0] / o[3] + 1) / 2 * W, (1 - o[1] / o[3]) / 2 * H]; },
+    // teto: uma imagem (canvas) para a quarta tela, ou null (fica o vazio)
+    desenha(tira, fundo, teto = null) { gl.viewport(0, 0, k.width, k.height); const [r, g, b] = rgb(fundo).map(v => v / 255); gl.clearColor(r, g, b, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tira); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.uniformMatrix4fv(uM, false, M); gl.drawArrays(gl.TRIANGLES, 0, 18);
+      if (teto) { gl.bindTexture(gl.TEXTURE_2D, texTeto); if (tetoAtual !== teto) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, teto); gl.generateMipmap(gl.TEXTURE_2D); tetoAtual = teto; } gl.drawArrays(gl.TRIANGLES, 18, 6); }
+      return k; },
+  };
+}
+/* a peça: a sala reduzida para o tamanho final, e o 2D por cima */
+function peca(W, H) { const k = document.createElement("canvas"); k.width = W; k.height = H; const c = k.getContext("2d"); c.imageSmoothingQuality = "high"; return [k, c]; }
+
+/* ---------------------------------------------------------------------------------------------------------------
+   FRISO · a sala de pé, só por tom; uma frase por vez mora na parede do fundo, parada para ser lida.
+   Na troca, ela sai pela lateral esquerda e a seguinte chega pela direita, dobrando a quina; cada linha sai um pouco
+   depois da de cima. As frases ficam a 2 quadrados da quina, em caixa de frase, alinhadas à esquerda. */
+const PARA_F = 2.4, PASSA_F = 2.6, ATRASO_F = .16, VAO = L + P, DUR_FRISO = FRASES.length * (PARA_F + PASSA_F), QF = 72;
+/* dois tons: o escuro das telas (Subsolo puxado para a Terra) e o claro (Cal puxado para o Cimento), para o Instagram */
+const TONS_F = {
+  escuro: { vazio: PRETO, fundo: mistura(PRETO, TERRA, .1), lado: mistura(PRETO, TERRA, .24), teto: mistura(PRETO, TERRA, .17), letra: CAL, logo: "b", info: CAL, rot: CIMENTO },
+  claro: { vazio: CAL, fundo: mistura(CAL, CIMENTO, .28), lado: mistura(CAL, CIMENTO, .62), teto: mistura(CAL, CIMENTO, .45), letra: PRETO, logo: "p", info: PRETO, rot: TERRA },
+};
+/* cada formato: o tom e a largura do fundo na tela, em campos */
+const FRISO = { "16x9": { tom: "escuro", fundo: 9, teto: false }, "9x16": { tom: "escuro", fundo: 6.5, teto: true }, "4x5": { tom: "claro", fundo: 6, teto: false } };
+const chapa = cor => { const k = document.createElement("canvas"); k.width = k.height = 4; const c = k.getContext("2d"); c.fillStyle = cor; c.fillRect(0, 0, 4, 4); return k; }, CHAPAS = {};
+const tiraF = document.createElement("canvas"); tiraF.width = S * QF; tiraF.height = A * QF; const tf = tiraF.getContext("2d");
+let corpoF = 0;
+// o corpo: a maior altura de maiúscula, em quartos de quadrado (até 3), em que a linha mais comprida cabe no fundo com 2 de folga de cada lado
+const medeCorpo = () => { for (let c = 3; c >= 1; c -= .25) if (Math.max(...FRASES.flat().map(l => largura(l, c * QF))) <= (L - 4) * QF) return c; return 1; };
+function pintaFriso(tom, s) {
+  const T = TONS_F[tom]; tf.fillStyle = T.lado; tf.fillRect(0, 0, tiraF.width, tiraF.height); tf.fillStyle = T.fundo; tf.fillRect(P * QF, 0, L * QF, A * QF);
+  corpoF ||= medeCorpo(); const c = corpoF, passo = 1.5 * c;
+  for (let k = -1; k <= FRASES.length + 1; k++) { const fr = FRASES[((k % FRASES.length) + FRASES.length) % FRASES.length], topo = (A - c - (fr.length - 1) * passo) / 2;
+    fr.forEach((l, y) => { const x = (P + 2 - (s(y) - k) * VAO) * QF; if (x > tiraF.width || x + largura(l, c * QF) < 0) return; escreve(tf, l, x, (topo + c + y * passo) * QF, c * QF, { fam: GA, cor: T.letra }); }); }
+  return tiraF;
+}
+const SALAS = {};
+const salaDe = (W, H) => SALAS[W + "x" + H] ??= criaSala(W, H);
+/* a câmera do Friso: na boca da sala, de frente, na meia altura; a lente sai da largura do fundo na tela */
+function cameraFriso(sala, W, H, g, campos) { const zc = P - .83, wpx = campos * g.f, fy = 2 * Math.atan(H / 2 * L / (wpx * zc)); sala.camera([0, A / 2, zc], [0, A / 2, 0], fy); }
+function frisoEm(fmt, t, marcas = null) {
+  const [W, H, f] = FORMATOS[fmt], g = G(W, H, f), F = FRISO[fmt], T = TONS_F[F.tom], sala = salaDe(W, H); t = ((t % DUR_FRISO) + DUR_FRISO) % DUR_FRISO;
+  const i = Math.floor(t / (PARA_F + PASSA_F)), q = t - i * (PARA_F + PASSA_F), n = Math.max(...FRASES.map(x => x.length));
+  const s = y => i + EMPURRA(lim((q - PARA_F - y * ATRASO_F) / (PASSA_F - (n - 1) * ATRASO_F)));
+  cameraFriso(sala, W, H, g, F.fundo); const gk = sala.desenha(pintaFriso(F.tom, s), T.vazio, F.teto ? (CHAPAS[T.teto] ??= chapa(T.teto)) : null);
+  const [k, c] = peca(W, H); c.drawImage(gk, 0, 0, W, H);
+  // o quadro: a logo no alto (5 × 1 nas peças em pé, 2½ × ½ na tela deitada); a sala e o endereço no pé
+  if (fmt === "16x9") { LOGOP(c, g, 0, 0, T.logo); info(c, g, "Sala Téra", g.nx, g.Y(0), T.info, "right"); }
+  else { LOGO(c, g, 0, 0, 5, T.logo); info(c, g, "Sala Téra", g.nx, g.Y(0), T.info, "right"); }
+  infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 0, g.Y(g.ny), T.info); infoB(c, g, "@terasaopaulo", g.nx, g.Y(g.ny), T.rot, "right");
+  if (marcas) marcas(c, sala, g, { i, q, s, T });
+  return k;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   PASSA PARA A DIREITA · o olho na diagonal da quina esquerda, a quina em quadro. As imagens tomam as paredes e a fita
+   anda uma imagem inteira para a direita, dobrando as quinas; na deitada cada imagem tem a largura do fundo, na em pé,
+   metade. O texto (o título e a linha de informação) sai pela direita e o seguinte entra pela esquerda, com o empurrão. */
+const PARADA_P = 3.2, PASSA_P = 1.7, QP = 56, TETOS = {};
+const PASSA = {
+  "16x9": { imgs: ["1", "3", "4"], teto: "2", vazio: PRETO, passo: L, recuo: 6.2 * 1.6 / .48, fy: 50, info: "Sala Téra", cap: 3, larg: 9 },
+  "4x5": { imgs: ["escada-28916", "led-luz", "saguao-18"], teto: "2", vazio: TERROSA, passo: L / 2, recuo: 6.2 * 1.25 / .48, fy: 60, info: "@terasaopaulo", cap: 3, larg: 7 },
+};
+const TEXTOS_P = [["Espetáculos multidimensionais", "20.12.2026 · 20h · Sala Téra"], ["Um lugar para espetáculos que ainda não existem.", "Casa Bradesco · Rua Itapeva, 538"], ["Da matéria à luz.", "Entrada gratuita · @terasaopaulo"]];
+const DUR_PASSA = TEXTOS_P.length * (PARADA_P + PASSA_P);
+const tiraP = document.createElement("canvas"); tiraP.width = S * QP; tiraP.height = A * QP; const tp = tiraP.getContext("2d"); tp.imageSmoothingQuality = "high";
+// a emenda de duas imagens fica na quina esquerda quando a fita para
+function pintaPassa(F, p) { tp.fillStyle = PRETO; tp.fillRect(0, 0, tiraP.width, tiraP.height); const n = F.imgs.length, w = F.passo;
+  // a imagem j fica em s = P + (j + p)·w: com p inteiro, as emendas caem nas quinas; depois de n empurrões, o mesmo quadro
+  for (let j = Math.floor(-P / w - p) - 1; j <= Math.ceil((S - P) / w - p) + 1; j++) { const x = P + (j + p) * w; if (x > S || x + w < 0) continue;
+    cobre(tp, IM[F.imgs[((j % n) + n) % n]], x * QP, 0, w * QP + 1, A * QP); }
+  return tiraP; }
+// o título, em caixa de frase, quebrado na largura
+function linhas(s, larg, cap) { const out = []; let l = ""; for (const w of s.split(" ")) { const n = l ? l + " " + w : w; if (largura(n, cap) > larg && l) { out.push(l); l = w; } else l = n; } return out.concat(l); }
+const VEU = (c, y0, y1, W, a) => { const v = c.createLinearGradient(0, y0, 0, y1); v.addColorStop(0, "rgba(10,10,10,0)"); v.addColorStop(1, `rgba(10,10,10,${a})`); c.fillStyle = v; c.fillRect(0, y0, W, y1 - y0); };
+const VEUT = (c, y1, W, a) => { const v = c.createLinearGradient(0, 0, 0, y1); v.addColorStop(0, `rgba(10,10,10,${a})`); v.addColorStop(1, "rgba(10,10,10,0)"); c.fillStyle = v; c.fillRect(0, 0, W, y1); };
+/* o bloco de texto da peça: as linhas, de cima para baixo, com a base de cada uma */
+function blocoP(fmt, g, idx) { const [tit, inf] = TEXTOS_P[idx], cap = PASSA[fmt].cap * g.u, larg = PASSA[fmt].larg * g.f, ls = linhas(tit, larg, cap), ent = 1.5 * cap;
+  const baseInfo = g.Y(g.ny), baseTit = baseInfo - g.f / 2 - .75 * g.u;
+  const out = ls.map((s, y) => ({ s, base: baseTit - (ls.length - 1 - y) * ent, cap, fam: GA })); out.push({ s: inf, base: baseInfo, cap: .75 * g.u, fam: WX }); return out; }
+function passaEm(fmt, t, marcas = null) {
+  const [W, H, f] = FORMATOS[fmt], g = G(W, H, f), F = PASSA[fmt], sala = salaDe(W, H); t = ((t % DUR_PASSA) + DUR_PASSA) % DUR_PASSA;
+  const i = Math.floor(t / (PARADA_P + PASSA_P)), q = t - i * (PARADA_P + PASSA_P), e = EMPURRA((q - PARADA_P) / PASSA_P), p = i + e;
+  const r = F.recuo / Math.SQRT2, qx = -L / 2; sala.camera([qx + r, 4.6 / .48, r], [qx + 1.1 / .48, 5.1 / .48, 0], F.fy * Math.PI / 180);
+  const gk = sala.desenha(pintaPassa(F, p), F.vazio, TETOS[F.teto] ??= (() => { const k = document.createElement("canvas"); k.width = L * QP; k.height = P * QP; cobre(k.getContext("2d"), IM[F.teto], 0, 0, k.width, k.height); return k; })()); const [k, c] = peca(W, H); c.drawImage(gk, 0, 0, W, H);
+  // os véus: em cima, para a logo; embaixo, para o texto
+  VEUT(c, g.Y(fmt === "16x9" ? 2 : 2.5), W, .55); VEU(c, g.Y(fmt === "16x9" ? 3.5 : 4.5), H, W, .86);
+  LOGOP(c, g, 0, 0, "b"); info(c, g, F.info, g.nx, g.Y(0), CAL, "right");
+  // o texto: o que sai vai para a direita, cada linha no seu trilho; o seguinte entra pela esquerda
+  const n = TEXTOS_P.length, linha = (R, x, a = 1) => { c.save(); c.beginPath(); c.rect(0, R.base - R.cap * 1.35, W, R.cap * 1.75); c.clip(); escreve(c, R.s, x, R.base, R.cap, { fam: R.fam, cor: CAL, a }); c.restore(); };
+  const sai = blocoP(fmt, g, i % n), vem = blocoP(fmt, g, (i + 1) % n), x0 = g.X(0);
+  sai.forEach((R, y) => { const v = EMPURRA((q - PARADA_P - y * .05) / (PASSA_P * .78)); if (v < 1) linha(R, x0 + v * (W - x0 + 40)); });
+  vem.forEach((R, y) => { const v = EMPURRA((q - PARADA_P - PASSA_P * .22 - y * .05) / (PASSA_P * .78)); if (v > 0) linha(R, x0 - (1 - v) * (x0 + largura(R.s, R.cap, R.fam) + 40)); });
+  if (marcas) marcas(c, sala, g, { i, q, e });
+  return k;
+}
+
+/* ---------------------------------------------------------------------------------------------------------------
+   SEMANA · o carrossel da programação: capa, quatro datas e o fecho. Um grid só atravessa as lâminas (a emenda cai no
+   meio de um campo); as imagens inteiras, em 3 × 2 campos, ficam a cavalo das emendas; o texto não atravessa.
+   A régua do tempo é um fio contínuo da margem da capa à margem do fecho, com um tique a cada quarto de hora;
+   em cada data, as horas da noite embaixo do fio e a hora do espetáculo grande, em pé sobre o seu tique.
+   No fecho, a logo ocupa o lugar da hora. No Instagram, nunca o fundo preto: o Cal. */
+// 11/12: no lugar de "Nome do espetáculo", a linha de programação; no lugar da sala, a duração
+const DIAS = [["Quinta", "17.12.2026", "21h", "Linguagens.", "90min"], ["Sexta", "18.12.2026", "21h", "Sentidos.", "60min"], ["Sábado", "19.12.2026", "20h", "Estados.", "120min"], ["Domingo", "20.12.2026", "19h", "Tempo.", "75min"]];
+const HORAS = ["18h", "19h", "20h", "21h", "22h"], CARTOES = ["1", "2", "3", "4", "escada-55641"], NL = DIAS.length + 2;
+/* as linhas de cada formato, em campos */
+const SEM = { "4x5": { cap: 6, indice: 2, dia: 1, data: 2.5, tit: 3.5, art: 4.25, sala: 4.75, regua: 7, cartao: 6, logo: 5.75, fim: 9 }, "1x1": { cap: 4.5, dia: 1, data: 2.25, tit: 2.75, art: 3.5, sala: 4, regua: 5.5, cartao: 4.5, logo: 4.25, fim: 7, indice: 1.5 } };
+const TIRAS = {};
+function tiraSemana(fmt) {
+  if (TIRAS[fmt]) return TIRAS[fmt];
+  const [W, H, f] = FORMATOS[fmt], g = G(W, H, f), R = SEM[fmt], k = document.createElement("canvas"); k.width = W * NL; k.height = H; const c = k.getContext("2d"); c.imageSmoothingQuality = "high";
+  c.fillStyle = CAL; c.fillRect(0, 0, k.width, H);
+  const capDia = (() => { let cap = R.cap * g.u; while (Math.max(...DIAS.map(d => largura(d[0], cap)), largura("gratuita", cap), largura("semana", cap)) > 6.5 * g.f) cap *= .98; return cap; })();
+  const capHora = 4 * g.u, yr = g.Y(R.regua);
+  const lam = (n, fn) => { c.save(); c.translate(n * W, 0); fn(); c.restore(); };
+  const cab = (esq, n) => { info(c, g, esq, 0, g.Y(0), TERRA); info(c, g, `${String(n + 1).padStart(2, "0")} / ${String(NL).padStart(2, "0")}`, g.nx, g.Y(0), TERRA, "right"); };
+  const xh = j => g.X(1.5 + j);   // as horas: um campo entre uma e outra, no meio da lâmina, entre as duas imagens
+  // a capa
+  lam(0, () => { LOGOP(c, g, 0, 0, "p"); info(c, g, `01 / ${String(NL).padStart(2, "0")}`, g.nx, g.Y(0), TERRA, "right");
+    escreve(c, "Esta", g.X(0), g.Y(R.dia) + capDia, capDia, { fam: GA, cor: PRETO }); escreve(c, "semana", g.X(0), g.Y(R.dia) + capDia + 1.5 * capDia, capDia, { fam: GA, cor: PRETO });
+    info(c, g, "Programação · 17 a 20.12.2026", 0, g.Y(R.dia) + capDia + 1.5 * capDia + g.f / 2, TERRA);
+    escreve(c, DIAS.map(d => d[0].slice(0, 3)).join(" · "), g.X(0), yr - g.u, R.indice * g.u, { fam: GA, cor: PRETO });
+    escreve(c, "→", g.X(g.nx), g.Y(g.ny), 1.5 * g.u, { fam: GA, cor: PRETO, alinha: "right" }); });
+  // as datas
+  DIAS.forEach(([dia, data, hora, linha, dur], n) => lam(n + 1, () => { cab("Esta semana", n + 1);
+    escreve(c, dia, g.X(0), g.Y(R.dia) + capDia, capDia, { fam: GA, cor: PRETO });
+    info(c, g, data, 0, g.Y(R.data), TERRA);
+    escreve(c, linha, g.X(0), g.Y(R.tit) + 2.5 * g.u, 2.5 * g.u, { fam: GA, cor: PRETO });
+    info(c, g, dur, 0, g.Y(R.art), PRETO);
+    HORAS.forEach((h, j) => { escreve(c, h, xh(j), yr + g.f / 4 + .75 * g.u, .75 * g.u, { cor: h === hora ? PRETO : TERRA, alinha: "center", peso: h === hora ? 500 : 400 }); c.fillStyle = PRETO; c.fillRect(xh(j) - 1, yr, 2, g.u * .9); });
+    const j = HORAS.indexOf(hora); escreve(c, hora, xh(j), yr - g.u, capHora, { fam: GA, cor: PRETO, alinha: "center" });
+    infoB(c, g, "Entrada gratuita", 0, g.Y(R.fim), PRETO); infoB(c, g, "@terasaopaulo", g.nx, g.Y(R.fim), TERRA, "right"); }));
+  // o fecho
+  lam(NL - 1, () => { cab("Esta semana", NL - 1);
+    escreve(c, "Entrada", g.X(0), g.Y(R.dia) + capDia, capDia, { fam: GA, cor: PRETO }); escreve(c, "gratuita", g.X(0), g.Y(R.dia) + capDia + 1.5 * capDia, capDia, { fam: GA, cor: PRETO });
+    info(c, g, "@terasaopaulo", 0, g.Y(R.dia) + capDia + 1.5 * capDia + g.f / 2, PRETO); info(c, g, "Casa Bradesco · Rua Itapeva, 538", 0, g.Y(R.dia) + capDia + 1.5 * capDia + g.f / 2 + 1.5 * g.u, TERRA);
+    LOGO(c, g, 1.5, R.logo, 5, "p"); });
+  // a régua: o fio contínuo e os tiques de quarto de hora (os mesmos em todas as lâminas)
+  c.fillStyle = PRETO; c.fillRect(g.m, yr - 1, k.width - 2 * g.m, 2);
+  for (let x = g.m; x <= k.width - g.m + .5; x += g.f / 4) c.fillRect(x - .75, yr, 1.5, g.u * .35);
+  c.fillRect(g.m - 1, yr - g.u * .5, 2, g.u * 1.4); c.fillRect(k.width - g.m - 1, yr - g.u * .5, 2, g.u * 1.4);
+  // as imagens nas emendas: 3 × 2 campos, metade em cada lâmina (por cima do fio); as 3:2 inteiras, a escada (4:5) enquadrada
+  for (let e = 1; e < NL; e++) { const im = IM[CARTOES[(e - 1) % CARTOES.length]], x = e * W - 1.5 * g.f, y = g.Y(R.cartao); cobre(c, im, x, y, 3 * g.f, 2 * g.f); }
+  return TIRAS[fmt] = k;
+}
+const PARA_S = 2.2, PASSA_S = 1.0, DUR_SEMANA = NL * (PARA_S + PASSA_S);
+/* o vídeo: uma lâmina por vez, como no aplicativo; o empurrão leva para a seguinte e, depois do fecho, volta a capa (a tira em laço) */
+function semanaEm(fmt, t, marcas = null) {
+  const [W, H, f] = FORMATOS[fmt], g = G(W, H, f), tira = tiraSemana(fmt); t = ((t % DUR_SEMANA) + DUR_SEMANA) % DUR_SEMANA;
+  const i = Math.floor(t / (PARA_S + PASSA_S)), q = t - i * (PARA_S + PASSA_S), x = (i + EMPURRA((q - PARA_S) / PASSA_S)) * W, T = tira.width;
+  const [k, c] = peca(W, H); const x0 = ((x % T) + T) % T; c.drawImage(tira, -x0, 0); if (x0 + W > T) c.drawImage(tira, T - x0, 0);
+  if (marcas) marcas(c, g, { i, q, x: x0 });
+  return k;
+}
+window.LAMINA = (fmt, n) => { const [W, H] = FORMATOS[fmt], tira = tiraSemana(fmt), [k, c] = peca(W, H); c.drawImage(tira, -n * W, 0); return k.toDataURL("image/jpeg", .93); };
+
+/* ---------------------------------------------------------------------------------------------------------------
+   As figuras do livro: três instantes de cada movimento, com setas que dizem para onde o texto e a imagem vão
+   (o vermelho técnico das cotas, um fio fino e um rótulo miúdo). As setas nas paredes seguem a perspectiva. */
+function seta(c, pts, { l = 6, ponta = 30 } = {}) { pts = pts.filter(Boolean); if (pts.length < 2) return; c.save(); c.strokeStyle = VERM; c.fillStyle = VERM; c.lineWidth = l; c.lineJoin = "round"; c.lineCap = "round";
+  // a ponta: o último trecho com pelo menos `ponta` px dá a direção
+  let j = pts.length - 2; while (j > 0 && Math.hypot(pts[pts.length - 1][0] - pts[j][0], pts[pts.length - 1][1] - pts[j][1]) < ponta) j--;
+  const [xa, ya] = pts[j], [xb, yb] = pts[pts.length - 1], an = Math.atan2(yb - ya, xb - xa), fim = [xb - Math.cos(an) * ponta * .7, yb - Math.sin(an) * ponta * .7];
+  c.beginPath(); pts.slice(0, -1).forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.lineTo(...fim); c.stroke();
+  c.beginPath(); c.moveTo(xb, yb); c.lineTo(xb - ponta * Math.cos(an - .4), yb - ponta * Math.sin(an - .4)); c.lineTo(xb - ponta * Math.cos(an + .4), yb - ponta * Math.sin(an + .4)); c.closePath(); c.fill(); c.restore(); }
+// o rótulo: Téra Texto em vermelho; sobre imagem, numa faixa escura para ler
+function rotulo(c, s, x, y, cap, al = "left", fundo = null) { if (fundo) { c.save(); c.font = fonte(WX, 500, cap); const w = c.measureText(s).width, x0 = al === "right" ? x - w : al === "center" ? x - w / 2 : x; c.fillStyle = fundo; c.fillRect(x0 - cap * .7, y - cap * 1.7, w + cap * 1.4, cap * 2.5); c.restore(); }
+  escreve(c, s, x, y, cap, { fam: WX, peso: 500, cor: VERM, alinha: al }); }
+// uma seta pela tira, de s0 a s1, na altura y (em quadrados): segue as paredes, dobrando a quina
+const pelaTira = (sala, s0, s1, y, n = 80) => Array.from({ length: n + 1 }, (_, i) => sala.projeta(naTira(mis(s0, s1, i / n), y)));
+const RT = 30, RS = 26, ESCURO = "rgba(10,10,10,.6)";
+const ESTATICOS = {
+  /* o Friso: parada; a troca, dobrando as duas quinas; a seguinte chegando ao lugar */
+  "friso-1": () => frisoEm("16x9", PARA_F * .6, (c, sala) => { const y = A * .2; seta(c, pelaTira(sala, P + 14, P - 9, y)); const a = sala.projeta(naTira(P + 1, y)); rotulo(c, "sai pela parede da esquerda", a[0] + 24, a[1] + 56, RT); }),
+  "friso-2": () => frisoEm("16x9", PARA_F + PASSA_F * .42, (c, sala) => { const y = A * .17; seta(c, pelaTira(sala, P + 8, P - 9, y)); seta(c, pelaTira(sala, P + L + 10, P + L - 9, y));
+    const a = sala.projeta(naTira(P + 1, y)); rotulo(c, "dobra a quina", a[0] + 24, a[1] + 56, RT); const b = sala.projeta(naTira(P + L - 2, y)); rotulo(c, "a seguinte chega pela direita", b[0] + 40, b[1] + 56, RT, "right"); }),
+  "friso-3": () => frisoEm("16x9", PARA_F + PASSA_F * .8, (c, sala) => { const y = A * .2; seta(c, pelaTira(sala, P + L + 4, P + 8, y)); const a = sala.projeta(naTira(P + 8, y)); rotulo(c, "para no fundo, para ser lida", a[0], a[1] + 56, RT); }),
+  /* o Passa: parada; o texto sai pela direita e a imagem anda; o seguinte entra pela esquerda */
+  "passa-1": () => passaEm("16x9", PARADA_P * .5, (c, sala, g) => { const y = A * .62; seta(c, pelaTira(sala, P - 13, P + 12, y)); const a = sala.projeta(naTira(P - 4, y)); rotulo(c, "a imagem anda para a direita", Math.max(g.X(0) + 20, a[0] - 260), a[1] - 66, RT, "left", ESCURO); }),
+  "passa-2": () => passaEm("16x9", PARADA_P + PASSA_P * .3, (c, sala, g) => { const y = A * .62; seta(c, pelaTira(sala, P - 13, P + 12, y)); const a = sala.projeta(naTira(P - 1, y)); rotulo(c, "dobra a quina, inteira", a[0] + 30, a[1] - 66, RT, "left", ESCURO);
+    const yb = g.Y(g.ny) - g.f * 2.9; seta(c, [[g.X(7), yb], [g.X(12), yb]]); rotulo(c, "o texto sai pela direita", g.X(7), yb - 40, RT, "left", ESCURO); }),
+  "passa-3": () => passaEm("16x9", PARADA_P + PASSA_P * .68, (c, sala, g) => { const yb = g.Y(g.ny) - g.f * 3.5; seta(c, [[g.X(0), yb], [g.X(5), yb]]); rotulo(c, "o seguinte entra pela esquerda", g.X(0), yb - 40, RT, "left", ESCURO); }),
+  /* o Semana: a capa; o arraste, com a imagem a cavalo da emenda; a data, com a hora no seu tique */
+  "semana-1": () => semanaEm("4x5", PARA_S * .5, (c, g) => { const R = SEM["4x5"]; seta(c, [[g.X(6.3), g.Y(8.5)], [g.X(3.6), g.Y(8.5)]], { l: 5, ponta: 26 }); rotulo(c, "arraste", g.X(6.3), g.Y(8.5) + 46, RS, "right"); rotulo(c, "a régua segue de uma lâmina à outra", g.X(0), g.Y(R.regua) + g.f * .75, RS); }),
+  "semana-2": () => semanaEm("4x5", PARA_S + PASSA_S * .5, (c, g) => { const R = SEM["4x5"]; seta(c, [[g.X(6.5), g.Y(5.4)], [g.X(1), g.Y(5.4)]], { l: 5, ponta: 26 }); rotulo(c, "a imagem atravessa a emenda; o texto, não", g.X(0.2), g.Y(5.4) - 22, RS); }),
+  "semana-3": () => semanaEm("4x5", PARA_S + PASSA_S + PARA_S * .5, (c, g) => { const R = SEM["4x5"], x = g.X(1.5 + HORAS.indexOf("21h")); seta(c, [[x + g.f * .6, g.Y(R.regua) - g.f * 2.2], [x + g.f * .2, g.Y(R.regua) - g.f * 1.35]], { l: 5, ponta: 24 }); rotulo(c, "a hora, em pé sobre o seu tique", x + g.f * .9, g.Y(R.regua) - g.f * 2.3, RS, "right"); }),
+};
+
+const FN = { friso: frisoEm, passa: passaEm, semana: semanaEm };
+window.DUR = nome => ({ friso: DUR_FRISO, passa: DUR_PASSA, semana: DUR_SEMANA })[nome];
+window.QUADRO = (nome, fmt, t) => FN[nome](fmt, t).toDataURL("image/jpeg", .94);
+window.ESTATICO = nome => ESTATICOS[nome]().toDataURL("image/jpeg", .94);
+Promise.all([LB, LP, ...Object.values(IM)].map(i => i.decode()).concat([`400 40px "${GA}"`, `500 40px "${GA}"`, `400 40px "${WX}"`, `500 40px "${WX}"`].map(f => document.fonts.load(f, "Aç")))).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
+</script></body></html>

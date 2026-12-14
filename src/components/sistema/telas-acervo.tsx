@@ -1,12 +1,13 @@
 "use client";
 
-/* O acervo de movimento no site (p. 23) e a cena da Matéria com as configurações (p. 25).
+/* O acervo de movimento no site (p. 25) e a cena da Matéria com as configurações (p. 27).
    Os dados são os mesmos do livro (lib/sistema/acervo.ts); aqui os vídeos tocam: as versões
    leves de public/media/acervo, em 16:9 e 9:16 lado a lado. */
 
 import { Revela, Tela } from "./leitura";
+import { CabecaRegras } from "./regras";
 import { VideoVisivel } from "./linha";
-import { ACERVO_CONFIGS, ACERVO_QUADRO, ACERVO_VIDEO, CENA_BASE, cenaDe, CONFIGS_CENA, fotoDe, PRANCHAS, PRANCHAS_SITE, RECEITA_IMAGEM, REGRAS_CENA, REGRAS_MOVIMENTO, videoDe } from "@/lib/sistema/acervo";
+import { ACERVO_CONFIGS, ACERVO_QUADRO, ACERVO_VIDEO, CENA_BASE, cenaDe, CONFIGS_CENA, fotoDe, PRANCHAS, PRANCHAS_SITE, RECEITA_IMAGEM, REGRAS_CENA, videoDe } from "@/lib/sistema/acervo";
 
 const frase = "tera-voz font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const rotulo = "font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65 md:text-[13px]";
@@ -27,32 +28,32 @@ function Linhas({ linhas }: { linhas: string[][] }) {
   );
 }
 
-/* p. 23 · as regras e uma tela por prancha, com as três variantes tocando */
+/* 11/12: o manual digital mostra as pranchas de Texto e de Cena, com as três variantes de cada.
+   A prancha de Transição de cena sai; os arquivos e o PDF continuam com as nove. */
+const PRANCHAS_MANUAL = PRANCHAS_SITE.filter(P => P.id !== "transicao");
+
+/* p. 25 · as regras e uma tela por prancha, com as variantes tocando */
 function Acervo() {
   return (
     <>
-      <Tela num="01" rotulo="O acervo de movimento" pagina="23">
-        <div className="flex w-full max-w-[1400px] flex-col gap-12 md:flex-row md:items-end md:justify-between">
-          <Revela className="max-w-[460px]">
-            <p className={`${frase} text-[30px] leading-[1.12] md:text-[44px]`}>Um movimento só, contínuo, sobre a matéria.</p>
-            <p className="mt-8 font-univers text-[15px] font-light leading-relaxed text-branco/60">Três pranchas, três variantes em cada: como a frase entra, troca e sai; como uma cena passa à outra; e a imagem de fundo, vista por três câmeras.</p>
-          </Revela>
-          <div className="w-full md:max-w-[760px]"><Linhas linhas={REGRAS_MOVIMENTO} /></div>
+      <Tela num="01" rotulo="Imagem em movimento" pagina="25">
+        <div className="w-full max-w-[1240px]">
+          <CabecaRegras frase="Um movimento só, contínuo, sobre a matéria." intro="Duas pranchas, três variantes em cada: como a frase entra, troca e sai; e a imagem de fundo, vista por três câmeras. Contínuo, sem ir e voltar, e sempre sem som." />
         </div>
       </Tela>
-      {PRANCHAS_SITE.map((P, i) => (
-        <Tela key={P.id} num={String(i + 2).padStart(2, "0")} rotulo={`O acervo · ${P.nome}`} pagina="23">
+      {PRANCHAS_MANUAL.map((P, i) => (
+        <Tela key={P.id} num={String(i + 2).padStart(2, "0")} rotulo={`Imagem em movimento · ${P.nome}`} pagina="25">
           {/* 07/12: uma variante por linha, os vídeos em destaque (até onde a altura da tela deixa) */}
           <div className="mx-auto w-full" style={{ maxWidth: "min(1840px, calc((100vh - 250px) * 2.36))" }}>
             <Revela><p className="max-w-[760px] font-univers text-[15px] font-light leading-relaxed text-branco/60 md:text-[17px]">{P.sobre}</p></Revela>
-            <div className="mt-10 grid gap-16 md:gap-24">
+            <div className="mt-10 grid gap-16">
               {P.vars.map((V, k) => (
                 <Revela key={V.id} atraso={k * 120}>
-                  <div className="grid grid-cols-[16fr_5.06fr] items-start gap-2">
+                  <div className="grid grid-cols-[16fr_5.06fr] items-start gap-6">
                     <VideoVisivel src={`${ACERVO_VIDEO}${V.id}_16x9.mp4`} cartaz={`${ACERVO_QUADRO}${V.id}_16x9.jpg`} className="block h-auto w-full" />
                     <VideoVisivel src={`${ACERVO_VIDEO}${V.id}_9x16.mp4`} cartaz={`${ACERVO_QUADRO}${V.id}_9x16.jpg`} className="block h-auto w-full" />
                   </div>
-                  <p className="mt-4 font-univers text-[18px] font-light"><span className="text-branco/50">{P.n}{V.letra} · </span>{V.nome} <span className="text-[14px] text-branco/45">· {V.dur}</span></p>
+                  <p className="mt-6 font-univers text-[18px] font-light">{V.nome} <span className="text-[14px] text-branco/45">· {V.dur}</span></p>
                   <p className="mt-1 font-univers text-[14px] font-light leading-snug text-branco/60 md:text-[15px]">{V.sobre}</p>
                 </Revela>
               ))}
@@ -64,26 +65,27 @@ function Acervo() {
   );
 }
 
-/* p. 25 · a receita da imagem: a foto da sala + a configuração guardada = a cena; e as duas bases */
+/* p. 27 · a receita da imagem: a foto da sala + a configuração guardada = a cena; e as duas bases */
 export function TelaReceitaImagem() {
   return (
     <>
-      <Tela rotulo="Direção de imagem · da foto à cena" pagina="25">
-        <div className="w-full max-w-[1400px]">
+      <Tela rotulo="Direção de imagem · da foto à cena" pagina="27">
+        {/* 11/12: na largura das outras telas (1240), para o bloco ficar centrado na página */}
+        <div className="w-full max-w-[1240px]">
           <Revela>
             <p className={`${frase} text-[26px] leading-[1.15] md:text-[34px]`}>Nenhuma foto entra crua.</p>
-            <p className="mt-4 max-w-[760px] font-univers text-[15px] font-light leading-relaxed text-branco/60">Cada foto da sala vira uma cena, a matéria em fios e luz. Abaixo, o mesmo modelo em três fotos de Carol Cerejo.</p>
+            <p className="mt-10 max-w-[760px] font-univers text-[15px] font-light leading-relaxed text-branco/60">Cada foto da sala vira uma cena, a matéria em fios e luz. Abaixo, o mesmo modelo em três fotos de Carol Cerejo.</p>
           </Revela>
-          <div className="mt-10 grid gap-8 md:gap-5">
+          <div className="mt-10 grid gap-8 md:gap-6">
             {RECEITA_IMAGEM.map((R, k) => (
               <Revela key={R.id} atraso={k * 120}>
-                <div className="grid grid-cols-[1fr_24px_2fr] items-center gap-3 md:grid-cols-[220px_32px_400px_1fr] md:gap-5">
+                <div className="grid grid-cols-[1fr_24px_2fr] items-center gap-3 md:grid-cols-[220px_32px_400px_1fr] md:gap-6">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={fotoDe(R)} alt={`${R.foto}, foto de Carol Cerejo`} loading="lazy" className="block aspect-[3/2] h-auto w-full object-cover" />
                   <span className="text-center font-univers text-[20px] font-light text-branco/50">→</span>
                   <VideoVisivel src={videoDe(R)} cartaz={cenaDe(R)} className="block aspect-video h-auto w-full object-cover" />
                   <div className="col-span-3 md:col-span-1">
-                    <p className="font-univers text-[18px] font-light">{R.foto} <span className="text-[14px] text-branco/45">· {R.credito}</span></p>
+                    <p className="font-univers text-[18px] font-light">{R.foto} <span className="text-[14px] text-branco/45">· foto de {R.credito.replace(/\s*\d+$/, "")}</span></p>
                     <p className={`${rotulo} mt-2`}>fios em {R.tom}</p>
                     <p className="mt-2 font-univers text-[14px] font-light leading-snug text-branco/60 md:text-[15px]">{R.sobre}</p>
                   </div>
@@ -97,30 +99,30 @@ export function TelaReceitaImagem() {
   );
 }
 
-/* p. 25 · a cena da Matéria: as três câmeras, as regras de geração e as configurações */
+/* p. 27 · a cena da Matéria: as três câmeras, as regras de geração e as configurações */
 export function TelaCenaMateria() {
   const cenas = PRANCHAS.find(P => P.id === "cena")!.vars;
   return (
     <>
-      <Tela rotulo="Direção de imagem · a cena e as configurações" pagina="25">
+      <Tela rotulo="Direção de imagem · a cena e as configurações" pagina="27">
         <div className="w-full max-w-[1840px]">
           <div className="grid gap-6 md:grid-cols-3">
             {cenas.map((V, k) => (
               <Revela key={V.id} atraso={k * 120}>
                 <VideoVisivel src={`${ACERVO_VIDEO}${V.id}_16x9.mp4`} cartaz={`${ACERVO_QUADRO}${V.id}_16x9.jpg`} className="block h-auto w-full" />
-                <p className="mt-4 font-univers text-[18px] font-light">{V.nome}</p>
+                <p className="mt-6 font-univers text-[18px] font-light">{V.nome}</p>
                 <p className="mt-1 font-univers text-[14px] font-light leading-snug text-branco/60 md:text-[15px]">{V.sobre}</p>
               </Revela>
             ))}
           </div>
-          <div className="mt-12"><Linhas linhas={REGRAS_CENA} /></div>
+          <div className="mt-16"><Linhas linhas={REGRAS_CENA} /></div>
         </div>
       </Tela>
-      <Tela rotulo="Direção de imagem · gerar a cena" pagina="25">
+      <Tela rotulo="Direção de imagem · gerar a cena" pagina="27">
         <div className="flex w-full max-w-[1400px] flex-col gap-12 md:flex-row md:justify-between">
           <Revela className="max-w-[460px]">
             <p className={`${frase} text-[30px] leading-[1.12] md:text-[40px]`}>Cada cena guarda a base, a variação, a câmera e o movimento.</p>
-            <p className="mt-8 font-univers text-[15px] font-light leading-relaxed text-branco/60">Os arquivos reabrem a cena no Laboratório, quadro-chave por quadro-chave. Para uma cena nova, parta da base e mude só a câmera: a lente, o giro e a altura.</p>
+            <p className="mt-10 font-univers text-[15px] font-light leading-relaxed text-branco/60">Os arquivos reabrem a cena no Laboratório, quadro-chave por quadro-chave. Para uma cena nova, parta da base e mude só a câmera: a lente, o giro e a altura.</p>
             <a href={CENA_BASE.abrir} target="_blank" rel="noreferrer" className="mt-8 inline-block font-univers text-[13px] uppercase tracking-[0.14em] text-branco/70 underline decoration-white/25 underline-offset-[10px] hover:text-branco">Abrir a base no Laboratório ↗</a>
           </Revela>
           <div className="w-full border-b border-white/10 md:max-w-[760px]">
@@ -139,7 +141,7 @@ export function TelaCenaMateria() {
   );
 }
 
-/* a última tela (p. 31): a câmera entra na luz (Cena C) e o conceito fecha o livro */
+/* a última tela (p. 42): a câmera entra na luz (Cena C) e o conceito fecha o livro */
 export function TelaFim() {
   return (
     <Tela nome="Da matéria à luz" cheia>
@@ -157,5 +159,5 @@ export function TelaFim() {
 }
 
 export const TELAS_ACERVO: Record<string, () => React.ReactNode> = {
-  "23": () => <Acervo />,
+  "25": () => <Acervo />,
 };

@@ -13,16 +13,20 @@ const aprovado = (i: Item) => i.origem.startsWith("Apresentado") || i.origem ===
 const frase = "font-univers font-light tracking-[-0.022em] [text-wrap:balance]";
 const rotulo = "font-univers text-[11px] uppercase tracking-[0.24em] text-branco/40";
 
+/* onde o contrato se cumpre: as páginas saem do próprio livro (SECOES), para não envelhecer quando ele cresce (09/12) */
+const PAGS = SECOES.filter(s => !s.foraDoLivro).flatMap(s => s.paginas);
+const nDe = (titulo: string) => PAGS.find(p => p.titulo === titulo)?.n ?? "?";
+const faixa = (id: string) => { const ps = SECOES.find(s => s.id === id)?.paginas ?? []; return `p. ${ps[0]?.n}–${ps[ps.length - 1]?.n}`; };
 const CONTRATO: { item: string; onde: string }[] = [
-  { item: "Brand book em PDF, de 24 a 32 páginas", onde: "30 páginas" },
-  { item: "Logo e versões", onde: "p. 5–9" },
-  { item: "Tipografia", onde: "p. 13–15" },
-  { item: "Paleta", onde: "p. 16–17" },
-  { item: "Grids e composição", onde: "p. 18–22" },
-  { item: "Grafismos", onde: "p. 24" },
-  { item: "Direção de imagem e KVs", onde: "p. 25–26" },
-  { item: "Regras de uso: hierarquia, proporções, proteção, reduções, usos corretos e incorretos", onde: "p. 6–12" },
-  { item: "Mockups: KV, painel 32K, OOH digital, 9:16 e 4:5, em imagem ou vídeo", onde: "p. 26–30" },
+  { item: "Brand book em PDF, de 24 a 32 páginas", onde: `${PAGS.length + 1} páginas, com a contracapa` },
+  { item: "Logo e versões", onde: `p. ${nDe("A logo oficial")}–${nDe("A logo em movimento")}` },
+  { item: "Tipografia", onde: faixa("tipografia") },
+  { item: "Paleta", onde: faixa("paleta") },
+  { item: "Grids e composição", onde: faixa("grid") },
+  { item: "Grafismos", onde: `p. ${nDe("Grafismos")}` },
+  { item: "Direção de imagem e KVs", onde: `p. ${nDe("Direção de imagem")}–${nDe("Key visual")}` },
+  { item: "Regras de uso: hierarquia, proporções, proteção, reduções, usos corretos e incorretos", onde: `p. ${nDe("Área de proteção e reduções")}, ${nDe("Usos corretos")}–${nDe("Usos incorretos")} e ${nDe("A hierarquia das mensagens")}` },
+  { item: "Mockups: KV, painel 32K, OOH digital, 9:16 e 4:5, em imagem ou vídeo", onde: `p. ${nDe("Key visual")}–${faixa("aplicacoes").split("–")[1]}` },
   { item: "Logo em vetor e bitmap; layouts editáveis; paleta com códigos; tipografia e licenças; assets", onde: "o pacote" },
   { item: "Handoff de até 60 minutos", onde: "depois da entrega" },
 ];

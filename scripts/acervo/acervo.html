@@ -9,7 +9,9 @@ const Q_ = new URLSearchParams(location.search), FMT = Q_.get("f") || "16x9", VE
 // ?fundo=preto: o preto liso no lugar das placas da Matéria (07/12: o problema das pranchas de logo era o fundo)
 const LISO = Q_.get("fundo") === "preto";
 // 07/12: também 4:5 e 32:17 (só a aplicação da Assinatura usa)
-const DIM = { "16x9": [1920, 1080], "9x16": [1080, 1920], "4x5": [1080, 1350], "32x17": [1920, 1020] };
+const DIM = { "16x9": [1920, 1080], "9x16": [1080, 1920], "4x5": [1080, 1350], "1x1": [1080, 1080], "32x17": [1920, 1020] };
+// 11/12: no 4:5 e no 1:1 a logo é a vertical, centrada (LOGOV); o resto do layout segue o 16:9
+const LOGOV = VERT || FMT === "4x5" || FMT === "1x1";
 const [W, H] = DIM[FMT] ?? DIM["16x9"], f = 120, m = f / 2, u = f / 6, X = i => m + i * f, Y = j => m + j * f, NX = Math.round((W - f) / f), NY = Math.round((H - f) / f);
 const CAL = "#F7F7F5", PRETO = "#0A0A0A", GA = "Gantari", WX = "Wix Madefor Text", FPS = 30;
 const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mis = (a, b, t) => a + (b - a) * t;
@@ -37,7 +39,7 @@ async function fundo(c, t, id = "fundo-trama", a = .7) { const im = await placa(
 
 /* ------------------------------------------------------------ a logo: o lugar dela no grid e as letras
    16:9, a horizontal com 10 × 2 campos, na linha; 9:16, a vertical com 6 campos de largura, no meio */
-const LG = VERT ? { im: LV, x: X(1), y: Y(5.5), w: 6 * f, h: 6 * f * 666 / 1080 } : { im: LB, x: X(0), y: Y(3), w: 10 * f, h: 10 * f * 386 / 1920 };
+const LG = VERT ? { im: LV, x: X(1), y: Y(5.5), w: 6 * f, h: 6 * f * 666 / 1080 } : LOGOV ? { im: LV, x: X(1), y: Math.round((H - 6 * f * 666 / 1080) / 2), w: 6 * f, h: 6 * f * 666 / 1080 } : { im: LB, x: X(0), y: Y(3), w: 10 * f, h: 10 * f * 386 / 1920 };
 const logo = (c, a = 1) => { if (a <= 0) return; c.globalAlpha = a; c.drawImage(LG.im, LG.x, LG.y, LG.w, LG.h); c.globalAlpha = 1; };
 /* as letras: as partes do desenho (componentes ligados do alfa), na ordem da leitura. Nada se redesenha */
 let LETRAS = null;
@@ -102,11 +104,11 @@ function desdobra(c, t) { if (!LETRAS) mede(); // o Téra são as quatro letras 
   const alt4 = [...LETRAS].sort((p, q) => q.h - p.h)[3].h, G = LETRAS.filter(L => L.h >= alt4).sort((p, q) => p.x - q.x), B = LETRAS.filter(L => L.h < alt4);
   const cx = a => [Math.min(...a.map(L => L.x)), Math.min(...a.map(L => L.y)), Math.max(...a.map(L => L.x + L.w)), Math.max(...a.map(L => L.y + L.h))];
   const [tx0, ty0, tx1, ty1] = cx(G), [bx0, by0, bx1, by1] = cx(B);
-  const m = ioe((t - 1.45) / 1.05), sx = VERT ? 0 : (LG.x + LG.w / 2 - (tx0 + tx1) / 2) * (1 - m), sy = VERT ? (LG.y + LG.h / 2 - (ty0 + ty1) / 2) * (1 - m) : 0;
+  const m = ioe((t - 1.45) / 1.05), sx = LOGOV ? 0 : (LG.x + LG.w / 2 - (tx0 + tx1) / 2) * (1 - m), sy = LOGOV ? (LG.y + LG.h / 2 - (ty0 + ty1) / 2) * (1 - m) : 0;
   G.forEach((L, k) => { const e = sai((t - .2 - k * .13) / .55); if (e <= 0) return; c.save(); c.translate(sx, sy); recorta(c, L.x, L.y + (1 - e) * L.h, L.w, L.h * e, () => logo(c)); c.restore(); });
   if (m <= 0) return;
-  const ox = VERT ? 0 : (tx1 - bx1) * (1 - m), oy = VERT ? (ty1 - by1) * (1 - m) : 0;
-  c.save(); c.beginPath(); if (VERT) c.rect(0, ty1 + sy, W, H); else c.rect(tx1 + sx, 0, W, H); c.clip();
+  const ox = LOGOV ? 0 : (tx1 - bx1) * (1 - m), oy = LOGOV ? (ty1 - by1) * (1 - m) : 0;
+  c.save(); c.beginPath(); if (LOGOV) c.rect(0, ty1 + sy, W, H); else c.rect(tx1 + sx, 0, W, H); c.clip();
   c.translate(sx + ox, sy + oy); recorta(c, bx0 - 2, by0 - 2, bx1 - bx0 + 4, by1 - by0 + 4, () => logo(c)); c.restore(); }
 
 /* ------------------------------------------------------------ o texto: título na Téra Voz, de baixo para cima no grid */
@@ -200,7 +202,9 @@ const suaveN = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x
    desenhada plana na tira das paredes, e a tira é que se dobra nas quinas. Duração a da capa (12,8 s). */
 const bez = (x1, y1, x2, y2) => x => { x = lim(x); if (x === 0 || x === 1) return x; let a = 0, b = 1, t = x; const g = (p, q, t) => 3 * p * t * (1 - t) ** 2 + 3 * q * t * t * (1 - t) + t ** 3; for (let i = 0; i < 30; i++) { t = (a + b) / 2; if (g(x1, x2, t) < x) a = t; else b = t; } return g(y1, y2, t); };
 const AS = { Q: 40, U: 8.16 / 54 / .48, ENTRA: [.4, 5.4], FICA: 3.2, SAI: 3.8, CHEGA: bez(.25, .3, .25, 1), VAI: bez(.4, 0, .8, .55) };
-AS.TH = 12 * AS.U; AS.LW = AS.TH / (383.906 - 100.83) * 1920; AS.LH = AS.LW * 386 / 1920; AS.M = 3 * AS.U; AS.T1 = AS.ENTRA[1] + AS.FICA; AS.D = AS.T1 + AS.SAI + .4;
+AS.TH = 12 * AS.U; AS.LW = AS.TH / (383.906 - 100.83) * 1920; AS.LH = AS.LW * 386 / 1920; AS.TOPO = 100.83 / 386; AS.IM = () => LB;
+// 11/12: ?vertical=1, a Assinatura com a logo vertical nos formatos em pé (o mesmo Téra de 12u)
+if (Q_.has("vertical") && H > W) { AS.LW = AS.TH / (448.253 - 117.729) * 1080; AS.LH = AS.LW * 666 / 1080; AS.TOPO = 117.729 / 666; AS.IM = () => LV; } AS.M = 3 * AS.U; AS.T1 = AS.ENTRA[1] + AS.FICA; AS.D = AS.T1 + AS.SAI + .4;
 const [acv, acx] = nova(SL.TIRA * AS.Q, (SL.A + SL.P) * AS.Q);
 async function assinatura(c, t, grade = true) { const { L, A, P, TIRA } = SL, Q = AS.Q, im = await placa("fundo-trama", t);
   acx.fillStyle = PRETO; acx.fillRect(0, 0, acv.width, acv.height);
@@ -208,16 +212,16 @@ async function assinatura(c, t, grade = true) { const { L, A, P, TIRA } = SL, Q 
   acx.fillStyle = "rgba(10,10,10,.5)"; acx.fillRect(0, 0, acv.width, acv.height);
   // 07/12: a grade da sala (32 × 17 no fundo, 30 de fundura) sai da textura e vem em vetor, nítida, por cima (gradeVetor)
   // a câmera: de frente, sem balanço; entra na sala devagar e sempre na mesma velocidade (de 1,6 a 7 quadrados da boca)
-  const foco = VERT ? .41 * H : .8 * H, cz = mis(1.6, 7, t / AS.D), dx = 0;
+  const foco = VERT ? .41 * H : LOGOV ? .6 * W : .8 * H, cz = mis(1.6, 7, t / AS.D), dx = 0;
   // a logo: atravessa a sala num movimento só, sem parar e sem voltar; no fundo ela desacelera e segue devagar
   const zv = 1.6 + foco * (L / 2) / (W / 2), INI = zv - AS.LW / 2 - AS.M - 1, MEIO = P + L / 2, FIM = TIRA - INI;
   const x = t / AS.D * 2 - 1, K = 5, uc = MEIO + (MEIO - INI) * (x + K * x * x * x) / (1 + K);
-  const topo = A / 2 + AS.LH / 2 + (100.83 / 386) * AS.LH * .5;   // o Téra no meio da parede, como na capa
+  const topo = A / 2 + AS.LH / 2 + AS.TOPO * AS.LH * .5;   // o Téra no meio da parede, como na capa
   const cam = { cx: 0, cy: A / 2, cz, fx: 0, fz: 1, foco, ox: W / 2, oy: H / 2, dx };
   pintaSala(c, acv, Q, cam);
   if (grade) gradeVetor(c, cam);   // 07/12: no fechamento, sem a grade à vista
   // a logo por cima da grade: a mesma tira, só com a logo, projetada numa camada
-  asLcx.clearRect(0, 0, asLcv.width, asLcv.height); asLcx.drawImage(LB, (uc - AS.LW / 2) * Q, (P + A - topo) * Q, AS.LW * Q, AS.LH * Q);
+  asLcx.clearRect(0, 0, asLcv.width, asLcv.height); asLcx.drawImage(AS.IM(), (uc - AS.LW / 2) * Q, (P + A - topo) * Q, AS.LW * Q, AS.LH * Q);
   asLk.getContext("2d").clearRect(0, 0, W, H); pintaSala(asLk.getContext("2d"), asLcv, Q, { ...cam, so: true }); c.drawImage(asLk, 0, 0); }
 const [asLcv, asLcx] = nova(SL.TIRA * AS.Q, (SL.A + SL.P) * AS.Q), [asLk] = nova();
 /* a grade invisível da sala, em vetor: as linhas de cada quadrado de 48 cm nas três paredes e no teto, projetadas pela câmera
@@ -363,6 +367,6 @@ const CLIPES = {
 };
 window.DURACOES = () => { if (!SEQ) prepLetreiro(); CLIPES["texto-c-letreiro"].D = Math.round(DUR_LT() * 10) / 10; return JSON.stringify(Object.fromEntries(Object.entries(CLIPES).map(([k, v]) => [k, v.D]))); };
 window.QUADRO = async (id, t) => { const C = CLIPES[id], c = ctx; c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
-  if (!C.cheio) { await fundo(c, t); if (C.peca) peca(c); } await C.fn(c, t); return cv.toDataURL("image/jpeg", .93); };
+  if (!C.cheio) { await fundo(c, t); if (C.peca) peca(c); } await C.fn(c, t); return cv.toDataURL(Q_.get("png") ? "image/png" : "image/jpeg", .93); }; // 11/12: ?png=1, sem perda (os de 1080)
 Promise.all([LB, LV, LP].map(i => i.decode()).concat(["400 40px Gantari", `400 40px "${WX}"`].map(x => document.fonts.load(x, "Aç")))).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
 </script></body></html>

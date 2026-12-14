@@ -4,7 +4,6 @@ import { promises as fs } from "fs";
 import path from "path";
 import "./globals.css";
 import { ContentProvider } from "@/components/content-provider";
-import { Editor } from "@/components/editor";
 import { EMPTY_CONTENT, type Content } from "@/lib/content";
 
 async function readContent(): Promise<Content> {
@@ -135,7 +134,7 @@ export default async function RootLayout({
       <body className="min-h-full bg-preto text-branco font-univers">
         <ContentProvider initial={content}>
           {children}
-          <Editor />
+          {/* o botão Editar saiu (11/12): nunca foi usado */}
         </ContentProvider>
       </body>
     </html>

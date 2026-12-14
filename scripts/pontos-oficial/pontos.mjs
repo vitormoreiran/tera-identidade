@@ -6,8 +6,8 @@
 import { spawn } from "node:child_process"; import { createServer } from "node:http";
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from "node:fs"; import { tmpdir } from "node:os"; import { join, extname } from "node:path"; import { fileURLToPath } from "node:url";
 const AQUI = fileURLToPath(new URL(".", import.meta.url)), RAIZ = join(AQUI, "../.."), FERR = join(RAIZ, "../6-ferramentas"), sleep = ms => new Promise(r => setTimeout(r, ms));
-const SAIDA = join(RAIZ, "../0-briefing-documentacao/passo-a-passo-2026-12-03/refeitas-07-12/pontos"), FPS = 30;
-const args = process.argv.slice(2), PROVA = args[0] === "prova";
+const SAIDA = process.env.SAIDA ?? join(RAIZ, "../0-briefing-documentacao/passo-a-passo-2026-12-03/refeitas-07-12/pontos"), FPS = 30;
+const args = process.argv.slice(2), PROVA = args[0] === "prova";   // 11/12: FORMATOS=4x5,1x1 e SAIDA=… (outra pasta)
 // os nomes que não são um movimento do motor: a Matéria · nuvem é a Opção 2 · matéria (21/10) refeita, no vento, da esquerda
 const PARAMS = { nuvem: "mov=convergencia&ordem=da-esquerda&rastro=0&grao=0.2&forca=0.8&brilho=0",
   // 07/12, a terceira rodada: as fiadas por letra (nada corta a logo), na vertical e na horizontal; a trama (a nuvem sem acaso)
@@ -22,10 +22,10 @@ let n = 0; const p = new Map(); ws.addEventListener("message", e => { const m = 
 const cdp = (method, params = {}) => new Promise(r => { const id = ++n; p.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
 const js = async x => { const r = await cdp("Runtime.evaluate", { expression: x, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description ?? r.result.exceptionDetails.text); return r.result?.result?.value; };
 const b64 = d => Buffer.from(d.split(",")[1], "base64");
-async function abre(mov, f) { await cdp("Page.navigate", { url: `http://127.0.0.1:8798/?${PARAMS[mov] ?? "mov=" + mov}&f=${f}` }); for (let i = 0; i < 240 && !(await js("!!window.PRONTA").catch(() => false)); i++) await sleep(250); if (!(await js("!!window.PRONTA"))) throw new Error("a página não ficou pronta"); return js("DURACAO"); }
+async function abre(mov, f) { await cdp("Page.navigate", { url: `http://127.0.0.1:8798/?${PARAMS[mov] ?? "mov=" + mov}&f=${f}${process.env.EXTRA ?? ""}` }); for (let i = 0; i < 240 && !(await js("!!window.PRONTA").catch(() => false)); i++) await sleep(250); if (!(await js("!!window.PRONTA"))) throw new Error("a página não ficou pronta"); return js("DURACAO"); }
 try { await cdp("Page.enable"); await cdp("Runtime.enable");
   const MOVS = PROVA ? [args[1]] : (args.length ? args : ["areia", "crescimento", "fiadas"]);
-  for (const mov of MOVS) for (const f of PROVA ? ["16x9"] : ["16x9", "9x16"]) { const D = await abre(mov, f); mkdirSync(SAIDA, { recursive: true });
+  for (const mov of MOVS) for (const f of PROVA ? [process.env.FORMATOS ?? "16x9"] : (process.env.FORMATOS ?? "16x9,9x16").split(",")) { const D = await abre(mov, f); mkdirSync(SAIDA, { recursive: true });
     if (PROVA) { const ts = args.slice(2).map(Number), tt = ts.length ? ts : [.15, .35, .55, .72, .85, 1].map(x => Math.min(D - .02, x * D)), d = join(SAIDA, "_prova"); mkdirSync(d, { recursive: true });
       const qs = []; for (const t of tt) { const b = b64(await js(`QUADRO(${t})`)), nome = join(d, `_q${qs.length}.jpg`); writeFileSync(nome, b); qs.push(nome); }
       const fim = join(d, `${mov}_${f}.jpg`);

@@ -7,7 +7,7 @@
    As páginas que ainda não existem são uma linha fina, não uma tela vazia. */
 
 import { useEffect, useRef, useState } from "react";
-import { MARCOS, type Item, type PaginaBB } from "@/lib/sistema/itens";
+import { MARCOS, numSite, type Item, type PaginaBB } from "@/lib/sistema/itens";
 import { TODAS_AS_SECOES } from "./secao-sozinha";
 import { VideoVisivel } from "./linha";
 
@@ -52,32 +52,46 @@ export function Revela({ children, atraso = 0, className = "" }: { children: Rea
 
 /* uma tela: a altura da janela (menos o cabeçalho), o conteúdo no centro e o rótulo discreto */
 /* cada tela leva o nome (data-tela), que o índice lateral lista */
-export function Tela({ rotulo, nome, num, pagina, claro = false, children, cheia = false }: { rotulo?: string; nome?: string; num?: string; pagina?: string; claro?: boolean; children: React.ReactNode; cheia?: boolean }) {
+/* 11/12: faixa = a tela cheia na largura, com o mesmo respiro das outras em cima e embaixo, para o rótulo e o número não ficarem sobre a imagem */
+export function Tela({ rotulo, nome, num, pagina, claro = false, children, cheia = false, faixa = false }: { rotulo?: string; nome?: string; num?: string; pagina?: string; claro?: boolean; children: React.ReactNode; cheia?: boolean; faixa?: boolean }) {
   const tom = claro ? "text-preto/65" : "text-branco/65";
   return (
-    <section data-tela={nome ?? rotulo ?? ""} className={`relative flex min-h-[calc(100vh-72px)] snap-start items-center justify-center overflow-hidden ${claro ? "bg-branco text-preto" : "bg-preto text-branco"} ${cheia ? "" : "px-6 py-24 md:px-16"}`}>
+    <section data-tela={nome ?? rotulo ?? ""} className={`relative flex min-h-[calc(100vh-72px)] snap-start items-center justify-center overflow-hidden ${claro ? "bg-branco text-preto" : "bg-preto text-branco"} ${cheia ? (faixa ? "py-24" : "") : "px-6 py-24 md:px-16"}`}>
       {rotulo && (
         <div className={`absolute left-6 top-7 z-10 flex items-center gap-4 font-univers md:left-12 md:top-10 ${tom}`}>
           {num && <><span className="text-[12px]">{num}</span><span className="h-px w-10 bg-current opacity-60" /></>}
           <span className="text-[12px] uppercase tracking-[0.14em]">{rotulo}</span>
         </div>
       )}
-      {pagina && <span className={`absolute bottom-7 right-6 z-10 font-univers text-[11px] tracking-[0.2em] md:bottom-10 md:right-12 ${tom}`}>{pagina}</span>}
+      {pagina && <span className={`absolute bottom-7 right-6 z-10 font-univers text-[11px] tracking-[0.2em] md:bottom-10 md:right-12 ${tom}`}>{numSite(pagina)}</span>}
       {children}
     </section>
   );
 }
 
-/* a abertura de uma seção: só o nome */
-export function TelaDeSecao({ n, nome, paginas }: { n: string; nome: string; paginas: string }) {
+/* a abertura de uma seção: só o nome, no tom da seção (Cal até Imagem, Subsolo depois);
+   o número e as páginas ficam no cabeçalho */
+export function TelaDeSecao({ nome, claro = false }: { nome: string; claro?: boolean }) {
   return (
-    <Tela nome="">
+    <Tela nome="" claro={claro}>
       <Revela className="text-center">
-        <p className="font-univers text-[13px] tracking-[0.2em] text-branco/40">{n}</p>
-        <h1 className="mt-5 font-univers text-[56px] font-light leading-none tracking-[-0.03em] md:text-[120px]">{nome}</h1>
-        <p className="mt-8 font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65">{paginas}</p>
+        <h1 className="font-normal leading-none tracking-[-0.03em] text-[56px] md:text-[120px]">{nome}</h1>
       </Revela>
     </Tela>
+  );
+}
+
+/* 11/12: o que ainda falta numa página (um mockup, uma composição): um quadro tracejado no lugar e na proporção
+   em que a peça vai entrar, com o nome e a direção. data-afazer marca todos, para achar e listar */
+export function AFazer({ titulo, direcao, r = 16 / 9, rotulo = "Mockup a fazer" }: { titulo: string; direcao: string; r?: number; rotulo?: string }) {
+  return (
+    <div data-afazer={titulo} className="relative w-full border border-dashed border-white/30" style={{ aspectRatio: String(r) }}>
+      <div className="absolute inset-0 flex flex-col justify-end p-5 md:p-10">
+        <p className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/55">{rotulo}</p>
+        <p className="mt-3 font-univers text-[22px] font-light leading-tight md:text-[30px]">{titulo}</p>
+        <p className="mt-2 max-w-[680px] font-univers text-[14px] font-light leading-snug text-branco/65 md:text-[16px]">{direcao}</p>
+      </div>
+    </div>
   );
 }
 

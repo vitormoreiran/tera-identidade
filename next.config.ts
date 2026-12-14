@@ -29,7 +29,12 @@ const nextConfig: NextConfig = {
 
   async rewrites() {
     return {
-      beforeFiles: [],
+      // 12/12: o gerador de cenas e transições mora aqui, em public/gerador/ (scripts/copiar-gerador.py); as pastas
+      // dele abrem pelo index.html, como no laboratório
+      beforeFiles: ["", "/como-usar", "/transicao-malha", "/gerador-de-cenas"].flatMap(p => [
+        { source: `/gerador${p}`, destination: `/gerador${p}/index.html` },
+        { source: `/gerador${p}/`, destination: `/gerador${p}/index.html` },
+      ]),
       afterFiles: [
         ...PASTAS_DO_LAB.flatMap(p => [
           { source: `/${p}`, destination: `${LAB}/${p}/` },

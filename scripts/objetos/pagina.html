@@ -1,0 +1,209 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Os objetos</title>
+<!-- 09/12 · os objetos da Entrega 2 (porta, boné, casaco, camiseta), refeitos como desenho técnico com a logo oficial.
+     As fotos da E2 não voltam (duas eram de IA, as outras sem origem). Cada objeto de frente, em linha, sobre o Cal;
+     a logo é o arquivo oficial, no tamanho medido; a área de proteção (meia altura do Téra em volta, p. 9) em rosa;
+     as cotas em vermelho técnico. Medidas em centímetros; exportar.mjs grava em public/sistema/pdf/objetos/. -->
+<link rel="stylesheet" href="/fonts/tera-fontes.css"></head><body><script>
+const PRETO = "#0A0A0A", CAL = "#F7F7F5", VERM = "#E5352B", CINZA = "#8E8A84", WX = "Wix Madefor Text";
+const O = "/brand/oficial/tera-bradesco_logo_", img = s => { const i = new Image(); i.src = s; return i; };
+const LOGO = { p: img(O + "horizontal_preto.svg"), b: img(O + "horizontal_branco.svg") };
+const RAZAO = 1920 / 386, TERA = 139.742 / 190.555;   // a altura do Téra sobre a altura do arquivo
+const K = 2;                                           // desenhado em 2×, reduzido na gravação
+const LW = { contorno: 3.2 * K, detalhe: 2 * K, ponto: 1.7 * K, cota: 2.8 * K };
+const TECIDO_CAL = "#EAEAE7", TECIDO_SUB = PRETO, COSTURA_SUB = "#4A4A48", ALU = "#DEDCD8";
+const med = document.createElement("canvas").getContext("2d"), caps = {};
+const capDe = (fam, peso) => caps[fam + peso] ??= (med.font = `${peso} 1000px "${fam}"`, med.measureText("H").actualBoundingBoxAscent / 1000);
+
+function tela(W, H) { const k = document.createElement("canvas"); k.width = W * K; k.height = H * K; const c = k.getContext("2d"); c.fillStyle = CAL; c.fillRect(0, 0, k.width, k.height); return [k, c]; }
+const P = (T, x, y) => [T.ox + x * T.S, T.oy + y * T.S];
+// um caminho em centímetros; o traço sai em pixels (a espessura não muda com a escala)
+function caminho(c, T, fn) { c.beginPath(); c.save(); c.translate(T.ox, T.oy); c.scale(T.S, T.S); fn(c); c.restore(); }
+function pinta(c, { fill = null, stroke = PRETO, lw = LW.contorno, dash = null, alpha = 1 } = {}) { c.save(); c.globalAlpha = alpha; c.lineJoin = "round"; c.lineCap = "round";
+  if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw; if (dash) c.setLineDash(dash.map(d => d * K)); c.stroke(); } c.restore(); }
+const espelho = fn => c => { fn(c, -1); fn(c, 1); };   // desenha a metade e o reflexo
+
+function texto(c, s, x, base, { cap = 26, cor = VERM, peso = 500, alinha = "left", ls = 0 } = {}) { c.save(); c.font = `${peso} ${cap * K / capDe(WX, peso)}px "${WX}"`; c.letterSpacing = ls * K + "px"; c.fillStyle = cor; c.textAlign = alinha; c.textBaseline = "alphabetic"; c.fillText(s, x, base); c.restore(); }
+const rotulo = (c, s, x, base, alinha = "center") => texto(c, s, x, base, { alinha });   // como as cotas: 26 px de maiúscula, vermelho
+
+/* a logo: o arquivo oficial, com a largura em cm e o topo numa altura dada */
+function logo(c, T, cx, topo, larg, cor) { const h = larg / RAZAO, [x, y] = P(T, cx - larg / 2, topo); c.drawImage(LOGO[cor], x, y, larg * T.S, h * T.S); return { x0: cx - larg / 2, x1: cx + larg / 2, y0: topo, y1: topo + h, h, larg }; }
+/* a área de proteção: meia altura do Téra em volta, contada a partir do acento (p. 9) */
+function protecao(c, T, L, escuro = false) { const m = L.h * TERA / 2, [x, y] = P(T, L.x0 - m, L.y0 - m), w = (L.larg + 2 * m) * T.S, h = (L.h + 2 * m) * T.S;
+  c.save(); if (!escuro) { c.fillStyle = "rgba(229,53,43,.12)"; c.fillRect(x, y, w, h); } c.strokeStyle = VERM; c.globalAlpha = .9; c.lineWidth = 1.8 * K; c.setLineDash([7 * K, 5 * K]); c.strokeRect(x, y, w, h); c.restore(); return m; }
+
+/* as cotas, em pixels: as linhas de chamada tracejadas, a linha da medida com as duas hastes e o número */
+function chamada(c, x1, y1, x2, y2) { c.save(); c.strokeStyle = VERM; c.globalAlpha = .85; c.lineWidth = 1.8 * K; c.setLineDash([8 * K, 6 * K]); c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.restore(); }
+function cotaH(c, x1, x2, y, rot, { de = null, acima = true, dx = 0 } = {}) { const t = 10 * K;
+  if (de != null) { const s = Math.sign(y - de); chamada(c, x1, de, x1, y + s * t); chamada(c, x2, de, x2, y + s * t); }
+  c.save(); c.strokeStyle = VERM; c.lineWidth = LW.cota; c.beginPath(); c.moveTo(x1, y); c.lineTo(x2, y); c.moveTo(x1, y - t); c.lineTo(x1, y + t); c.moveTo(x2, y - t); c.lineTo(x2, y + t); c.stroke(); c.restore();
+  texto(c, rot, (x1 + x2) / 2 + dx * K, acima ? y - 16 * K : y + 16 * K + 26 * K, { alinha: "center" }); }
+function cotaV(c, y1, y2, x, rot, { de = null, lado = 1 } = {}) { const t = 10 * K;
+  if (de != null) { const [a, b] = de; const s = Math.sign(x - a); chamada(c, a, y1, x + s * t, y1); chamada(c, b, y2, x + Math.sign(x - b) * t, y2); }
+  c.save(); c.strokeStyle = VERM; c.lineWidth = LW.cota; c.beginPath(); c.moveTo(x, y1); c.lineTo(x, y2); c.moveTo(x - t, y1); c.lineTo(x + t, y1); c.moveTo(x - t, y2); c.lineTo(x + t, y2); c.stroke(); c.restore();
+  texto(c, rot, x + lado * 18 * K, (y1 + y2) / 2 + 13 * K, { alinha: lado > 0 ? "left" : "right" }); }
+const fmt = v => String(+v.toFixed(1)).replace(".", ",") + " cm";
+
+/* ---------- a camiseta: frente e costas, no Cal, a logo preta ---------- */
+// medidas de uma camiseta M, em cm, com a origem no alto do ombro, no meio
+const CM = { gola: 9, ombro: [23, 4.5], manga: [40, 13.5], cava: [26, 24], lado: 26, bainha: 72 };
+function camisetaContorno(c, frente) {
+  const d = [17, 9], n = Math.hypot(...d), u = [d[0] / n, d[1] / n], boca = 15.5;
+  // metade esquerda (s = -1) e direita (s = 1), em volta: do pescoço ao ombro, à manga, à cava, ao lado, à bainha
+  const pts = s => { const i = [CM.manga[0] - boca * u[1], CM.manga[1] + boca * u[0]]; return { gola: [s * CM.gola, 0], ombro: [s * CM.ombro[0], CM.ombro[1]], manga: [s * CM.manga[0], CM.manga[1]], boca: [s * i[0], i[1]], cava: [s * CM.cava[0], CM.cava[1]], bainha: [s * CM.lado, CM.bainha] }; };
+  const E = pts(-1), D = pts(1);
+  c.moveTo(...E.gola); c.lineTo(...E.ombro); c.lineTo(...E.manga); c.lineTo(...E.boca); c.lineTo(...E.cava);
+  c.quadraticCurveTo(-CM.lado - .3, 48, ...E.bainha); c.quadraticCurveTo(0, CM.bainha + .5, ...D.bainha); c.quadraticCurveTo(CM.lado + .3, 48, ...D.cava);
+  c.lineTo(...D.boca); c.lineTo(...D.manga); c.lineTo(...D.ombro); c.lineTo(...D.gola);
+  if (frente) c.bezierCurveTo(8, 7.2, 4.2, 9.6, 0, 9.6), c.bezierCurveTo(-4.2, 9.6, -8, 7.2, -9, 0);
+  else c.bezierCurveTo(5.5, 2.6, -5.5, 2.6, -9, 0);
+  c.closePath(); return { E, D };
+}
+function camiseta(c, T, frente) {
+  caminho(c, T, cc => camisetaContorno(cc, frente)); pinta(c, { fill: TECIDO_CAL });
+  const { E, D } = (() => { let r; caminho(c, T, cc => { r = camisetaContorno(cc, frente); }); return r; })();
+  if (frente) {
+    // o vão da gola: a ribana da frente e, por trás, a das costas
+    caminho(c, T, cc => { cc.moveTo(-7.3, .2); cc.bezierCurveTo(-6.4, 5.8, -3.4, 7.6, 0, 7.6); cc.bezierCurveTo(3.4, 7.6, 6.4, 5.8, 7.3, .2); cc.bezierCurveTo(4.5, 1.9, -4.5, 1.9, -7.3, .2); cc.closePath(); }); pinta(c, { fill: "#DAD8D3", lw: LW.detalhe });
+    caminho(c, T, cc => { cc.moveTo(-9, 0); cc.bezierCurveTo(-5.5, -1.1, 5.5, -1.1, 9, 0); }); pinta(c, { lw: LW.detalhe });
+    caminho(c, T, cc => { cc.moveTo(-9, 0); cc.bezierCurveTo(-5.5, -1.1, 5.5, -1.1, 9, 0); cc.lineTo(7.3, .2); cc.bezierCurveTo(4.5, 1.9, -4.5, 1.9, -7.3, .2); cc.closePath(); }); pinta(c, { fill: TECIDO_CAL, lw: LW.detalhe });
+    caminho(c, T, cc => { cc.moveTo(-8.15, .9); cc.bezierCurveTo(-7.2, 6.6, -3.8, 8.7, 0, 8.7); cc.bezierCurveTo(3.8, 8.7, 7.2, 6.6, 8.15, .9); }); pinta(c, { lw: LW.ponto, dash: [3, 3], alpha: .55 });
+  } else {
+    caminho(c, T, cc => { cc.moveTo(-9, 0); cc.bezierCurveTo(-5.5, 2.6, 5.5, 2.6, 9, 0); cc.moveTo(-8.6, .25); cc.bezierCurveTo(-5.3, 1.05, 5.3, 1.05, 8.6, .25); }); pinta(c, { lw: LW.detalhe });
+    caminho(c, T, cc => { cc.moveTo(-8.3, 1.9); cc.bezierCurveTo(-5.2, 3.6, 5.2, 3.6, 8.3, 1.9); }); pinta(c, { lw: LW.ponto, dash: [3, 3], alpha: .55 });
+  }
+  // a cava, as bocas das mangas e a bainha, com o pesponto
+  caminho(c, T, espelho((cc, s) => { cc.moveTo(s * CM.ombro[0], CM.ombro[1]); cc.bezierCurveTo(s * 23.6, 11.5, s * 24.4, 19.5, s * CM.cava[0], CM.cava[1]); })); pinta(c, { lw: LW.detalhe });
+  const boca = [E, D].map(X => [X.manga, X.boca]);
+  caminho(c, T, cc => boca.forEach(([a, b]) => { const s = Math.sign(a[0]), o = [s * 2 * .884, 2 * .468]; cc.moveTo(a[0] - o[0], a[1] - o[1]); cc.lineTo(b[0] - o[0], b[1] - o[1]); })); pinta(c, { lw: LW.ponto, dash: [3, 3], alpha: .55 });
+  caminho(c, T, cc => { cc.moveTo(-CM.lado + .15, CM.bainha - 2.3); cc.quadraticCurveTo(0, CM.bainha - 1.8, CM.lado - .15, CM.bainha - 2.3); }); pinta(c, { lw: LW.ponto, dash: [3, 3], alpha: .55 });
+}
+
+/* ---------- o casaco: o bomber de frente, no Subsolo, a logo bordada em branco no peito ---------- */
+function casacoCorpo(cc) {
+  cc.moveTo(-10.5, 0); cc.lineTo(-25, 5); cc.bezierCurveTo(-27.5, 12, -29.5, 19, -30, 27); cc.lineTo(-30, 62); cc.lineTo(30, 62); cc.lineTo(30, 27); cc.bezierCurveTo(29.5, 19, 27.5, 12, 25, 5); cc.lineTo(10.5, 0); cc.closePath(); }
+const MANGA = (() => { const d = [Math.cos(65 * Math.PI / 180), Math.sin(65 * Math.PI / 180)], n = [-d[1], d[0]], a = [25, 5], L = 56, fora = [a[0] + L * d[0], a[1] + L * d[1]], dentro = [fora[0] + 13.5 * n[0], fora[1] + 13.5 * n[1]];
+  const pf = [fora[0] + 6 * d[0] - 1 * n[0], fora[1] + 6 * d[1] - 1 * n[1]], pd = [dentro[0] + 6 * d[0] + 1 * n[0], dentro[1] + 6 * d[1] + 1 * n[1]]; return { d, n, a, fora, dentro, pf, pd }; })();
+function casaco(c, T) {
+  // as mangas primeiro (o corpo passa por cima na cava)
+  for (const s of [-1, 1]) { const M = MANGA, X = p => [s * p[0], p[1]];
+    caminho(c, T, cc => { cc.moveTo(...X(M.a)); cc.bezierCurveTo(...X([M.a[0] + 8, M.a[1] + 6]), ...X([M.fora[0] - 2.5, M.fora[1] - 14]), ...X(M.fora)); cc.lineTo(...X(M.dentro)); cc.bezierCurveTo(...X([M.dentro[0] - 2.2, M.dentro[1] - 12]), ...X([31.5, 34]), ...X([30, 27])); cc.closePath(); }); pinta(c, { fill: TECIDO_SUB });
+    // o punho de ribana
+    caminho(c, T, cc => { cc.moveTo(...X(M.fora)); cc.lineTo(...X(M.pf)); cc.lineTo(...X(M.pd)); cc.lineTo(...X(M.dentro)); cc.closePath(); }); pinta(c, { fill: TECIDO_SUB });
+    caminho(c, T, cc => { for (let i = 1; i < 14; i++) { const t = i / 14, a = [M.fora[0] + (M.dentro[0] - M.fora[0]) * t, M.fora[1] + (M.dentro[1] - M.fora[1]) * t], b = [M.pf[0] + (M.pd[0] - M.pf[0]) * t, M.pf[1] + (M.pd[1] - M.pf[1]) * t]; cc.moveTo(...X(a)); cc.lineTo(...X(b)); } }); pinta(c, { stroke: COSTURA_SUB, lw: LW.ponto });
+    caminho(c, T, cc => { cc.moveTo(...X(M.fora)); cc.lineTo(...X(M.dentro)); }); pinta(c, { stroke: COSTURA_SUB, lw: LW.detalhe });
+  }
+  // a gola de ribana: a parte de trás, por dentro
+  caminho(c, T, cc => { cc.moveTo(-10, -6); cc.bezierCurveTo(-6, -7.3, 6, -7.3, 10, -6); cc.lineTo(10.5, 0); cc.lineTo(-10.5, 0); cc.closePath(); }); pinta(c, { fill: "#232322" });
+  // o corpo e a barra de ribana
+  caminho(c, T, casacoCorpo); pinta(c, { fill: TECIDO_SUB });
+  caminho(c, T, cc => { cc.moveTo(-30, 62); cc.lineTo(-28.4, 68); cc.quadraticCurveTo(0, 68.4, 28.4, 68); cc.lineTo(30, 62); cc.closePath(); }); pinta(c, { fill: TECIDO_SUB });
+  caminho(c, T, cc => { for (let x = -29; x <= 29.01; x += 1.2) { if (Math.abs(x) < .8) continue; const k = x / 30; cc.moveTo(x, 62.4); cc.lineTo(x * 28.4 / 30, 67.6); } }); pinta(c, { stroke: COSTURA_SUB, lw: LW.ponto });
+  caminho(c, T, cc => { cc.moveTo(-30, 62); cc.lineTo(30, 62); }); pinta(c, { stroke: COSTURA_SUB, lw: LW.detalhe });
+  // as cavas e o ombro
+  caminho(c, T, espelho((cc, s) => { cc.moveTo(s * 25, 5); cc.bezierCurveTo(s * 27.5, 12, s * 29.5, 19, s * 30, 27); })); pinta(c, { stroke: COSTURA_SUB, lw: LW.detalhe });
+  // a frente da gola: duas faixas que descem até o zíper
+  caminho(c, T, espelho((cc, s) => { cc.moveTo(s * 10, -6); cc.bezierCurveTo(s * 9, -1, s * 5, .9, s * .35, .9); cc.lineTo(s * .35, 6.6); cc.bezierCurveTo(s * 4, 6.6, s * 9, 5, s * 10.5, 0); cc.closePath(); })); pinta(c, { fill: TECIDO_SUB });
+  caminho(c, T, espelho((cc, s) => { for (let i = 1; i < 12; i++) { const t = i / 12, a = bez([s * 10, -6], [s * 9, -1], [s * 5, .9], [s * .35, .9], t), b = bez([s * 10.5, 0], [s * 9, 5], [s * 4, 6.6], [s * .35, 6.6], t); cc.moveTo(...a); cc.lineTo(...b); } })); pinta(c, { stroke: COSTURA_SUB, lw: LW.ponto });
+  // o zíper, do alto da gola à barra
+  caminho(c, T, cc => { cc.moveTo(-.35, .9); cc.lineTo(-.35, 68.2); cc.moveTo(.35, .9); cc.lineTo(.35, 68.2); }); pinta(c, { stroke: COSTURA_SUB, lw: LW.detalhe });
+  caminho(c, T, cc => { for (let y = 1.6; y < 68; y += .7) { cc.moveTo(-.35, y); cc.lineTo(.35, y); } }); pinta(c, { stroke: COSTURA_SUB, lw: 1 * K, alpha: .7 });
+  caminho(c, T, cc => { cc.roundRect(-.75, 1.2, 1.5, 2.6, .3); cc.moveTo(0, 3.8); cc.roundRect(-.55, 3.8, 1.1, 3.4, .45); }); pinta(c, { fill: "#2A2A29", stroke: COSTURA_SUB, lw: LW.detalhe });
+  // os pespontos ao lado do zíper e os bolsos de vivo, inclinados
+  caminho(c, T, espelho((cc, s) => { cc.moveTo(s * 1.6, 6.8); cc.lineTo(s * 1.6, 61.6); })); pinta(c, { stroke: COSTURA_SUB, lw: LW.ponto, dash: [3, 3] });
+  caminho(c, T, espelho((cc, s) => { cc.save(); cc.translate(s * 21.5, 46); cc.rotate(-s * 62 * Math.PI / 180); cc.rect(-7.5, -1, 15, 2); cc.restore(); })); pinta(c, { fill: "#141413", stroke: COSTURA_SUB, lw: LW.detalhe });
+  // o contorno por cima de tudo
+  caminho(c, T, casacoCorpo); pinta(c, {});
+  for (const s of [-1, 1]) { const M = MANGA, X = p => [s * p[0], p[1]];
+    caminho(c, T, cc => { cc.moveTo(...X([30, 27])); cc.bezierCurveTo(...X([31.5, 34]), ...X([M.dentro[0] - 2.2, M.dentro[1] - 12]), ...X(M.dentro)); cc.lineTo(...X(M.pd)); cc.lineTo(...X(M.pf)); cc.lineTo(...X(M.fora)); cc.bezierCurveTo(...X([M.fora[0] - 2.5, M.fora[1] - 14]), ...X([M.a[0] + 8, M.a[1] + 6]), ...X(M.a)); }); pinta(c, {}); }
+  caminho(c, T, cc => { cc.moveTo(-30, 62); cc.lineTo(-28.4, 68); cc.quadraticCurveTo(0, 68.4, 28.4, 68); cc.lineTo(30, 62); }); pinta(c, {});
+  caminho(c, T, cc => { cc.moveTo(-10, -6); cc.bezierCurveTo(-6, -7.3, 6, -7.3, 10, -6); cc.lineTo(10.5, 0); cc.moveTo(-10, -6); cc.lineTo(-10.5, 0); }); pinta(c, {});
+}
+const bez = (a, b, c2, d, t) => { const m = 1 - t; return [0, 1].map(i => m * m * m * a[i] + 3 * m * m * t * b[i] + 3 * m * t * t * c2[i] + t * t * t * d[i]); };
+
+/* ---------- o boné: de frente, no Subsolo, a logo bordada em branco no painel da frente ---------- */
+function bone(c, T) {
+  const copa = cc => { cc.moveTo(-10, 0); cc.bezierCurveTo(-10.6, -5.4, -8.4, -11.6, 0, -11.8); cc.bezierCurveTo(8.4, -11.6, 10.6, -5.4, 10, 0); cc.closePath(); };
+  // a aba vista de frente: o lado de cima, do pé da copa até a borda, que cai no meio
+  const borda = (cc, k = 0) => { cc.moveTo(-10.4 + k * .5, .45 - k * .2); cc.bezierCurveTo(-9.4 + k * .4, 2.9 - k * .9, -4.8, 3.6 - k, 0, 3.6 - k); cc.bezierCurveTo(4.8, 3.6 - k, 9.4 - k * .4, 2.9 - k * .9, 10.4 - k * .5, .45 - k * .2); };
+  const aba = cc => { borda(cc); cc.lineTo(10.4, .45); cc.bezierCurveTo(10.6, .75, 9.6, 3.3, 0, 4.05); cc.bezierCurveTo(-9.6, 3.3, -10.6, .75, -10.4, .45); cc.bezierCurveTo(-6, -.35, 6, -.35, 10.4, .45); cc.closePath(); };
+  caminho(c, T, cc => { borda(cc); cc.bezierCurveTo(10.6, .75, 9.6, 3.3, 0, 4.05); cc.bezierCurveTo(-9.6, 3.3, -10.6, .75, -10.4, .45); cc.closePath(); }); pinta(c, { fill: "#1C1C1B", lw: LW.detalhe });
+  caminho(c, T, cc => { borda(cc); cc.bezierCurveTo(6, -.35, -6, -.35, -10.4, .45); cc.closePath(); }); pinta(c, { fill: TECIDO_SUB });
+  caminho(c, T, cc => { for (const k of [.55, 1.05, 1.55, 2.05]) borda(cc, k); }); pinta(c, { stroke: COSTURA_SUB, lw: LW.ponto, dash: [3, 3] });
+  caminho(c, T, copa); pinta(c, { fill: TECIDO_SUB });
+  // o painel da frente (as costuras até o botão), os pespontos e os ilhoses
+  caminho(c, T, espelho((cc, s) => { cc.moveTo(s * 7.4, 0); cc.bezierCurveTo(s * 7.3, -5.6, s * 4.8, -10.3, 0, -11.8); })); pinta(c, { stroke: COSTURA_SUB, lw: LW.detalhe });
+  caminho(c, T, espelho((cc, s) => { cc.moveTo(s * 6.85, -.3); cc.bezierCurveTo(s * 6.75, -5.4, s * 4.4, -9.9, s * .3, -11.35); })); pinta(c, { stroke: COSTURA_SUB, lw: LW.ponto, dash: [3, 3] });
+  caminho(c, T, espelho((cc, s) => { cc.moveTo(s * 7.95, -.3); cc.bezierCurveTo(s * 7.85, -5.7, s * 5.2, -10.6, s * .55, -11.6); })); pinta(c, { stroke: COSTURA_SUB, lw: LW.ponto, dash: [3, 3] });
+  caminho(c, T, espelho((cc, s) => { cc.moveTo(s * 8.15 + .26, -7.2); cc.arc(s * 8.15, -7.2, .26, 0, 2 * Math.PI); })); pinta(c, { fill: "#2A2A29", stroke: COSTURA_SUB, lw: LW.detalhe });
+  caminho(c, T, cc => { cc.moveTo(-10, 0); cc.bezierCurveTo(-5.5, -.4, 5.5, -.4, 10, 0); }); pinta(c, { stroke: COSTURA_SUB, lw: LW.detalhe });
+  caminho(c, T, copa); pinta(c, {});
+  caminho(c, T, cc => { cc.ellipse(0, -11.85, .8, .3, 0, 0, 2 * Math.PI); }); pinta(c, { fill: "#1E1E1D", lw: LW.detalhe });
+  caminho(c, T, cc => { borda(cc); cc.bezierCurveTo(10.6, .75, 9.6, 3.3, 0, 4.05); cc.bezierCurveTo(-9.6, 3.3, -10.6, .75, -10.4, .45); }); pinta(c, {});
+}
+
+/* ---------- a porta: a folha de vidro no caixilho, de frente; a logo em vinil Subsolo ---------- */
+function porta(c, T, k) {
+  // o piso, com a hachura
+  const [xa, yp] = P(T, -80, 0), [xb] = P(T, 80, 0);
+  c.save(); c.strokeStyle = PRETO; c.lineWidth = LW.contorno; c.beginPath(); c.moveTo(xa, yp); c.lineTo(xb, yp); c.stroke();
+  c.lineWidth = LW.ponto; c.globalAlpha = .45; c.beginPath(); for (let x = xa + 6 * K; x < xb; x += 16 * K) { c.moveTo(x, yp + 2 * K); c.lineTo(x - 12 * K, yp + 14 * K); } c.stroke(); c.restore();
+  // o caixilho (5 cm) e a folha: montantes de 3 cm, travessa de cima de 3 cm, rodapé de 10 cm
+  caminho(c, T, cc => { cc.rect(-55, -230, 110, 230); cc.rect(50, -225, -100, 225); }); pinta(c, { fill: ALU });
+  caminho(c, T, cc => { cc.rect(-55, -230, 110, 230); cc.moveTo(-50, 0); cc.lineTo(-50, -225); cc.lineTo(50, -225); cc.lineTo(50, 0); }); pinta(c, {});
+  caminho(c, T, cc => { cc.rect(-49.6, -224.6, 99.2, 224.6); cc.rect(46.6, -221.6, -93.2, 211.6); }); pinta(c, { fill: ALU, lw: LW.detalhe });
+  caminho(c, T, cc => { cc.rect(-46.6, -221.6, 93.2, 211.6); }); pinta(c, { fill: "rgba(184,181,175,.20)", lw: LW.detalhe });
+  // o vidro: os reflexos em diagonal
+  caminho(c, T, cc => { for (const [x, y, l] of [[-40, -196, 14], [-36, -196, 8], [-40, -188, 6], [30, -36, 12], [34, -36, 7]]) { cc.moveTo(x, y); cc.lineTo(x + l, y - l); } }); pinta(c, { stroke: "#A9A59E", lw: LW.detalhe });
+  // o puxador: a barra vertical, com os dois pontos de fixação
+  caminho(c, T, cc => { cc.roundRect(38.6, -138, 2.8, 66, 1.4); }); pinta(c, { fill: "#C9C6C1", lw: LW.detalhe });
+  caminho(c, T, cc => { for (const y of [-131, -79]) { cc.moveTo(40 + .7, y); cc.arc(40, y, .7, 0, 2 * Math.PI); } }); pinta(c, { lw: LW.ponto });
+}
+
+function folha(nome) {
+  if (nome === "camiseta") {
+    const [k, c] = tela(2020, 1200), S = 11 * K, F = { ox: 500 * K, oy: 180 * K, S }, B = { ox: 1520 * K, oy: 180 * K, S };
+    camiseta(c, F, true); camiseta(c, B, false);
+    // a frente: 10 cm, no meio, a 8 cm da gola
+    const Lf = { cx: 0, topo: 9.6 + 8, larg: 10 }; let L = logo(document.createElement("canvas").getContext("2d"), F, 0, Lf.topo, Lf.larg, "p");
+    protecao(c, F, L); logo(c, F, 0, Lf.topo, Lf.larg, "p");
+    let [x0, y0] = P(F, L.x0, L.y1), [x1] = P(F, L.x1, 0), m = L.h * TERA / 2; cotaH(c, x0, x1, P(F, 0, L.y1 + m + 2.6)[1], fmt(L.larg), { de: y0 + 3 * K, acima: false });
+    cotaV(c, P(F, 0, 9.6)[1], P(F, 0, L.y0)[1], P(F, 0, 0)[0], fmt(8), {});
+    // as costas: 28 cm, no meio, a 10 cm da gola
+    const topoB = 2.45 + 10; L = logo(document.createElement("canvas").getContext("2d"), B, 0, topoB, 28, "p"); protecao(c, B, L); logo(c, B, 0, topoB, 28, "p");
+    [x0, y0] = P(B, L.x0, L.y1); [x1] = P(B, L.x1, 0); m = L.h * TERA / 2; cotaH(c, x0, x1, P(B, 0, L.y1 + m + 2.6)[1], fmt(28), { de: y0 + 3 * K, acima: false });
+    cotaV(c, P(B, 0, 2.45)[1], P(B, 0, L.y0)[1], P(B, 0, 0)[0], fmt(10), {});
+    rotulo(c, "Frente", F.ox, P(F, 0, 72)[1] + 62 * K); rotulo(c, "Costas", B.ox, P(B, 0, 72)[1] + 62 * K);
+    return k;
+  }
+  if (nome === "casaco") {
+    const [k, c] = tela(1600, 1200), S = 13 * K, T = { ox: 800 * K, oy: 205 * K, S };
+    casaco(c, T);
+    const topo = 17, L = logo(document.createElement("canvas").getContext("2d"), T, 12, topo, 9, "b"); protecao(c, T, L, true); logo(c, T, 12, topo, 9, "b");
+    const m = L.h * TERA / 2, [x0, yt] = P(T, L.x0, L.y0), [x1] = P(T, L.x1, 0);
+    cotaH(c, x0, x1, P(T, 0, L.y0 - m - 2.6)[1], fmt(9), { de: yt - 3 * K });
+    const [xc] = P(T, 0, 0), yb = P(T, 0, L.y1 + m + 3.4)[1]; cotaH(c, xc, x0, yb, fmt(L.x0), { de: P(T, 0, L.y1)[1] + 3 * K, acima: false, dx: 16 });
+    return k;
+  }
+  if (nome === "bone") {
+    const [k, c] = tela(1600, 1200), S = 54 * K, T = { ox: 800 * K, oy: 860 * K, S };
+    bone(c, T);
+    const base = -2.5, larg = 9, h = larg / RAZAO, L = logo(document.createElement("canvas").getContext("2d"), T, 0, base - h, larg, "b"); protecao(c, T, L, true); logo(c, T, 0, base - h, larg, "b");
+    const [x0, yt] = P(T, L.x0, L.y0), [x1] = P(T, L.x1, 0); cotaH(c, x0, x1, P(T, 0, -13.6)[1], fmt(9), { de: yt - 3 * K });
+    const xr = P(T, 11.5, 0)[0]; cotaV(c, P(T, 0, 0)[1], P(T, 0, L.y1)[1], xr, fmt(-base), { de: [P(T, 10, 0)[0] + 3 * K, P(T, L.x1, 0)[0] + 3 * K] });
+    return k;
+  }
+  if (nome === "porta") {
+    const [k, c] = tela(870, 1200), S = 4.5 * K, T = { ox: 480 * K, oy: 1130 * K, S };
+    porta(c, T);
+    const larg = 60, h = larg / RAZAO, centro = -150, L = logo(document.createElement("canvas").getContext("2d"), T, 0, centro - h / 2, larg, "p"); const m = protecao(c, T, L); logo(c, T, 0, centro - h / 2, larg, "p");
+    // o endereço, em Téra Texto, alinhado à esquerda da logo, a uma área de proteção dela
+    const cap = 2, [xe, ye] = P(T, L.x0, L.y1 + m + cap); texto(c, "Casa Bradesco · Rua Itapeva, 538", xe, ye, { cap: cap * T.S / K, cor: PRETO, peso: 400 });
+    const [x0, yt] = P(T, L.x0, L.y0), [x1] = P(T, L.x1, 0); cotaH(c, x0, x1, P(T, 0, L.y0 - m - 4)[1], fmt(larg), { de: yt - 3 * K });
+    const xl = P(T, -64, 0)[0]; cotaV(c, P(T, 0, 0)[1], P(T, 0, centro)[1], xl, fmt(-centro), { de: [P(T, -80, 0)[0], P(T, L.x0, 0)[0] - 3 * K], lado: -1 });
+    return k;
+  }
+}
+window.OBJETOS = ["porta", "bone", "casaco", "camiseta"];
+window.DESENHA = n => folha(n).toDataURL("image/png");
+Promise.all([LOGO.p.decode(), LOGO.b.decode(), document.fonts.load(`500 40px "${WX}"`, "Aç"), document.fonts.load(`400 40px "${WX}"`, "Aç")]).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
+</script></body></html>

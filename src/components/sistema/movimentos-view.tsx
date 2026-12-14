@@ -143,7 +143,7 @@ export function MovimentosView() {
 
       {/* o aprovado primeiro (04/12/2026): a logo oficial, inteira; os grãos ficam só como processo, abaixo */}
       <section id="aprovado" className="scroll-mt-[72px] border-b border-white/10 px-5 py-14 md:px-10 md:py-20">
-        <p className="font-univers text-[12px] text-branco/40">O aprovado · no brand book, p. 9</p>
+        <p className="font-univers text-[12px] text-branco/40">O aprovado · no brand book, p. 10</p>
         <h2 className="mt-3 max-w-[900px] font-univers text-[34px] font-light leading-tight tracking-[-0.02em] md:text-[52px]">Logo pelo espaço</h2>
         <p className="mt-4 max-w-[800px] font-univers text-[16px] font-light leading-relaxed text-branco/55 md:text-[18px]">
           A logo entra pela parede, para no centro, reta e inteira, e sai pela outra parede. A curva é só a perspectiva do espaço: a logo não se deforma. 12,8 s, em 16:9 e 9:16.

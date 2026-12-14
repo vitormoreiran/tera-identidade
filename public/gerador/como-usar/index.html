@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR" data-sistema data-botoes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como usar o gerador · Téra Bradesco</title>
+<link rel="stylesheet" href="/gerador/comum/tera.css">
+<link rel="stylesheet" href="/gerador/comum/botoes.css">
+<style>
+/* O manual do gerador (12/12/2026), na régua das regras do manual digital (tera-identidade, regras.tsx): uma tabela
+   de três colunas com o nome de cada coluna no alto (controle, valores, como funciona), um corpo só de 16/26 px,
+   toda linha com a mesma altura e um fio fino entre elas; a diferença fica no peso e no tom. Os detalhes de matéria
+   dos botões ficam: o fio sob o número de cada bloco, o fio que corre na linha ao passar o mouse, as amostras. */
+html{background:var(--t-fundo);color:var(--t-ink)}
+body{margin:0;font:400 16px/26px var(--t-info)}
+a{color:inherit}
+.topo{display:flex;align-items:center;gap:var(--t-e4);padding:0 var(--t-e5);min-height:52px;border-bottom:1px solid var(--t-linha);position:sticky;top:0;background:var(--t-fundo);z-index:2}
+.topo img{height:22px;display:block}
+.topo span{font:400 15px/1 var(--t-info);color:var(--t-soft)}
+.topo .t-botao{margin-left:auto;text-decoration:none}
+main{max-width:1120px;margin:0 auto;padding:0 var(--t-e5) 96px}
+
+.abre{padding:80px 0 40px}
+.abre h1{margin:0;font:300 clamp(30px,3.2vw,44px)/1.12 var(--t-voz);letter-spacing:-.022em}
+.abre p{margin:24px 0 0;max-width:760px;font-size:18px;line-height:1.6;color:rgba(255,255,255,.7)}
+
+/* o índice: os cinco blocos, com o fio de matéria ao passar o mouse */
+.indice{display:flex;flex-wrap:wrap;gap:4px 28px;padding-bottom:8px}
+.indice a{position:relative;padding:6px 0;text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.indice a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--b-materia);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--b-curva)}
+.indice a:hover{color:var(--t-ink)}
+.indice a:hover::after{transform:scaleX(1)}
+
+section{padding:64px 0 0;scroll-margin-top:52px}
+section>h2{margin:0 0 28px;display:flex;align-items:baseline;gap:14px;font:300 clamp(26px,2.6vw,36px)/1.1 var(--t-voz);letter-spacing:-.02em}
+section>h2 b{position:relative;font:500 12px/1 var(--t-info);letter-spacing:.14em;color:rgba(255,255,255,.45);padding-bottom:8px}
+section>h2 b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--b-materia)}
+
+/* a tabela das regras */
+.regras{border-bottom:1px solid rgba(255,255,255,.12)}
+.regras .cab,.regras .linha{display:grid;grid-template-columns:180px 260px minmax(0,1fr);column-gap:40px}
+.regras .cab{padding-bottom:12px}
+.regras .cab span{font-size:12px;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.regras .linha{position:relative;min-height:88px;box-sizing:border-box;padding:18px 0;border-top:1px solid rgba(255,255,255,.12)}
+.regras .linha::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--b-materia);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--b-curva);pointer-events:none}
+.regras .linha:hover::after{transform:scaleX(1)}
+.regras .nome{color:var(--t-ink)}
+.regras .medida{color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+.regras .medida p,.regras .texto p{margin:0}
+.regras .texto{max-width:64ch;color:rgba(255,255,255,.7)}
+
+/* as amostras, desenhadas como na ferramenta */
+.amostra{display:grid;gap:10px;margin:0 0 28px;padding:18px 20px;max-width:620px;border:1px solid rgba(255,255,255,.12);border-radius:2px}
+.amostra .l{display:grid;grid-template-columns:84px minmax(0,1fr) 64px;align-items:center;gap:12px;font-size:12px;line-height:1.3;color:rgba(255,255,255,.7)}
+.trilho{position:relative;height:2px;background:var(--t-linha-forte)}
+.trilho i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#6E4A30,var(--c))}
+.trilho u{position:absolute;top:50%;width:10px;height:10px;border-radius:1px;transform:translate(-50%,-50%);background:var(--c);box-shadow:0 0 0 2px var(--t-fundo)}
+.amostra output{text-align:right;color:rgba(255,255,255,.45);font-variant-numeric:tabular-nums}
+.pecas{display:flex;gap:4px}
+.pecas span{flex:1;min-height:28px;display:grid;place-items:center;border:1px solid var(--t-linha);border-radius:2px;color:var(--t-ink);position:relative;overflow:hidden}
+.pecas span.on{border-color:var(--t-linha-forte)}
+.pecas span.on::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--b-materia)}
+.faixa{height:8px;border-radius:1px}
+.tempo{grid-template-columns:auto minmax(0,1fr) auto !important}
+.tempo .regua{position:relative;height:2px;background:var(--t-linha-forte)}
+.tempo .regua i{position:absolute;left:0;top:0;bottom:0;width:58%;background:var(--b-materia)}
+.tempo .regua u{position:absolute;left:calc(58% - 12px);top:0;bottom:0;width:12px;background:#F7F7F5}
+
+footer{margin-top:72px;display:flex;gap:24px;align-items:center;color:rgba(255,255,255,.45);font-size:13px}
+footer .t-botao{text-decoration:none}
+
+@media (max-width:860px){
+  .regras .cab{display:none}
+  .regras .linha{grid-template-columns:1fr;row-gap:4px;min-height:0}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a href="./" style="display:block"><img src="/gerador/comum/marca/oficial/tera-bradesco_logo_horizontal_branco.svg" alt="Téra Bradesco"></a>
+  <span>Gerador · como usar</span>
+  <a class="t-botao" href="../">Abrir o gerador</a>
+</header>
+
+<main>
+  <div class="abre">
+    <h1>Como usar o gerador</h1>
+    <p>Imagens e vídeos a partir das três salas da Téra. A barra segue a ordem do trabalho, de cima para baixo.</p>
+  </div>
+
+  <nav class="indice" aria-label="Blocos">
+    <a href="#origem">1 Origem</a><a href="#destino">2 Destino</a><a href="#cromatica">3 Cromática</a><a href="#exportar">4 Exportar</a><a href="#palco">5 Palco</a>
+  </nav>
+
+  <section id="origem">
+    <h2><b>01</b>Origem</h2>
+    <div class="regras">
+      <div class="cab"><span>Controle</span><span>Valores</span><span>Como funciona</span></div>
+      <div class="linha"><span class="nome">Cena</span><div class="medida"><p>Saguão · Escada · Sala de LED</p><p>Primeira · Generativa</p></div><div class="texto">Seis cenas. Primeira entrega: matéria esticada. Generativa: fios de luz.</div></div>
+      <div class="linha"><span class="nome">Câmera</span><div class="medida"><p>Novo enquadramento</p></div><div class="texto">Sorteia outro ponto de vista. Se sair escuro, sorteie de novo.</div></div>
+      <div class="linha"><span class="nome">Animar</span><div class="medida"><p>Girar 360°</p><p>Movimento</p></div><div class="texto">Juntos ou separados. O vídeo fecha em laço.</div></div>
+      <div class="linha"><span class="nome">Fundo</span><div class="medida"><p>6 cores da marca</p></div><div class="texto">Aparece onde a sala não chega.</div></div>
+      <div class="linha"><span class="nome">Imagem</span><div class="medida"><p>Da cena · Sua imagem</p></div><div class="texto">Troca a foto da sala por um JPG ou PNG.</div></div>
+    </div>
+  </section>
+
+  <section id="destino">
+    <h2><b>02</b>Destino</h2>
+    <div class="regras">
+      <div class="cab"><span>Controle</span><span>Valores</span><span>Como funciona</span></div>
+      <div class="linha"><span class="nome">Cena de chegada</span><div class="medida"><p>As mesmas 6 cenas</p></div><div class="texto">Opcional. Com destino, a peça vira passagem.</div></div>
+      <div class="linha"><span class="nome">Tipo</span><div class="medida"><p>Malha · Luz · Nuvem</p></div><div class="texto">Malha: os pontos trocam de cena, do fundo para a frente. Luz e Nuvem: as passagens da primeira apresentação.</div></div>
+      <div class="linha"><span class="nome">Duração</span><div class="medida"><p>1,5 a 6 s</p></div><div class="texto">Tempo da passagem. Antes e depois, 0,9 s parado em cada cena.</div></div>
+      <div class="linha"><span class="nome">Câmera</span><div class="medida"><p>Novo enquadramento</p></div><div class="texto">Só para o destino.</div></div>
+      <div class="linha"><span class="nome">Tirar</span><div class="medida"><p>No título do bloco</p></div><div class="texto">Volta a ter só a origem.</div></div>
+    </div>
+  </section>
+
+  <section id="cromatica">
+    <h2><b>03</b>Cromática</h2>
+    <div class="amostra" aria-hidden="true">
+      <div class="l"><span>Intensidade</span><span class="trilho" style="--c:rgb(170,133,96)"><i style="width:70%"></i><u style="left:70%"></u></span><output>0,70</output></div>
+      <div class="l"><span>Data</span><span class="pecas"><span>22</span><span class="on">dez</span><span>2072</span></span><output></output></div>
+      <div class="l"><span>Hora</span><span class="pecas"><span>13</span><span>00</span></span><output></output></div>
+      <div class="l"><span>Gradiente</span><span class="faixa" style="background:linear-gradient(90deg,#a7c789,#f09ebe,#e9a6aa,#7dceaa,#c3bc8d,#eea3aa,#e2aaad)"></span><output></output></div>
+    </div>
+    <div class="regras">
+      <div class="cab"><span>Controle</span><span>Valores</span><span>Como funciona</span></div>
+      <div class="linha"><span class="nome">Intensidade</span><div class="medida"><p>0 a 1</p></div><div class="texto">0 é a cena sem cor. A cor aparece onde a matéria estica.</div></div>
+      <div class="linha"><span class="nome">Data</span><div class="medida"><p>Dia · mês · ano</p></div><div class="texto">Escolhe os tons. A cor muda devagar de um dia para o outro.</div></div>
+      <div class="linha"><span class="nome">Hora</span><div class="medida"><p>Hora · minuto</p><p>Minuto de 5 em 5</p></div><div class="texto">Dá a luz: mais clara perto das 13h, mais escura de madrugada.</div></div>
+      <div class="linha"><span class="nome">Duração</span><div class="medida"><p>30 a 240 min</p></div><div class="texto">Quanto do espectro o gradiente cobre.</div></div>
+      <div class="linha"><span class="nome">Blocos</span><div class="medida"><p>1 a 8</p></div><div class="texto">Quantos tons o evento tem. A faixa Tons mostra os do evento.</div></div>
+      <div class="linha"><span class="nome">Peças de data e hora</span><div class="medida"><p>Roda · arrastar</p><p>Setas · teclado</p></div><div class="texto">Qualquer um dos quatro muda o valor da peça.</div></div>
+      <div class="linha"><span class="nome">Ocultar</span><div class="medida"><p>No título do bloco</p></div><div class="texto">Tira a cor sem perder o evento.</div></div>
+      <div class="linha"><span class="nome">Tons</span><div class="medida"><p>Acontecimentos</p></div><div class="texto">Sempre a faixa dos Acontecimentos. O evento fica salvo no navegador.</div></div>
+    </div>
+  </section>
+
+  <section id="exportar">
+    <h2><b>04</b>Exportar</h2>
+    <div class="regras">
+      <div class="cab"><span>Controle</span><span>Valores</span><span>Como funciona</span></div>
+      <div class="linha"><span class="nome">O quê</span><div class="medida"><p>Passagem · Origem · Destino</p></div><div class="texto">Só com destino. Origem e destino saem sem a passagem.</div></div>
+      <div class="linha"><span class="nome">Arquivo</span><div class="medida"><p>Vídeo MP4</p><p>Imagem PNG</p></div><div class="texto">O PNG guarda o momento que está na tela.</div></div>
+      <div class="linha"><span class="nome">Formato</span><div class="medida"><p>4:5 · 9:16 · 1:1 · 16:9</p></div><div class="texto">O palco mostra o recorte escolhido.</div></div>
+      <div class="linha"><span class="nome">Baixar</span><div class="medida"><p>No pé da barra</p></div><div class="texto">O botão diz o que vai sair.</div></div>
+    </div>
+  </section>
+
+  <section id="palco">
+    <h2><b>05</b>Palco</h2>
+    <div class="amostra" aria-hidden="true">
+      <div class="l tempo"><span>P · Escada</span><span class="regua"><i></i><u></u></span><span>G · Saguão</span></div>
+    </div>
+    <div class="regras">
+      <div class="cab"><span>Controle</span><span>Gesto</span><span>Como funciona</span></div>
+      <div class="linha"><span class="nome">Girar</span><div class="medida"><p>Arrastar</p></div><div class="texto">Gira a câmera em volta da sala.</div></div>
+      <div class="linha"><span class="nome">Aproximar</span><div class="medida"><p>Roda do mouse</p></div><div class="texto">Aproxima no ponto do cursor.</div></div>
+      <div class="linha"><span class="nome">Deslocar</span><div class="medida"><p>Shift + arrastar</p><p>Botão direito</p></div><div class="texto">Move o quadro sem girar.</div></div>
+      <div class="linha"><span class="nome">Recomeçar</span><div class="medida"><p>Duplo clique</p></div><div class="texto">Volta ao enquadramento inicial da cena.</div></div>
+      <div class="linha"><span class="nome">Tocar · Voltar</span><div class="medida"><p>Botão da linha</p></div><div class="texto">Tocar vai até o destino e para. Voltar faz o caminho de volta.</div></div>
+      <div class="linha"><span class="nome">Linha do tempo</span><div class="medida"><p>Clicar · arrastar</p></div><div class="texto">Leva a qualquer momento. A ponta de luz marca a posição.</div></div>
+      <div class="linha"><span class="nome">Pontas da linha</span><div class="medida"><p>Nome da cena</p></div><div class="texto">Param naquela cena para enquadrá-la.</div></div>
+      <div class="linha"><span class="nome">Guias</span><div class="medida"><p>Terços · centro</p></div><div class="texto">Ajudam a compor o quadro.</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <a class="t-botao" href="../">Abrir o gerador</a>
+    <span>Téra Bradesco · dezembro de 2026</span>
+  </footer>
+</main>
+</body>
+</html>

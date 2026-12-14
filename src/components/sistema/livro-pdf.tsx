@@ -12,7 +12,7 @@
      composições); a paleta, as letras e os usos são desenhados aqui; só os
      desenhos cotados e os mockups vêm do livro, recortados sem a legenda
      (public/sistema/pdf);
-   · arquivo e pacote ficam só na p. 31;
+   · arquivo e pacote ficam só na p. 42;
    · nada do processo: o livro diz a regra, não como se chegou nela.
    Abre em /livro-pdf; o PDF sai da impressão dessa página. */
 
@@ -22,10 +22,24 @@ import { FERRAMENTAS_SITE, GRAFISMOS, TEXTURAS } from "./telas-aplicacao";
 import { GRID_FIXO } from "./telas-grid";
 import { SECOES, paginasDe } from "@/lib/sistema/itens";
 import { POSSIBILIDADE_PALETTE } from "@/components/deck/blocos";
-import { ACONTECIMENTOS_FAIXA, CREDITOS, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
+import { ACONTECIMENTOS_FAIXA, APL_DIGITAL as APL_DIGITAL_SITE, APL_IMPRESSOS, APL_INSTITUCIONAL, APL_POSTS, APL_POSTS_1X1, APL_SINAIS, APL_STORIES as APL_STORIES_SITE, APL_TELAS as APL_TELAS_SITE, APL_TOTENS as APL_TOTENS_SITE, CONSTRUCAO, LOGO_APL_QUADROS, LOGO_APLICADA, OBJETOS, PRIMEIRA_45, PRIMEIRA_POSTS, PRIMEIRA_TELAS, TEXTO_MOV, TEXTO_QUADROS, TEXTOS_EM_MOVIMENTO, CREDITOS, MATERIA, NOTA_CMYK, PACOTE } from "@/lib/sistema/livro-dados";
 import { ACERVO_QUADRO, APLICACAO_SITE, cenaDe, fotoDe, KV_SITE, PRANCHAS_SITE, RECEITA_IMAGEM, REGRAS_IMAGEM, REGRAS_KV_SITE, REGRAS_MOVIMENTO } from "@/lib/sistema/acervo";
 
-const G18 = "/sistema/pdf/grid/";   // as figuras do grid (scripts/grid-novo)
+// 11/12: o PDF fica como estava até o manual digital fechar. Ele lê uma cópia congelada das peças e do grid (public/sistema/pdf-v1)
+// e as legendas de antes; o site segue com a revisão de imagens (scripts/grid-novo grava em public/sistema/pdf).
+const G18 = "/sistema/pdf-v1/grid/";   // as figuras do grid, como estavam em 11/12 antes da revisão
+const APL_DIR = "/sistema/pdf-v1/aplicacoes/";
+const LEGENDA_V1: Record<string, [string, string]> = {
+  "tela-escada": ["A logo sobre a imagem", "A escada cheia, a logo em 5 × 1 no centro; a informação nos quatro cantos."],
+  "tela1-evento": ["Tela 1 · evento", "A imagem da primeira entrega cheia; a logo no alto e o nome do espetáculo no pé."],
+  "totem-escada": ["Totem · a escada", "A logo no meio, em meio campo."],
+  "totem-sala": ["Totem · a sala", "A luz varre a Sala de LED; a logo no alto."],
+  "totem-saguao": ["Totem · o saguão", "O fragmento do saguão girando; a frase do cliente no pé."],
+  "story-dobras": ["Story · tagline", "A tagline sobre as dobras."],
+  "capa-video": ["Capa de vídeo", "A sala em profundidade; o nome grande no pé."],
+};
+const v1 = <T extends { a: string; nome: string; sobre: string }>(l: T[]) => l.map(p => (LEGENDA_V1[p.a] ? { ...p, nome: LEGENDA_V1[p.a][0], sobre: LEGENDA_V1[p.a][1] } : p));
+const APL_TELAS = v1(APL_TELAS_SITE), APL_TOTENS = v1(APL_TOTENS_SITE), APL_STORIES = v1(APL_STORIES_SITE), APL_DIGITAL = v1(APL_DIGITAL_SITE);
 /* o que fica fixo no grid */
 /* GRID_FIXO vem de ./telas-grid: as mesmas regras no livro e no site */
 const PDF = "/sistema/pdf/", LOGO = "/brand/oficial/tera-bradesco_logo_", PEC = "/sistema/oficial/pecas/";
@@ -40,7 +54,8 @@ const ACONTECE_H = `linear-gradient(90deg, ${ACONTECIMENTOS_FAIXA.join(", ")})`;
 /* ------------------------------------------------------------ a folha */
 const secaoDe = (n: string) => SECOES.find(s => s.paginas.some(p => p.n === n));
 /* o título é o da página no índice do livro (itens.ts): o site e o PDF dizem o mesmo */
-const tituloDe = (n: string) => { const t = secaoDe(n)?.paginas.find(p => p.n === n)?.titulo.replace(/^O conceito · /, "") ?? ""; return t.charAt(0).toUpperCase() + t.slice(1); };
+const TITULO_V1: Record<string, string> = { "29": "A primeira entrega", "30": "Painel 32K · a Tela 1", "41": "O conjunto" };   // 11/12: o PDF fica como estava; o site já tirou o 32K
+const tituloDe = (n: string) => { if (TITULO_V1[n]) return TITULO_V1[n]; const t = secaoDe(n)?.paginas.find(p => p.n === n)?.titulo.replace(/^O conceito · /, "") ?? ""; return t.charAt(0).toUpperCase() + t.slice(1); };
 function Pagina({ n, titulo = tituloDe(n), claro = false, children }: { n: string; titulo?: string; claro?: boolean; children: React.ReactNode }) {
   const tinta = claro ? PRETO : BRANCO;
   return (
@@ -118,11 +133,43 @@ function Sumario() {
     </Folha>
   );
 }
-/* p. 4 · o manifesto */
+/* p. 5 · o manifesto */
+/* 4 · a construção do conceito (09/12): o fluxograma da Entrega 1 em cinco estágios, da esquerda para a direita */
+function Construcao() {
+  return (
+    <Pagina n="4">
+      <div className="grid h-full" style={{ gridTemplateColumns: "repeat(5, 1fr)", columnGap: 40 }}>
+        {CONSTRUCAO.map((e, k) => (
+          <div key={e.no} className="flex flex-col" style={{ borderTop: FIO, paddingTop: 20 }}>
+            <p style={{ ...rotuloEstilo(14), opacity: 0.6 }}>{e.no} · {e.titulo}{k < CONSTRUCAO.length - 1 ? "  →" : ""}</p>
+            {e.nos.length > 0 && (
+              <div className="grid content-start" style={{ marginTop: 24, height: 300, gridTemplateColumns: `repeat(${e.nos.length}, minmax(0, 1fr))`, columnGap: 12 }}>
+                {e.nos.map(n => (
+                  <div key={n.nome}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={n.img} alt={n.nome} style={{ display: "block", width: "100%", aspectRatio: "1", objectFit: "cover" }} />
+                    <p style={{ marginTop: 8, fontSize: 16, lineHeight: 1.3, opacity: 0.72, hyphens: "auto" }}>{n.nome}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {e.cadeia && (
+              <ol style={{ marginTop: 24, height: 300 }}>
+                {e.cadeia.map((x, i) => <li key={x} style={{ fontSize: 20, fontWeight: 300, lineHeight: 1.45, opacity: 0.8 }}>{i > 0 && <span style={{ opacity: 0.45 }}>↓ </span>}{x}</li>)}
+              </ol>
+            )}
+            <Frase tam={28} estilo={{ marginTop: 40 }}>{e.fecho}</Frase>
+          </div>
+        ))}
+      </div>
+    </Pagina>
+  );
+}
+
 function Manifesto() {
   return (
-    <Folha n="4">
-      <Cabeca num="04" kicker="Manifesto" />
+    <Folha n="5">
+      <Cabeca num="05" kicker="Manifesto" />
       <p className="tera-voz absolute" style={{ left: MX, top: 220, width: 1240, fontSize: 112, fontWeight: 300, lineHeight: 1.04, letterSpacing: "-0.025em" }}>
         Uma identidade para espetáculos que ainda não existem.
       </p>
@@ -134,11 +181,17 @@ function Manifesto() {
   );
 }
 
-const MOVIMENTOS: [string, string, string, string[]?][] = [
-  ["assinatura", "Assinatura", "A principal: na sala, nas telas e nas redes. A logo atravessa a sala num movimento só, sem parar e sem voltar.", ["Entrada", "Meio", "Saída"]],
-  ["aparecimento", "Aparecimento", "Para abrir e fechar vídeos. As letras surgem no lugar, na ordem da leitura."],
-  ["acento-abre", "Acento", "Para passar de um conteúdo a outro. O acento cresce até cobrir a tela e abrir o seguinte."],
-];
+/* p. 10 · as oito animações aprovadas (as mesmas do site), três quadros de cada: a entrada, o meio e a logo inteira */
+const MOVIMENTOS: [string, string, string][] = [
+  ["assinatura", "Assinatura", "A principal: na sala, nas telas e nas redes. Atravessa num movimento só."],
+  ["aparecimento", "Aparecimento", "As letras surgem no lugar, na ordem da leitura. Abre e fecha vídeos."],
+  ["desdobra", "Desdobra", "O Téra se monta letra a letra; o Bradesco se desdobra de trás do A."],
+  ["acento", "Acento", "O acento abre a passagem de um conteúdo a outro."],
+  ["luz", "Luz", "Uma faixa de luz atravessa a logo e a deixa atrás dela."],
+  ["pontos-crescimento", "Pontos · crescimento", "Cada letra cresce do meio do traço até o contorno."],
+  ["logo-pelo-espaco", "Logo pelo espaço", "A logo pelo espaço da sala. Para as telas em espera."],
+  ["revelacao", "Revelação pela luz", "A logo, parada, só aparece onde a luz passa."],
+]
 
 /* um desenho no seu quadro (páginas claras): todos do mesmo tamanho, sem encostar no vizinho */
 function Quadro({ src, alt, h = 420 }: { src: string; alt: string; h?: number }) {
@@ -152,12 +205,12 @@ function Quadro({ src, alt, h = 420 }: { src: string; alt: string; h?: number })
 /* uma peça chapada, no tamanho dado */
 function Foto({ src, w, h }: { src: string; w: number; h: number }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" style={{ width: w, height: h, objectFit: "cover", display: "block", flex: "none" }} />;
+  return <img src={src} alt="" style={{ width: w, height: h, objectFit: "cover", display: "block", flex: "none", outline: "1px solid rgba(247,247,245,.12)", outlineOffset: -1 }} />;
 }
 const APQ = "/media/aplicacoes-assinatura/tera-bradesco_aplicacao-assinatura_";
 /* o texto corrido das páginas: grande, sem letra miúda */
 const P_GRANDE: React.CSSProperties = { fontSize: 23, fontWeight: 300, lineHeight: 1.45, opacity: 0.85, textWrap: "pretty" };
-/* p. 23 · o que cada prancha do acervo faz, numa frase */
+/* p. 25 · o que cada prancha do acervo faz, numa frase */
 const PRANCHA_SOBRE: Record<string, string> = { texto: "Como a frase entra, troca e sai.", transicao: "Como uma cena passa à outra.", cena: "A imagem de fundo, vista por três câmeras." };
 
 const PAGINAS: Record<string, () => React.ReactNode> = {
@@ -183,21 +236,22 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
           ))}
         </div>
         {/* 09/12: no lugar do percurso, as frases do cliente; as entregas anteriores ficam no site, como registro */}
-        <div className="grid" style={{ gridColumn: "1 / 3", gridTemplateColumns: "1fr 1fr", columnGap: 96, borderTop: FIO, paddingTop: 24 }}>
-          <div>
-            <p style={{ ...rotuloEstilo(14), opacity: 0.6 }}>A frase</p>
-            <Frase tam={30} estilo={{ marginTop: 12 }}>Espetáculos multidimensionais.</Frase>
-            <p style={{ marginTop: 12, fontSize: 21, fontWeight: 300, lineHeight: 1.4, opacity: 0.75 }}>Um lugar para espetáculos que ainda não existem.</p>
+        <div style={{ gridColumn: "1 / 3", borderTop: FIO, paddingTop: 24 }}>
+          <p style={{ ...rotuloEstilo(14), opacity: 0.6 }}>As frases</p>
+          <div className="grid" style={{ marginTop: 16, gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
+            <Frase tam={44}>Espetáculos multidimensionais.</Frase>
+            <Frase tam={44}>Um lugar para espetáculos que ainda não existem.</Frase>
           </div>
         </div>
       </div>
     </Pagina>
   ),
-  "4": () => <Manifesto />,
+  "4": () => <Construcao />,
+  "5": () => <Manifesto />,
 
   /* 5 · as duas versões, grandes */
-  "5": () => (
-    <Pagina n="5">
+  "6": () => (
+    <Pagina n="6">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1.45fr", columnGap: 32 }}>
         {[["vertical", BRANCO, "preto", "56%", "A vertical", "Para formatos altos ou quadrados, quando a logo aparece sozinha: story, post, cartaz, totem, avatar. O BRADESCO fica embaixo, na largura do Téra."],
           ["horizontal", "#151514", "branco", "70%", "A horizontal", "Para as peças com informação, sempre apoiada na margem esquerda, e para formatos largos: telas, faixas, rodapés, papelaria, assinatura de e-mail."]].map(([v, f, c, w, t, s]) => (
@@ -210,8 +264,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 6 · os três desenhos que explicam a logo, cada um no seu quadro */
-  "6": () => (
-    <Pagina n="6" claro>
+  "7": () => (
+    <Pagina n="7" claro>
       <div className="grid h-full content-start" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32 }}>
         {[["013f", "O traço", "Toda a logo se mede pelo traço, a espessura das letras do Téra. O Téra tem seis traços de altura."],
           ["014f", "As medidas", "Cada letra tem 4,3 traços de largura (o T, 4,75) e fica a 0,65 traço da vizinha. O BRADESCO fica 1,5 traço abaixo do Téra."],
@@ -222,8 +276,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 7 · preta ou branca */
-  "7": () => (
-    <Pagina n="7">
+  "8": () => (
+    <Pagina n="8">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 32, gridTemplateRows: "468px 1fr" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`${PDF}018.jpg`} alt="As versões" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -235,8 +289,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 8 · a proteção e o mínimo, cada um no seu quadro */
-  "8": () => (
-    <Pagina n="8" claro>
+  "9": () => (
+    <Pagina n="9" claro>
       <div className="grid h-full content-start" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32 }}>
         {[["021f", "A área de proteção", "Em volta da logo, um espaço livre de meia altura do Téra, contado também a partir do acento. Nenhum texto, borda ou outra marca entra nele."],
           ["022f", "Na horizontal", "A mesma regra: meia altura do Téra livre em volta."],
@@ -247,18 +301,18 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 9 · os movimentos: três quadros de cada */
-  "9": () => (
-    <Pagina n="9">
-      <div className="flex h-full flex-col justify-between">
-        {MOVIMENTOS.map(([id, nome, sobre, fases]) => (
-          <div key={id} className="grid items-center" style={{ gridTemplateColumns: "500px repeat(3, 1fr)", columnGap: 12 }}>
-            <div style={{ paddingRight: 48 }}>
-              <p style={{ fontSize: 26 }}>{nome}</p>
-              <p style={{ marginTop: 8, fontSize: 21, fontWeight: 300, lineHeight: 1.4, opacity: 0.8 }}>{sobre}</p>
+  "10": () => (
+    <Pagina n="10">
+      <div className="grid h-full content-between" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 64 }}>
+        {MOVIMENTOS.map(([id, nome, sobre]) => (
+          <div key={id} className="grid items-center" style={{ gridTemplateColumns: "250px repeat(3, 1fr)", columnGap: 8 }}>
+            <div style={{ paddingRight: 20 }}>
+              <p style={{ fontSize: 22 }}>{nome}</p>
+              <p style={{ marginTop: 6, fontSize: 17, fontWeight: 300, lineHeight: 1.35, opacity: 0.8 }}>{sobre}</p>
             </div>
-            {(fases ? [1, 2, 3] : [2, 3, 4]).map(q => (
+            {[1, 2, 3].map(q => (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={q} src={`${PDF}mov-${id}-${q}.jpg`} alt="" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block", outline: "1px solid rgba(247,247,245,.1)" }} />
+              <img key={q} src={`/sistema/pdf/movimento/${id}-${q}.jpg`} alt="" style={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", display: "block", outline: "1px solid rgba(247,247,245,.1)" }} />
             ))}
           </div>
         ))}
@@ -266,8 +320,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 10 · com a Casa e com o Bradesco; à direita, a regra que vale para as duas */
-  "10": () => (
-    <Pagina n="10" claro>
+  "11": () => (
+    <Pagina n="11" claro>
       <div className="grid h-full content-start" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 32 }}>
         {[["033f", "Com a Casa Bradesco", "A Casa fica ao lado, na mesma altura do Téra, separada dele pela área de proteção."],
           ["034f", "Com o Bradesco", "O Bradesco fica ao lado, na mesma altura da logo e alinhado pela base. Entre os dois, pouco mais de um terço da altura da logo, como pede o manual do Bradesco."]].map(([n, t, s]) => (
@@ -281,8 +335,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 11 · os usos corretos, desenhados aqui */
-  "11": () => (
-    <Pagina n="11">
+  "12": () => (
+    <Pagina n="12">
       <div className="grid h-full" style={{ gridTemplateColumns: "repeat(4, 1fr) 1.15fr", columnGap: 24 }}>
         {[[BRANCO, "preto", "Preta sobre o Branco Cal"], [PRETO, "branco", "Branca sobre o Preto Subsolo"], ["#B8B5AF", "preto", "Preta sobre o Cinza Cimento"], ["imagem", "branco", "Branca sobre a imagem, com véu"]].map(([f, c, t]) => (
           <div key={t} className="flex flex-col justify-end">
@@ -307,8 +361,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 12 · os doze usos incorretos, desenhados aqui */
-  "12": () => (
-    <Pagina n="12" claro>
+  "13": () => (
+    <Pagina n="13" claro>
       <div className="grid h-full content-between" style={{ gridTemplateColumns: "repeat(6, 1fr)", columnGap: 20 }}>
         {ERROS.map(([leg, desenho]) => (
           <div key={leg} className="flex flex-col">
@@ -320,8 +374,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 13 · as três letras e os três papéis */
-  "13": () => (
-    <Pagina n="13">
+  "14": () => (
+    <Pagina n="14">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr 1fr", columnGap: 64 }}>
         {([["Tera-VF", "a fonte exclusiva", <span key="t" style={{ fontFamily: TERA, fontVariationSettings: '"wght" 300', fontSize: 150, lineHeight: 1 }}>TÉRA</span>, "Só para a palavra TÉRA, na logo e nas animações dela. Nunca em títulos ou textos."],
           ["Téra Voz", "Gantari", <span key="m" style={{ fontFamily: VOZ, fontWeight: 500, fontSize: 60, lineHeight: 1.1 }}>Nome do<br />espetáculo</span>, "Para o que a peça anuncia: o título, o artista, o espetáculo."],
@@ -336,8 +390,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 14 · a Téra Voz e a Téra Texto, em uso: a amostra e três regras de cada */
-  "14": () => (
-    <Pagina n="14" claro>
+  "15": () => (
+    <Pagina n="15" claro>
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
         <div className="flex flex-col justify-between">
           <div style={{ fontFamily: VOZ }}>
@@ -358,10 +412,10 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 15 · a hierarquia, sobre uma peça */
-  "15": () => (
-    <Pagina n="15">
+  "16": () => (
+    <Pagina n="16">
       <div className="grid h-full" style={{ gridTemplateColumns: "460px 1fr", columnGap: 96 }}>
-        <Img src={`${PEC}composicao-evento-a-1-2.jpg`} h={ALT} alt="Cartaz série A" />
+        <Img src="/sistema/pdf-v1/pecas/composicao-evento-a-1-2.jpg" h={ALT} alt="Cartaz série A" />
         <div className="flex flex-col justify-between">
           <Regras colunas="44px 200px 1fr" tam={22} meioRotulo={false} linhas={[
             ["1", "A logo", "Pequena no cabeçalho, média com informação, grande quando é a peça."],
@@ -375,8 +429,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 16 · a paleta: a Matéria e os Acontecimentos */
-  "16": () => (
-    <Pagina n="16">
+  "17": () => (
+    <Pagina n="17">
       <div className="grid h-full" style={{ gridTemplateRows: "1fr 46px auto", rowGap: 24 }}>
         <div className="grid" style={{ gridTemplateColumns: "repeat(6, 1fr)" }}>
           {POSSIBILIDADE_PALETTE.map(c => (
@@ -398,8 +452,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 17 · os códigos */
-  "17": () => (
-    <Pagina n="17">
+  "18": () => (
+    <Pagina n="18">
       <div style={{ borderBottom: FIO }}>
         <div className="grid" style={{ gridTemplateColumns: "60px 1.4fr 1fr 1.3fr 1.3fr", columnGap: 20, padding: "0 0 12px" }}>
           {["", "Cor", "HEX", "RGB", "CMYK"].map(h => <span key={h} style={{ ...rotuloEstilo(12), opacity: 0.55 }}>{h}</span>)}
@@ -418,8 +472,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 18 · o grid: a frase, o texto e a peça se montando */
-  "18": () => (
-    <Pagina n="18">
+  "19": () => (
+    <Pagina n="19">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 560px", columnGap: 120 }}>
         <div className="flex flex-col justify-between">
           <Frase tam={52}>Tudo parte do campo: a grade de LED da sala, vista de frente.</Frase>
@@ -435,8 +489,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 19 · as regras do grid, com uma peça de exemplo */
-  "19": () => (
-    <Pagina n="19">
+  "20": () => (
+    <Pagina n="20">
       <div className="flex h-full justify-between" style={{ gap: 72 }}>
         <div style={{ flex: 1 }}><Regras colunas="200px 1fr" tam={18} linhas={GRID_FIXO} /></div>
         <Img src={`${G18}comp-emcima-grid.jpg`} h={ALT} />
@@ -444,8 +498,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 20 · a imagem grande */
-  "20": () => (
-    <Pagina n="20">
+  "21": () => (
+    <Pagina n="21">
       <div className="flex h-full items-start justify-between">
         {[["sobre", "Sobre a imagem", "A imagem ocupa a peça inteira. A logo no alto; título, texto e serviço embaixo."],
           ["emcima", "Imagem em cima", "A imagem ocupa a largura toda, até o meio da peça. O texto fica embaixo, sobre o fundo liso."],
@@ -456,8 +510,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 21 · o elemento sozinho */
-  "21": () => (
-    <Pagina n="21">
+  "22": () => (
+    <Pagina n="22">
       <div className="flex h-full items-start justify-between">
         {[["tipo", "Tipografia", "Só o título, grande, sobre o fundo liso, sem imagem. A logo pequena no cabeçalho."],
           ["comunicado", "Comunicado", "Título e texto sobre o fundo liso, sem imagem, separados por fios."]].map(([a, t, d]) => (
@@ -468,8 +522,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 22 · a marca expandida: o carrossel e o story */
-  "22": () => (
-    <Pagina n="22">
+  "23": () => (
+    <Pagina n="23">
       <div className="flex h-full items-end justify-between">
         <div style={{ width: 1248 }}><Img src={`${G18}comp-carrossel.jpg`} h={520} /><Leg t="Carrossel">Três páginas num grid só. O título e a imagem passam de uma página à outra; o texto, não. Cada página tem o seu cabeçalho.</Leg></div>
         <div style={{ width: 292 }}><Img src={`${G18}comp-story.jpg`} h={520} /><Leg t="Story">A imagem até o meio da tela; o título embaixo, no fundo liso.</Leg></div>
@@ -477,8 +531,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 23 · o acervo de movimento: as regras e um quadro de cada prancha */
-  "23": () => (
-    <Pagina n="23">
+  "25": () => (
+    <Pagina n="25">
       <div className="grid h-full" style={{ gridTemplateColumns: "1fr 840px", columnGap: 72 }}>
         <div className="flex flex-col justify-between">
           <Frase tam={40}>Um movimento só, contínuo, sobre a matéria.</Frase>
@@ -501,8 +555,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 24 · dois assuntos, lado a lado: a textura (com o gerador) e os grafismos da matriz; uma legenda para cada */
-  "24": () => (
-    <Pagina n="24">
+  "26": () => (
+    <Pagina n="26">
       <div className="grid h-full content-start" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -522,8 +576,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 25 · a direção de imagem: em cima, a ideia e as regras; embaixo, a foto e a cena, lado a lado, nas três fotos de Carol Cerejo */
-  "25": () => (
-    <Pagina n="25">
+  "27": () => (
+    <Pagina n="27">
       <div className="flex h-full flex-col justify-between">
         <div className="grid" style={{ gridTemplateColumns: "1fr 1fr", columnGap: 96 }}>
           <div>
@@ -549,8 +603,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 26 · em cima, o key visual com as duas expressões e as regras; embaixo, a logo sobre a primeira entrega (09/12, como no site) */
-  "26": () => (
-    <Pagina n="26">
+  "28": () => (
+    <Pagina n="28">
       <div className="flex h-full flex-col justify-between">
         <div className="grid" style={{ gridTemplateColumns: "auto 1fr", columnGap: 72 }}>
           <div className="flex items-end" style={{ gap: 16 }}>
@@ -577,8 +631,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 27 · o painel 32K: as peças da parede, chapadas (sem o desenho da sala), e as medidas */
-  "27": () => (
-    <Pagina n="27">
+  "30": () => (
+    <Pagina n="30">
       <div className="flex h-full flex-col justify-between">
         <div className="flex justify-between">
           {[[`${KV_SITE.quadro}32x17.jpg`, "O key visual", "A imagem da primeira entrega e a textura, uma depois da outra; a logo grande e a informação no pé."],
@@ -596,8 +650,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
     </Pagina>
   ),
   /* 28 · OOH digital: as peças, sem aparelho nem moldura */
-  "28": () => (
-    <Pagina n="28">
+  "31": () => (
+    <Pagina n="31">
       <div className="flex h-full items-start justify-between">
         {[[`${KV_SITE.quadro}9x16.jpg`, 292, "Totem", "O key visual na tela vertical. A logo no pé, longe das bordas."],
           [`${G18}comp-tela.jpg`, 924, "Tela de rua", "A tela de evento do grid: a imagem cheia, a logo e a informação embaixo."],
@@ -607,37 +661,225 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 29 · as redes: os posts, os Reels e os Stories, todos claros (o grid do perfil ainda não está pronto, 09/12) */
-  "29": () => (
-    <Pagina n="29">
-      <div className="flex h-full items-start justify-between">
-        <div style={{ width: 1056 }}>
-          <div className="flex" style={{ gap: 24 }}>
-            {["escada-cimento", "led-cal", "escada-cal"].map(c => <Foto key={c} src={`${APQ}${c}_4x5.jpg`} w={336} h={420} />)}
-          </div>
-          <Leg t="Os posts">A cena clara e a logo preta, que atravessa a parede num movimento só. No Instagram, nunca o fundo preto.</Leg>
-        </div>
-        <div style={{ width: 236 }}><Foto src={`${APQ}led-cal_9x16.jpg`} w={236} h={420} /><Leg t="Reels">Inteiros na versão clara, com o movimento da logo.</Leg></div>
-        <div style={{ width: 236 }}><Foto src={`${G18}comp-story.jpg`} w={236} h={420} /><Leg t="Stories">A informação longe do alto e do pé, onde o aplicativo põe os botões.</Leg></div>
+  /* 24 · o texto em movimento: a Semana, três momentos, com as setas da direção (10/12: o Friso e o Passa saem) */
+  "24": () => (
+    <Pagina n="24">
+      <div className="flex h-full flex-col justify-between">
+        {TEXTOS_EM_MOVIMENTO.map(([id, nome, sobre]) => {
+          const vert = id === "semana", h = 460, w = vert ? Math.round(h * 0.8) : Math.round(h * 16 / 9);
+          return (
+            <div key={id} className="grid items-end" style={{ gridTemplateColumns: "420px 1fr", columnGap: 48 }}>
+              <div><p style={{ fontSize: 26 }}>{nome}</p><p style={{ marginTop: 8, fontSize: 20, fontWeight: 300, lineHeight: 1.4, opacity: 0.8 }}>{sobre}</p>
+                {vert && <Texto estilo={{ marginTop: 32, fontSize: 19 }}>As setas e as notas em vermelho são só de leitura: mostram a direção e não entram na peça. Em 4:5 e 1:1; o texto anda, a logo fica parada.</Texto>}</div>
+              <div className="flex items-end" style={{ gap: 16 }}>
+                {[1, 2, 3].map(q => <Foto key={q} src={id === "semana" ? `/sistema/pdf-v1/texto-movimento/semana-${q}.jpg` : `${TEXTO_QUADROS}${id}-${q}.jpg`} w={w} h={h} />)}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </Pagina>
   ),
-  /* 30 · o conjunto: as peças do sistema, com a imagem e as texturas, da parede ao post */
-  "30": () => {
-    const fila1: [string, number][] = [[`${KV_SITE.quadro}32x17.jpg`, 32 / 17], [`${G18}comp-tela.jpg`, 16 / 9], [`${KV_SITE.quadro}9x16.jpg`, 9 / 16], [`${APQ}led-cal_9x16.jpg`, 9 / 16], [`${G18}comp-story.jpg`, 9 / 16]];
-    const fila2: [string, number][] = ["comp-sobre", "comp-emcima", "comp-programacao", "comp-tipo", "comp-comunicado"].map(c => [`${G18}${c}.jpg`, 0.8] as [string, number]).concat([[`${APQ}escada-cimento_4x5.jpg`, 0.8], [`${APQ}escada-cal_4x5.jpg`, 0.8]]);
+  /* 29 · a primeira entrega: as quatro composições quadradas e duas em 4:5, refeitas; a Assinatura sobre as telas */
+  "29": () => (
+    <Pagina n="29">
+      <div className="flex h-full flex-col justify-between">
+        <div>
+          <div className="flex" style={{ gap: 16 }}>
+            {PRIMEIRA_POSTS.map(p => <Foto key={p.a} src={`${APL_DIR}${p.a}.jpg`} w={280} h={280} />)}
+            {PRIMEIRA_45.map(p => <Foto key={p.a} src={`${APL_DIR}${p.a}.jpg`} w={224} h={280} />)}
+          </div>
+          <Leg t="Os posts · 1:1 e 4:5">As composições aprovadas em 03/09, com a logo oficial: a coluna de informação à esquerda e o título ao lado, embaixo. Em 4:5, mais da mesma imagem.</Leg>
+        </div>
+        <div className="flex items-end" style={{ gap: 16, borderTop: FIO, paddingTop: 24 }}>
+          {PRIMEIRA_TELAS.map(src => <Foto key={src} src={`${src}.jpg`} w={356} h={200} />)}
+          <Leg t="As telas · a Assinatura" estilo={{ marginTop: 0, marginLeft: 32, maxWidth: 820 }}>A logo atravessa a imagem num movimento só, como nas v2-01 a 03 (p. 28). Feitas na Matéria de 31/08 sobre as fotos de Carol Cerejo; sem corte, só o enquadramento aprovado. A v2-06 fica fora: o original dela não foi achado.</Leg>
+        </div>
+      </div>
+    </Pagina>
+  ),
+  /* 32 · a logo em movimento nas peças: cada animação no seu uso, no quadro da espera; as fases da Tela 1 ao lado */
+  "32": () => {
+    const um = (id: string) => LOGO_APLICADA.find(l => l[0] === id)!;
+    const peca = (id: string, h: number) => { const [, r, nome] = um(id); return <div key={id}><Foto src={`${LOGO_APL_QUADROS}${id}-${id.startsWith("acento") ? "entrada" : "espera"}.jpg`} w={Math.round(h * r)} h={h} /><p style={{ marginTop: 10, fontSize: 18, opacity: 0.85 }}>{nome}</p></div>; };
+    return (
+      <Pagina n="32">
+        <div className="flex h-full flex-col justify-between">
+          <div className="flex justify-between">{["assinatura_32x17", "assinatura_16x9", "espaco_16x9", "revelacao_16x9"].map(id => peca(id, 212))}</div>
+          <div className="flex items-end justify-between">
+            <div className="flex" style={{ gap: 20 }}>{["aparecimento_9x16", "desdobra_9x16", "luz_9x16", "acento_4x5", "pontos_4x5"].map(id => peca(id, 320))}</div>
+            <div style={{ width: 520 }}>
+              <div className="flex" style={{ gap: 8 }}>{["entrada", "espera", "saida"].map(f => <div key={f}><Foto src={`${LOGO_APL_QUADROS}assinatura_32x17-${f}.jpg`} w={168} h={89} /><p style={{ marginTop: 6, fontSize: 16, opacity: 0.6 }}>{f === "saida" ? "Saída" : f[0].toUpperCase() + f.slice(1)}</p></div>)}</div>
+              <Leg t="As fases">Cada peça tem a entrada, a espera e a saída da animação aprovada, sem mudar o movimento. A legenda pequena diz a fase; o laço termina na logo inteira.</Leg>
+            </div>
+          </div>
+        </div>
+      </Pagina>
+    );
+  },
+  /* 33 · as telas: a logo sobre a imagem, o elemento sozinho e a Tela 1 */
+  "33": () => (
+    <Pagina n="33">
+      <div className="flex h-full flex-col justify-between">
+        {[APL_TELAS.slice(0, 2), APL_TELAS.slice(2)].map((fila, k) => (
+          <div key={k} className="flex items-end" style={{ gap: 24 }}>
+            {fila.map(p => <Foto key={p.a} src={`${APL_DIR}${p.a}.jpg`} w={k ? 520 : 512} h={k ? 276 : 288} />)}
+            <div className="flex flex-col" style={{ gap: 12, marginLeft: 24 }}>{fila.map(p => <Leg key={p.a} t={p.nome} estilo={{ marginTop: 0 }}>{p.sobre}</Leg>)}</div>
+          </div>
+        ))}
+      </div>
+    </Pagina>
+  ),
+  /* 34 · o espaço: os totens, a placa, a direcional, a fachada e o backdrop */
+  "34": () => {
+    const src = (a: string) => `${APL_DIR}${a}.jpg`, [placa, direcional, fachada, backdrop] = APL_SINAIS, mini = (t: string) => <p style={{ marginTop: 8, fontSize: 18, opacity: 0.85 }}>{t}</p>;
+    return (
+      <Pagina n="34">
+        <div className="flex h-full items-start justify-between">
+          <div>
+            <div className="flex" style={{ gap: 20 }}>{APL_TOTENS.map(p => <div key={p.a}><Foto src={src(p.a)} w={300} h={533} />{mini(p.nome)}</div>)}</div>
+          </div>
+          <div className="grid" style={{ gridTemplateColumns: "360px 360px", columnGap: 24, rowGap: 20, width: 744 }}>
+            <div><Foto src={src(placa.a)} w={360} h={120} />{mini(placa.nome)}</div>
+            <div><Foto src={src(direcional.a)} w={360} h={120} />{mini(direcional.nome)}</div>
+            <div><Foto src={src(backdrop.a)} w={360} h={240} />{mini(backdrop.nome)}</div>
+            <div><Foto src={src(fachada.a)} w={360} h={90} />{mini(fachada.nome)}<Texto estilo={{ marginTop: 24, fontSize: 19 }}>Os totens são telas: o texto entra e a imagem, nos vídeos novos, se move (o fragmento do saguão gira, a luz varre a Sala de LED). A sinalização é parada, no Subsolo.</Texto></div>
+          </div>
+        </div>
+      </Pagina>
+    );
+  },
+  /* 35 · os posts (a Assinatura clara e os posts com a data e o título) e o carrossel da Semana */
+  "35": () => (
+    <Pagina n="35">
+      <div className="flex h-full flex-col justify-between">
+        <div>
+          <div className="flex justify-between">
+            {["escada-cimento", "led-cal", "escada-cal"].map(c => <Foto key={c} src={`${APQ}${c}_4x5.jpg`} w={224} h={280} />)}
+            {APL_POSTS.map(a => <Foto key={a} src={`${APL_DIR}${a}.jpg`} w={224} h={280} />)}
+          </div>
+          <div className="grid" style={{ gridTemplateColumns: "720px 1fr", columnGap: 48 }}>
+            <Leg t="A Assinatura · 4:5">A cena clara e a logo preta, que atravessa a parede num movimento só.</Leg>
+            <Leg t="Os posts · 4:5">{"A logo pequena no alto; a data, a hora e a sala em colunas; o título embaixo. O fundo é sempre imagem."} No Instagram, nunca o fundo preto.</Leg>
+          </div>
+        </div>
+        <div className="flex items-end" style={{ gap: 16 }}>
+          {APL_POSTS_1X1.map(a => <Foto key={a} src={`${APL_DIR}${a}.jpg`} w={216} h={216} />)}
+          <div className="flex" style={{ marginLeft: 24 }}>{[1, 2, 3, 4, 5, 6].map(q => <Foto key={q} src={`/sistema/pdf-v1/texto-movimento/tera-bradesco_texto_semana_4x5_lamina-${q}.jpg`} w={146} h={182} />)}</div>
+          <Leg t="1:1 e a Semana" estilo={{ marginTop: 0, marginLeft: 24, maxWidth: 300 }}>Os posts também em 1:1. O carrossel da Semana: uma régua do tempo só, da capa ao fecho.</Leg>
+        </div>
+      </div>
+    </Pagina>
+  ),
+  /* 36 · Reels e Stories: o Reels claro, o story do grid e os três stories novos */
+  "36": () => (
+    <Pagina n="36">
+      <div className="flex h-full items-start justify-between">
+        {([[`${APQ}led-cal_9x16.jpg`, "Reels", "Inteiros na versão clara, com o movimento da logo."], [`${G18}comp-story.jpg`, "Story · o grid", "A imagem até o meio; o título no fundo liso."],
+          ...APL_STORIES.map(p => [`${APL_DIR}${p.a}.jpg`, p.nome, p.sobre])] as string[][]).map(([src, t, d]) => (
+          <div key={t} style={{ width: 290 }}><Foto src={src} w={290} h={516} /><Leg t={t}>{d}</Leg></div>
+        ))}
+      </div>
+    </Pagina>
+  ),
+  /* 37 · os impressos, no painel escuro, com a sombra do papel */
+  "37": () => {
+    const src = (a: string) => `${APL_DIR}${a}.jpg`, sombra = { boxShadow: "0 22px 44px rgba(0,0,0,.55)", width: "fit-content" }, [cartaz, capa, verso, credencial, convite, ingresso] = APL_IMPRESSOS;
+    return (
+      <Pagina n="37">
+        <div className="flex h-full flex-col justify-between">
+          <div className="flex items-start justify-between" style={{ background: "#171716", padding: "32px 40px", height: 452 }}>
+            {[cartaz, capa, verso].map(p => <div key={p.a} style={sombra}><Foto src={src(p.a)} w={274} h={388} /></div>)}
+            <div style={sombra}><Foto src={src(credencial.a)} w={252} h={360} /></div>
+            <div className="flex flex-col" style={{ gap: 28 }}>
+              <div style={sombra}><Foto src={src(convite.a)} w={330} h={220} /></div>
+              <div style={sombra}><Foto src={src(ingresso.a)} w={330} h={138} /></div>
+            </div>
+          </div>
+          <div className="grid" style={{ gridTemplateColumns: "repeat(6, 1fr)", columnGap: 24, borderTop: FIO }}>
+            {APL_IMPRESSOS.map(p => <Leg key={p.a} t={p.nome}><span style={{ fontSize: 18 }}>{p.sobre}</span></Leg>)}
+          </div>
+        </div>
+      </Pagina>
+    );
+  },
+  /* 38 · o digital: a capa de vídeo, o banner do site e o e-mail */
+  "38": () => {
+    const src = (a: string) => `${APL_DIR}${a}.jpg`, [banner, capa, cab, ass] = APL_DIGITAL, mini = (t: string) => <p style={{ marginTop: 8, fontSize: 18, opacity: 0.85 }}>{t}</p>;
+    return (
+      <Pagina n="38">
+        <div className="flex h-full justify-between">
+          <div className="flex flex-col justify-between">
+            <div><Foto src={src(capa.a)} w={600} h={338} />{mini(capa.nome)}</div>
+            <div><Foto src={src(banner.a)} w={600} h={188} />{mini(banner.nome)}</div>
+          </div>
+          <div className="flex flex-col justify-between">
+            <div><Foto src={src(cab.a)} w={900} h={300} />{mini(cab.nome)}</div>
+            <div><Foto src={src(ass.a)} w={900} h={225} />{mini(ass.nome)}</div>
+          </div>
+        </div>
+      </Pagina>
+    );
+  },
+  /* 39 · o institucional: a apresentação, a carta, o cartão e a régua */
+  "39": () => {
+    const src = (a: string) => `${APL_DIR}${a}.jpg`, [capa, slide, carta, frente, verso, regua] = APL_INSTITUCIONAL, mini = (t: string) => <p style={{ marginTop: 8, fontSize: 18, opacity: 0.85 }}>{t}</p>;
+    return (
+      <Pagina n="39">
+        <div className="flex h-full flex-col justify-between">
+          <div className="flex items-end justify-between">
+            <div><Foto src={src(capa.a)} w={560} h={315} />{mini(capa.nome)}</div>
+            <div><Foto src={src(slide.a)} w={560} h={315} />{mini(slide.nome)}</div>
+            <div><Foto src={src(carta.a)} w={223} h={315} />{mini(carta.nome)}</div>
+            <div style={{ width: 240 }}><Texto estilo={{ fontSize: 19 }}>A apresentação e a papelaria no Cal: a logo pequena, o texto à esquerda, a imagem inteira em campos.</Texto></div>
+          </div>
+          <div className="flex items-end" style={{ gap: 24 }}>
+            <div><Foto src={src(frente.a)} w={300} h={191} />{mini(frente.nome)}</div>
+            <div><Foto src={src(verso.a)} w={300} h={191} />{mini(verso.nome)}</div>
+            <div style={{ marginLeft: "auto" }}><Foto src={src(regua.a)} w={764} h={191} />{mini(regua.nome)}</div>
+          </div>
+        </div>
+      </Pagina>
+    );
+  },
+  /* 40 · os objetos: os mockups da Entrega 2, refeitos em desenho técnico, com a logo medida; embaixo, as regras */
+  "40": () => (
+    <Pagina n="40" claro>
+      <div className="flex h-full flex-col justify-between">
+        <div className="flex items-start justify-between">
+          {OBJETOS.map(([id, r, nome, sobre]) => (
+            <div key={id} style={{ width: Math.round(300 * r) }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/sistema/pdf/objetos/${id}.png`} alt={nome} style={{ height: 300, width: Math.round(300 * r), display: "block", mixBlendMode: "multiply" }} />
+              <Leg t={nome}><span style={{ fontSize: 18 }}>{sobre}</span></Leg>
+            </div>
+          ))}
+        </div>
+        <Regras colunas="260px 1fr" tam={18} linhas={[
+          ["A área de proteção", "Meia altura do Téra em volta da logo, o acento incluído (p. 9). Nada encosta nela: costura, zíper, puxador, endereço."],
+          ["A redução", "No impresso, o Téra com 4,5 mm de altura, no mínimo. No bordado e no vinil, a logo inteira, sem tirar o BRADESCO."],
+          ["A cor", "No tecido escuro, a logo branca; no claro, a preta. Uma cor só, sem contorno e sem sombra."],
+        ]} />
+      </div>
+    </Pagina>
+  ),
+  /* 41 · o conjunto: as peças do sistema, com a imagem e as texturas, da parede ao post */
+  "41": () => {
+    const A = (a: string) => `${APL_DIR}${a}.jpg`;
+    const fila1: [string, number][] = [[`${KV_SITE.quadro}32x17.jpg`, 32 / 17], [A("tela-escada"), 16 / 9], [A("totem-sala"), 9 / 16], [A("story-frase"), 9 / 16], [`${APQ}led-cal_9x16.jpg`, 9 / 16]];
+    const fila2: [string, number][] = [[A("primeira-v2-08-4x5"), 0.8], [A("post-sala"), 0.8], [`${G18}comp-sobre.jpg`, 0.8], [`${G18}comp-programacao.jpg`, 0.8], [`${G18}comp-comunicado.jpg`, 0.8], [`${APQ}escada-cal_4x5.jpg`, 0.8], [A("post-dobras"), 0.8]];
     const fila = (ps: [string, number][], h: number) => (
       <div className="flex justify-between">{ps.map(([src, r]) => <Foto key={src} src={src} w={Math.round(h * r)} h={h} />)}</div>
     );
     return (
-      <Pagina n="30">
+      <Pagina n="41">
         <div className="flex h-full flex-col justify-between">{fila(fila1, 290)}{fila(fila2, 290)}</div>
       </Pagina>
     );
   },
   /* 31 · arquivos e créditos */
-  "31": () => (
-    <Pagina n="31">
+  "42": () => (
+    <Pagina n="42">
       <div className="grid h-full" style={{ gridTemplateColumns: "1.7fr 1fr", columnGap: 96 }}>
         <Regras colunas="220px 1fr" tam={16} linhas={[...PACOTE, ["O gerador", FERRAMENTAS_SITE.replace("https://", "")]]} />
         <div className="flex flex-col" style={{ gap: 36 }}>
@@ -648,8 +890,8 @@ const PAGINAS: Record<string, () => React.ReactNode> = {
       </div>
     </Pagina>
   ),
-  /* 32 · a contracapa */
-  "32": () => (
+  /* 43 · a contracapa */
+  "43": () => (
     <Folha>
       <div className="absolute" style={{ left: "50%", top: "50%", transform: "translate(-50%, -50%)" }}><Logo cor="branco" w={300} /></div>
     </Folha>

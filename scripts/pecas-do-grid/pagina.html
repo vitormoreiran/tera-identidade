@@ -50,7 +50,7 @@ const C = {
 };
 // uma altura só para a lista: a que deixa a linha mais longa dentro da margem
 const capProg = (u, larg) => { let k = 2 * u; const maior = () => Math.max(...PROG.map(([, o]) => { med.font = `500 ${k / capDe(GA, 500)}px "${GA}"`; return med.measureText(o).width; })); while (maior() > larg) k *= .98; return k; };
-const PROG = [["Quinta · 21h", "Concerto", "Sala Téra"], ["Sexta · 21h", "Criação original", "Sala Téra"], ["Sábado · 20h", "Apresentação especial", "Sala Téra"], ["Domingo · 19h", "Formato inédito", "Sala Téra"]];
+const PROG = [["Quinta · 21h", "Linguagens", "90min"], ["Sexta · 21h", "Sentidos", "60min"], ["Sábado · 20h", "Estados", "120min"], ["Domingo · 19h", "Tempo", "75min"]];
 const COM = [["A identidade", "Téra nasce para receber artistas, linguagens e obras de diferentes naturezas. Por isso, sua identidade não define uma estética fechada: estabelece um sistema reconhecível, capaz de se transformar a cada espetáculo."], ["A sala", "Três paredes e o teto são imagem. Palco, plateia e imagem trocam de posição. O espaço tem muitos estados e nenhum é o definitivo."], ["O público", "Aqui o público participa. Cada pessoa vê de um ponto, e a noite só existe com todos na sala."]];
 /* o evento, de baixo para cima. `partes` escolhe o que se desenha, com a opacidade
    de cada parte; devolve as medidas, para as cotas. A régua é opcional. */
@@ -66,7 +66,7 @@ function eventoPartes(c, W, H, { regua: comRegua = false, partes = { regua: 1, s
   com(partes.logo, () => logo(c, m, logoTopo, 6, u, "p"));
   return { u, m, f, fim, reguaTopo, pe, servTopo, data, titBase, titTopo, logoBase: logoTopo + hl, teraTopo: logoTopo + hl - 6 * u, logoTopo, imagem };
 }
-const NOME = "Nome do artista\nNome do espetáculo";
+const NOME = "Antes da luz,\na terra.";
 /* a régua: as marcas com 2u, no lugar de cada uma; as de verdade entram na peça */
 function regua(c, x, base, u) { let X = x; c.save(); for (const [r, ms] of [["Realização", ["casa", "mata"]], ["Patrocínio", ["logo", "logo", "logo"]]]) { escreve(c, r, X, base - .625 * u, .75 * u, { peso: 500, cor: "#6E4A30" }); X += c.measureText(r).width + 1.5 * u; for (const s of ms) { c.setLineDash([u * .2, u * .15]); c.strokeStyle = PRETO; c.lineWidth = u * .06; c.strokeRect(X, base - 2 * u, 4 * u, 2 * u); escreve(c, s, X + 2 * u, base - .75 * u, .5 * u, { cor: PRETO, alinha: "center" }); X += 5 * u; } X += 1.5 * u; } c.restore(); }
 // o grid, só com campos inteiros: contados de baixo e da esquerda; a sobra é margem

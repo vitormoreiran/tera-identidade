@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Téra Bradesco · Identidade visual
 
-## Getting Started
+O manual digital da identidade da Téra Bradesco e o gerador de cenas. Viran · The Force.
 
-First, run the development server:
+- **O manual no ar:** https://tera-identidade-nine.vercel.app/
+- **O gerador:** https://tera-identidade-nine.vercel.app/gerador/ (o modo de usar em `/gerador/como-usar/`)
+- **O pacote de arquivos** (a logo, os layouts, as aplicações, os vídeos, a tipografia, a paleta e os assets, 2,8 GB): https://drive.google.com/drive/folders/10a9NOnX-U0eWwDcWpkxGi3vNIZFQQ7zj. Os vídeos e os editáveis ficam no Drive, não aqui: o GitHub não aceita arquivos acima de 100 MB.
+
+## Rodar
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O manual abre em http://localhost:3000. Next.js 16 e React 19.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Onde está cada coisa
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Pasta | O que tem |
+|---|---|
+| `src/app/(sistema)/secao` | as seções do manual (`/secao/<id>`; cada rota mostra o livro inteiro, a partir da seção) |
+| `src/components/sistema` | as telas do manual: `telas-livro.tsx`, `telas-grid.tsx`, `telas-historia.tsx`, `telas-aplicacao.tsx`, `telas-diretrizes.tsx`… |
+| `src/lib/sistema/itens.ts` | as páginas, a ordem do livro e a numeração |
+| `src/lib/sistema/livro-dados.ts` | os links do Drive e a tabela dos arquivos editáveis |
+| `public/media`, `public/sistema` | as imagens e os vídeos que o manual mostra |
+| `public/gerador` | o gerador de cenas, as transições e o "Como usar" (HTML estático) |
+| `scripts` | os scripts que gravam as peças, os vídeos e as imagens do manual |
 
-## Learn More
+## Publicar
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O manual é publicado na Vercel (`vercel deploy --prod`). Ler o manual não depende de variável de ambiente. Só as notas da equipe (`/api/escolhas` e `/api/tarefas`) gravam no Vercel Blob e pedem a variável `BLOB_READ_WRITE_TOKEN`, que fica nas configurações do projeto na Vercel e não vai para o repositório. O editor de conteúdo (`/api/content` e `/api/upload`) só grava em desenvolvimento.

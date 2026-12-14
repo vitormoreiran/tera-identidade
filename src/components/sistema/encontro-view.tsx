@@ -20,7 +20,7 @@ const ondeFica = (p: string) => {
 
 const DECIDIDO: Ponto[] = [
   { o: "A logo oficial, horizontal e vertical, preta e branca", p: "5", nota: "recebida em 23/11/2026" },
-  { o: "O acento: o ícone da Casa Bradesco, a 30% (1,5u)", p: "6", nota: "o desenho da logo oficial" },
+  { o: "O acento: o ícone da Casa Bradesco, com 1,5u de altura", p: "6", nota: "o desenho da logo oficial" },
   { o: "O conceito: o nome, a obra, a categoria, da matéria à luz, a fusão", p: "3", nota: "Entrega 1" },
   { o: "O manifesto", p: "4", nota: "Entrega 1" },
   { o: "A Tera-VF, a letra do nome", p: "13", nota: "Entrega 2" },

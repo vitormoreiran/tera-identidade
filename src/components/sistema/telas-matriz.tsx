@@ -1,7 +1,7 @@
 "use client";
 
 /* A matriz da sala, desenhada: as figuras das três afirmações da defesa
-   (Entrega 2) na p. 18. Cada uma é a figura que a legenda da defesa descreve:
+   (Entrega 2) na p. 19. Cada uma é a figura que a legenda da defesa descreve:
      a tela de fundo em 32 × 17, com um módulo de 48 cm cheio no canto;
      a sala em perspectiva, com as quatro arestas e o ponto onde se encontram;
      o piso em perspectiva, com a diagonal a 45° marcando cada profundidade.
@@ -57,7 +57,7 @@ const fio = { vectorEffect: "non-scaling-stroke" as const, fill: "none" };
 function Figura({ num, rotulo, legenda, corpo, recorte = [0, 0, W, H], children }: { num: string; rotulo: string; legenda: string; corpo: string; recorte?: number[]; children: (visto: boolean) => React.ReactNode }) {
   const [ref, visto] = useVisto<HTMLDivElement>();
   return (
-    <Tela num={num} rotulo={rotulo} pagina="18">
+    <Tela num={num} rotulo={rotulo} pagina="19">
       <div ref={ref} className="w-full max-w-[1500px]">
         <svg viewBox={recorte.join(" ")} className="block h-auto w-full" role="img" aria-label={legenda}>{children(visto)}</svg>
         <div className="mx-auto mt-10 grid max-w-[1180px] gap-x-16 gap-y-4 md:grid-cols-[1fr_1.4fr]" {...surge(visto, 600)}>

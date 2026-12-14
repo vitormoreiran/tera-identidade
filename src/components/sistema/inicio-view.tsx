@@ -4,7 +4,7 @@
    seção por seção. O trabalho (a pauta, o calendário, o laboratório) foi para o Arquivo. */
 
 import Link from "next/link";
-import { SECOES, paginasDe, rotaSecao } from "@/lib/sistema/itens";
+import { LIVRO, paginasNoLivro, rotaSecao } from "@/lib/sistema/itens";
 import { Revela, Tela, useEncaixe } from "./leitura";
 import { FERRAMENTAS_SITE } from "./telas-aplicacao";
 
@@ -21,7 +21,7 @@ function Entrada() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/brand/oficial/tera-bradesco_logo_vertical_branco.svg" alt="Téra Bradesco" className="w-[min(72vw,560px)]" />
         <nav aria-label="Caminhos" className="mt-16 flex flex-wrap items-baseline justify-center gap-x-10 gap-y-5">
-          <Link href={rotaSecao(SECOES[0])} className={caminho}>Brand book →</Link>
+          <Link href={rotaSecao(LIVRO[0])} className={caminho}>Brand book →</Link>
           <a href="/tera-bradesco_brand-book.pdf" download className={caminho}>PDF ↓</a>
           <a href={FERRAMENTAS_SITE} target="_blank" rel="noreferrer" className={caminho}>Gerador ↗</a>
           <Link href="/historico" className={caminho}>Arquivo →</Link>
@@ -46,7 +46,7 @@ export function InicioView() {
             </p>
           </Revela>
           <Revela atraso={700}>
-            <Link href={rotaSecao(SECOES[0])} className="mt-12 inline-block font-univers text-[13px] uppercase tracking-[0.14em] text-branco/70 underline decoration-white/25 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white">
+            <Link href={rotaSecao(LIVRO[0])} className="mt-12 inline-block font-univers text-[13px] uppercase tracking-[0.14em] text-branco/70 underline decoration-white/25 underline-offset-[10px] transition-colors hover:text-branco hover:decoration-white">
               Abrir o brand book →
             </Link>
           </Revela>
@@ -56,13 +56,13 @@ export function InicioView() {
       <Tela num="02" rotulo="O brand book">
         <div className="w-full max-w-[1100px]">
         <ol className="w-full border-b border-white/10">
-          {SECOES.map((s, k) => (
+          {LIVRO.map((s, k) => (   /* 11/12: o livro do site, com os nomes e as páginas de hoje */
             <li key={s.id}>
               <Revela atraso={k * 70}>
                 <Link href={rotaSecao(s)} className="group grid grid-cols-[44px_1fr_auto] items-baseline gap-4 border-t border-white/10 py-3 md:grid-cols-[64px_1fr_auto] md:py-4">
                   <span className="font-univers text-[12px] text-branco/35">{String(k + 1).padStart(2, "0")}</span>
                   <span className="font-univers text-[26px] font-light leading-tight tracking-[-0.02em] text-branco/80 transition-colors group-hover:text-branco md:text-[42px]">{s.nome}</span>
-                  <span className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65">{paginasDe(s)}</span>
+                  <span className="font-univers text-[12px] uppercase tracking-[0.14em] text-branco/65">{paginasNoLivro(s)}</span>
                 </Link>
               </Revela>
             </li>

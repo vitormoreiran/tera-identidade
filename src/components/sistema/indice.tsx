@@ -8,6 +8,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Secao } from "@/lib/sistema/itens";
+import { MATERIA } from "./tom";
 
 type TelaLida = { el: HTMLElement; nome: string; pagina: string; pendente: boolean };
 
@@ -106,8 +107,10 @@ export function IndiceDaSecao({ s, aoIr }: { s: Secao; aoIr?: () => void }) {
         const ativaAqui = desta.some(t => t.i === ativa);
         return (
           <li key={p.n}>
+            {/* o tom vem da moldura (--tinta); fora dela, Cal */}
             <button type="button" aria-current={ativaAqui} onClick={() => vai(desta[0].el)}
-                    className={`w-full px-3 py-[3px] text-left text-[13px] leading-snug transition-colors ${ativaAqui ? "text-branco" : pendente ? "text-branco/25 hover:text-branco/60" : "text-branco/45 hover:text-branco"}`}>
+                    className={`flex w-full items-center gap-2.5 px-3 py-[3px] text-left text-[13px] leading-snug transition-colors ${ativaAqui ? "text-[rgb(var(--tinta,247_247_245))]" : pendente ? "text-[rgb(var(--tinta,247_247_245)/0.25)] hover:text-[rgb(var(--tinta,247_247_245)/0.6)]" : "text-[rgb(var(--tinta,247_247_245)/0.45)] hover:text-[rgb(var(--tinta,247_247_245))]"}`}>
+              <i aria-hidden className={`shrink-0 transition-all duration-300 ${ativaAqui ? "h-[2px] w-[18px]" : "h-px w-[14px] bg-[rgb(var(--tinta,247_247_245)/0.18)]"}`} style={ativaAqui ? { background: MATERIA } : undefined} />
               {nomeDaPagina(p.titulo)}
             </button>
           </li>

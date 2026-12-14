@@ -1,0 +1,73 @@
+/* Téra Bradesco · os botões da Matéria nas ferramentas da entrega (11/12/2026)
+   A família definida em 0-briefing-documentacao/interface-refinada-2026-12-11/botoes.css, aplicada às
+   ferramentas que o livro cita (p. 42, "Gerar imagens. Gerar transições."): /gerador/, /gerador/gerador-de-cenas/
+   e /gerador/transicoes/. Só vale nas páginas com <html data-botoes>; as outras ferramentas não mudam.
+
+   O botão não se enche: ao passar o mouse, um fio de matéria corre na base e o contorno clareia; ao
+   pressionar, afunda 1 px. O escolhido (aba, opção) fica com o fio aceso. O progresso é a mesma matéria.
+   A matéria é um gradiente entre as cores da marca: da Terra ao Ocre puxado para o Cimento.
+   As cores de fundo e de texto seguem as variáveis do tera.css, então valem no tema escuro e no claro. */
+
+html[data-botoes]{
+  --b-terra:#6E4A30; --b-ocre:#C7955D; --b-cimento:#B8B5AF;
+  --b-materia:linear-gradient(100deg,var(--b-terra) 0%,color-mix(in srgb,var(--b-ocre) 72%,var(--b-cimento)) 100%);
+  --b-curva:cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------------------------------------------------------------- o comum: contorno, fundo vazio */
+html[data-botoes] :is(.acao,.t-botao,.mod-btn,.volta-btn){
+  position:relative;overflow:hidden;border-radius:2px;background:none;
+  font-family:var(--t-info);font-weight:500;letter-spacing:0;text-transform:none;
+  transition:border-color .25s ease-out,color .2s,transform .12s ease-out}
+html[data-botoes] :is(.acao,.t-botao){min-height:32px;font-size:12.5px}
+html[data-botoes] :is(.acao,.t-botao,.mod-btn,.volta-btn)::before{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--b-materia);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s var(--b-curva);pointer-events:none}
+html[data-botoes] :is(.acao,.t-botao,.mod-btn,.volta-btn):hover:not(:disabled){border-color:var(--t-linha-forte)}
+html[data-botoes] :is(.acao,.t-botao,.mod-btn,.volta-btn):hover:not(:disabled)::before{transform:scaleX(1)}
+html[data-botoes] :is(.acao,.t-botao,.mod-btn,.volta-btn):active:not(:disabled){transform:translateY(1px)}
+html[data-botoes] :is(.acao,.t-botao,.mod-btn,.volta-btn,.seg button,.abas button,button.link):focus-visible{outline:1px solid var(--t-ink);outline-offset:3px}
+
+/* ---------------------------------------------------------------- o primário: cheio; um por tela */
+html[data-botoes] :is(.acao.forte,.t-botao.primario),
+html[data-botoes] :is(.acao.forte,.t-botao.primario):hover:not(:disabled){background:var(--t-ink);border-color:var(--t-ink);color:var(--t-fundo)}
+
+/* ---------------------------------------------------------------- o escolhido: o fio aceso, sem encher */
+html[data-botoes] :is(.mod-btn,.acao:not(.forte),.t-botao:not(.primario))[aria-pressed=true]{background:none;color:var(--t-ink);border-color:var(--t-linha-forte)}
+html[data-botoes] :is(.mod-btn,.acao:not(.forte),.t-botao:not(.primario))[aria-pressed=true]::before{transform:scaleX(1)}
+
+/* no Gerar imagens, as escolhas (direção, formato, fundo, Girar 360°, Movimento) vêm com #gerador: a mesma regra, com o mesmo peso */
+html[data-botoes] #gerador :is(.g-direcao button,.g-formatos button,.g-fundo button,#gGirar,#gMov)[aria-pressed=true]{background:none;color:var(--t-ink);border-color:var(--t-linha-forte)}
+html[data-botoes] #gerador :is(.g-direcao button,.g-formatos button,.g-fundo button,#gGirar,#gMov)[aria-pressed=true]::before{transform:scaleX(1)}
+
+/* o segmentado (Base, Transição, Formato): um contorno só; a opção escolhida fica com o fio aceso */
+html[data-botoes] .seg{border-radius:2px;padding:2px;gap:2px;background:none}
+html[data-botoes] .seg button{position:relative;overflow:hidden;min-height:28px;border:0;border-radius:2px;background:none;
+  font-family:var(--t-info);font-weight:500;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--t-soft);transition:color .2s}
+html[data-botoes] .seg button::before{content:"";position:absolute;left:8px;right:8px;bottom:2px;height:2px;background:var(--b-materia);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s var(--b-curva);pointer-events:none}
+html[data-botoes] .seg button:hover{color:var(--t-ink)}
+html[data-botoes] .seg button[aria-pressed=true]{background:none;color:var(--t-ink)}
+html[data-botoes] .seg button[aria-pressed=true]::before{transform:scaleX(1)}
+
+/* as abas de /gerador/: o fio de matéria no lugar do traço branco */
+html[data-botoes] .abas button{position:relative;border-bottom:0;letter-spacing:0;text-transform:none;font-size:13px;transition:color .2s}
+html[data-botoes] .abas button::after{content:"";position:absolute;left:var(--t-e3);right:var(--t-e3);bottom:-1px;height:2px;background:var(--b-materia);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s var(--b-curva)}
+html[data-botoes] .abas button:hover{color:var(--t-ink)}
+html[data-botoes] .abas button[aria-selected=true]::after{transform:scaleX(1)}
+
+/* ---------------------------------------------------------------- texto: sem caixa nem sublinhado; o mesmo fio */
+html[data-botoes] :is(button.link,.t-botao.texto){position:relative;text-decoration:none;letter-spacing:0;text-transform:none;font-size:12.5px;padding-bottom:3px}
+html[data-botoes] :is(button.link,.t-botao.texto)::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--b-materia);
+  transform:scaleX(0);transform-origin:left;transition:transform .35s var(--b-curva)}
+html[data-botoes] :is(button.link,.t-botao.texto):hover::before{transform:scaleX(1)}
+
+/* ---------------------------------------------------------------- carregando: a linha se enche de matéria */
+html[data-botoes] .progresso > i{background:var(--b-materia)}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-botoes] :is(.acao,.t-botao,.mod-btn,.volta-btn,.seg button,.abas button,button.link),
+  html[data-botoes] :is(.acao,.t-botao,.mod-btn,.volta-btn,.seg button,button.link)::before,
+  html[data-botoes] .abas button::after{transition:none!important}
+}

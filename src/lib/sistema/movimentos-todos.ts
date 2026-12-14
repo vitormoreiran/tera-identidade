@@ -27,7 +27,7 @@ const META: Omit<Rodada, "series">[] = [
   { id: "oficial", nome: "Com a logo oficial", quando: "26 de novembro", sobre: "Os movimentos refeitos com os vetores oficiais de 23/11, nos três formatos, e os Pontos.",
     ao_vivo: { titulo: "Os Pontos ao vivo, no laboratório", href: "/estudos/2/movimentos/" } },
   { id: "dezembro", nome: "A tábua de aprovação e o livro", quando: "1 a 7 de dezembro",
-    sobre: "O conjunto final da p. 9, aprovado na tábua de 07/12 (o Aparecimento horizontal e o vertical estão em 26/11, acima), o que ficou fora nas quatro rodadas da tábua, e o que o livro ganhou em movimento e em imagem: o acervo, o key visual, as cenas da Matéria, os posts, a grade e as aplicações.",
+    sobre: "O conjunto final da p. 10, aprovado na tábua de 07/12 (o Aparecimento horizontal e o vertical estão em 26/11, acima), o que ficou fora nas quatro rodadas da tábua, e o que o livro ganhou em movimento e em imagem: o acervo, o key visual, as cenas da Matéria, os posts, a grade e as aplicações.",
     ao_vivo: { titulo: "O gerador de cenas, no laboratório", href: "/gerador-de-cenas/" } },
 ];
 

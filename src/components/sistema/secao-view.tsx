@@ -10,15 +10,21 @@
    nem páginas por fazer (essas ficam na pauta do encontro e no processo). */
 
 import { useEffect } from "react";
-import { LIVRO, paginasDe, type Secao } from "@/lib/sistema/itens";
+import { LIVRO, type Secao } from "@/lib/sistema/itens";
 import { TelaDaPeca, TelaDeSecao, useEncaixe } from "./leitura";
 import { TELAS } from "./telas-livro";
+import { AberturaAplicacoes, FechoAplicacoes } from "./telas-aplicacao";
 import { lugarDoLivro, rolarAte } from "./lugar";
+import { secaoClara } from "./tom";
+import "./tom-claro.css";
+import { TomClaro } from "./tom-video";
 
-function SecaoCorpo({ s, k }: { s: Secao; k: number }) {
+function SecaoCorpo({ s }: { s: Secao }) {
   return (
-    <div data-secao={s.id}>
-      <TelaDeSecao n={String(k + 1).padStart(2, "0")} nome={s.nome} paginas={paginasDe(s)} />
+    <TomClaro.Provider value={secaoClara(s.id)}>
+    <div data-secao={s.id} className={secaoClara(s.id) ? "tom-claro" : undefined}>
+      <TelaDeSecao nome={s.nome} claro={secaoClara(s.id)} />
+      {s.id === "aplicacoes" && <AberturaAplicacoes />}
       {s.paginas.map(p => {
         const propria = TELAS[p.n];
         if (propria) return <div key={p.n} id={`p${p.n}`} data-pagina={p.n}>{propria()}</div>;
@@ -34,7 +40,9 @@ function SecaoCorpo({ s, k }: { s: Secao; k: number }) {
         // a página que ainda não existe não aparece: o livro é lido como o brand book pronto
         return null;
       })}
+      {s.id === "aplicacoes" && <FechoAplicacoes />}
     </div>
+    </TomClaro.Provider>
   );
 }
 
@@ -70,7 +78,7 @@ export function SecaoView({ id }: { id: string }) {
 
   return (
     <main>
-      {LIVRO.map((s, k) => <SecaoCorpo key={s.id} s={s} k={k} />)}
+      {LIVRO.map(s => <SecaoCorpo key={s.id} s={s} />)}
     </main>
   );
 }

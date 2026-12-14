@@ -1,0 +1,118 @@
+/* Gerado por scripts/tom-claro.py: não editar à mão.
+   O tom claro das seções da Abertura até Imagem (11/12). */
+
+.tom-claro { background-color: #F7F7F5; color: #0A0A0A; }
+
+/* os vídeos: a logo em movimento da p. 10 tem a versão própria sobre o Cal (tom-video.tsx, em 1080);
+   um vídeo preto e branco de fundo escuro que ainda não tenha a dele inverte e multiplica com o Cal.
+   A abertura do grid (p. 19) tem foto e cotas vermelhas: fica como é, um painel escuro.
+   Os vídeos de fundo Cal (o texto em movimento, p. 22 e 24) já se juntam ao fundo sozinhos. */
+.tom-claro video[src*="/movimento-logo/"],
+.tom-claro video[src*="/movimento-oficial/"] { filter: invert(1); mix-blend-mode: multiply; }
+
+/* as cotas (vermelho a 22%) multiplicam: sobre o traço preto ficam pretas, no fundo ficam rosadas (p. 7) */
+.tom-claro svg [fill="#e5352b"][fill-opacity] { mix-blend-mode: multiply; }
+
+/* as logos e grafismos brancos direto no fundo da página viram pretos */
+.tom-claro img[src$="_branco.svg"]:not(.tom-claro :is(div.bg-preto, [style*="background"], [class*="bg-[#"]) img) { filter: invert(1); }
+/* a amostra de Cal (paleta) ganha um fio, para não sumir no fundo Cal */
+.tom-claro [style*="background:#F7F7F5"] { box-shadow: inset 0 0 0 1px color-mix(in oklab, #0A0A0A 12%, transparent); }
+/* o painel escuro que mostra a versão branca (versões e cores) continua escuro */
+.tom-claro div.bg-preto:has(> img[src$="_branco.svg"], > * > img[src$="_branco.svg"]) { background-color: #0A0A0A; color: #F7F7F5; }
+
+.tom-claro .bg-\[\#050505\] { background-color: #F7F7F5; }
+.tom-claro .bg-\[\#0a0a0a\] { background-color: #F7F7F5; }
+.tom-claro .bg-\[\#111110\] { background-color: #ECECE9; }
+.tom-claro .bg-\[\#111\] { background-color: #ECECE9; }
+.tom-claro .bg-\[\#121211\] { background-color: #ECECE9; }
+.tom-claro .bg-\[\#1a1a19\] { background-color: #E4E4E0; }
+.tom-claro .bg-black { background-color: #F7F7F5; }
+.tom-claro .bg-black\/80 { background-color: color-mix(in oklab, #F7F7F5 80%, transparent); }
+.tom-claro .bg-branco\/50 { background-color: color-mix(in oklab, #0A0A0A 50%, transparent); }
+.tom-claro .bg-preto { background-color: #F7F7F5; }
+.tom-claro .bg-preto\/25 { background-color: color-mix(in oklab, #F7F7F5 25%, transparent); }
+.tom-claro .bg-preto\/35 { background-color: color-mix(in oklab, #F7F7F5 35%, transparent); }
+.tom-claro .bg-preto\/55 { background-color: color-mix(in oklab, #F7F7F5 55%, transparent); }
+.tom-claro .bg-preto\/60 { background-color: color-mix(in oklab, #F7F7F5 60%, transparent); }
+.tom-claro .bg-preto\/65 { background-color: color-mix(in oklab, #F7F7F5 65%, transparent); }
+.tom-claro .bg-preto\/80 { background-color: color-mix(in oklab, #F7F7F5 80%, transparent); }
+.tom-claro .bg-preto\/85 { background-color: color-mix(in oklab, #F7F7F5 85%, transparent); }
+.tom-claro .bg-preto\/90 { background-color: color-mix(in oklab, #F7F7F5 90%, transparent); }
+.tom-claro .bg-preto\/95 { background-color: color-mix(in oklab, #F7F7F5 95%, transparent); }
+.tom-claro .bg-white\/10 { background-color: color-mix(in oklab, #0A0A0A 10%, transparent); }
+.tom-claro .bg-white\/12 { background-color: color-mix(in oklab, #0A0A0A 12%, transparent); }
+.tom-claro .bg-white\/20 { background-color: color-mix(in oklab, #0A0A0A 20%, transparent); }
+.tom-claro .bg-white\/25 { background-color: color-mix(in oklab, #0A0A0A 25%, transparent); }
+.tom-claro .bg-white\/40 { background-color: color-mix(in oklab, #0A0A0A 40%, transparent); }
+.tom-claro .bg-white\/8 { background-color: color-mix(in oklab, #0A0A0A 8%, transparent); }
+.tom-claro .bg-white\/\[0\.03\] { background-color: color-mix(in oklab, #0A0A0A 3%, transparent); }
+.tom-claro .border-branco { border-color: #0A0A0A; }
+.tom-claro .border-branco\/25 { border-color: color-mix(in oklab, #0A0A0A 25%, transparent); }
+.tom-claro .border-branco\/50 { border-color: color-mix(in oklab, #0A0A0A 50%, transparent); }
+.tom-claro .border-branco\/70 { border-color: color-mix(in oklab, #0A0A0A 70%, transparent); }
+.tom-claro .border-preto\/10 { border-color: color-mix(in oklab, #F7F7F5 10%, transparent); }
+.tom-claro .border-preto\/12 { border-color: color-mix(in oklab, #F7F7F5 12%, transparent); }
+.tom-claro .border-white\/10 { border-color: color-mix(in oklab, #0A0A0A 10%, transparent); }
+.tom-claro .border-white\/12 { border-color: color-mix(in oklab, #0A0A0A 12%, transparent); }
+.tom-claro .border-white\/15 { border-color: color-mix(in oklab, #0A0A0A 15%, transparent); }
+.tom-claro .border-white\/20 { border-color: color-mix(in oklab, #0A0A0A 20%, transparent); }
+.tom-claro .border-white\/25 { border-color: color-mix(in oklab, #0A0A0A 25%, transparent); }
+.tom-claro .border-white\/30 { border-color: color-mix(in oklab, #0A0A0A 30%, transparent); }
+.tom-claro .border-white\/45 { border-color: color-mix(in oklab, #0A0A0A 45%, transparent); }
+.tom-claro .border-white\/60 { border-color: color-mix(in oklab, #0A0A0A 60%, transparent); }
+.tom-claro .border-white\/8 { border-color: color-mix(in oklab, #0A0A0A 8%, transparent); }
+.tom-claro .decoration-white\/20 { text-decoration-color: color-mix(in oklab, #0A0A0A 20%, transparent); }
+.tom-claro .decoration-white\/25 { text-decoration-color: color-mix(in oklab, #0A0A0A 25%, transparent); }
+.tom-claro .divide-white\/10 { border-color: color-mix(in oklab, #0A0A0A 10%, transparent); }
+.tom-claro .focus-visible\:outline-white:focus-visible { outline-color: #0A0A0A; }
+.tom-claro .focus\:bg-white\/15:focus { background-color: color-mix(in oklab, #0A0A0A 15%, transparent); }
+.tom-claro .focus\:border-white\/35:focus { border-color: color-mix(in oklab, #0A0A0A 35%, transparent); }
+.tom-claro .focus\:border-white\/45:focus { border-color: color-mix(in oklab, #0A0A0A 45%, transparent); }
+.tom-claro .from-preto\/10 { --tw-gradient-from: color-mix(in oklab, #F7F7F5 10%, transparent); }
+.tom-claro .from-preto\/75 { --tw-gradient-from: color-mix(in oklab, #F7F7F5 75%, transparent); }
+.tom-claro .from-preto\/80 { --tw-gradient-from: color-mix(in oklab, #F7F7F5 80%, transparent); }
+.tom-claro .group:hover .group-hover\:text-branco { color: #0A0A0A; }
+.tom-claro .group:hover .group-hover\:text-branco\/70 { color: color-mix(in oklab, #0A0A0A 70%, transparent); }
+.tom-claro .hover\:bg-white\/20:hover { background-color: color-mix(in oklab, #0A0A0A 20%, transparent); }
+.tom-claro .hover\:bg-white\/85:hover { background-color: color-mix(in oklab, #0A0A0A 85%, transparent); }
+.tom-claro .hover\:bg-white\/90:hover { background-color: color-mix(in oklab, #0A0A0A 90%, transparent); }
+.tom-claro .hover\:bg-white\/\[0\.03\]:hover { background-color: color-mix(in oklab, #0A0A0A 3%, transparent); }
+.tom-claro .hover\:border-white:hover { border-color: #0A0A0A; }
+.tom-claro .hover\:border-white\/25:hover { border-color: color-mix(in oklab, #0A0A0A 25%, transparent); }
+.tom-claro .hover\:border-white\/35:hover { border-color: color-mix(in oklab, #0A0A0A 35%, transparent); }
+.tom-claro .hover\:border-white\/45:hover { border-color: color-mix(in oklab, #0A0A0A 45%, transparent); }
+.tom-claro .hover\:border-white\/50:hover { border-color: color-mix(in oklab, #0A0A0A 50%, transparent); }
+.tom-claro .hover\:decoration-white:hover { text-decoration-color: #0A0A0A; }
+.tom-claro .hover\:ring-white\/45:hover { --tw-ring-color: color-mix(in oklab, #0A0A0A 45%, transparent); }
+.tom-claro .hover\:text-branco:hover { color: #0A0A0A; }
+.tom-claro .hover\:text-branco\/75:hover { color: color-mix(in oklab, #0A0A0A 75%, transparent); }
+.tom-claro .hover\:text-white:hover { color: #0A0A0A; }
+.tom-claro .outline-white\/10 { outline-color: color-mix(in oklab, #0A0A0A 10%, transparent); }
+.tom-claro .outline-white\/15 { outline-color: color-mix(in oklab, #0A0A0A 15%, transparent); }
+.tom-claro .ring-white\/10 { --tw-ring-color: color-mix(in oklab, #0A0A0A 10%, transparent); }
+.tom-claro .ring-white\/8 { --tw-ring-color: color-mix(in oklab, #0A0A0A 8%, transparent); }
+.tom-claro .text-black { color: #F7F7F5; }
+.tom-claro .text-branco { color: #0A0A0A; }
+.tom-claro .text-branco\/20 { color: color-mix(in oklab, #0A0A0A 20%, transparent); }
+.tom-claro .text-branco\/30 { color: color-mix(in oklab, #0A0A0A 30%, transparent); }
+.tom-claro .text-branco\/35 { color: color-mix(in oklab, #0A0A0A 35%, transparent); }
+.tom-claro .text-branco\/40 { color: color-mix(in oklab, #0A0A0A 40%, transparent); }
+.tom-claro .text-branco\/45 { color: color-mix(in oklab, #0A0A0A 45%, transparent); }
+.tom-claro .text-branco\/50 { color: color-mix(in oklab, #0A0A0A 50%, transparent); }
+.tom-claro .text-branco\/55 { color: color-mix(in oklab, #0A0A0A 55%, transparent); }
+.tom-claro .text-branco\/60 { color: color-mix(in oklab, #0A0A0A 60%, transparent); }
+.tom-claro .text-branco\/65 { color: color-mix(in oklab, #0A0A0A 65%, transparent); }
+.tom-claro .text-branco\/70 { color: color-mix(in oklab, #0A0A0A 70%, transparent); }
+.tom-claro .text-branco\/75 { color: color-mix(in oklab, #0A0A0A 75%, transparent); }
+.tom-claro .text-branco\/80 { color: color-mix(in oklab, #0A0A0A 80%, transparent); }
+.tom-claro .text-branco\/85 { color: color-mix(in oklab, #0A0A0A 85%, transparent); }
+.tom-claro .text-branco\/90 { color: color-mix(in oklab, #0A0A0A 90%, transparent); }
+.tom-claro .text-white { color: #0A0A0A; }
+.tom-claro .text-white\/40 { color: color-mix(in oklab, #0A0A0A 40%, transparent); }
+.tom-claro .text-white\/50 { color: color-mix(in oklab, #0A0A0A 50%, transparent); }
+.tom-claro .text-white\/60 { color: color-mix(in oklab, #0A0A0A 60%, transparent); }
+.tom-claro .to-preto\/45 { --tw-gradient-to: color-mix(in oklab, #F7F7F5 45%, transparent); }
+.tom-claro .to-preto\/55 { --tw-gradient-to: color-mix(in oklab, #F7F7F5 55%, transparent); }
+.tom-claro .via-preto\/10 { --tw-gradient-via: color-mix(in oklab, #F7F7F5 10%, transparent); }
+.tom-claro .via-preto\/15 { --tw-gradient-via: color-mix(in oklab, #F7F7F5 15%, transparent); }
+.tom-claro .via-preto\/20 { --tw-gradient-via: color-mix(in oklab, #F7F7F5 20%, transparent); }

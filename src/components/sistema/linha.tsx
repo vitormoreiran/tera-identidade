@@ -5,11 +5,13 @@
    essencial (o conceito, o manifesto, a logo, a tipografia) já chega aberto.
    Ferramentas e páginas abrem em outra aba, avisado. */
 
+import { useVideoDoTom } from "./tom-video";
 import { useEffect, useRef, useState } from "react";
 import type { Item, Video } from "@/lib/sistema/itens";
 import { TODAS_AS_SECOES } from "./secao-sozinha";
 
-export function VideoVisivel({ src, cartaz, className = "" }: { src: string; cartaz?: string; className?: string }) {
+export function VideoVisivel({ src: pedido, cartaz, className = "" }: { src: string; cartaz?: string; className?: string }) {
+  const src = useVideoDoTom(pedido); // nas seções claras, a versão sobre o Cal, quando há
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;

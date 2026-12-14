@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="pt-BR" data-sistema data-botoes>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de cenas e transições · Téra Bradesco</title>
+<link rel="stylesheet" href="/gerador/comum/tera.css">
+<style>
+/* ===========================================================================
+   O gerador numa interface só (11/12/2026). Antes eram duas abas (Gerar imagens
+   e Gerar transições); agora a cena e a transição ficam na mesma tela, com as
+   seis cenas: as três salas na Primeira entrega e na Generativa.
+   A cena é desenhada pelo gerador de cenas (o iframe, sem a interface dele);
+   a transição, pelo motor das transições, aqui. A cena de destino é tirada de
+   um segundo gerador, escondido, para a cena de origem não mudar.
+   ======================================================================== */
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;overflow:hidden;background:var(--t-fundo);color:var(--t-ink)}
+[hidden]{display:none !important}
+
+.topo{display:flex;align-items:center;gap:var(--t-e4);padding:0 var(--t-e5);min-height:52px;border-bottom:1px solid var(--t-linha)}
+.topo img{height:22px;display:block}
+.topo .marca{display:block;opacity:1;transition:opacity .2s}
+.topo .marca:hover{opacity:.75}
+.topo h1{margin:0;font:400 15px/1 var(--t-info);color:var(--t-soft)}
+.topo #info{margin-left:auto;font-size:var(--t-meta);color:var(--t-faint)}
+
+.app{display:grid;grid-template-columns:344px minmax(0,1fr);min-height:0}
+.lado{display:flex;flex-direction:column;min-height:0;overflow:auto;border-right:1px solid var(--t-linha)}
+.bloco{display:grid;gap:10px;padding:var(--t-e3) var(--t-e5);border-bottom:1px solid var(--t-linha)}
+.bloco h2{margin:0;display:flex;align-items:baseline;gap:8px;font:500 var(--t-meta)/1.2 var(--t-info);letter-spacing:.1em;text-transform:uppercase;color:var(--t-faint)}
+.bloco h2 small{font-size:inherit;letter-spacing:0;text-transform:none;color:var(--t-faint);opacity:.8}
+.grupo{display:grid;gap:6px}
+.grupo>span{font-size:12px;color:var(--t-soft)}
+.pe{margin-top:auto;border-bottom:0;border-top:1px solid var(--t-linha);position:sticky;bottom:0;z-index:1;background:var(--t-fundo)}
+
+/* as cenas: a miniatura, o fio de matéria quando escolhida, o nome */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card{display:grid;gap:5px;padding:0;background:none;border:0;color:var(--t-soft);font:500 12px/1.2 var(--t-info);text-align:left;cursor:pointer}
+.card canvas{display:block;width:100%;aspect-ratio:3/2;background:var(--t-campo);outline:1px solid var(--t-linha);outline-offset:-1px;transition:outline-color .25s}
+.card i{display:block;height:2px;background:var(--b-materia);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--b-curva)}
+.card:hover canvas{outline-color:var(--t-linha-forte)}
+.card:hover i{transform:scaleX(.3)}
+.card[aria-pressed=true]{color:var(--t-ink)}
+.card[aria-pressed=true] i{transform:scaleX(1)}
+.card:focus-visible{outline:1px solid var(--t-ink);outline-offset:3px}
+
+/* um padrão só para os quatro blocos: cada linha tem o nome à esquerda e a escolha à direita */
+.bloco h2 b{font-weight:500;color:var(--t-soft)}
+.bloco h2 .tirar{margin-left:auto;min-height:0;padding:0;font-size:11px;letter-spacing:0;text-transform:none}
+.campos{display:grid;gap:6px}
+.campo{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;font-size:12px;color:var(--t-soft)}
+.campo>.t-botao{width:100%;min-height:32px;padding:0 10px;justify-content:center;white-space:nowrap}
+.campo .seg button{white-space:nowrap;padding:0 6px}
+/* as cenas também numa linha: a direção à esquerda, as três salas à direita */
+.campo.cenas{align-items:start}
+.campo.cenas>span{padding-top:4px}
+.campo.cenas .cards{gap:6px}
+.campo.cenas .card{gap:4px;font-size:11px}
+.campo.cenas .card span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg.cores button{padding:0;display:grid;place-items:center}
+.seg.cores i{display:block;width:12px;height:12px;outline:1px solid var(--t-linha-forte);outline-offset:0}
+/* a cromática: os campos do evento e os tons dele (os Acontecimentos) */
+.campo .entrada{width:100%;min-height:32px;padding:0 8px;background:transparent;border:1px solid var(--t-linha);color:var(--t-ink);font:inherit;color-scheme:dark}
+.campo .entrada:focus-visible{outline:1px solid var(--t-ink);outline-offset:1px}
+.regua-dur{grid-template-columns:minmax(0,1fr) 52px}
+.tons{display:flex;gap:4px;min-height:8px}
+.tons i{flex:1;height:8px;display:block}
+.pe{gap:var(--t-e3);padding-top:var(--t-e3);padding-bottom:var(--t-e3)}
+.regua-dur{display:grid;grid-template-columns:minmax(0,1fr) 52px;align-items:center;gap:10px}
+.regua-dur output{font-variant-numeric:tabular-nums;color:var(--t-faint);text-align:right;white-space:nowrap}
+/* (12/12) OS SLIDERS NA DINÂMICA DOS BOTÕES DA MATÉRIA. O trilho é um fio que se enche de matéria até o ponto escolhido
+   (como o fio da linha do tempo); o resto fica apagado. O quadradinho toma a cor da matéria naquele ponto: Terra no
+   começo, Ocre puxado para o Cimento no fim. Ao passar o mouse o fio engrossa; ao arrastar, o quadradinho cresce. */
+html[data-sistema] .regua-dur input[type=range]{--p:0;--cor:#6E4A30;-webkit-appearance:none;appearance:none;width:100%;height:18px;margin:0;background:transparent;cursor:pointer}
+html[data-sistema] .regua-dur input[type=range]::-webkit-slider-runnable-track{height:2px;transition:height .2s var(--b-curva);
+  background:linear-gradient(90deg,#6E4A30 0,var(--cor) calc(var(--p)*100%),var(--t-linha-forte) calc(var(--p)*100%))}
+html[data-sistema] .regua-dur input[type=range]::-moz-range-track{height:2px;background:var(--t-linha-forte)}
+html[data-sistema] .regua-dur input[type=range]::-moz-range-progress{height:2px;background:linear-gradient(90deg,#6E4A30,var(--cor))}
+html[data-sistema] .regua-dur input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-4px;border-radius:1px;background:var(--cor);border:0;
+  box-shadow:0 0 0 2px var(--t-fundo,#0A0A0A);transition:transform .2s var(--b-curva)}
+html[data-sistema] .regua-dur input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:1px;background:var(--cor);border:0;box-shadow:0 0 0 2px var(--t-fundo,#0A0A0A)}
+html[data-sistema] .regua-dur input[type=range]:hover::-webkit-slider-runnable-track{height:3px}
+html[data-sistema] .regua-dur input[type=range]:hover::-webkit-slider-thumb{margin-top:-3.5px}
+html[data-sistema] .regua-dur input[type=range]:active::-webkit-slider-thumb{transform:scale(1.3)}
+html[data-sistema] .regua-dur input[type=range]:active::-moz-range-thumb{transform:scale(1.3)}
+html[data-sistema] .regua-dur input[type=range]:focus-visible{outline:1px solid var(--t-ink);outline-offset:3px}
+.regua-dur output{color:var(--t-soft)}
+/* (12/12) DATA E HORA EM PEÇAS: cada parte (dia, mês, ano, hora, minuto) é uma casa no contorno dos botões.
+   Role, arraste para cima ou para baixo, use as setas ou digite. O fio de matéria acende na casa que está mexendo. */
+.giros{display:flex;align-items:stretch;gap:4px}
+.giros .sep{align-self:center;color:var(--t-faint)}
+.giro{position:relative;overflow:hidden;flex:1;min-width:0;min-height:32px;display:grid;place-items:center;border:1px solid var(--t-linha);border-radius:2px;
+  color:var(--t-ink);font-variant-numeric:tabular-nums;cursor:ns-resize;user-select:none;touch-action:none;transition:border-color .25s ease-out}
+.giro.ano{flex:1.4}
+.giro::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--b-materia);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--b-curva)}
+.giro:hover{border-color:var(--t-linha-forte)}
+.giro:hover::before,.giro:focus-visible::before,.giro.ativo::before{transform:scaleX(1)}
+.giro:focus-visible{outline:1px solid var(--t-ink);outline-offset:2px}
+/* ocultar a cromática: o bloco fica só com o título, e a cor sai da cena até voltar */
+.bloco.fechado>.campos{display:none}
+.bloco.fechado h2 small{opacity:.6}
+.seg{display:flex;border:1px solid var(--t-linha)}
+.seg button{flex:1;min-height:32px;padding:0 10px;cursor:pointer}
+.pe .baixar{width:100%;min-height:40px}
+
+/* o palco: o gerador de origem embaixo; a transição por cima dele quando há destino */
+.palco{position:relative;min-height:0;background:var(--t-palco)}
+.palco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:var(--t-palco)}
+.palco iframe.oculto{visibility:hidden;pointer-events:none}
+#f-b{visibility:hidden;pointer-events:none}
+#tela{position:absolute;inset:var(--t-e5);width:calc(100% - 2 * var(--t-e5));height:calc(100% - 2 * var(--t-e5));object-fit:contain;display:block}
+.aviso{position:absolute;inset:0;display:grid;place-items:center;color:var(--t-soft);font-size:13px;pointer-events:none}
+/* a área de composição: guias sobre o quadro, e a linha da passagem embaixo dele */
+.guias{position:absolute;pointer-events:none;outline:1px solid rgba(247,247,245,.10)}
+.guias i{position:absolute;background:rgba(247,247,245,.22)}
+.guias i.v{top:0;bottom:0;width:1px} .guias i.h{left:0;right:0;height:1px}
+.guias i.c{background:rgba(247,247,245,.38)}
+.guias[data-ligada=false] i{display:none}
+.linha-t{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;
+  width:min(560px,calc(100% - 48px));padding:8px 12px;background:rgba(10,10,10,.72);border:1px solid var(--t-linha);backdrop-filter:blur(6px);font-size:11px;color:var(--t-soft)}
+.linha-t button{flex:none;min-height:26px;padding:0 10px}
+.linha-t .regua{position:relative;flex:1;height:22px;cursor:pointer;touch-action:none}
+.linha-t .regua::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--t-linha-forte)}
+.linha-t .passagem{position:absolute;top:50%;height:2px;margin-top:-1px;background:rgba(247,247,245,.16)}
+.linha-t .passagem i{position:absolute;inset:0;background:var(--b-materia);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+/* o fio de matéria ocupa a régua inteira e enche até o momento atual; o cursor é só a ponta dele, sem passar do fio */
+/* a ponta de luz: os últimos 12 px do fio, da mesma espessura, acendendo em Cal */
+.linha-t .cabeca{position:absolute;top:50%;width:12px;height:2px;margin:-1px 0 0 -12px;background:linear-gradient(90deg,rgba(247,247,245,0),var(--t-ink));transition:height .2s var(--b-curva),margin .2s var(--b-curva)}
+.linha-t .regua:hover .cabeca,.linha-t .regua.arrasta .cabeca{height:3px;margin:-1.5px 0 0 -12px}
+.linha-t .regua.arrasta .passagem,.linha-t .regua:hover .passagem{height:3px;margin-top:-1.5px}
+.linha-t .ponta{flex:none;max-width:120px;min-height:24px;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:none;border:0;border-bottom:1px solid transparent;color:var(--t-faint);font:inherit;cursor:pointer}
+.linha-t .ponta:hover{color:var(--t-soft)}
+.linha-t .ponta[aria-current=true]{color:var(--t-ink);border-bottom-color:currentColor}
+
+.estado{display:flex;align-items:center;gap:var(--t-e4);min-height:32px;padding:0 var(--t-e5);border-top:1px solid var(--t-linha);font-size:var(--t-meta);color:var(--t-soft)}
+.estado .erro{color:#e5352b}
+.estado .progresso{position:relative;flex:0 1 280px;height:2px;margin-left:auto;background:var(--t-linha)}
+.estado .progresso i{position:absolute;inset:0 auto 0 0;width:0}
+</style>
+<link rel="stylesheet" href="/gerador/comum/botoes.css"><!-- 11/12: os botões da Matéria -->
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="como-usar/" title="Voltar ao manual"><img src="/gerador/comum/marca/oficial/tera-bradesco_logo_horizontal_branco.svg" alt="Téra Bradesco · voltar ao manual"></a>
+  <h1>Gerador de cenas e transições</h1>
+  <span id="info">abrindo o gerador…</span>
+  <a class="t-botao texto" href="/gerador/como-usar/" target="_blank" rel="noopener">Como usar</a>
+</header>
+
+<div class="app">
+  <aside class="lado" aria-label="Controles">
+    <!-- os quatro blocos no mesmo padrão: o título numerado e, em cada linha, o nome à esquerda e a escolha à direita -->
+    <section class="bloco" aria-labelledby="h-a">
+      <h2 id="h-a"><b>1</b> Origem <small>a cena de partida</small></h2>
+      <div class="campo cenas"><span>Primeira</span><div class="cards" id="a-primeira" role="group" aria-label="Origem · Primeira entrega"></div></div>
+      <div class="campo cenas"><span>Generativa</span><div class="cards" id="a-generativa" role="group" aria-label="Origem · Generativa"></div></div>
+      <div class="campos">
+        <div class="campo"><span>Câmera</span><button class="t-botao" id="b-outra" type="button" title="Outro ponto de vista da mesma cena. No palco: arraste para girar, Shift ou botão direito para deslocar, roda para aproximar">Novo enquadramento</button></div>
+        <div class="campo"><span>Animar</span><div class="seg" id="seg-animar" role="group" aria-label="Animar">
+          <button type="button" data-v="girar" aria-pressed="false" title="A cena gira sozinha, uma volta inteira, em laço">Girar 360°</button><button type="button" data-v="mov" aria-pressed="false" title="A imagem projetada se move e deforma a malha, em laço">Movimento</button></div></div>
+        <div class="campo"><span>Fundo</span><div class="seg cores" id="seg-fundo" role="group" aria-label="Fundo"></div></div>
+        <div class="campo"><span>Imagem</span><div class="seg" id="seg-imagem" role="group" aria-label="Imagem">
+          <button type="button" data-v="cena" aria-pressed="true" title="A foto da própria cena">Da cena</button><button type="button" data-v="propria" aria-pressed="false" title="Uma foto sua (jpg ou png) no lugar da foto da cena">Sua imagem</button></div></div>
+      </div>
+    </section>
+
+    <section class="bloco" aria-labelledby="h-b">
+      <h2 id="h-b"><b>2</b> Destino <small>a cena de chegada</small><button class="t-botao texto tirar" id="b-sem" type="button" hidden>Tirar</button></h2>
+      <div class="campo cenas"><span>Primeira</span><div class="cards" id="b-primeira" role="group" aria-label="Destino · Primeira entrega"></div></div>
+      <div class="campo cenas"><span>Generativa</span><div class="cards" id="b-generativa" role="group" aria-label="Destino · Generativa"></div></div>
+      <div class="campos" id="campos-b" hidden>
+        <div class="campo"><span>Câmera</span><button class="t-botao" id="b-outra-b" type="button" title="Outro ponto de vista da cena de destino">Novo enquadramento</button></div>
+      </div>
+    </section>
+
+    <section class="bloco" id="bloco-crom" aria-labelledby="h-c">
+      <h2 id="h-c"><b>3</b> Cromática <small>a cor do evento na sala</small><button class="t-botao texto tirar" id="b-crom-ocultar" type="button" aria-expanded="true" title="Ocultar a cromática: a cor sai da cena até mostrar de novo">Ocultar</button></h2>
+      <div class="campos">
+        <label class="campo"><span>Intensidade</span><span class="regua-dur"><input type="range" id="r-crom" min="0" max="1" step=".01" value="0"><output id="o-crom">0</output></span></label>
+        <div id="crom-ev" class="campos" hidden>
+          <div class="campo"><span>Data</span><div class="giros" role="group" aria-label="Data do evento">
+            <span class="giro" tabindex="0" role="spinbutton" data-k="day" aria-label="Dia" title="Dia · role, arraste ou use as setas"></span>
+            <span class="giro" tabindex="0" role="spinbutton" data-k="month" aria-label="Mês" title="Mês · role, arraste ou use as setas"></span>
+            <span class="giro ano" tabindex="0" role="spinbutton" data-k="year" aria-label="Ano" title="Ano · role, arraste ou use as setas"></span></div></div>
+          <div class="campo"><span>Hora</span><div class="giros" role="group" aria-label="Hora do evento">
+            <span class="giro" tabindex="0" role="spinbutton" data-k="hour" aria-label="Hora" title="Hora · role, arraste ou use as setas"></span><span class="sep">:</span>
+            <span class="giro" tabindex="0" role="spinbutton" data-k="minute" aria-label="Minuto" title="Minuto · role, arraste ou use as setas (de 5 em 5)"></span></div></div>
+          <label class="campo"><span>Duração</span><span class="regua-dur"><input type="range" id="c-dur" min="30" max="240" step="5" value="90"><output id="o-cdur">90 min</output></span></label>
+          <label class="campo"><span>Blocos</span><span class="regua-dur"><input type="range" id="c-blocos" min="1" max="8" step="1" value="4"><output id="o-cblocos">4</output></span></label>
+          <div class="campo"><span>Tons</span><span class="tons" id="c-tons" aria-label="Os tons do evento"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloco" id="bloco-pass" aria-labelledby="h-p" hidden>
+      <h2 id="h-p"><b id="n-pass">4</b> Passagem <small>de uma cena à outra</small></h2>
+      <div class="campos">
+        <div class="campo"><span>Tipo</span><div class="seg" id="seg-tipo" role="group" aria-label="Tipo de passagem">
+          <button type="button" data-v="malha" aria-pressed="true" title="Os pontos da malha trocam de uma cena à outra">Malha</button><button type="button" data-v="luz" aria-pressed="false" title="A luz atravessa a cena pela profundidade">Luz</button><button type="button" data-v="nuvem" aria-pressed="false" title="A cena se desfaz em pontos e se refaz">Nuvem</button></div></div>
+        <label class="campo" id="campo-dur"><span>Duração</span><span class="regua-dur"><input type="range" id="r-dur" min="1.5" max="6" step=".1" value="3.2"><output id="o-dur">3,2 s</output></span></label>
+      </div>
+    </section>
+
+    <section class="bloco pe" aria-labelledby="h-saida">
+      <h2 id="h-saida"><b id="n-saida">4</b> Exportar</h2>
+      <div class="campos">
+        <div class="campo" id="campo-alvo" hidden><span>O quê</span><div class="seg" id="seg-alvo" role="group" aria-label="O que exportar">
+          <button type="button" data-v="trans" aria-pressed="true" title="A passagem inteira (vídeo) ou o momento que está no palco (imagem)">Passagem</button><button type="button" data-v="A" aria-pressed="false" title="Só a cena de origem">Origem</button><button type="button" data-v="B" aria-pressed="false" title="Só a cena de destino">Destino</button></div></div>
+        <div class="campo" id="campo-arq" hidden><span>Arquivo</span><div class="seg" id="seg-arq" role="group" aria-label="Arquivo">
+          <button type="button" data-v="mp4" aria-pressed="true" title="MP4">Vídeo</button><button type="button" data-v="png" aria-pressed="false" title="PNG">Imagem</button></div></div>
+        <div class="campo"><span>Formato</span><div class="seg" id="seg-formato" role="group" aria-label="Formato"></div></div>
+      </div>
+      <button class="t-botao primario baixar" id="baixar" type="button">Baixar PNG</button>
+    </section>
+  </aside>
+
+  <main class="palco">
+    <iframe id="f-a" src="/gerador/transicao-malha/?gerador" title="A cena"></iframe>
+    <iframe id="f-b" title="A cena de destino (para a transição)" aria-hidden="true" tabindex="-1"></iframe>
+    <canvas id="tela" aria-label="A transição, em laço" hidden></canvas>
+    <div class="aviso" id="aviso" hidden></div>
+    <div class="guias" id="guias" data-ligada="false" aria-hidden="true"><i class="v" style="left:33.333%"></i><i class="v" style="left:66.667%"></i><i class="h" style="top:33.333%"></i><i class="h" style="top:66.667%"></i><i class="v c" style="left:50%;top:47%;bottom:47%"></i><i class="h c" style="top:50%;left:47%;right:47%"></i></div>
+    <div class="linha-t" id="linha-t" hidden>
+      <button class="t-botao" id="t-tocar" type="button" aria-pressed="false">Pausar</button>
+      <button class="ponta" id="t-a" type="button" title="Ir para a cena de origem e enquadrar">A</button>
+      <div class="regua" id="t-regua" role="slider" aria-label="Momento da passagem" aria-valuemin="0" aria-valuemax="100" tabindex="0"><span class="passagem" id="t-pass"><i id="t-fio"></i></span><span class="cabeca" id="t-cab"></span></div>
+      <button class="ponta" id="t-b" type="button" title="Ir para a cena de destino e enquadrar">B</button>
+      <button class="t-botao" id="t-guias" type="button" aria-pressed="false" title="Terços e centro sobre o quadro. No palco: roda para aproximar, Shift + arrastar para deslocar, arrastar para girar, duplo clique para o quadro inteiro">Guias</button>
+    </div>
+  </main>
+</div>
+
+<div class="estado" role="status" aria-live="polite"><span id="msg">abrindo o gerador…</span><div class="progresso" id="prog" hidden><i id="prog-bar"></i></div></div>
+
+<input type="file" id="arq" accept="image/jpeg,image/png,image/webp" hidden>
+<script src="/gerador/comum/saida.js"></script>
+<script src="/gerador/transicoes/motor.js"></script>
+<script src="gerar.js"></script>
+</body>
+</html>

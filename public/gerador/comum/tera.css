@@ -1,0 +1,432 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+/* as duas famílias são livres (OFL) e vêm da pasta fontes/, com a licença ao lado */
+@font-face{font-family:"Gantari";src:url("fontes/Gantari.ttf") format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Gantari";src:url("fontes/Gantari-Italic.ttf") format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Wix Madefor Text";src:url("fontes/WixMadeforText.ttf") format("truetype");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Wix Madefor Text";src:url("fontes/WixMadeforText-Italic.ttf") format("truetype");font-weight:400 800;font-style:italic;font-display:swap}
+
+/* TÉRA · o sistema da plataforma
+   ===========================================================================
+   Uma definição para cada coisa: tokens, componentes e a barra superior. As
+   páginas da plataforma se identificam com <html data-sistema>; as
+   ferramentas, com <html data-ferramenta>, e recebem os mesmos tokens.
+
+   A identidade é a do documento do sistema da Téra (tera-sistema.html):
+   - preto e branco: nenhuma cor na interface, nenhum tom de terra, nenhum
+     efeito (transparência, brilho); a única cor do site é a da peça;
+   - duas superfícies: a tela (preto) e o papel (branco). A
+     página escolhe a dela com <html data-superficie="papel">; uma seção
+     pode trocar com data-superficie, e o fundo vai de borda a borda;
+   - Gantari nos títulos e no texto, Wix Madefor Text na informação, as
+     caixas-altas com entreletra larga e a numeração 01 · 01.1;
+   - o cabeçalho de seção em 5/7 (título à esquerda, introdução à direita),
+     fechado por um fio; as figuras sobre chapas lisas, a legenda embaixo.
+
+   A interface organiza; a ferramenta transforma. O movimento é só funcional:
+   120 ms, em mudança de estado.
+   Especificação: PROCESSO/plataforma/sistema.md
+   ======================================================================== */
+
+:root{
+  /* preto e branco, e os cinzas neutros entre eles (sem matiz) */
+  --t-preto:#000000; --t-branco:#ffffff;
+
+  /* tipografia: duas famílias */
+  --t-voz:"Gantari","Wix Madefor Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --t-info:"Wix Madefor Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* a publicação: exibição (o nome da página), capítulo (o nome da seção), abertura (a frase da página) */
+  --t-exibicao:clamp(56px,8vw,128px); --t-capitulo:clamp(30px,2.9vw,44px); --t-abre:clamp(19px,1.5vw,23px);
+  /* as ferramentas e a informação: título, texto, interface, meta */
+  --t-titulo:24px; --t-texto:15px; --t-interface:13px; --t-meta:11px;
+  --t-area:var(--t-exibicao);
+  /* a caixa-alta tem sempre a mesma entreletra; a navegação, a mais larga */
+  --t-caixa:.14em; --t-caixa-nav:.16em;
+  /* espaço: de 4 em 4 */
+  --t-e1:4px; --t-e2:8px; --t-e3:12px; --t-e4:16px; --t-e5:24px; --t-e6:32px; --t-e7:48px; --t-e8:64px; --t-e9:96px; --t-e10:144px;
+  /* a margem da publicação (7vw, como o documento) e a das ferramentas */
+  --t-margem:clamp(20px,7vw,104px);
+  --t-margem-ferramenta:var(--t-e5);
+  --t-largura:1440px;
+  --t-entre:6vw;           /* o espaço entre as colunas 5 e 7 */
+  --t-dur:120ms;
+  --t-barra:56px;
+  --t-propriedades:320px;
+
+  /* a tela: o padrão. Todo texto com contraste AA sobre o fundo e sobre a chapa */
+  --t-fundo:var(--t-preto); --t-painel:#0d0d0d; --t-campo:#171717; --t-palco:#111111;
+  --t-linha:#262626; --t-linha-forte:#474747; --t-fio:#333333;
+  --t-ink:var(--t-branco); --t-soft:#b8b8b8; --t-faint:#8a8a8a;
+  --t-acento:var(--t-ink); --t-alerta:var(--t-ink);
+  --t-raio:4px; --t-raio-p:2px;
+}
+/* o papel: branco, tinta preta, chapas em cinza claríssimo */
+[data-superficie="papel"]{
+  --t-fundo:var(--t-branco); --t-painel:#f2f2f2; --t-campo:#f2f2f2; --t-palco:#f2f2f2;
+  --t-linha:#e0e0e0; --t-linha-forte:#a6a6a6; --t-fio:#d6d6d6;
+  --t-ink:var(--t-preto); --t-soft:#4d4d4d; --t-faint:#6e6e6e;
+  --t-acento:var(--t-ink); --t-alerta:var(--t-ink);
+}
+[data-superficie="tela"]{
+  --t-fundo:var(--t-preto); --t-painel:#0d0d0d; --t-campo:#171717; --t-palco:#111111;
+  --t-linha:#262626; --t-linha-forte:#474747; --t-fio:#333333;
+  --t-ink:var(--t-branco); --t-soft:#b8b8b8; --t-faint:#8a8a8a;
+  --t-acento:var(--t-ink); --t-alerta:var(--t-ink);
+}
+
+/* --------------------------------------------------------- a página -- */
+html[data-sistema]{background:var(--t-fundo);color:var(--t-ink);font-family:var(--t-voz);font-size:var(--t-texto);line-height:1.5;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scrollbar-width:thin;scrollbar-color:var(--t-linha-forte) transparent;
+  font-kerning:normal;text-rendering:optimizeLegibility}
+html[data-sistema] *,html[data-sistema] *::before,html[data-sistema] *::after{box-sizing:border-box}
+html[data-sistema] body{margin:0;min-height:100vh;background:var(--t-fundo)}
+html[data-sistema] ::selection{background:var(--t-ink);color:var(--t-fundo)}
+html[data-sistema] :focus-visible{outline:1px solid var(--t-ink);outline-offset:2px}
+/* o zero das margens não pesa nada (:where): qualquer componente que dê margem a um título ou parágrafo vence */
+:where(html[data-sistema]) :where(h1,h2,h3,h4,p){margin:0;font-weight:inherit}
+html[data-sistema] a{color:inherit}
+/* uma seção que troca de superfície leva o fundo de borda a borda, sem sair da grade */
+.t-pagina [data-superficie]{background:var(--t-fundo);color:var(--t-ink);box-shadow:0 0 0 100vmax var(--t-fundo);clip-path:inset(0 -100vmax)}
+@media (prefers-reduced-motion:reduce){
+  html[data-sistema] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+/* os tamanhos, como classes, para quem não é componente */
+.t-meta{font-family:var(--t-info);font-size:var(--t-meta);font-weight:500;letter-spacing:var(--t-caixa);text-transform:uppercase;line-height:1.4}
+/* o olho: a numeração e o nome curto acima de um título (01 · 1.2 · Compreender) */
+.t-olho{display:block;font-family:var(--t-info);font-size:11.5px;font-weight:500;letter-spacing:var(--t-caixa-nav);text-transform:uppercase;
+  line-height:1.4;color:var(--t-ink)}
+.t-olho i{font-style:normal;color:var(--t-faint)}
+.t-texto{font-family:var(--t-voz);font-size:var(--t-texto);line-height:1.55}
+.t-interface{font-family:var(--t-voz);font-size:var(--t-interface);line-height:1.45}
+.t-titulo{font-family:var(--t-voz);font-size:var(--t-titulo);font-weight:400;line-height:1.25;letter-spacing:-.005em}
+.t-area,.t-exibicao{font-family:var(--t-voz);font-size:var(--t-exibicao);font-weight:400;line-height:.95;letter-spacing:-.035em}
+.t-suave{color:var(--t-soft)} .t-tenue{color:var(--t-faint)}
+.t-valor{font-family:var(--t-info);font-variant-numeric:tabular-nums}
+/* fora da vista, para leitores de tela */
+.t-visual-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* -------------------------------------------------- a barra superior -- */
+/* Preenchida por comum/barra.js em <header class="t-barra" data-area="…">:
+   a marca à esquerda, as áreas numeradas no centro, onde se está à direita,
+   e o fio de leitura (2 px) na borda de baixo. Nas páginas da publicação a
+   marca se alinha à margem do texto. */
+.t-barra{position:sticky;top:0;z-index:50;height:var(--t-barra);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;column-gap:var(--t-e6);padding:0 var(--t-margem-ferramenta);background:var(--t-fundo);border-bottom:1px solid var(--t-fio)}
+html[data-superficie] .t-barra{padding-inline:max(var(--t-margem),calc((100% - var(--t-largura)) / 2 + var(--t-margem)))}
+.t-barra-marca{display:flex;align-items:center;justify-self:start;color:var(--t-ink);text-decoration:none}
+.t-barra-marca svg{display:block;height:15px;width:auto}
+.t-barra nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+.t-barra nav::-webkit-scrollbar{display:none}
+.t-barra ul{display:flex;gap:var(--t-e6);margin:0;padding:0;list-style:none}
+.t-barra nav a{display:block;padding:var(--t-e2) 0;font-family:var(--t-info);font-size:10.5px;font-weight:600;letter-spacing:var(--t-caixa-nav);
+  text-transform:uppercase;color:var(--t-faint);text-decoration:none;white-space:nowrap;transition:color var(--t-dur) ease-out}
+.t-barra nav a i{font-style:normal;font-weight:500;margin-right:.7em}
+.t-barra nav a:hover,.t-barra nav a[aria-current="page"],.t-barra nav a[aria-current="true"]{color:var(--t-ink)}
+.t-barra-pagina{justify-self:end;min-width:0;max-width:100%;font-family:var(--t-info);font-size:10.5px;font-weight:600;letter-spacing:var(--t-caixa-nav);
+  text-transform:uppercase;color:var(--t-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t-barra-pagina b{font-weight:600;color:var(--t-ink)}
+.t-barra-fio{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--t-ink);pointer-events:none}
+@media (max-width:900px){
+  .t-barra{grid-template-columns:auto minmax(0,1fr);column-gap:var(--t-e5)}
+  html[data-superficie] .t-barra,.t-barra{padding:0 0 0 var(--t-e4)}
+  .t-barra nav{justify-self:stretch}
+  .t-barra-pagina{display:none}
+  /* a lista rola: as bordas esmaecem para dizer que há mais */
+  .t-barra nav{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 28px),transparent);
+    mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 28px),transparent)}
+  .t-barra ul{width:max-content;gap:var(--t-e5);padding:0 var(--t-e6) 0 12px}
+}
+
+/* o aviso de página provisória: logo abaixo da barra, na margem do texto, um fio embaixo */
+.t-provisorio{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--t-e2) var(--t-e5);background:var(--t-fundo);
+  padding:var(--t-e4) max(var(--t-margem),calc((100% - var(--t-largura)) / 2 + var(--t-margem)));border-bottom:1px solid var(--t-fio)}
+.t-provisorio .t-olho{flex:none;padding:3px 7px 2px;background:var(--t-ink);color:var(--t-fundo)}
+.t-provisorio p{flex:1 1 28em;font-family:var(--t-info);font-size:13px;line-height:1.5;color:var(--t-ink)}
+.t-provisorio .t-ver{flex:none}
+
+/* ------------------------------------------------------- os componentes -- */
+/* botão: primário (uma vez por tela), secundário, texto */
+.t-botao{display:inline-flex;align-items:center;justify-content:center;gap:var(--t-e2);min-height:32px;padding:0 var(--t-e4);
+  font:500 var(--t-meta)/1 var(--t-info);letter-spacing:var(--t-caixa);text-transform:uppercase;color:var(--t-ink);text-decoration:none;
+  background:var(--t-campo);border:1px solid var(--t-linha);border-radius:var(--t-raio-p);cursor:pointer;
+  transition:border-color var(--t-dur) ease-out,background var(--t-dur) ease-out,opacity var(--t-dur) ease-out}
+.t-botao:hover{border-color:var(--t-linha-forte)}
+.t-botao.primario{background:var(--t-ink);border-color:var(--t-ink);color:var(--t-fundo)}
+.t-botao.primario:hover{background:var(--t-soft);border-color:var(--t-soft)}
+.t-botao.grande{min-height:44px;padding:0 var(--t-e5)}
+.t-botao.texto{min-height:0;padding:0;background:none;border:0;color:var(--t-soft);text-decoration:underline;text-underline-offset:3px}
+.t-botao.texto:hover{color:var(--t-ink)}
+.t-botao:disabled,.t-botao[aria-disabled="true"]{opacity:.4;cursor:default;pointer-events:none}
+
+/* segmentado: um grupo com rótulo; ativo em tinta */
+.t-seg{display:flex;border:1px solid var(--t-linha);border-radius:var(--t-raio-p);overflow:hidden}
+.t-seg > button{flex:1;min-width:0;min-height:30px;padding:0 var(--t-e2);font:500 var(--t-meta)/1 var(--t-info);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--t-soft);background:var(--t-campo);border:0;border-left:1px solid var(--t-linha);cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color var(--t-dur) ease-out}
+.t-seg > button:first-child{border-left:0}
+.t-seg > button:hover{color:var(--t-ink)}
+.t-seg > button[aria-pressed="true"],.t-seg > button[aria-selected="true"]{background:var(--t-ink);color:var(--t-fundo)}
+
+/* lista de escolha: cartões com miniatura, nome e uma linha */
+.t-lista{display:grid;gap:var(--t-e2)}
+.t-cartao{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:var(--t-e3);padding:var(--t-e2);text-align:left;
+  color:var(--t-ink);text-decoration:none;background:var(--t-painel);border:1px solid var(--t-linha);border-radius:var(--t-raio);
+  cursor:pointer;font:inherit;font-size:var(--t-interface);transition:border-color var(--t-dur) ease-out}
+.t-cartao:hover{border-color:var(--t-linha-forte)}
+.t-cartao[aria-pressed="true"],.t-cartao[aria-current="true"]{border-color:var(--t-ink)}
+.t-cartao b{display:block;font-weight:400}
+.t-cartao small{display:block;margin-top:2px;font-size:var(--t-interface);color:var(--t-soft)}
+
+/* deslizador: rótulo à esquerda, valor com unidade à direita; pontas em palavras opcionais */
+.t-desl{display:grid;gap:var(--t-e1)}
+.t-cab{display:flex;align-items:baseline;gap:var(--t-e2)}
+.t-cab label,.t-rotulo{flex:1;font-family:var(--t-info);font-size:var(--t-meta);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--t-faint)}
+.t-cab output{font-family:var(--t-info);font-size:var(--t-meta);font-variant-numeric:tabular-nums;color:var(--t-ink)}
+.t-pontas{display:flex;justify-content:space-between;font-family:var(--t-info);font-size:var(--t-meta);color:var(--t-faint)}
+html[data-sistema] input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;margin:0;background:none;cursor:pointer}
+html[data-sistema] input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--t-linha-forte)}
+html[data-sistema] input[type=range]::-moz-range-track{height:1px;background:var(--t-linha-forte)}
+html[data-sistema] input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;margin-top:-4.5px;border-radius:var(--t-raio-p);background:var(--t-ink);border:0}
+html[data-sistema] input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:var(--t-raio-p);background:var(--t-ink);border:0}
+
+/* campo numérico, texto e seletor */
+.t-campo,.t-seletor{width:100%;min-height:30px;padding:0 var(--t-e2);font:var(--t-interface)/1 var(--t-info);font-variant-numeric:tabular-nums;
+  color:var(--t-ink);background:var(--t-campo);border:1px solid var(--t-linha);border-radius:var(--t-raio-p)}
+.t-campo:hover,.t-seletor:hover{border-color:var(--t-linha-forte)}
+
+/* seção recolhível: um só estilo; o contador mostra quantos ajustes mudaram */
+.t-dobra{border-top:1px solid var(--t-linha)}
+.t-dobra > summary{display:flex;align-items:center;gap:var(--t-e2);padding:var(--t-e3) 0;list-style:none;cursor:pointer;user-select:none;
+  font-family:var(--t-info);font-size:var(--t-meta);font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--t-soft)}
+.t-dobra > summary::-webkit-details-marker{display:none}
+.t-dobra > summary::before{content:"+";width:10px;color:var(--t-faint)}
+.t-dobra[open] > summary::before{content:"−"}
+.t-dobra > summary:hover{color:var(--t-ink)}
+.t-dobra > summary .t-conta{margin-left:auto;color:var(--t-faint)}
+
+/* nota, aviso, recurso local */
+.t-nota{font-size:var(--t-interface);line-height:1.5;color:var(--t-soft)}
+.t-aviso{padding-left:var(--t-e3);border-left:1px solid var(--t-acento);font-size:var(--t-interface);color:var(--t-soft)}
+.t-local{opacity:.4;pointer-events:none}
+.t-local + .t-nota-local,.t-nota-local{font-family:var(--t-info);font-size:var(--t-meta);letter-spacing:.1em;text-transform:uppercase;color:var(--t-faint)}
+
+/* estado e progresso: uma linha por ferramenta, com aria-live */
+.t-estado{display:flex;align-items:center;gap:var(--t-e2);font-family:var(--t-info);font-size:var(--t-meta);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--t-faint)}
+.t-estado::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--t-faint);flex:none}
+.t-estado[data-estado="pronto"]::before{background:var(--t-ink)}
+.t-estado[data-estado="erro"]{color:var(--t-alerta)}
+.t-estado[data-estado="erro"]::before{background:var(--t-alerta)}
+.t-progresso{height:2px;background:var(--t-linha);overflow:hidden}
+.t-progresso > i{display:block;height:100%;width:0;background:var(--t-ink)}
+
+/* ------------------------------------------------------- a publicação -- */
+/* Início e as quatro áreas são uma publicação, como o documento do sistema:
+   a abertura da página (olho, exibição, frase), depois capítulos. Cada
+   capítulo abre com o cabeçalho em 5/7 — olho e título à esquerda, a
+   introdução à direita, pela base — fechado por um fio; o conteúdo vem
+   embaixo, na largura toda. */
+.t-pagina{max-width:var(--t-largura);margin:0 auto;padding:0 var(--t-margem)}
+.t-grade{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--t-e5)}
+
+/* a abertura de uma página */
+.t-abertura{display:grid;align-content:end;row-gap:var(--t-e5);min-height:min(58svh,620px);
+  padding:var(--t-e9) 0 var(--t-e8);border-bottom:1px solid var(--t-fio)}
+.t-abertura > h1{margin-top:var(--t-e2)}
+.t-abertura > .t-lead{max-width:34em}
+.t-abertura > .t-indice{margin-top:var(--t-e8)}
+.t-abertura:has(> .t-indice){border-bottom:0;padding-bottom:0}
+.t-abertura > .t-acoes{display:flex;flex-wrap:wrap;gap:var(--t-e3);margin-top:var(--t-e4)}
+.t-lead{font-family:var(--t-voz);font-size:var(--t-abre);font-weight:400;line-height:1.45;color:var(--t-ink)}
+/* a introdução: o texto de um capítulo */
+.t-intro{font-family:var(--t-voz);font-size:17px;line-height:1.55;color:var(--t-soft);max-width:40em}
+
+/* o capítulo */
+.t-capitulo{padding:clamp(56px,8vh,88px) 0}
+.t-abertura + .t-capitulo{padding-top:clamp(72px,10vh,112px)}
+.t-capitulo > header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--t-entre);row-gap:var(--t-e4);
+  align-items:end;padding-bottom:var(--t-e6);margin-bottom:var(--t-e8);border-bottom:1px solid var(--t-fio)}
+.t-capitulo > header > *{grid-column:1}
+.t-capitulo > header > .t-intro,.t-capitulo > header > .t-lead{grid-column:2;grid-row:1 / span 2;align-self:end}
+.t-capitulo > header h2{font-family:var(--t-voz);font-size:var(--t-capitulo);font-weight:400;line-height:1.1;letter-spacing:-.02em;color:var(--t-ink)}
+.t-capitulo > .t-corpo{display:grid;gap:var(--t-e8);min-width:0}
+.t-corpo > .t-botao{justify-self:start}
+/* um bloco dentro do capítulo: nome curto e uma linha, antes de uma figura */
+.t-bloco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--t-entre);row-gap:var(--t-e2);align-items:baseline}
+.t-bloco > h3{font-family:var(--t-info);font-size:13px;font-weight:500;line-height:1.4;color:var(--t-ink)}
+.t-bloco > p{font-family:var(--t-voz);font-size:17px;line-height:1.55;color:var(--t-soft);max-width:40em}
+.t-ver{display:inline-flex;align-items:center;gap:var(--t-e2);justify-self:start;font-family:var(--t-info);font-size:10.5px;font-weight:600;
+  letter-spacing:var(--t-caixa-nav);text-transform:uppercase;color:var(--t-ink);text-decoration:none;padding-bottom:3px;border-bottom:1px solid var(--t-fio);
+  transition:border-color var(--t-dur) ease-out}
+.t-ver::after{content:"→";letter-spacing:0;transition:transform var(--t-dur) ease-out}
+.t-ver:hover{border-bottom-color:var(--t-ink)}
+.t-ver:hover::after{transform:translateX(3px)}
+
+/* a figura: a chapa e a legenda embaixo — o nome (500) e uma linha */
+.t-figura{margin:0;display:grid;align-content:start;gap:var(--t-e3);min-width:0;color:inherit;text-decoration:none}
+.t-figura figcaption,.t-figura .t-legenda{display:grid;gap:2px}
+.t-figura .t-legenda b{font-family:var(--t-info);font-size:13px;font-weight:500;line-height:1.4;color:var(--t-ink)}
+.t-figura .t-legenda b i{font-style:normal;color:var(--t-faint);margin-right:.5em}
+.t-figura .t-legenda span{font-family:var(--t-info);font-size:13px;line-height:1.45;color:var(--t-soft)}
+.t-figura .t-legenda em{font-style:normal;margin-top:var(--t-e1);font-family:var(--t-info);font-size:10.5px;font-weight:500;letter-spacing:var(--t-caixa);
+  text-transform:uppercase;color:var(--t-faint)}
+a.t-figura:hover .t-legenda b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+/* a chapa: onde a marca aparece, lisa, sem moldura — cinza quase preto na
+   tela, cinza claríssimo no papel; a marca vem na cor da tinta (currentColor) */
+.t-palco{position:relative;display:grid;place-items:center;aspect-ratio:4 / 3;background:var(--t-palco);color:var(--t-ink);overflow:hidden}
+.t-palco.largo{aspect-ratio:16 / 9}
+.t-palco.amplo{aspect-ratio:21 / 9}
+.t-palco.amplo > svg{width:34%}
+/* uma composição que já traz a folga dela ocupa a chapa (as regras cotadas) */
+.t-palco.cheia > svg{width:100%;height:100%;max-width:none;max-height:none}
+/* a chapa escura também no papel: o negativo, e os movimentos */
+.t-palco.negativo{background:var(--t-preto);color:var(--t-branco)}
+.t-palco.positivo{background:var(--t-branco);color:var(--t-preto);box-shadow:inset 0 0 0 1px var(--t-linha)}
+.t-palco.escuro{background:#111111;color:var(--t-branco)}
+.t-palco > svg{width:64%;height:auto;max-height:70%}
+.t-palco > img{width:46%;height:auto}
+.t-palco[data-marca] > svg{width:46%;max-height:none}
+.t-palco > canvas{position:absolute;inset:0;width:100%;height:100%}
+/* a peça: a arte já traz o fundo e ocupa a chapa inteira, na proporção dela */
+.t-palco.peca{background:none;outline:1px solid var(--t-linha)}
+.t-palco.peca > svg{width:100%;height:100%;max-height:none}
+/* peças lado a lado na mesma altura: cada uma cresce na proporção dela (flex-grow = largura ÷ altura) */
+.t-pecas{display:flex;gap:var(--t-e6);align-items:flex-start}
+.t-pecas > *{flex-basis:0;min-width:0}
+@media (max-width:760px){ .t-pecas{flex-direction:column} .t-pecas > *{flex-basis:auto;width:100%} }
+/* uma pilha de blocos dentro de um capítulo */
+.t-pilha{display:grid;gap:var(--t-e7);min-width:0}
+.t-pecas.quadros{gap:var(--t-e4)}
+/* a vinheta: as duas telas, o controle e o roteiro quadro a quadro */
+.vinheta{display:grid;gap:var(--t-e5)}
+.vinheta canvas{display:block;width:100%;height:100%}
+.vinheta-controle{display:flex;align-items:center;gap:var(--t-e4)}
+.roteiro{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--t-e4)}
+.roteiro li{display:grid;gap:var(--t-e2);align-content:start}
+.roteiro canvas{width:100%;height:auto;aspect-ratio:9/16;background:#000;outline:1px solid var(--t-linha)}
+.roteiro b{font-family:var(--t-info);font-size:12px;font-weight:500;color:var(--t-ink)}
+.roteiro span{font-family:var(--t-info);font-size:12px;line-height:1.45;color:var(--t-soft)}
+@media (max-width:760px){ .roteiro{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.t-pecas.quadros .t-legenda b{font-size:12px}
+@media (max-width:760px){ .t-pecas.quadros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} }
+.t-placa{display:block;background:var(--t-palco)}
+.t-placa img,.t-placa svg{display:block;width:100%;height:auto}
+.t-captura{display:block;width:100%;height:auto;aspect-ratio:16 / 10;object-fit:cover;background:var(--t-palco)}
+
+/* a galeria: duas, três ou quatro por linha */
+.t-galeria{display:grid;gap:var(--t-e7) var(--t-e6)}
+.t-galeria.g1{grid-template-columns:minmax(0,1fr)}
+.t-galeria.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.t-galeria.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.t-galeria.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* a faixa: uma linha que rola na horizontal, para sequências (as telas do cálculo) */
+.t-faixa{display:grid;grid-auto-flow:column;grid-auto-columns:min(560px,78%);gap:var(--t-e6);overflow-x:auto;padding-bottom:var(--t-e4);
+  scroll-snap-type:x mandatory;scrollbar-width:thin}
+.t-faixa > *{scroll-snap-align:start}
+
+/* o índice: as partes de uma página ou da publicação, numa linha de colunas */
+.t-indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--t-e6);margin:0;padding:var(--t-e5) 0 0;
+  list-style:none;border-top:1px solid var(--t-fio)}
+.t-indice a{display:grid;gap:var(--t-e2);align-content:start;color:var(--t-ink);text-decoration:none}
+.t-indice b{font-family:var(--t-voz);font-size:clamp(20px,1.7vw,26px);font-weight:400;line-height:1.15;letter-spacing:-.015em}
+.t-indice span:last-child:not(.t-olho){font-family:var(--t-info);font-size:13px;color:var(--t-soft)}
+.t-indice a:hover b{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+
+/* a tabela: só fios horizontais; o cabeçalho em caixa-alta, os números alinhados */
+.t-tabela{width:100%;border-collapse:collapse;font-family:var(--t-info);font-size:13px;font-variant-numeric:tabular-nums}
+.t-tabela :where(thead) th{padding:0 var(--t-e4) var(--t-e3) 0;text-align:left;vertical-align:bottom;font-size:10.5px;font-weight:500;letter-spacing:var(--t-caixa);
+  text-transform:uppercase;color:var(--t-faint);border-bottom:1px solid var(--t-ink)}
+.t-tabela td{padding:var(--t-e4) var(--t-e4) var(--t-e4) 0;border-bottom:1px solid var(--t-linha);color:var(--t-soft);vertical-align:baseline}
+.t-tabela :where(tbody) th{padding:var(--t-e4) var(--t-e4) var(--t-e4) 0;vertical-align:baseline;text-align:left;font-size:10.5px;font-weight:500;letter-spacing:var(--t-caixa);text-transform:uppercase;color:var(--t-faint);border-bottom:1px solid var(--t-linha)}
+.t-tabela:not(:has(thead)) :where(tbody tr:first-child > *){border-top:1px solid var(--t-ink)}
+.t-tabela td:first-child,.t-tabela th:first-child{width:28%}
+.t-tabela td:first-child{font-weight:500;color:var(--t-ink)}
+.t-tabela caption{caption-side:bottom;padding-top:var(--t-e3);text-align:left;font-size:13px;color:var(--t-faint)}
+.t-rolar{overflow-x:auto}
+
+/* a lista de arquivos: uma tabela de fios horizontais */
+.t-arquivos{margin:0;padding:0;list-style:none;border-top:1px solid var(--t-ink)}
+.t-arquivos > li{display:grid;grid-template-columns:minmax(0,1fr) 72px 88px auto;align-items:center;gap:var(--t-e4);
+  min-height:52px;border-bottom:1px solid var(--t-linha)}
+.t-arquivos .t-nome{font-family:var(--t-info);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-arquivos .t-valor{font-size:10.5px;color:var(--t-faint);letter-spacing:var(--t-caixa);text-transform:uppercase}
+.t-arquivos .t-baixar{justify-self:end}
+
+/* as antigas listas de seção */
+.t-secoes{margin:0;padding:0;list-style:none}
+.t-secao{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;align-items:baseline;gap:var(--t-e5);
+  padding:var(--t-e5) 0;border-bottom:1px solid var(--t-linha)}
+.t-secao .t-acoes{display:flex;gap:var(--t-e2);justify-content:flex-end}
+
+/* o rodapé: a próxima área, grande, e a linha do sistema (preenchido por barra.js) */
+.t-rodape{display:grid;gap:var(--t-e8);padding:var(--t-e9) 0 var(--t-e6);border-top:1px solid var(--t-fio)}
+.t-proxima{display:grid;gap:var(--t-e3);justify-self:start;color:var(--t-ink);text-decoration:none}
+.t-proxima > span:last-child{font-family:var(--t-voz);font-size:var(--t-capitulo);font-weight:400;line-height:1.1;letter-spacing:-.02em}
+.t-proxima > span:last-child::after{content:"→";margin-left:.3em;letter-spacing:0;display:inline-block;transition:transform var(--t-dur) ease-out}
+.t-proxima:hover > span:last-child::after{transform:translateX(6px)}
+.t-rodape-linha{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:var(--t-e4)}
+.t-rodape-linha .t-meta{color:var(--t-faint)}
+.t-rodape-linha nav{display:flex;gap:var(--t-e5);flex-wrap:wrap}
+.t-rodape-linha nav a{font-family:var(--t-info);font-size:10.5px;font-weight:600;letter-spacing:var(--t-caixa-nav);text-transform:uppercase;color:var(--t-faint);text-decoration:none}
+.t-rodape-linha nav a:hover{color:var(--t-ink)}
+
+@media (max-width:1100px){
+  .t-galeria.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .t-galeria.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .t-capitulo > header,.t-bloco{grid-template-columns:minmax(0,1fr)}
+  .t-capitulo > header > .t-intro,.t-capitulo > header > .t-lead{grid-column:1;grid-row:auto;margin-top:var(--t-e3)}
+}
+@media (max-width:760px){
+  .t-abertura{min-height:0;padding:var(--t-e9) 0 var(--t-e7)}
+  .t-capitulo{padding:var(--t-e8) 0}
+  .t-capitulo > header{margin-bottom:var(--t-e7)}
+  .t-galeria.g2,.t-galeria.g3,.t-galeria.g4{grid-template-columns:minmax(0,1fr)}
+  .t-secao{grid-template-columns:minmax(0,1fr);gap:var(--t-e2)}
+  .t-secao .t-acoes{justify-content:flex-start}
+  .t-arquivos > li{grid-template-columns:minmax(0,1fr) auto;padding:var(--t-e3) 0}
+  .t-arquivos .t-valor{display:none}
+}
+
+/* ======================================================= as ferramentas == */
+/* A casca de antes, por ferramenta, até cada uma migrar para os componentes. */
+
+/* TÉRA · a interface comum das ferramentas
+   ===========================================================================
+   Quatro ferramentas nasceram em quatro momentos e cada uma trouxe a sua
+   moldura: Inter e cantos de 18 px na Cromática, Helvetica no motor, painel
+   flutuante na câmera, coluna à direita na Matéria. O trabalho é o mesmo —
+   ajustar à esquerda, olhar à direita — e por isso a casca agora é uma só.
+
+   A base é a da Matéria, que é a mais usada: cinzas sem viés de matiz, branco
+   para o que está ativo, IBM Plex Mono, cantos de 3–4 px. A cor fica na peça;
+   a interface não disputa com o que se está julgando. A única cor da casca é
+   a moldura do evento, e ela é da Cromática e só dela.
+
+   Cada página liga este arquivo depois do próprio <style> e se identifica em
+   <html data-ferramenta="…">. Sem ele (aberta como arquivo solto, por
+   exemplo) a página continua funcionando com o desenho original.
+
+   Dentro do painel a página ganha html.em-painel, e o que o painel já diz
+   (o nome da ferramenta) sai.
+   ======================================================================== */
+
+:root{
+  /* as cores estão no primeiro :root (a paleta e as superfícies) */
+  /* a fonte das ferramentas ainda não migradas; as páginas do sistema usam --t-voz e --t-info */
+  --t-fonte:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --t-corpo:12.5px;
+  --t-gutter:14px;
+  --t-coluna:316px;
+}
+
+/* ------------------------------------------------------------- o comum -- */
+html[data-ferramenta]{scrollbar-width:thin;scrollbar-color:var(--t-linha-forte) transparent}
+html[data-ferramenta] ::selection{background:var(--t-ink);color:var(--t-palco)}
+html[data-ferramenta] :focus-visible{outline:1px solid var(--t-soft);outline-offset:1px}
+
+/* As cascas antigas por ferramenta (Matéria, Cromática, Motor, Câmera) saíram:
+   cada ferramenta agora se desenha com os componentes acima, como a Assinatura. */

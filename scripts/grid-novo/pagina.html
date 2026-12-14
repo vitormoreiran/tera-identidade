@@ -9,7 +9,7 @@ const lim = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mis = (a, b, t) =>
 const med = document.createElement("canvas").getContext("2d"), caps = {};
 const capDe = (fam, peso) => caps[fam + peso] ??= (med.font = `${peso} 1000px "${fam}"`, med.measureText("H").actualBoundingBoxAscent / 1000);
 function escreve(c, s, x, base, cap, { fam = WX, peso = 400, cor = CAL, ls = 0, alinha = "left" } = {}) { c.font = `${peso} ${cap / capDe(fam, peso)}px "${fam}"`; c.letterSpacing = ls + "px"; c.fillStyle = cor; c.textAlign = alinha; c.textBaseline = "alphabetic"; c.fillText(s, x, base); c.letterSpacing = "0px"; }
-function quebra(s, larg, cap, fam = WX, peso = 400) { med.font = `${peso} ${cap / capDe(fam, peso)}px "${fam}"`; const out = []; let l = ""; for (const p of s.split(" ")) { const n = l ? l + " " + p : p; if (med.measureText(n).width > larg && l) { out.push(l); l = p; } else l = n; } return out.concat(l); }
+function quebra(s, larg, cap, fam = WX, peso = 400) { med.font = `${peso} ${cap / capDe(fam, peso)}px "${fam}"`; const out = []; for (const par of String(s).split("\n")) { let l = ""; for (const p of par.split(" ")) { const n = l ? l + " " + p : p; if (med.measureText(n).width > larg && l) { out.push(l); l = p; } else l = n; } out.push(l); } return out; }
 
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), tom = h => ({ h, rgb: rgb(h) });
 const PAR = { ocre: tom("#C7955D"), cimento: tom("#B8B5AF") };   // a luz da imagem de prova, da Matéria (04/12: o rosa e o verde saíram)
@@ -50,7 +50,8 @@ const C = {
 };
 // uma altura só para a lista: a que deixa a linha mais longa dentro da margem
 const capProg = (u, larg) => { let k = 2 * u; const maior = () => Math.max(...PROG.map(([, o]) => { med.font = `500 ${k / capDe(GA, 500)}px "${GA}"`; return med.measureText(o).width; })); while (maior() > larg) k *= .98; return k; };
-const PROG = [["Quinta · 21h", "Concerto", "Sala Téra"], ["Sexta · 21h", "Criação original", "Sala Téra"], ["Sábado · 20h", "Apresentação especial", "Sala Téra"], ["Domingo · 19h", "Formato inédito", "Sala Téra"]];
+const PROG = [["Quinta · 21h", "Linguagens", "90min"], ["Sexta · 21h", "Sentidos", "60min"], ["Sábado · 20h", "Estados", "120min"], ["Domingo · 19h", "Tempo", "75min"]];
+const COM_SALA = [["A sala", "Três paredes e o teto são imagem.\nPalco e plateia trocam de lugar.", 6], ["O público", "Cada pessoa vê de um ponto.\nA noite só existe com todos na sala.", 7]];
 const COM = [["A identidade", "Téra nasce para receber artistas, linguagens e obras de diferentes naturezas. Por isso, sua identidade não define uma estética fechada: estabelece um sistema reconhecível, capaz de se transformar a cada espetáculo."], ["A sala", "Três paredes e o teto são imagem. Palco, plateia e imagem trocam de posição. O espaço tem muitos estados e nenhum é o definitivo."], ["O público", "Aqui o público participa. Cada pessoa vê de um ponto, e a noite só existe com todos na sala."]];
 /* o evento, de baixo para cima. `partes` escolhe o que se desenha, com a opacidade
    de cada parte; devolve as medidas, para as cotas. A régua é opcional. */
@@ -66,7 +67,7 @@ function eventoPartes(c, W, H, { regua: comRegua = false, partes = { regua: 1, s
   com(partes.logo, () => logo(c, m, logoTopo, 6, u, "p"));
   return { u, m, f, fim, reguaTopo, pe, servTopo, data, titBase, titTopo, logoBase: logoTopo + hl, teraTopo: logoTopo + hl - 6 * u, logoTopo, imagem };
 }
-const NOME = "Nome do artista\nNome do espetáculo";
+const NOME = "Antes da luz,\na terra.";
 /* a régua: as marcas com 2u, no lugar de cada uma; as de verdade entram na peça */
 function regua(c, x, base, u) { let X = x; c.save(); for (const [r, ms] of [["Realização", ["casa", "mata"]], ["Patrocínio", ["logo", "logo", "logo"]]]) { escreve(c, r, X, base - .625 * u, .75 * u, { peso: 500, cor: "#6E4A30" }); X += c.measureText(r).width + 1.5 * u; for (const s of ms) { c.setLineDash([u * .2, u * .15]); c.strokeStyle = PRETO; c.lineWidth = u * .06; c.strokeRect(X, base - 2 * u, 4 * u, 2 * u); escreve(c, s, X + 2 * u, base - .75 * u, .5 * u, { cor: PRETO, alinha: "center" }); X += 5 * u; } X += 1.5 * u; } c.restore(); }
 // o grid, só com campos inteiros: contados de baixo e da esquerda; a sobra é margem
@@ -109,7 +110,9 @@ window.TUDO = () => { const k = document.createElement("canvas"), c = k.getConte
   tela(1080, 1527); C.evento(c, 1080, 1527, { regua: true }); out.push(["pecas/composicao-evento-a-1-2.jpg", { c: "cartaz", g: "Evento", t: "A · 1:√2", s: "", W: 1080, H: 1527 }, k.toDataURL("image/jpeg", .9)]);
   const M = []; for (let n = 1; n <= 9; n++) { tela(1428, 1503); M.push(construcao(c, n)); out.push([`construcao/passo-0${n}.jpg`, null, k.toDataURL("image/jpeg", .9)]); }
   return JSON.stringify({ out, folgaComunicado: C.folga, medidas: Object.fromEntries(Object.entries(M[8]).map(([a, v]) => [a, +(v / M[8].u).toFixed(2)])) }); };
-Promise.all([LB, LP, marcaV.b, marcaV.p, ...[1,2,3,4].map(i => marca(`/m/${i}.${i === 4 ? "jpg" : "webp"}`)), marca("/m/2-cal.jpg")].map(i => i.decode()).concat([`400 40px "${GA}"`, `500 40px "${GA}"`, `400 40px "${WX}"`, `500 40px "${WX}"`].map(f => document.fonts.load(f, "Aç")))).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
+/* 11/12 (revisão das imagens): as composições do grid sobre cenas diferentes da Matéria, não sobre a mesma textura */
+const CENA = Object.fromEntries(["sala-canto", "sala-cal", "sala-faisca", "sala-burst", "cena-saguao", "saguao-corten-v", "cena-escada-16x9"].map(n => [n, marca(`/m/${n}.jpg`)]));
+Promise.all([LB, LP, marcaV.b, marcaV.p, ...[1,2,3,4].map(i => marca(`/m/${i}.${i === 4 ? "jpg" : "webp"}`)), marca("/m/2-cal.jpg"), ...Object.values(CENA)].map(i => i.decode()).concat([`400 40px "${GA}"`, `500 40px "${GA}"`, `400 40px "${WX}"`, `500 40px "${WX}"`].map(f => document.fonts.load(f, "Aç")))).then(() => { for (const k in caps) delete caps[k]; window.PRONTA = true; });
 </script><script>
 /* o grid construído a partir da logo: a peça é um número inteiro de campos; margem de meio campo;
    a logo ocupa 5 × 1 campos (a logo oficial tem 1920 × 386, quase 5:1); as imagens entram inteiras em 3 × 2 ou 6 × 4 */
@@ -156,7 +159,9 @@ window.ESBOCO2 = () => { const SW = 1920, SH = 1080, k = document.createElement(
   return k.toDataURL("image/png"); };
 </script><script>
 /* o estudo: o que os templates pedem do grid, e o grid na marca expandida */
-const CINZA = "#B8B5AF", OC = "#6E4A30";
+const CINZA = "#B8B5AF", OC = "#6E4A30", CINZA_P = "#696968";   // CINZA_P: o Subsolo a 60% sobre o Cal, o cinza da lista no fundo claro
+/* 11/12: na lista da programação, cada registro tem uma cor só (as três colunas juntas) e os registros alternam: no escuro, Cal e Cimento; no claro, Subsolo e Subsolo a 60%. As linhas ficam como estavam. */
+const TOM_LINHA = (i, escuro) => escuro ? (i % 2 ? CINZA : CAL) : (i % 2 ? CINZA_P : PRETO);
 function folha() { const k = document.createElement("canvas"); k.width = 1920; k.height = 1080; const s = k.getContext("2d"); s.fillStyle = "#0A0A0A"; s.fillRect(0, 0, 1920, 1080);
   const tx = (t, x, y, px, cor = CAL, fam = WX, al = "left") => { s.font = `400 ${px}px "${fam}"`; s.fillStyle = cor; s.textAlign = al; s.fillText(t, x, y); }; return { k, s, tx }; }
 /* as peças da marca expandida, no grid construído pela logo */
@@ -168,7 +173,7 @@ const E = {
   programacao() { const W = 1080, H = 1350, g = G(W, H, 135), k = document.createElement("canvas"); k.width = W; k.height = H; const c = k.getContext("2d"); c.fillStyle = PRETO; c.fillRect(0, 0, W, H);
     LOGOP(c, g, 0, 0, "b"); info(c, g, "Casa Bradesco · Rua Itapeva, 538", 4, g.Y(0), CAL); info(c, g, "Esta semana", 4, g.Y(0) + 1.5 * g.u, CINZA);
     tituloTopo(c, g, "Programação", 0, g.Y(1.5), 6 * g.u, 7 * g.f, CAL);
-    PROG.forEach(([q, o, n], i) => { const y = g.Y(3.5 + i * .5); fio(c, g, g.X(0), g.X(7), y, CAL, .4); escreve(c, q, g.X(0), y + g.f / 4 + .5 * g.u, g.u, { cor: CAL }); escreve(c, o, g.X(2.5), y + g.f / 4 + .5 * g.u, g.u, { cor: CAL, fam: GA, peso: 500 }); escreve(c, n, g.X(7), y + g.f / 4 + .5 * g.u, g.u, { cor: CINZA, alinha: "right" }); });
+    PROG.forEach(([q, o, n], i) => { const y = g.Y(3.5 + i * .5); fio(c, g, g.X(0), g.X(7), y, CAL, .4); const t = TOM_LINHA(i, true); escreve(c, q, g.X(0), y + g.f / 4 + .5 * g.u, g.u, { cor: t }); escreve(c, o, g.X(2.5), y + g.f / 4 + .5 * g.u, g.u, { cor: t, fam: GA, peso: 500 }); escreve(c, n, g.X(7), y + g.f / 4 + .5 * g.u, g.u, { cor: t, alinha: "right" }); });
     fio(c, g, g.X(0), g.X(7), g.Y(5.5), CAL, .4); IMG(c, g, 3, 4, 6.5, 3);
     infoB(c, g, "Entrada gratuita", 0, g.Y(9), CINZA); infoB(c, g, "@terasaopaulo", 7, g.Y(9), CAL, "right"); return [k, g]; },
   story() { const W = 1080, H = 1920, g = G(W, H, 120), k = document.createElement("canvas"); k.width = W; k.height = H; const c = k.getContext("2d"); c.fillStyle = CAL; c.fillRect(0, 0, W, H);
@@ -218,29 +223,30 @@ window.FIGURAS = () => { const out = [], L = (W) => Math.max(2.5, W / 300);
   return JSON.stringify(out); };
 </script><script>
 /* as composições oficiais: a imagem grande, sangrando até a borda (enquadrada pelo centro), nunca num quadradinho */
-let COVER = (c, k, x, y, w, h) => { const im = MAT[k - 1], r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh = h / r; c.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, x, y, w, h); };
+let COVER = (c, k, x, y, w, h) => { const im = typeof k === "string" ? CENA[k] : MAT[k - 1], r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh = h / r; c.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, x, y, w, h); };
 const VEU = (c, y0, y1, W, a = .85) => { const v = c.createLinearGradient(0, y0, 0, y1); v.addColorStop(0, "rgba(10,10,10,0)"); v.addColorStop(1, `rgba(10,10,10,${a})`); c.fillStyle = v; c.fillRect(0, y0, W, y1 - y0); };
 const SERV2 = (c, g, base, cor, rot) => servico(c, g.X(0), base, 7 * g.f, g.u, cor, rot);
 function peca(W, H, f, fundo) { const k = document.createElement("canvas"); k.width = W; k.height = H; const c = k.getContext("2d"); c.fillStyle = fundo; c.fillRect(0, 0, W, H); return [k, c, G(W, H, f)]; }
 const C2 = {
   // a imagem sangra; o texto se empilha de baixo para cima, a meio campo de distância
-  sobre() { const [k, c, g] = peca(1080, 1350, 135, PRETO); COVER(c, 3, 0, 0, 1080, 1350); VEU(c, g.Y(3), 1350, 1080, .92); LOGO(c, g, 0, 0, 5, "b");
+  sobre() { const [k, c, g] = peca(1080, 1350, 135, PRETO); COVER(c, "cena-saguao", 0, 0, 1080, 1350); VEU(c, g.Y(3), 1350, 1080, .92); LOGO(c, g, 0, 0, 5, "b");
     let t = SERV2(c, g, g.Y(9), CAL, CINZA); t = paragrafo(c, TXT, g.X(0), t - g.f / 2, 5 * g.f, g.u, CAL); titulo(c, FRASE, g.X(0), t - g.f / 2, 7 * g.f, 4 * g.u, g.u, CAL); return [k, g]; },
-  emcima() { const [k, c, g] = peca(1080, 1350, 135, CAL); COVER(c, 1, 0, 0, 1080, g.Y(5)); LOGO(c, g, 0, 0, 5, "b");
-    info(c, g, "Nome do artista · 20.12.2026 · 20h", 0, g.Y(5.5), OC); tituloTopo(c, g, "Nome do espetáculo", 0, g.Y(6), 4 * g.u, 7 * g.f, PRETO); SERV2(c, g, g.Y(9), PRETO, OC); return [k, g]; },
+  emcima() { const [k, c, g] = peca(1080, 1350, 135, CAL); COVER(c, "sala-canto", 0, 0, 1080, g.Y(5)); LOGO(c, g, 0, 0, 5, "b");
+    info(c, g, "Programação · 20.12.2026 · 20h", 0, g.Y(5.5), OC); tituloTopo(c, g, "Estados.", 0, g.Y(6), 4 * g.u, 7 * g.f, PRETO); SERV2(c, g, g.Y(9), PRETO, OC); return [k, g]; },
   tipo() { const [k, c, g] = peca(1080, 1350, 135, CAL); LOGOP(c, g, 0, 0, "p"); info(c, g, "20.12.2026 · 20h", 7, g.Y(0), OC, "right");
     titulo(c, "Espetáculos multidimensionais", g.X(0), g.Y(9), 7 * g.f, 9 * g.u, g.u, PRETO); return [k, g]; },
+  // 11/12: o texto refeito (frases curtas, uma por linha, sem viúvas) e sem os fios; cada bloco começa numa linha do grid
   comunicado() { const [k, c, g] = peca(1080, 1350, 135, CAL); LOGOP(c, g, 0, 0, "p"); info(c, g, "Comunicado", 7, g.Y(0), OC, "right");
-    let y = tituloTopo(c, g, "Um lugar para espetáculos que ainda não existem.", 0, g.Y(1.5), 4 * g.u, 7 * g.f, PRETO) + g.f / 2;
-    for (const [r, t] of [COM[1], COM[2]]) { fio(c, g, g.X(0), g.X(7), y, PRETO, .3); const topo = y + g.f / 4; escreve(c, r, g.X(0), topo + .75 * g.u, .75 * g.u, { peso: 500, cor: OC }); y = textoTopo(c, g, t, 2, topo, 5 * g.f, PRETO) + g.f / 2; }
+    tituloTopo(c, g, "Um lugar para espetáculos que ainda não existem.", 0, g.Y(1.5), 4 * g.u, 7 * g.f, PRETO);
+    for (const [r, t, j] of COM_SALA) { const topo = g.Y(j); escreve(c, r, g.X(0), topo + .75 * g.u, .75 * g.u, { peso: 500, cor: OC }); textoTopo(c, g, t, 2, topo, 5 * g.f, PRETO); }
     infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 0, g.Y(9), PRETO); infoB(c, g, "@terasaopaulo", 7, g.Y(9), OC, "right"); return [k, g]; },
-  programacao() { const [k, c, g] = peca(1080, 1350, 135, PRETO); COVER(c, 2, 0, 0, 1080, g.Y(3.5)); LOGOP(c, g, 0, 0, "b"); info(c, g, "Casa Bradesco · Rua Itapeva, 538", 7, g.Y(0), CAL, "right");
+  programacao() { const [k, c, g] = peca(1080, 1350, 135, PRETO); COVER(c, "sala-faisca", 0, 0, 1080, g.Y(3.5)); LOGOP(c, g, 0, 0, "b"); info(c, g, "Casa Bradesco · Rua Itapeva, 538", 7, g.Y(0), CAL, "right");
     tituloTopo(c, g, "Programação", 0, g.Y(4), 6 * g.u, 7 * g.f, CAL); info(c, g, "Esta semana", 0, g.Y(5.25), CINZA);
-    PROG.forEach(([q, o, n], i) => { const y = g.Y(6 + i * .5); fio(c, g, g.X(0), g.X(7), y, CAL, .4); const b = y + g.f / 4 + .5 * g.u; escreve(c, q, g.X(0), b, g.u, { cor: CAL }); escreve(c, o, g.X(2.5), b, g.u, { cor: CAL, fam: GA, peso: 500 }); escreve(c, n, g.X(7), b, g.u, { cor: CINZA, alinha: "right" }); });
+    PROG.forEach(([q, o, n], i) => { const y = g.Y(6 + i * .5); fio(c, g, g.X(0), g.X(7), y, CAL, .4); const b = y + g.f / 4 + .5 * g.u, t = TOM_LINHA(i, true); escreve(c, q, g.X(0), b, g.u, { cor: t }); escreve(c, o, g.X(2.5), b, g.u, { cor: t, fam: GA, peso: 500 }); escreve(c, n, g.X(7), b, g.u, { cor: t, alinha: "right" }); });
     fio(c, g, g.X(0), g.X(7), g.Y(8), CAL, .4); infoB(c, g, "Entrada gratuita", 0, g.Y(9), CINZA); infoB(c, g, "@terasaopaulo", 7, g.Y(9), CAL, "right"); return [k, g]; },
-  story() { const [k, c, g] = peca(1080, 1920, 120, CAL); COVER(c, 4, 0, 0, 1080, g.Y(9)); LOGO(c, g, 0, 0, 5, "b");
+  story() { const [k, c, g] = peca(1080, 1920, 120, CAL); COVER(c, "saguao-corten-v", 0, 0, 1080, g.Y(9)); LOGO(c, g, 0, 0, 5, "b");
     infoB(c, g, "Uma noite só · 20.12.2026 · 20h", 0, g.Y(15), OC); titulo(c, "Espetáculos multidimensionais", g.X(0), g.Y(15) - g.f / 2 - 1.75 * g.u, 8 * g.f, 7 * g.u, g.u, PRETO); return [k, g]; },
-  carrossel() { const P = 1080, [k, c, g] = peca(3 * P, 1350, 135, PRETO); COVER(c, 3, P, 0, 2 * P, 1350);
+  carrossel() { const P = 1080, [k, c, g] = peca(3 * P, 1350, 135, PRETO); COVER(c, "cena-escada-16x9", P, 0, 2 * P, 1350);
     for (let p = 0; p < 3; p++) { const x0 = p * P; escreve(c, "A sala", x0 + g.m, g.Y(0) + .75 * g.u, .75 * g.u, { cor: CAL }); escreve(c, `0${p + 1} / 03`, x0 + P - g.m, g.Y(0) + .75 * g.u, .75 * g.u, { cor: CAL, alinha: "right" }); }
     tituloTopo(c, g, "Uma sala que muda\na cada projeto", 0, g.Y(1), 8 * g.u, 23 * g.f, CAL); paragrafo(c, COM[1][1], g.X(0), g.Y(8) - g.f / 2, 4.5 * g.f, g.u, CAL); LOGOP(c, g, 0, 8.5, "b"); escreve(c, "→", 3 * P - g.m, g.Y(9), .75 * g.u, { cor: CAL, alinha: "right" }); return [k, g]; },
   /* o key visual (p. 26): a logo é a peça. A textura 2 da Matéria, a luz laranja rompendo a matéria escura;
@@ -251,7 +257,7 @@ const C2 = {
     c.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, 0, 0, 1920, 1080);
     const v = c.createLinearGradient(0, g.Y(3), 0, 1080); v.addColorStop(0, "rgba(247,247,245,0)"); v.addColorStop(1, "rgba(247,247,245,.75)"); c.fillStyle = v; c.fillRect(0, g.Y(3), 1920, 1080 - g.Y(3));
     LOGO(c, g, 0, 5, 10, "p"); info(c, g, "Da matéria à luz.", 15, g.Y(0), PRETO, "right"); infoB(c, g, "Sala Téra", 0, g.Y(8), PRETO); infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 15, g.Y(8), PRETO, "right"); return [k, g]; },
-  tela() { const [k, c, g] = peca(1920, 1080, 120, PRETO); COVER(c, 4, 0, 0, 1920, 1080); VEU(c, g.Y(3), 1080, 1920, .7); LOGO(c, g, 0, 6, 5, "b"); infoB(c, g, "Entrada", 0, g.Y(8), CAL); infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 15, g.Y(8), CAL, "right"); info(c, g, "Sala Téra", 15, g.Y(0), CAL, "right"); return [k, g]; },
+  tela() { const [k, c, g] = peca(1920, 1080, 120, PRETO); COVER(c, "sala-burst", 0, 0, 1920, 1080); VEU(c, g.Y(3), 1080, 1920, .7); LOGO(c, g, 0, 6, 5, "b"); infoB(c, g, "Entrada", 0, g.Y(8), CAL); infoB(c, g, "Casa Bradesco · Rua Itapeva, 538", 15, g.Y(8), CAL, "right"); info(c, g, "Sala Téra", 15, g.Y(0), CAL, "right"); return [k, g]; },
 };
 window.FIGURAS2 = () => { const out = []; for (const n of Object.keys(C2)) { const [k, g] = C2[n](); out.push([`comp-${n}`, jpg(k)]); const c = k.getContext("2d"); grade(c, g, { a: .45, l: Math.max(2.5, g.f / 40) }); out.push([`comp-${n}-grid`, jpg(k)]); }
   { const [k, c, g] = quadro(1080, 1350, 135); const [p] = C2.sobre(); c.drawImage(p, 0, 0); grade(c, g, { a: .8, l: 3.5 }); caixa(c, g.X(0), g.Y(0), 5 * g.f, g.f, AZ, 6); out.push(["construcao", jpg(k)]); }

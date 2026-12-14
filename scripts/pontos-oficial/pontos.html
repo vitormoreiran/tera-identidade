@@ -13,7 +13,7 @@
 import {palco, pontosDe} from '/pontos-oficial/splats4d.js';   // a cópia com as letras e a trama
 import {layOficial} from '/comum/oficial.js';
 const Q = new URLSearchParams(location.search), MOV = Q.get('mov') || 'areia', FMT = Q.get('f') || '16x9', ORDEM = Q.get('ordem') || 'de-baixo';
-const [W, H] = FMT === '9x16' ? [1080, 1920] : [1920, 1080];
+const [W, H] = ({'9x16': [1080, 1920], '4x5': [1080, 1350], '1x1': [1080, 1080]})[FMT] ?? [1920, 1080];   // 11/12: também 4:5 e 1:1
 const ENTRA = 3.6, VETOR = .7, FICA = 1.4;               // os grãos chegam; o vetor entra por cima; a logo fica
 window.DURACAO = ENTRA + VETOR + FICA;
 const lim = x => Math.max(0, Math.min(1, x)), suave = x => { x = lim(x); return x * x * (3 - 2 * x); };
@@ -24,7 +24,7 @@ const S = await palco(gpu), lay = await layOficial(Q.get('versao') === 'horizont
 const nuvem = pontosDe(lay, {n: 2e6, H: lay.H, espessura: lay.H / 6});
 S.carregar(nuvem);
 // a câmera: de frente, parada; a lente fechada; a logo maior (dist < 1 aproxima)
-const LENTE = 12, DIST = FMT === '9x16' ? .84 : .78;
+const LENTE = 12, DIST = FMT === '9x16' ? .84 : FMT === '16x9' ? .78 : .82;
 Object.assign(S.P, {mov: MOV, entrada: ENTRA, pausa: VETOR + FICA, ordem: ORDEM, forca: +(Q.get('forca') || 1), chuva: .06, queda: 260,
   az: 0, el: 0, dist: DIST, percurso: 'fixa', mao: false, mira: [0, 0, 0], lente: LENTE,
   luz: [-0.45, 0.55, 0.7], ambiente: 0.6 - 0.55 * 0.58, tamanho: +(Q.get('grao') || 1), fundo: 'preto',   // ?grao e ?forca: a nuvem mais rala e mais solta

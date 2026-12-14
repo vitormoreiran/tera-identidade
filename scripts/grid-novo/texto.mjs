@@ -22,7 +22,9 @@ const b64 = d => Buffer.from(d.split(",")[1], "base64");
 const ffmpeg = a => new Promise((ok, ruim) => { const f = spawn("ffmpeg", ["-v", "error", "-y", ...a], { stdio: ["ignore", "inherit", "inherit"] }); f.on("close", c => c ? ruim(new Error("ffmpeg " + c)) : ok()); });
 const H264 = ["-c:v", "libx264", "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
 // o vídeo da sala no lugar da imagem: a tela inteira (16:9) ou o alto do story até a linha 9 (1080 × 1140), enquadrado pelo centro
-const BASE = { tela: "scale=1920:1282,crop=1920:1080", story: "scale=-2:1140,crop=1080:1140,pad=1080:1920:0:0:color=0xF7F7F5" };
+const BASE = { tela: "scale=1920:1282,crop=1920:1080", story: "scale=1080:1350,crop=1080:1140:0:105,pad=1080:1920:0:0:color=0xF7F7F5" };
+// 11/12: cada peça sobre o seu vídeo; o story deixa a sala de LED para a tela e passa ao saguão no Corten (a mesma cena da imagem parada)
+const VIDEO = { tela: join(AQUI, "m/sala-de-led_4s.mp4"), story: join(RAIZ, "../7-edicoes-manuais/10_imagens-e-videos-crus/01_materia-cenas/videos/tera-bradesco_cena_saguao_74983_4x5_movimento_corten.mp4") };
 try { await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Network.enable"); await cdp("Network.setCacheDisabled", { cacheDisabled: true }); await cdp("Page.navigate", { url: "http://127.0.0.1:8796/" });
   for (let i = 0; i < 120 && !(await js("!!window.PRONTA && !!window.TEXTO_QUADRO")); i++) await sleep(250);
   const D = await js("TEXTO_DUR()"), N = Math.round(D * FPS);
@@ -32,11 +34,11 @@ try { await cdp("Page.enable"); await cdp("Runtime.enable"); await cdp("Network.
     if (SOBRE_VIDEO.has(peca)) {
       const QD = mkdtempSync(join(tmpdir(), "grid-texto-q-"));
       for (let i = 0; i < N; i++) writeFileSync(join(QD, `q${String(i).padStart(4, "0")}.png`), b64(await js(`TEXTO_CAMADA(${JSON.stringify(peca)}, ${i / FPS})`)));
-      await ffmpeg(["-stream_loop", "-1", "-i", join(AQUI, "m/sala-de-led_4s.mp4"), "-framerate", String(FPS), "-i", join(QD, "q%04d.png"),
+      await ffmpeg(["-stream_loop", "-1", "-i", VIDEO[peca], "-framerate", String(FPS), "-i", join(QD, "q%04d.png"),
         "-filter_complex", `[0:v]fps=${FPS},${BASE[peca]},setsar=1[b];[b][1:v]overlay=0:0:shortest=1[v]`, "-map", "[v]", "-frames:v", String(N), ...H264, mp4]);
       rmSync(QD, { recursive: true, force: true });
     } else {
-      const f = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", ...H264, mp4], { stdio: ["pipe", "inherit", "inherit"] });
+      const f = spawn("ffmpeg", ["-v", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "mjpeg", "-i", "-", "-vf", "format=rgb24,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", ...H264, mp4]  /* 11/12: faixa limitada, senão o Cal sai branco no navegador */, { stdio: ["pipe", "inherit", "inherit"] });
       const feito = new Promise(ok => f.on("close", ok));
       for (let i = 0; i < N; i++) { const buf = b64(await js(`TEXTO_QUADRO(${JSON.stringify(peca)}, ${i / FPS})`)); if (!f.stdin.write(buf)) await new Promise(r => f.stdin.once("drain", r)); }
       f.stdin.end(); await feito;
